@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, input, model } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 /** "1–8 of 13", with Previous and Next. Hidden when there is nothing to page through. */
@@ -68,4 +68,14 @@ export class Pagination {
     to: Math.min(this.page() * this.pageSize(), this.total()),
     total: this.total(),
   }));
+
+  constructor() {
+    // Fewer results than before (a filter, a deletion) can leave the page past the end. A total of
+    // zero is left alone: it is also what a list reports while it is loading.
+    effect(() => {
+      if (this.total() > 0 && this.page() > this.pages()) {
+        this.page.set(this.pages());
+      }
+    });
+  }
 }
