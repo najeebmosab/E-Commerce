@@ -10,6 +10,7 @@ export const TRANSLATION_FEATURES = [
   'foundation',
   'storefront',
   'admin',
+  'auth',
 ] as const;
 
 @Injectable()

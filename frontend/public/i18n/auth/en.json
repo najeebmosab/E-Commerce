@@ -1,0 +1,84 @@
+{
+  "auth": {
+    "art": "A dome lamp, a vase and a bowl on a warm backdrop",
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "New password",
+    "repeatPassword": "Repeat new password",
+    "fullName": "Full name",
+    "showPassword": "Show password",
+    "passwordRule": "At least 8 characters. Avoid common passwords.",
+    "backToSignIn": "Back to sign in",
+    "signOut": "Sign out",
+    "signOutFailed": "Could not sign out. Check your connection and try again.",
+    "signIn": {
+      "title": "Sign in",
+      "heading": "Welcome back",
+      "submit": "Sign in",
+      "working": "Signing in…",
+      "forgot": "Forgot password?",
+      "noAccount": "New here?",
+      "create": "Create an account",
+      "expired": "Your session has ended. Sign in again to continue.",
+      "required": "Sign in to continue."
+    },
+    "register": {
+      "title": "Create an account",
+      "heading": "Create your account",
+      "submit": "Create account",
+      "working": "Creating your account…",
+      "haveAccount": "Already have an account?"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "heading": "Reset your password",
+      "text": "Enter your email and we will send a link that works once, for one hour.",
+      "submit": "Send reset link",
+      "working": "Sending…",
+      "sentHeading": "Check your email",
+      "sentText": "If an account exists for that address, a reset link is on its way."
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "heading": "Choose a new password",
+      "submit": "Set new password",
+      "working": "Saving…",
+      "doneHeading": "Password changed",
+      "doneText": "All sessions were signed out. Sign in with the new password.",
+      "expiredHeading": "This link no longer works",
+      "expiredText": "Reset links work once and expire after an hour.",
+      "newLink": "Request a new link"
+    },
+    "profile": {
+      "title": "My account",
+      "heading": "My account",
+      "role": "Account type"
+    },
+    "role": {
+      "Customer": "Customer",
+      "Admin": "Administrator"
+    },
+    "unauthorized": {
+      "title": "No access",
+      "heading": "You do not have access to this page",
+      "text": "This area is for store administrators."
+    },
+    "failure": {
+      "invalid_credentials": "Email or password is incorrect. After several failed attempts, sign-in is paused for 15 minutes.",
+      "account_deactivated": "This account is deactivated. Contact the store if you think this is a mistake.",
+      "rate_limited": "Too many attempts. Wait a while and try again.",
+      "network_error": "Cannot reach the server. Check your connection and try again.",
+      "unknown": "Something went wrong. Please try again.",
+      "reference": "Reference:"
+    },
+    "field": {
+      "required": "This field is required.",
+      "invalid_format": "Enter a valid email address.",
+      "too_short": "Use at least {{min}} characters.",
+      "too_long": "This is too long.",
+      "not_allowed": "This password is too common. Choose another.",
+      "already_used": "An account already uses this email.",
+      "mismatch": "The passwords do not match."
+    }
+  }
+}

@@ -1,0 +1,130 @@
+// Authentication layout, from the approved design (PG-S08).
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  max-width: 30rem;
+  margin: 0.5rem auto 2rem;
+}
+.auth-art {
+  --r-l: 3rem;
+  aspect-ratio: 1 / 0.42;
+  overflow: hidden;
+}
+.auth-art img {
+  width: 62%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+.auth-box {
+  min-width: 0;
+}
+.auth-box h1,
+.auth-narrow h1 {
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+.text-link {
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+.text-link:hover {
+  text-decoration: underline;
+}
+.switch-view {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 1.25rem;
+}
+.auth-message {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  text-align: center;
+}
+.auth-message .btn {
+  max-width: 24rem;
+}
+.auth-narrow {
+  max-width: 30rem;
+  margin: 2rem auto;
+}
+.result-mark {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 999px;
+  font-size: 2rem;
+}
+.result-mark.ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.result-mark.danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+// A button inside the end of a password input.
+app-form-field .control {
+  position: relative;
+}
+app-form-field .has-reveal {
+  padding-right: 3.5rem;
+}
+app-form-field .has-reveal.is-invalid {
+  background-position: right 3.25rem center;
+}
+app-form-field .reveal {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.account dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.account dd {
+  margin-bottom: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) {
+  .auth {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 24rem);
+    max-width: 68rem;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 2rem;
+  }
+  .auth-art {
+    --r-l: 6rem;
+    aspect-ratio: 1 / 0.85;
+  }
+  .auth-art img {
+    width: 88%;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 31.25em) and (max-width: 63.99em) {
+  .auth-art {
+    display: none;
+  }
+}
+
+// Arrows that point along the reading direction.
+:root[dir='rtl'] .flip-rtl {
+  display: inline-block;
+  transform: scaleX(-1);
+}

@@ -1,0 +1,153 @@
+import { HttpClient } from '@angular/common/http';
+import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { Observable, finalize, firstValueFrom, from, shareReplay, tap, timeout } from 'rxjs';
+import { API_BASE_URL } from '../api/api-base-url';
+import { ApiError } from '../api/api-error';
+import { AuthResult, RefreshOutcome, Registration, User } from './auth.models';
+
+const LOCK = 'auth-session';
+const CHANNEL = 'auth';
+const SIGNED_OUT = 'signed-out';
+const SUPERSEDED_RETRY_MS = 500;
+
+/**
+ * Who is signed in. The access token is held in this object and nowhere else: never in
+ * localStorage, sessionStorage or a readable cookie. After a reload it is obtained again with the
+ * HttpOnly refresh cookie.
+ */
+@Injectable({ providedIn: 'root' })
+export class AuthService {
+  private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
+  private readonly baseUrl = inject(API_BASE_URL);
+  private readonly url = `${this.baseUrl}/auth`;
+
+  private token: string | null = null;
+  /** Raised whenever the session is dropped, so a late refresh cannot bring it back. */
+  private generation = 0;
+  private refreshing: Observable<RefreshOutcome> | null = null;
+  private readonly currentUser = signal<User | null>(null);
+  private readonly channel =
+    typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel(CHANNEL);
+
+  readonly user = this.currentUser.asReadonly();
+  readonly signedIn = computed(() => this.currentUser() !== null);
+  readonly isAdmin = computed(() => this.currentUser()?.role === 'Admin');
+
+  constructor() {
+    // Signing out in one tab signs out the others.
+    if (this.channel) {
+      this.channel.onmessage = (event: MessageEvent) => {
+        if (event.data === SIGNED_OUT && this.signedIn()) {
+          this.forget();
+          void this.router.navigateByUrl('/sign-in');
+        }
+      };
+    }
+    inject(DestroyRef).onDestroy(() => this.channel?.close());
+  }
+
+  accessToken(): string | null {
+    return this.token;
+  }
+
+  login(email: string, password: string): Observable<AuthResult> {
+    return this.http
+      .post<AuthResult>(`${this.url}/login`, { email, password })
+      .pipe(tap((result) => this.accept(result)));
+  }
+
+  register(registration: Registration): Observable<AuthResult> {
+    return this.http
+      .post<AuthResult>(`${this.url}/register`, registration)
+      .pipe(tap((result) => this.accept(result)));
+  }
+
+  forgotPassword(email: string, language: string): Observable<unknown> {
+    return this.http.post(`${this.url}/forgot-password`, { email, language });
+  }
+
+  resetPassword(email: string, token: string, newPassword: string): Observable<unknown> {
+    // The server ends every session of the account, so this browser forgets its own.
+    return this.http
+      .post(`${this.url}/reset-password`, { email, token, newPassword })
+      .pipe(tap(() => this.forget()));
+  }
+
+  /** The user as the server knows them now. Also notices a session that has ended elsewhere. */
+  reload(): Observable<User> {
+    return this.http
+      .get<User>(`${this.baseUrl}/me`)
+      .pipe(tap((user) => this.signedIn() && this.currentUser.set(user)));
+  }
+
+  /** Gets a new access token. Callers that arrive while one is on the way share it. */
+  refresh(): Observable<RefreshOutcome> {
+    this.refreshing ??= from(this.exclusively(() => this.rotate())).pipe(
+      finalize(() => (this.refreshing = null)),
+      shareReplay({ bufferSize: 1, refCount: false }),
+    );
+    return this.refreshing;
+  }
+
+  /** Ends the session on the server. If that fails, the user stays signed in and is told. */
+  logout(): Promise<void> {
+    return this.exclusively(async () => {
+      await firstValueFrom(this.http.post(`${this.url}/logout`, null));
+      this.forget();
+      this.channel?.postMessage(SIGNED_OUT);
+    });
+  }
+
+  /** The server says the session is over: drop it and ask the user to sign in again. */
+  sessionExpired(): void {
+    if (!this.signedIn()) {
+      return;
+    }
+    const returnUrl = this.router.url;
+    this.forget();
+    void this.router.navigate(['/sign-in'], { queryParams: { returnUrl, reason: 'expired' } });
+  }
+
+  private async rotate(retry = true): Promise<RefreshOutcome> {
+    const generation = this.generation;
+    try {
+      const result = await firstValueFrom(
+        this.http.post<AuthResult>(`${this.url}/refresh`, null).pipe(timeout(15_000)),
+      );
+      if (generation !== this.generation) {
+        return 'ended';
+      }
+      this.accept(result);
+      return 'ok';
+    } catch (error) {
+      if (error instanceof ApiError && error.code === 'refresh_superseded' && retry) {
+        // Another request just rotated the cookie. Give the browser a moment to store the new one.
+        await new Promise((resolve) => setTimeout(resolve, SUPERSEDED_RETRY_MS));
+        return this.rotate(false);
+      }
+      if (error instanceof ApiError && error.status === 401) {
+        return 'ended';
+      }
+      return 'failed';
+    }
+  }
+
+  /** One session change at a time, across tabs too, so two tabs never present the same token. */
+  private exclusively<T>(work: () => Promise<T>): Promise<T> {
+    const locks = globalThis.navigator?.locks;
+    return locks ? (locks.request(LOCK, work) as Promise<T>) : work();
+  }
+
+  private accept(result: AuthResult): void {
+    this.token = result.accessToken;
+    this.currentUser.set(result.user);
+  }
+
+  private forget(): void {
+    this.generation++;
+    this.token = null;
+    this.currentUser.set(null);
+  }
+}

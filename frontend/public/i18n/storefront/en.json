@@ -3,7 +3,9 @@
     "nav": {
       "label": "Main navigation",
       "home": "Home",
-      "admin": "Admin"
+      "admin": "Admin",
+      "account": "Account",
+      "signIn": "Sign in"
     },
     "footer": "Tessel is a portfolio project. Nothing here is for sale."
   }

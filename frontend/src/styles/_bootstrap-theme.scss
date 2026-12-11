@@ -97,6 +97,22 @@
   border-color: var(--brand);
 }
 
+.alert {
+  --bs-alert-border-radius: var(--r-m);
+  --bs-alert-margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+.alert-danger {
+  --bs-alert-bg: var(--danger-soft);
+  --bs-alert-color: var(--danger);
+  --bs-alert-border-color: var(--danger);
+}
+.alert-info {
+  --bs-alert-bg: var(--brand-soft);
+  --bs-alert-color: var(--ink);
+  --bs-alert-border-color: var(--brand-soft);
+}
+
 .dropdown-menu {
   --bs-dropdown-bg: var(--surface);
   --bs-dropdown-color: var(--ink);

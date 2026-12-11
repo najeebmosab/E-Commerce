@@ -10,6 +10,8 @@ import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/
 import { catchError, firstValueFrom, of } from 'rxjs';
 import { routes } from './app.routes';
 import { apiErrorInterceptor } from './core/api/api-error';
+import { authInterceptor } from './core/auth/auth.interceptor';
+import { AuthService } from './core/auth/auth.service';
 import { LanguageService } from './core/i18n/language.service';
 import { FALLBACK_LANGUAGE } from './core/i18n/languages';
 import { TranslatedTitleStrategy } from './core/i18n/translated-title-strategy';
@@ -19,7 +21,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })),
-    provideHttpClient(withInterceptors([apiErrorInterceptor])),
+    provideHttpClient(withInterceptors([authInterceptor, apiErrorInterceptor])),
     provideTranslateService({
       loader: provideTranslateLoader(FeatureTranslationLoader),
       fallbackLang: FALLBACK_LANGUAGE,
@@ -33,5 +35,7 @@ export const appConfig: ApplicationConfig = {
           .pipe(catchError(() => of(null))),
       ),
     ),
+    // Restore the session before the guards run. Without one the visitor is simply a guest.
+    provideAppInitializer(() => firstValueFrom(inject(AuthService).refresh())),
   ],
 };

@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { adminGuard, guestGuard, signedInGuard } from './core/auth/auth.guards';
 
 export const routes: Routes = [
   {
@@ -12,11 +13,49 @@ export const routes: Routes = [
         loadChildren: () =>
           import('./features/storefront/storefront.routes').then((m) => m.STOREFRONT_ROUTES),
       },
+      {
+        // One sign-in page for customers and administrators.
+        path: 'sign-in',
+        title: 'auth.signIn.title',
+        canActivate: [guestGuard],
+        loadComponent: () => import('./features/auth/sign-in.page').then((m) => m.SignInPage),
+      },
+      {
+        path: 'register',
+        title: 'auth.register.title',
+        canActivate: [guestGuard],
+        loadComponent: () => import('./features/auth/register.page').then((m) => m.RegisterPage),
+      },
+      {
+        path: 'forgot-password',
+        title: 'auth.forgot.title',
+        loadComponent: () =>
+          import('./features/auth/forgot-password.page').then((m) => m.ForgotPasswordPage),
+      },
+      {
+        path: 'reset-password',
+        title: 'auth.reset.title',
+        loadComponent: () =>
+          import('./features/auth/reset-password.page').then((m) => m.ResetPasswordPage),
+      },
+      {
+        path: 'profile',
+        title: 'auth.profile.title',
+        canActivate: [signedInGuard],
+        loadComponent: () => import('./features/account/profile.page').then((m) => m.ProfilePage),
+      },
+      {
+        path: 'unauthorized',
+        title: 'auth.unauthorized.title',
+        loadComponent: () =>
+          import('./features/auth/unauthorized.page').then((m) => m.UnauthorizedPage),
+      },
     ],
   },
   {
-    // No sign-in exists yet, so this area holds nothing but a notice (Stage 02 adds the guard).
+    // Administration features come in later stages; the area is already closed to everyone else.
     path: 'admin',
+    canMatch: [adminGuard],
     loadComponent: () => import('./layouts/admin-layout').then((m) => m.AdminLayout),
     loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
   },

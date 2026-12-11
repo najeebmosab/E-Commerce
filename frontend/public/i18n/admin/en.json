@@ -4,7 +4,8 @@
     "label": "Admin",
     "heading": "Administration",
     "developmentOnly": "Under construction",
-    "notice": "This area has no features yet. Sign-in and permissions are built in the next stage, before anything is added here.",
-    "backToStore": "Back to the store"
+    "notice": "There are no administration features yet. Only administrators can open this area.",
+    "backToStore": "Back to the store",
+    "signedInAs": "Signed in as"
   }
 }

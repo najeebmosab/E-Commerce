@@ -2,10 +2,21 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { apiErrorInterceptor } from '../app/core/api/api-error';
+import { authInterceptor } from '../app/core/auth/auth.interceptor';
+import { AuthResult, Role } from '../app/core/auth/auth.models';
 
 /** HTTP is faked; translation keys are rendered as they are. */
 export const testProviders = [
-  provideHttpClient(withInterceptors([apiErrorInterceptor])),
+  provideHttpClient(withInterceptors([authInterceptor, apiErrorInterceptor])),
   provideHttpClientTesting(),
   provideTranslateService(),
 ];
+
+/** What the API answers after a successful sign-in. */
+export function authResult(role: Role = 'Customer', accessToken = 'access-1'): AuthResult {
+  return {
+    accessToken,
+    accessTokenExpiresAt: new Date(Date.now() + 600_000).toISOString(),
+    user: { id: 'u1', fullName: 'Maya', email: 'maya@example.com', role, language: 'en' },
+  };
+}
