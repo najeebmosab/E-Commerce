@@ -11,13 +11,13 @@ import { AbstractControl, FormGroup, ReactiveFormsModule, Validators } from '@an
 import { Meta } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ResultScreen } from '../../shared/ui/feedback/result-screen';
 import { ApiError } from '../../core/api/api-error';
 import { AuthService } from '../../core/auth/auth.service';
 import { FormField } from '../../shared/ui/form-field';
 import { Failure, applyServerError, focusFirstInvalid, rules, textControl } from './auth-forms';
 import { AuthShell } from './auth-shell';
 import { FormAlert } from './form-alert';
-import { ResultMessage } from './result-message';
 
 @Component({
   selector: 'app-reset-password-page',
@@ -28,20 +28,20 @@ import { ResultMessage } from './result-message';
     AuthShell,
     FormAlert,
     FormField,
-    ResultMessage,
+    ResultScreen,
   ],
   template: `
     <app-auth-shell>
       @switch (state()) {
         @case ('done') {
-          <app-result-message kind="ok" heading="auth.reset.doneHeading" text="auth.reset.doneText">
+          <app-result-screen kind="ok" heading="auth.reset.doneHeading" text="auth.reset.doneText">
             <a routerLink="/sign-in" class="btn btn-primary w-100">{{
               'auth.signIn.submit' | translate
             }}</a>
-          </app-result-message>
+          </app-result-screen>
         }
         @case ('expired') {
-          <app-result-message
+          <app-result-screen
             kind="danger"
             heading="auth.reset.expiredHeading"
             text="auth.reset.expiredText"
@@ -49,7 +49,7 @@ import { ResultMessage } from './result-message';
             <a routerLink="/forgot-password" class="btn btn-primary w-100">{{
               'auth.reset.newLink' | translate
             }}</a>
-          </app-result-message>
+          </app-result-screen>
         }
         @default {
           <h1>{{ 'auth.reset.heading' | translate }}</h1>

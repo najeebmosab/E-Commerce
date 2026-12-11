@@ -2,13 +2,13 @@ import { ChangeDetectionStrategy, Component, ElementRef, inject, signal } from '
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ResultScreen } from '../../shared/ui/feedback/result-screen';
 import { AuthService } from '../../core/auth/auth.service';
 import { LanguageService } from '../../core/i18n/language.service';
 import { FormField } from '../../shared/ui/form-field';
 import { Failure, applyServerError, focusFirstInvalid, rules, textControl } from './auth-forms';
 import { AuthShell } from './auth-shell';
 import { FormAlert } from './form-alert';
-import { ResultMessage } from './result-message';
 
 @Component({
   selector: 'app-forgot-password-page',
@@ -19,16 +19,16 @@ import { ResultMessage } from './result-message';
     AuthShell,
     FormAlert,
     FormField,
-    ResultMessage,
+    ResultScreen,
   ],
   template: `
     <app-auth-shell>
       @if (sent()) {
-        <app-result-message kind="ok" heading="auth.forgot.sentHeading" text="auth.forgot.sentText">
+        <app-result-screen kind="ok" heading="auth.forgot.sentHeading" text="auth.forgot.sentText">
           <a routerLink="/sign-in" class="btn btn-primary w-100">{{
             'auth.backToSignIn' | translate
           }}</a>
-        </app-result-message>
+        </app-result-screen>
       } @else {
         <h1>{{ 'auth.forgot.heading' | translate }}</h1>
         <p>{{ 'auth.forgot.text' | translate }}</p>

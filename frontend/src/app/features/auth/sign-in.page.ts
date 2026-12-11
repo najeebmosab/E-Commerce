@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../core/auth/auth.service';
 import { landingUrl } from '../../core/auth/return-url';
+import { Notice } from '../../shared/ui/feedback/notice';
 import { FormField } from '../../shared/ui/form-field';
 import { Failure, applyServerError, focusFirstInvalid, rules, textControl } from './auth-forms';
 import { AuthShell } from './auth-shell';
@@ -11,14 +12,22 @@ import { FormAlert } from './form-alert';
 
 @Component({
   selector: 'app-sign-in-page',
-  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, AuthShell, FormAlert, FormField],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    TranslatePipe,
+    AuthShell,
+    FormAlert,
+    FormField,
+    Notice,
+  ],
   template: `
     <app-auth-shell>
       <h1>{{ 'auth.signIn.heading' | translate }}</h1>
       @if (reason === 'expired') {
-        <div class="alert alert-info" role="status">{{ 'auth.signIn.expired' | translate }}</div>
+        <app-notice>{{ 'auth.signIn.expired' | translate }}</app-notice>
       } @else if (returnUrl) {
-        <div class="alert alert-info" role="status">{{ 'auth.signIn.required' | translate }}</div>
+        <app-notice>{{ 'auth.signIn.required' | translate }}</app-notice>
       }
       <app-form-alert [failure]="failure()" />
       <form [formGroup]="form" (ngSubmit)="submit()" novalidate>

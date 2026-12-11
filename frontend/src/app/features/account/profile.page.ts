@@ -3,14 +3,15 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../core/auth/auth.service';
+import { StatusChip } from '../../shared/ui/display/status-chip';
 import { SignOutButton } from '../../shared/ui/sign-out-button';
 
 /** Who is signed in. Editing the profile and addresses belongs to a later stage. */
 @Component({
   selector: 'app-profile-page',
-  imports: [RouterLink, TranslatePipe, SignOutButton],
+  imports: [RouterLink, TranslatePipe, SignOutButton, StatusChip],
   template: `
-    <h1 class="h2 mb-3">{{ 'auth.profile.heading' | translate }}</h1>
+    <h1 class="page-title mb-3">{{ 'auth.profile.heading' | translate }}</h1>
     @if (auth.user(); as user) {
       <div class="panel tessel col-lg-7">
         <dl class="account mb-3">
@@ -24,9 +25,11 @@ import { SignOutButton } from '../../shared/ui/sign-out-button';
           </dd>
           <dt>{{ 'auth.profile.role' | translate }}</dt>
           <dd>
-            <span class="chip chip-brand" data-testid="profile-role">{{
-              'auth.role.' + user.role | translate
-            }}</span>
+            <app-status-chip
+              tone="brand"
+              data-testid="profile-role"
+              [label]="'auth.role.' + user.role"
+            />
           </dd>
         </dl>
         <div class="d-flex flex-wrap gap-2">

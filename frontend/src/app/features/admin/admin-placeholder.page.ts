@@ -2,16 +2,17 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../core/auth/auth.service';
+import { StatusChip } from '../../shared/ui/display/status-chip';
 import { SignOutButton } from '../../shared/ui/sign-out-button';
 
 @Component({
   selector: 'app-admin-placeholder-page',
-  imports: [RouterLink, TranslatePipe, SignOutButton],
+  imports: [RouterLink, TranslatePipe, SignOutButton, StatusChip],
   template: `
-    <h1 class="h2 mb-3">{{ 'admin.heading' | translate }}</h1>
+    <h1 class="page-title mb-3">{{ 'admin.heading' | translate }}</h1>
     <div class="panel tessel col-lg-8">
       <p>
-        <span class="chip chip-warn">{{ 'admin.developmentOnly' | translate }}</span>
+        <app-status-chip tone="warn" label="admin.developmentOnly" />
       </p>
       <p>{{ 'admin.notice' | translate }}</p>
       @if (auth.user(); as user) {
