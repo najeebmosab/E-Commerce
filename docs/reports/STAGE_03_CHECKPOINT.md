@@ -8,9 +8,9 @@ Updated after every step, so that an interrupted session resumes here. Plan: [ST
 | 02 | Bootstrap theme | Done | `ac4860d` | build; visual check comes with the gallery |
 | 03 | Feedback states, toasts | Done | `ac4860d` | 91 unit tests |
 | 04 | Form components | Done | `878b763` | 100 unit tests; lint; build; 94 browser tests (auth, auth layout, reflow) |
-| 05 | Display and selection | Done | this commit | 118 unit tests; lint; visual check comes with the gallery |
-| 06 | Overlays | Next | | |
-| 07 | Storefront shell | | | |
+| 05 | Display and selection | Done | `2c43d04`, `9fe765a` | 118 unit tests; lint; visual check comes with the gallery |
+| 06 | Overlays | Done | this commit | 124 unit tests; lint; browser checks come with the gallery |
+| 07 | Storefront shell | Next | | |
 | 08 | Admin shell | | | |
 | 09 | Authentication screens | | | |
 | 10 | Gallery, home page, production exclusion | | | |
