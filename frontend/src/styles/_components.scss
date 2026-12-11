@@ -1,18 +1,9 @@
 .wrap {
   width: 100%;
-  max-width: 90rem;
+  max-width: var(--content-max);
   margin-inline: auto;
-  padding-inline: max(var(--gutter), env(safe-area-inset-left));
-}
-@media (min-width: 640px) {
-  .wrap {
-    --gutter: 1.5rem;
-  }
-}
-@media (min-width: 1280px) {
-  .wrap {
-    --gutter: 2.5rem;
-  }
+  padding-inline: max(var(--gutter), env(safe-area-inset-left))
+    max(var(--gutter), env(safe-area-inset-right));
 }
 
 .icon-btn {

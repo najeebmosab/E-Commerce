@@ -26,6 +26,7 @@
             "polyfills": ["@angular/localize/init"],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+            "stylePreprocessorOptions": { "includePaths": ["src/styles"] },
             "assets": [{ "glob": "**/*", "input": "public" }],
             "styles": [
               "src/styles/fonts/fonts.css",

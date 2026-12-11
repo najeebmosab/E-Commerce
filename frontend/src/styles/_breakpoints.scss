@@ -1,0 +1,26 @@
+// The widths the design was approved at (docs/design/final/RESPONSIVE_GUIDELINES.md). In `em`, so
+// that a visitor who enlarges the browser's default text also gets the roomier layout.
+$tablet: 40em;
+$desktop: 64em;
+$wide: 80em;
+$huge: 137.5em;
+$vast: 200em;
+
+@mixin from($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+@mixin below($width) {
+  @media (max-width: calc(#{$width} - 0.02px)) {
+    @content;
+  }
+}
+
+// A phone held sideways: little height to spare.
+@mixin short-landscape {
+  @media (orientation: landscape) and (max-height: 31.25em) and (max-width: 63.99em) {
+    @content;
+  }
+}

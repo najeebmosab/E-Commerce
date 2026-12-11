@@ -1,9 +1,6 @@
 body {
   font-family: var(--f-body);
-  line-height: 1.5;
-}
-html:lang(ar) body {
-  line-height: 1.7;
+  line-height: var(--lh-body);
 }
 
 h1,
@@ -20,11 +17,22 @@ h1 {
   letter-spacing: -0.025em;
 }
 h2 {
-  font-size: 1.5rem;
+  font-size: var(--fs-2xl);
   letter-spacing: -0.015em;
 }
 h3 {
-  font-size: 1.125rem;
+  font-size: var(--fs-l);
+}
+
+// The heading of a working page. The large h1 above is for landing screens.
+.page-title {
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-heavy);
+}
+@media (min-width: 64em) {
+  .page-title {
+    font-size: var(--fs-4xl);
+  }
 }
 
 :lang(ar) h1,

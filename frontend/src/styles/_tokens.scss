@@ -1,8 +1,11 @@
 // Copied from the approved design (docs/design/final/assets/css/tokens.css).
 // Components use these custom properties, never raw colours.
+@use 'breakpoints' as bp;
+
 :root {
   color-scheme: light;
   --bg: #ffffff;
+  --page: #ffffff;
   --surface: #ffffff;
   --surface-2: #f2f3f8;
   --ink: #131839;
@@ -23,10 +26,19 @@
   --danger: #a8221b;
   --danger-soft: #fbe3e0;
   --neutral-soft: #ebecf2;
+  --chart: #3447d1;
+  --grid: #e7e9f1;
   --tile: #eef0f6;
   --kpi: #1b2685;
   --on-kpi: #ffffff;
   --on-kpi-2: #c9cffc;
+  --rail: #131839;
+  --on-rail: #c3c7de;
+  // On the side rail, which is dark in both themes.
+  --rail-strong: #ffffff;
+  --on-rail-strong: #131839;
+  --rail-hover: rgb(255 255 255 / 0.08);
+  --scrim: rgb(8 10 14 / 0.55);
 
   // studio backdrops: wall colour, floor colour
   --bd-sun-a: #f6dc8f;
@@ -55,11 +67,60 @@
   --r-s: 0.375rem;
   --r-m: 0.75rem;
   --r-l: 1.75rem;
+  --r-sheet: 1.25rem;
+  --r-pill: 999px;
+
+  // Spacing: steps of 4px at the default text size.
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-16: 4rem;
+
+  // Type.
+  --fs-xs: 0.75rem;
+  --fs-s: 0.875rem;
+  --fs-m: 0.9375rem;
+  --fs-base: 1rem;
+  --fs-l: 1.125rem;
+  --fs-xl: 1.25rem;
+  --fs-2xl: 1.5rem;
+  --fs-3xl: 1.75rem;
+  --fs-4xl: 2.25rem;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-heavy: 800;
+  --lh-tight: 1.25;
+  --lh-snug: 1.35;
+  --lh-body: 1.5;
+
+  --shadow-raised: 0 1px 3px rgb(10 12 40 / 0.18);
+  --shadow-float: 0 0.25rem 1rem rgb(10 12 40 / 0.18);
+
+  --dur-press: 0.1s;
+  --dur-fast: 0.15s;
+  --dur-medium: 0.22s;
+  --ease-out: ease-out;
+
+  --content-max: 90rem;
+  // Fingers need 44px even where a control looks smaller.
+  --target: 2.75rem;
+}
+
+html:lang(ar) {
+  --lh-body: 1.7;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
   --bg: #0c0d11;
+  --page: #0c0d11;
   --surface: #16181f;
   --surface-2: #1e212a;
   --ink: #f3f2ee;
@@ -80,10 +141,14 @@
   --danger: #ff9d95;
   --danger-soft: #3d1815;
   --neutral-soft: #262934;
+  --chart: #8091ff;
+  --grid: #282b35;
   --tile: #20232c;
   --kpi: #1a2054;
   --on-kpi: #f3f2ee;
   --on-kpi-2: #b9c1f5;
+  --rail: #121319;
+  --on-rail: #b9bccb;
 
   // evening: the walls fall away and the light does the work
   --bd-sun-a: #8a5d16;
@@ -101,13 +166,40 @@
   --pool: rgb(255 205 135 / 0.2);
 }
 
-@media (min-width: 137.5em) {
+// The tablet and desktop layouts give content more room at the sides.
+@include bp.from(bp.$tablet) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}
+@include bp.from(bp.$desktop) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+// A phone held sideways needs its height for content.
+@include bp.short-landscape {
+  :root {
+    --tabbar: 3.5rem;
+  }
+}
+
+// Large screens: bigger text and a wider page, so that a 4K display is not a thin column.
+@include bp.from(bp.$huge) {
   html {
     font-size: 118.75%;
   }
+  :root {
+    --content-max: 124rem;
+  }
 }
-@media (min-width: 200em) {
+@include bp.from(bp.$vast) {
   html {
     font-size: 137.5%;
+  }
+}
+@media (max-width: 22.49em) {
+  :root {
+    --gutter: 0.75rem;
   }
 }
