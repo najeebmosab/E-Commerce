@@ -6,7 +6,6 @@
     "newPassword": "New password",
     "repeatPassword": "Repeat new password",
     "fullName": "Full name",
-    "showPassword": "Show password",
     "passwordRule": "At least 8 characters. Avoid common passwords.",
     "backToSignIn": "Back to sign in",
     "signOut": "Sign out",
@@ -70,15 +69,6 @@
       "network_error": "Cannot reach the server. Check your connection and try again.",
       "unknown": "Something went wrong. Please try again.",
       "reference": "Reference:"
-    },
-    "field": {
-      "required": "This field is required.",
-      "invalid_format": "Enter a valid email address.",
-      "too_short": "Use at least {{min}} characters.",
-      "too_long": "This is too long.",
-      "not_allowed": "This password is too common. Choose another.",
-      "already_used": "An account already uses this email.",
-      "mismatch": "The passwords do not match."
     }
   }
 }

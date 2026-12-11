@@ -78,22 +78,6 @@
   color: var(--danger);
 }
 
-// A button inside the end of a password input.
-app-form-field .control {
-  position: relative;
-}
-app-form-field .has-reveal {
-  padding-right: 3.5rem;
-}
-app-form-field .has-reveal.is-invalid {
-  background-position: right 3.25rem center;
-}
-app-form-field .reveal {
-  position: absolute;
-  top: 0;
-  right: 0;
-}
-
 .account dt {
   color: var(--muted);
   font-size: 0.875rem;

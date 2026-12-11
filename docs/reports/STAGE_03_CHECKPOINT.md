@@ -1,0 +1,22 @@
+# Stage 03 Checkpoint
+
+Updated after every step, so that an interrupted session resumes here. Plan: [STAGE_03_PLAN.md](../implementation/STAGE_03_PLAN.md). Owner authorisation: 2026-12-11, with Progressive Navigation option A (a link appears only when its page exists).
+
+| Step | Content | State | Commit | Verified by |
+|---|---|---|---|---|
+| 01 | Tokens, breakpoints, large screens | Done | `d369358` | 95 approved token values compared; build; 63 unit tests |
+| 02 | Bootstrap theme | Done | `ac4860d` | build; visual check comes with the gallery |
+| 03 | Feedback states, toasts | Done | `ac4860d` | 91 unit tests |
+| 04 | Form components | Done | this commit | 100 unit tests; lint; build; 94 browser tests (auth, auth layout, reflow) |
+| 05 | Display and selection | Next | | |
+| 06 | Overlays | | | |
+| 07 | Storefront shell | | | |
+| 08 | Admin shell | | | |
+| 09 | Authentication screens | | | |
+| 10 | Gallery, home page, production exclusion | | | |
+| — | Full verification, screenshots, review, reports | | | |
+
+## Notes for resuming
+
+- Performance baseline: the production build of `6af36b6` is saved in the session scratchpad (`stage03/dist-before`). Initial bundle 394.33 kB raw, 97.27 kB transfer. If the scratchpad is gone, rebuild it from that commit in a separate worktree.
+- Field error texts moved from `auth.field.*` to `common.field.*`.

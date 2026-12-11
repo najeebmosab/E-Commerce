@@ -49,8 +49,8 @@ describe('authentication pages', () => {
     await submit(page);
 
     http.expectNone('/api/v1/auth/login');
-    expect(errorOf(page, 'email')).toBe('auth.field.required');
-    expect(errorOf(page, 'password')).toBe('auth.field.required');
+    expect(errorOf(page, 'email')).toBe('common.field.required');
+    expect(errorOf(page, 'password')).toBe('common.field.required');
     const email = page.querySelector('input[name=email]')!;
     expect(email.getAttribute('aria-invalid')).toBe('true');
     expect(email.getAttribute('aria-describedby')).toContain('email-error');
@@ -103,7 +103,7 @@ describe('authentication pages', () => {
       );
     await harness.fixture.whenStable();
 
-    expect(errorOf(page, 'password')).toBe('auth.field.not_allowed');
+    expect(errorOf(page, 'password')).toBe('common.field.not_allowed');
   });
 
   it('puts a taken e-mail on the e-mail field', async () => {
@@ -118,7 +118,7 @@ describe('authentication pages', () => {
       .flush({ code: 'duplicate_email' }, { status: 409, statusText: 'Conflict' });
     await harness.fixture.whenStable();
 
-    expect(errorOf(page, 'email')).toBe('auth.field.already_used');
+    expect(errorOf(page, 'email')).toBe('common.field.already_used');
   });
 
   it('checks the password length before sending', async () => {
@@ -130,9 +130,9 @@ describe('authentication pages', () => {
     await submit(page);
 
     http.expectNone('/api/v1/auth/register');
-    expect(errorOf(page, 'fullName')).toBe('auth.field.required');
-    expect(errorOf(page, 'email')).toBe('auth.field.invalid_format');
-    expect(errorOf(page, 'password')).toBe('auth.field.too_short');
+    expect(errorOf(page, 'fullName')).toBe('common.field.required');
+    expect(errorOf(page, 'email')).toBe('common.field.invalid_email');
+    expect(errorOf(page, 'password')).toBe('common.field.too_short');
   });
 
   it('confirms that a reset link was requested', async () => {
@@ -159,7 +159,7 @@ describe('authentication pages', () => {
     await type(page, 'again', 'a different one');
     await submit(page);
     http.expectNone('/api/v1/auth/reset-password');
-    expect(errorOf(page, 'again')).toBe('auth.field.mismatch');
+    expect(errorOf(page, 'again')).toBe('common.field.mismatch');
 
     await type(page, 'again', 'a long passphrase');
     await submit(page);

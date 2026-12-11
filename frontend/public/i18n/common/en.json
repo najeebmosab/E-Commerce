@@ -34,7 +34,23 @@
       "failure": {
         "network": "The server cannot be reached. Check your connection.",
         "server": "Something went wrong on our side. Try again in a moment."
-      }
+      },
+      "decrease": "Decrease",
+      "increase": "Increase",
+      "quantity": "Quantity"
+    },
+    "field": {
+      "required": "This field is required.",
+      "invalid_format": "This value is not valid.",
+      "too_short": "Use at least {{min}} characters.",
+      "too_long": "This is too long.",
+      "not_allowed": "This password is too common. Choose another.",
+      "already_used": "An account already uses this email.",
+      "mismatch": "The passwords do not match.",
+      "invalid_email": "Enter a valid email address.",
+      "optional": "optional",
+      "summary": "Please correct these fields",
+      "showPassword": "Show password"
     }
   }
 }
