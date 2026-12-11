@@ -18,14 +18,27 @@
 }
 
 .btn {
-  --bs-btn-border-radius: 999px;
-  --bs-btn-font-weight: 600;
+  --bs-btn-border-radius: var(--r-pill);
+  --bs-btn-font-weight: var(--fw-semibold);
+  --bs-btn-line-height: var(--lh-tight);
+  --bs-btn-disabled-opacity: 0.45;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: var(--tap);
   padding-inline: 1.25rem;
+  transition:
+    background-color var(--dur-fast),
+    transform var(--dur-press);
+}
+.btn:active:not(:disabled, .disabled) {
+  transform: scale(0.98);
+}
+// Bootstrap turns pointer events off, which would also hide the "not allowed" cursor.
+button.btn:disabled {
+  pointer-events: auto;
+  cursor: not-allowed;
 }
 
 .btn-primary {
@@ -55,6 +68,48 @@
   --bs-btn-disabled-border-color: var(--line-strong);
 }
 
+// Destructive: only inside a confirmation or an urgent notice.
+.btn-danger {
+  --bs-btn-bg: var(--danger);
+  --bs-btn-border-color: var(--danger);
+  --bs-btn-color: var(--bg);
+  --bs-btn-hover-bg: var(--danger);
+  --bs-btn-hover-border-color: var(--danger);
+  --bs-btn-hover-color: var(--bg);
+  --bs-btn-active-bg: var(--danger);
+  --bs-btn-active-border-color: var(--danger);
+  --bs-btn-active-color: var(--bg);
+  --bs-btn-disabled-bg: var(--danger);
+  --bs-btn-disabled-border-color: var(--danger);
+  --bs-btn-disabled-color: var(--bg);
+}
+.btn-danger:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+// Quiet destructive: starts a destructive flow from a page.
+.btn-outline-danger {
+  --bs-btn-color: var(--danger);
+  --bs-btn-border-color: var(--danger);
+  --bs-btn-hover-bg: var(--danger-soft);
+  --bs-btn-hover-border-color: var(--danger);
+  --bs-btn-hover-color: var(--danger);
+  --bs-btn-active-bg: var(--danger-soft);
+  --bs-btn-active-border-color: var(--danger);
+  --bs-btn-active-color: var(--danger);
+  --bs-btn-disabled-color: var(--danger);
+  --bs-btn-disabled-border-color: var(--danger);
+}
+.btn-link {
+  --bs-btn-color: var(--brand-text);
+  --bs-btn-hover-color: var(--brand-text);
+  --bs-btn-active-color: var(--brand-text);
+  --bs-btn-disabled-color: var(--muted);
+  min-width: var(--target);
+  min-height: var(--target);
+  padding-inline: 0.25rem;
+  text-underline-offset: 3px;
+}
+
 .form-control,
 .form-select {
   min-height: var(--tap);
@@ -76,13 +131,24 @@
 .form-control::placeholder {
   color: var(--muted);
 }
+.form-control:disabled,
+.form-select:disabled {
+  color: var(--muted);
+  background-color: var(--neutral-soft);
+  cursor: not-allowed;
+}
+textarea.form-control {
+  line-height: var(--lh-body);
+  resize: vertical;
+}
 .form-label {
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 .form-text {
   color: var(--muted);
 }
-.form-control.is-invalid {
+.form-control.is-invalid,
+.form-select.is-invalid {
   border-color: var(--danger);
 }
 .invalid-feedback {
@@ -149,4 +215,25 @@
 }
 [data-bs-theme='dark'] .btn-close {
   filter: invert(1);
+}
+
+.offcanvas {
+  --bs-offcanvas-bg: var(--surface);
+  --bs-offcanvas-color: var(--ink);
+  --bs-offcanvas-border-color: var(--line);
+  --bs-offcanvas-width: min(22rem, 100vw);
+}
+.modal-backdrop,
+.offcanvas-backdrop {
+  --bs-backdrop-bg: var(--scrim);
+  --bs-backdrop-opacity: 1;
+}
+
+.toast {
+  --bs-toast-bg: var(--ink);
+  --bs-toast-color: var(--bg);
+  --bs-toast-border-width: 0;
+  --bs-toast-border-radius: var(--r-sheet);
+  --bs-toast-max-width: calc(100vw - 2rem);
+  --bs-toast-font-size: var(--fs-base);
 }

@@ -1,0 +1,59 @@
+@use 'breakpoints' as bp;
+
+:host {
+  position: fixed;
+  z-index: 1090;
+  inset-inline: var(--space-4);
+  bottom: calc(var(--tabbar) + var(--safe-b) + var(--space-4));
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+:host > div {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: auto;
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4);
+  padding-inline: var(--space-4) var(--space-2);
+  font-weight: var(--fw-semibold);
+  pointer-events: auto;
+}
+.message {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+small {
+  display: block;
+  font-weight: var(--fw-regular);
+}
+button {
+  flex: none;
+  min-width: var(--target);
+  min-height: var(--target);
+  padding-inline: var(--space-2);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: var(--fw-bold);
+}
+.act {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+// The toast is dark on a light page and light on a dark one, so its focus ring follows its text.
+button:focus-visible {
+  outline-color: currentColor;
+}
+@include bp.from(bp.$desktop) {
+  :host {
+    bottom: var(--space-6);
+  }
+}

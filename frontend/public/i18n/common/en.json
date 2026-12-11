@@ -13,6 +13,28 @@
       "title": "Page not found",
       "text": "The page you asked for does not exist.",
       "home": "Go to the home page"
+    },
+    "ui": {
+      "loading": "Loading…",
+      "retry": "Try again",
+      "reference": "Reference:",
+      "tone": {
+        "ok": "Success",
+        "info": "Information",
+        "warn": "Warning",
+        "danger": "Error"
+      },
+      "error": {
+        "title": "Something went wrong",
+        "text": "We could not load this. Check your connection and try again."
+      },
+      "empty": {
+        "title": "Nothing here yet"
+      },
+      "failure": {
+        "network": "The server cannot be reached. Check your connection.",
+        "server": "Something went wrong on our side. Try again in a moment."
+      }
     }
   }
 }

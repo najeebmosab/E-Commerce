@@ -10,6 +10,7 @@ import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/
 import { catchError, firstValueFrom, of } from 'rxjs';
 import { routes } from './app.routes';
 import { apiErrorInterceptor } from './core/api/api-error';
+import { unexpectedErrorInterceptor } from './core/api/unexpected-error.interceptor';
 import { authInterceptor } from './core/auth/auth.interceptor';
 import { AuthService } from './core/auth/auth.service';
 import { LanguageService } from './core/i18n/language.service';
@@ -21,7 +22,10 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })),
-    provideHttpClient(withInterceptors([authInterceptor, apiErrorInterceptor])),
+    // Responses pass back through these from last to first.
+    provideHttpClient(
+      withInterceptors([authInterceptor, unexpectedErrorInterceptor, apiErrorInterceptor]),
+    ),
     provideTranslateService({
       loader: provideTranslateLoader(FeatureTranslationLoader),
       fallbackLang: FALLBACK_LANGUAGE,
