@@ -7,13 +7,24 @@ export const LANGUAGES = [
 ] as const;
 export const THEMES = ['light', 'dark'] as const;
 
-/** Every test fails on a script error, a console error or a failed request. */
-export const test = base.extend<{ problems: string[] }>({
+/** An error status that a test expects, so it is not reported as a problem. */
+export type Allow = (status: number, path: string) => void;
+
+/** Every test fails on a script error, a console error or an unexpected failed request. */
+export const test = base.extend<{ problems: string[]; allow: Allow; allowed: [number, string][] }>({
+  // A visitor without a session is told so when the application starts.
+  allowed: async ({}, use) => use([[401, '/api/v1/auth/refresh']]),
+  allow: async ({ allowed }, use) => use((status, path) => void allowed.push([status, path])),
   problems: [
-    async ({ page }, use) => {
+    async ({ page, allowed }, use) => {
       const problems: string[] = [];
+      const expected = (status: string, url: string) =>
+        allowed.some(([code, path]) => status.includes(String(code)) && url.includes(path));
       page.on('pageerror', (error) => problems.push(`script error: ${error.message}`));
       page.on('console', (message) => {
+        if (expected(message.text(), message.location().url)) {
+          return;
+        }
         if (message.type() === 'error' || message.type() === 'warning') {
           problems.push(`console ${message.type()}: ${message.text()}`);
         }
@@ -25,7 +36,7 @@ export const test = base.extend<{ problems: string[] }>({
         }
       });
       page.on('response', (response) => {
-        if (response.status() >= 400) {
+        if (response.status() >= 400 && !expected(String(response.status()), response.url())) {
           problems.push(`HTTP ${response.status()}: ${response.url()}`);
         }
       });

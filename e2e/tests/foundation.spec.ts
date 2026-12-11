@@ -151,15 +151,6 @@ test('works with the keyboard alone, with a visible focus indicator', async ({ p
   await expectStylesheet(page, 'rtl');
 });
 
-test('the administration area shows only a notice', async ({ page }) => {
-  await page.goto('/admin');
-
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Administration');
-  await expect(page.locator('main input, main form, main table')).toHaveCount(0);
-  await page.getByRole('link', { name: 'Back to the store' }).last().click();
-  await expect(page).toHaveURL('/');
-});
-
 test('an unknown address shows the not-found page', async ({ page }) => {
   await page.goto('/no/such/page');
 

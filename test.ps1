@@ -3,8 +3,8 @@
 .SYNOPSIS
   Builds and tests everything, one step at a time (the development machine has 8 GB of memory).
 .DESCRIPTION
-  Needs a local SQL Server (integration tests create and drop their own ECommerce_Test_* database)
-  and, for the end-to-end tests, the ECommerce_Dev database set up as described in README.md.
+  Needs a local SQL Server. Integration and end-to-end tests create and drop their own
+  ECommerce_Test_* databases; ECommerce_Dev is not touched. Ports 7080 and 4200 must be free.
 .EXAMPLE
   ./test.ps1
   ./test.ps1 -SkipE2E
