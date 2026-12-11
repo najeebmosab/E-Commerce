@@ -1,0 +1,71 @@
+/* Shared components. */
+/* ---------- controls ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: var(--tap); padding: .5rem 1.25rem; border-radius: 999px; font-weight: 600; line-height: 1.25; text-align: center; transition: background-color .15s, transform .1s; }
+.btn:active:not(:disabled) { transform: scale(.98); }
+.btn.primary { background: var(--brand); color: var(--on-brand); }
+.btn.primary:hover:not(:disabled) { background: var(--brand-press); }
+.btn.secondary { box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.btn.secondary:hover:not(:disabled) { background: var(--surface-2); }
+.btn.danger { background: var(--danger); color: var(--bg); }
+.btn.block { width: 100%; }
+.icon-btn { position: relative; display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: 999px; flex: none; }
+.icon-btn:hover { background: var(--surface-2); }
+.text-link { display: inline-flex; align-items: center; gap: .25rem; min-height: 2.75rem; font-weight: 600; color: var(--brand-text); }
+.badge { position: absolute; top: .25rem; inset-inline-end: .125rem; min-width: 1.25rem; height: 1.25rem; padding-inline: .3rem; display: grid; place-items: center; border-radius: 999px; background: var(--brand); color: var(--on-brand); font-size: .75rem; font-weight: 700; line-height: 1; box-shadow: 0 0 0 2px var(--bg); }
+
+.logo { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 1.375rem; letter-spacing: -.035em !important; }
+.logo svg { width: 1.375rem; height: 1.375rem; fill: var(--brand-text); }
+
+.stock { display: inline-flex; align-items: center; gap: .4rem; font-size: .875rem; font-weight: 600; }
+.stock::before { content: ''; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; flex: none; }
+.stock.ok { color: var(--ok); }
+.stock.low { color: var(--warn); }
+.stock.out { color: var(--danger); }
+
+.chip { display: inline-flex; align-items: center; gap: .35rem; padding: .125rem .625rem; border-radius: var(--r-s); font-size: .8125rem; font-weight: 600; font-style: normal; line-height: 1.6; background: var(--neutral-soft); color: var(--ink-2); white-space: nowrap; }
+.chip.paid, .chip.delivered, .chip.published, .chip.confirmed { background: var(--ok-soft); color: var(--ok); }
+.chip.pending, .chip.pending_payment, .chip.draft, .chip.low { background: var(--warn-soft); color: var(--warn); }
+.chip.refund_required, .chip.delivery_failed, .chip.out { background: var(--danger-soft); color: var(--danger); }
+.chip.processing, .chip.shipped { background: var(--brand-soft); color: var(--brand-text); }
+
+/* ---------- the stage: a backdrop with a floor, in the tessel shape ---------- */
+.stage { --a: var(--bd-stone-a); --b: var(--bd-stone-b); position: relative; display: grid; place-items: center; overflow: hidden; isolation: isolate;
+  background: radial-gradient(75% 55% at 38% 34%, var(--pool), transparent 70%), linear-gradient(var(--a) 0 69%, var(--b) 69.2% 100%);
+  border-radius: var(--r-s); border-start-start-radius: var(--r-l); border-end-end-radius: var(--r-l); }
+.stage img { width: var(--fit, 90%); height: auto; max-height: 100%; object-fit: contain; }
+.stage.sun   { --a: var(--bd-sun-a);   --b: var(--bd-sun-b); }
+.stage.sky   { --a: var(--bd-sky-a);   --b: var(--bd-sky-b); }
+.stage.sage  { --a: var(--bd-sage-a);  --b: var(--bd-sage-b); }
+.stage.rose  { --a: var(--bd-rose-a);  --b: var(--bd-rose-b); }
+.stage.stone { --a: var(--bd-stone-a); --b: var(--bd-stone-b); }
+.stage.blue  { --a: var(--bd-blue-a);  --b: var(--bd-blue-b); --pool: rgb(255 214 150 / .28); }
+
+/* ---------- sheets (bottom sheet on phones, dialog on wide screens) ---------- */
+dialog.sheet { width: 100%; max-width: 100%; max-height: 86dvh; margin: auto 0 0; border-radius: 1.25rem 1.25rem 0 0; padding: 0 var(--gutter) calc(1rem + var(--safe-b)); background: var(--surface); overflow: auto; }
+dialog.sheet[open] { animation: rise .22s ease-out; }
+@keyframes rise { from { transform: translateY(2rem); opacity: 0; } }
+.sheet-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-block: .75rem; background: var(--surface); }
+.sheet-head h2 { font-size: 1.25rem; }
+.sheet h3 { font-size: 1rem; margin-block: .75rem .5rem; }
+.choice { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: .5rem; }
+.choice a { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: var(--tap); border-radius: var(--r-m); box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 600; }
+.choice a[aria-current="true"] { box-shadow: inset 0 0 0 2px var(--brand); background: var(--brand-soft); color: var(--brand-text); }
+.menu-list a, .menu-list button { display: flex; align-items: center; gap: .875rem; width: 100%; min-height: 3.5rem; border-bottom: 1px solid var(--line); font-weight: 600; text-align: start; }
+.menu-list li:last-child > * { border-bottom: 0; }
+.menu-list .stage { width: 3rem; height: 3rem; --r-l: .875rem; }
+.menu-list small { margin-inline-start: auto; color: var(--muted); font-weight: 400; font-size: .875rem; }
+.menu-list .danger-item { color: var(--danger); }
+@media (min-width: 40em) {
+  dialog.sheet { width: 26rem; margin: auto; border-radius: 1.25rem; padding-bottom: 1.25rem; }
+}
+
+/* ---------- bottom tab bar ---------- */
+.tabbar { position: fixed; z-index: 30; inset-inline: 0; bottom: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: .25rem max(.25rem, env(safe-area-inset-right)) calc(.25rem + var(--safe-b)) max(.25rem, env(safe-area-inset-left)); background: var(--surface); border-top: 1px solid var(--line); }
+.tabbar > * { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .125rem; min-height: 3.5rem; min-width: 0; font-size: .75rem; font-weight: 600; color: var(--muted); line-height: 1.35; }
+.tabbar > * > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tabbar .pill { position: relative; display: grid; place-items: center; width: 3.25rem; height: 1.875rem; border-radius: 999px; }
+.tabbar [aria-current="page"] { color: var(--brand-text); }
+.tabbar [aria-current="page"] .pill { background: var(--brand-soft); }
+.tabbar .badge { top: -.25rem; inset-inline-end: .25rem; }
+
+.toast { bottom: calc(var(--tabbar) + var(--safe-b) + 1rem); border-radius: 999px; font-weight: 600; }

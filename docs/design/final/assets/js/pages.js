@@ -1,0 +1,24 @@
+/* Every page group and every designed view or state, used by the preview hub.
+   [id, file, name, [[view label, query]...]] */
+window.PAGE_GROUPS = [
+  ['Customer storefront', [
+    ['PG-S01', 'home', 'Home', [['Default', ''], ['Loading', 'state=loading'], ['Empty store', 'state=empty'], ['Error', 'state=error']]],
+    ['PG-S02', 'products', 'Products', [['Default', ''], ['Search results', 'q=lamp'], ['Filtered', 'category=tableware&stock=1'], ['No results', 'state=empty'], ['Loading', 'state=loading'], ['Error', 'state=error']]],
+    ['PG-S03', 'product', 'Product details', [['With variants', 'id=lamp'], ['Single variant', 'id=carafe'], ['Out of stock', 'state=soldout'], ['Unavailable', 'state=unavailable'], ['Loading', 'state=loading'], ['Error', 'state=error']]],
+    ['PG-S04', 'cart', 'Shopping cart', [['Default', ''], ['Price, stock and availability notices', 'state=issues'], ['Empty', 'state=empty'], ['Loading', 'state=loading'], ['Error', 'state=error']]],
+    ['PG-S05', 'checkout', 'Checkout', [['1. Address', ''], ['2. Payment and coupon', 'step=payment'], ['3. Review', 'step=review'], ['Sandbox payment', 'state=payment'], ['Payment failed', 'state=failed'], ['Confirmation', 'state=success'], ['Total changed', 'state=changed'], ['Zero total', 'state=zero'], ['Guest must sign in', 'state=guest'], ['Nothing to check out', 'state=empty'], ['Loading', 'state=loading'], ['Error', 'state=error']]],
+    ['PG-S06', 'orders', 'My orders', [['List', ''], ['Pending payment', 'id=TS-1049'], ['Processing', 'id=TS-1045'], ['Delivered', 'id=TS-1038'], ['Delivery failed', 'id=TS-1031'], ['Cancelled', 'id=TS-1027'], ['Cancel dialog', 'id=TS-1045&dialog=cancel'], ['Invoice', 'id=TS-1038&view=invoice'], ['Empty', 'state=empty'], ['Signed out', 'state=signedout'], ['Loading', 'state=loading'], ['Error', 'state=error']]],
+    ['PG-S07', 'profile', 'My profile', [['Profile', ''], ['Validation errors', 'state=invalid'], ['Saved', 'state=success'], ['Password', 'tab=password'], ['Addresses', 'tab=addresses'], ['No addresses', 'tab=addresses&state=empty'], ['Loading', 'state=loading'], ['Error', 'state=error']]],
+    ['PG-S08', 'auth', 'Authentication', [['Sign in', ''], ['Validation errors', 'state=invalid'], ['Too many attempts', 'state=limited'], ['Deactivated account', 'state=deactivated'], ['Sign in to check out', 'return=checkout'], ['Register', 'view=register'], ['Forgot password', 'view=forgot'], ['Reset link sent', 'view=forgot&state=sent'], ['Reset password', 'view=reset'], ['Expired link', 'view=reset&state=expired'], ['Password changed', 'view=reset&state=success'], ['Loading', 'state=loading'], ['Error', 'state=error']]],
+  ]],
+  ['Administration', [
+    ['PG-A01', 'admin-dashboard', 'Dashboard', [['Default', ''], ['No sales yet', 'state=empty'], ['Loading', 'state=loading'], ['Error', 'state=error']]],
+    ['PG-A02', 'admin-products', 'Products', [['List', ''], ['Edit product', 'editor=lamp'], ['New product', 'editor=new'], ['Validation errors', 'state=invalid'], ['Brands', 'dialog=brands'], ['Archive dialog', 'dialog=archive'], ['Empty', 'state=empty'], ['Loading', 'state=loading'], ['Error', 'state=error']]],
+    ['PG-A03', 'admin-categories', 'Categories', [['Tree', ''], ['Edit category', 'dialog=edit'], ['Delete blocked', 'dialog=blocked'], ['Empty', 'state=empty'], ['Loading', 'state=loading'], ['Error', 'state=error']]],
+    ['PG-A04', 'admin-inventory', 'Inventory', [['All stock', ''], ['Low stock', 'filter=low'], ['Adjust dialog', 'dialog=adjust'], ['Adjustment error', 'state=invalid'], ['Movement history', 'dialog=history'], ['Empty', 'state=empty'], ['Loading', 'state=loading'], ['Error', 'state=error']]],
+    ['PG-A05', 'admin-orders', 'Orders', [['List', ''], ['Refund required', 'id=TS-1042'], ['Confirmed (cash)', 'id=TS-1046'], ['Shipped', 'id=TS-1044'], ['Delivery failed dialog', 'id=TS-1044&dialog=failed'], ['Payment attempts', 'id=TS-1045'], ['Invoice', 'id=TS-1043&view=invoice'], ['Empty', 'state=empty'], ['Loading', 'state=loading'], ['Error', 'state=error']]],
+    ['PG-A06', 'admin-customers', 'Customers', [['List', ''], ['Customer details', 'id=c1'], ['Deactivate dialog', 'id=c1&dialog=deactivate'], ['Deactivated customer', 'id=c9'], ['Empty', 'state=empty'], ['Loading', 'state=loading'], ['Error', 'state=error']]],
+    ['PG-A07', 'admin-coupons', 'Coupons', [['List', ''], ['New coupon', 'dialog=new'], ['Validation errors', 'state=invalid'], ['Empty', 'state=empty'], ['Loading', 'state=loading'], ['Error', 'state=error']]],
+    ['PG-A08', 'admin-settings', 'Settings', [['Store', ''], ['Inventory', 'section=inventory'], ['Shipping', 'section=shipping'], ['Tax', 'section=tax'], ['Notifications', 'section=notifications'], ['Activity log', 'section=log'], ['Validation errors', 'section=tax&state=invalid'], ['Saved', 'state=success'], ['Loading', 'state=loading'], ['Error', 'state=error']]],
+  ]],
+];

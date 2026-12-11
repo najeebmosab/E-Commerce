@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tessel · Compare three concepts</title>
+<style>
+  :root { --bg: #e9eaec; --panel: #fff; --ink: #16181c; --muted: #565b66; --line: #cdd0d6; --on: #16181c; --on-ink: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #131519; --panel: #1d2026; --ink: #eceef2; --muted: #a4aab6; --line: #343945; --on: #eceef2; --on-ink: #131519; } }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font: 14px/1.5 system-ui, "Segoe UI", sans-serif; padding-bottom: 48px; }
+  header { padding: 20px 24px 4px; }
+  h1 { font-size: 22px; font-weight: 600; }
+  header p { color: var(--muted); }
+  .controls { position: sticky; top: 0; z-index: 2; background: var(--bg); display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 12px 24px; border-bottom: 1px solid var(--line); }
+  fieldset { border: 0; display: flex; align-items: center; gap: 8px; min-width: 0; }
+  legend { float: left; margin-inline-end: 8px; color: var(--muted); line-height: 32px; }
+  .seg { display: flex; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; }
+  button { font: inherit; color: inherit; background: none; border: 0; border-radius: 6px; padding: 4px 12px; min-height: 28px; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--on); color: var(--on-ink); }
+  :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+  .stage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 16px 24px; align-items: start; }
+  .stage.single { grid-template-columns: minmax(0, 1fr); }
+  .stage.single .col:not(.active) { display: none; }
+  .col { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; min-width: 0; }
+  .col-head { display: flex; justify-content: space-between; align-items: start; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .col-head h2 { font-size: 15px; font-weight: 600; }
+  .col-head p { color: var(--muted); font-size: 13px; }
+  .col-head a { white-space: nowrap; color: inherit; font-weight: 600; }
+  .frame { position: relative; height: 68vh; min-height: 460px; overflow: hidden; margin: 0 auto; }
+  iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: #fff; }
+  section.table { padding: 12px 24px; }
+  section.table h2 { font-size: 17px; margin-bottom: 10px; }
+  .scroll { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; min-width: 720px; }
+  th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child > * { border-bottom: 0; }
+  tbody th { color: var(--muted); font-weight: 500; }
+  .sw { display: inline-block; width: 18px; height: 18px; border-radius: 4px; margin-right: 4px; border: 1px solid var(--line); vertical-align: middle; }
+  @media (max-width: 1000px) { .stage { grid-template-columns: minmax(0, 1fr); } .controls { position: static; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tessel: three visual concepts</h1>
+  <p>Same products, prices, orders and wording in all three. Click inside any preview to use it, or open a concept full size.</p>
+</header>
+
+<div class="controls">
+  <fieldset><legend>Screen</legend><div class="seg" data-key="screen">
+    <button value="home">Store home</button><button value="product">Product details</button><button value="dashboard">Admin dashboard</button><button value="products">Admin products</button></div></fieldset>
+  <fieldset><legend>Show</legend><div class="seg" data-key="show">
+    <button value="all">Side by side</button><button value="a">Only A</button><button value="b">Only B</button><button value="c">Only C</button></div></fieldset>
+  <fieldset><legend>Device</legend><div class="seg" data-key="device"><button value="desktop">Desktop 1440</button><button value="mobile">Mobile 390</button></div></fieldset>
+  <fieldset><legend>Theme</legend><div class="seg" data-key="theme"><button value="light">Light</button><button value="dark">Dark</button></div></fieldset>
+  <fieldset><legend>Language</legend><div class="seg" data-key="lang"><button value="en">English</button><button value="ar" lang="ar">العربية</button><button value="he" lang="he">עברית</button></div></fieldset>
+</div>
+
+<main class="stage" id="stage"></main>
+
+<section class="table">
+  <h2>How they differ</h2>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>A: Editorial Luxury</th><th>B: Modern Digital Commerce</th><th>C: Bold Contemporary</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Type</th><td>Bodoni Moda with Hanken Grotesk</td><td>IBM Plex Sans (Latin, Arabic, Hebrew)</td><td>Bricolage Grotesque with Rubik</td></tr>
+      <tr><th scope="row">Palette</th>
+        <td><i class="sw" style="background:#ecebe6"></i><i class="sw" style="background:#1b1a17"></i><i class="sw" style="background:#5e1f2a"></i><br>Stone, ink, oxblood</td>
+        <td><i class="sw" style="background:#f3f5fa"></i><i class="sw" style="background:#131a31"></i><i class="sw" style="background:#3544c4"></i><br>Cool white, navy, indigo</td>
+        <td><i class="sw" style="background:#0f5c43"></i><i class="sw" style="background:#ffd23f"></i><i class="sw" style="background:#ffb2c0"></i><i class="sw" style="background:#b3d1ff"></i><br>Green, butter, pink, sky</td></tr>
+      <tr><th scope="row">Store layout</th><td>Magazine spread, centred masthead, large captioned plates</td><td>Search-first header, compact promo, dense product grid</td><td>Side spine, poster headline, asymmetric colour mosaic</td></tr>
+      <tr><th scope="row">Admin layout</th><td>Top navigation, ledger rules, large serif figures</td><td>Sidebar, panels, compact tables, drawer editor</td><td>Side spine, colour blocks, product strips, modal editor</td></tr>
+      <tr><th scope="row">Shape</th><td>Square, hairline rules</td><td>6px controls, 12px surfaces</td><td>Square colour fields, pill buttons</td></tr>
+      <tr><th scope="row">Interaction</th><td>Slow image zoom, drawn underlines</td><td>Fast state changes, quick add, sticky buy bar</td><td>Springy press, product tilt, page recolours with the variant</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<script>
+const CONCEPTS = {
+  a: ['A: Editorial Luxury', 'Reads like a printed catalogue.'],
+  b: ['B: Modern Digital Commerce', 'Built to find and buy quickly.'],
+  c: ['C: Bold Contemporary', 'Colour and type carry the brand.'],
+};
+const params = new URLSearchParams(location.search);
+const state = { screen: 'home', show: 'all', device: 'desktop', theme: 'light', lang: 'en' };
+for (const k in state) if (params.get(k)) state[k] = params.get(k);
+const stage = document.getElementById('stage');
+stage.innerHTML = Object.entries(CONCEPTS).map(([id, [name, line]]) => `<section class="col" data-c="${id}">
+  <div class="col-head"><div><h2>${name}</h2><p>${line}</p></div><a target="_blank" rel="noopener">Open full size</a></div>
+  <div class="frame"><iframe title="${name} preview"></iframe></div></section>`).join('');
+
+function fit() {
+  for (const frame of stage.querySelectorAll('.frame')) {
+    const col = frame.closest('.col');
+    const width = state.device === 'mobile' ? 390 : 1440;
+    const available = col.clientWidth;
+    if (!available) continue;
+    const scale = Math.min(1, available / width);
+    const iframe = frame.firstElementChild;
+    frame.style.width = `${width * scale}px`;
+    iframe.style.width = `${width}px`;
+    iframe.style.height = `${frame.clientHeight / scale}px`;
+    iframe.style.transform = `scale(${scale})`;
+  }
+}
+
+function render() {
+  stage.classList.toggle('single', state.show !== 'all');
+  for (const col of stage.children) {
+    const id = col.dataset.c;
+    col.classList.toggle('active', state.show === id);
+    const url = `concept-${id}/${state.screen}.html?lang=${state.lang}&theme=${state.theme}`;
+    const iframe = col.querySelector('iframe');
+    if (iframe.getAttribute('src') !== url) iframe.setAttribute('src', url);
+    col.querySelector('a').href = url;
+  }
+  for (const group of document.querySelectorAll('[data-key]'))
+    for (const b of group.children) b.setAttribute('aria-pressed', b.value === state[group.dataset.key]);
+  fit();
+}
+
+document.querySelector('.controls').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  state[b.parentElement.dataset.key] = b.value;
+  history.replaceState(null, '', '?' + new URLSearchParams(state));
+  render();
+});
+addEventListener('resize', fit);
+render();
+</script>
+</body>
+</html>

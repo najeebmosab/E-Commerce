@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tessel · Component catalog</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/store.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<link rel="stylesheet" href="assets/css/final.css">
+<style>
+  .cat { max-width: 64rem; margin-inline: auto; padding: 1rem var(--gutter) 4rem; }
+  .cat > section { margin-top: 2.5rem; }
+  .cat h1 { font-size: 2rem; }
+  .cat h2 { font-size: 1.375rem; margin-bottom: .875rem; padding-bottom: .375rem; border-bottom: 1.5px solid var(--ink); }
+  .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: .75rem; }
+  .swatch { display: grid; gap: .25rem; width: 7rem; font-size: .8125rem; }
+  .swatch i { height: 3.5rem; border-radius: var(--r-s); border-start-start-radius: 1.25rem; border-end-end-radius: 1.25rem; box-shadow: inset 0 0 0 1px var(--line); }
+  .cat .stage.demo { width: 8rem; height: 8rem; }
+  .cat .tabbar, .cat .buybar { position: static; display: grid; border: 1px solid var(--line); }
+  .cat .buybar { display: block; }
+  .cat .grid { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+</style>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/store-shop.js" defer></script>
+<script src="assets/js/store-buy.js" defer></script>
+<script src="assets/js/store-account.js" defer></script>
+<script src="assets/js/catalog.js" defer></script>
+</head>
+<body data-page="components">
+<div id="app"></div>
+<noscript>This catalog needs JavaScript.</noscript>
+</body>
+</html>

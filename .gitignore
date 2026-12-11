@@ -1,0 +1,60 @@
+# Node and Angular
+node_modules/
+.angular/
+frontend/dist/
+frontend/coverage/
+frontend/public/vendor/
+
+# .NET
+bin/
+obj/
+artifacts/
+TestResults/
+*.trx
+coverage.cobertura.xml
+
+# IDE
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.user
+*.suo
+
+# Secrets and local configuration
+.env
+.env.*
+appsettings.*.local.json
+secrets.json
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Local database files
+*.mdf
+*.ldf
+*.ndf
+*.bak
+
+# Test output and temporary files
+e2e/test-results/
+e2e/playwright-report/
+e2e/blob-report/
+*.log
+*.tmp
+tmp/
+__pycache__/
+
+# Runtime folders
+App_Data/
+
+# Machine-specific tooling
+.claude/
+.playwright-output/
+.playwright-mcp/
+playwright/.cache/
+
+# OS
+Thumbs.db
+.DS_Store

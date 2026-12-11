@@ -1,0 +1,130 @@
+# Decisions
+
+## Approved
+
+Recorded 2026-12-10 from the owner's Phase 01 requirements.
+
+| ID | Decision |
+|---|---|
+| DEC-001 | The scope is reset to a compact portfolio application. This **supersedes the earlier enterprise-oriented scope**. Details of that earlier scope are not recorded in this repository. |
+| DEC-002 | Product: single vendor, single store, single warehouse; Customer Storefront and Admin Dashboard sharing one API and one database. Deferred features are listed in [OUT_OF_SCOPE.md](docs/product/OUT_OF_SCOPE.md). |
+| DEC-003 | Built from scratch in `C:\Dev\e-ecommerc`. No code, credentials, configuration, or assets are copied from the legacy e-commerce repository. |
+| DEC-004 | Two application roles only: Admin and Customer. |
+| DEC-005 | Payments are Cash on Delivery and sandbox electronic payment only. |
+| DEC-006 | ILS base currency; English, Arabic, Hebrew; RTL and LTR; WCAG 2.2 AA target. |
+| DEC-007 | Technology stack selection is postponed; it is not part of Phase 01. *(Ended by DEC-028.)* |
+| DEC-008 | Design tooling, isolated to this project: Anthropic Frontend Design 1.1.1 (local scope, `.claude/settings.local.json`) and Microsoft Playwright MCP 0.0.86 (project scope, `.mcp.json`; headless, isolated browser profile; outputs in `.playwright-output/`). UI/UX Pro Max is deferred until the initial visual concepts have been evaluated. |
+| DEC-009 | Revised design workflow: (1) design skills setup; (2) three visual concepts; (3) owner visual review and selection; (4) final design system; (5) full design of all 16 approved page groups; (6) responsive, accessibility, localization, and visual QA. The three concepts must differ meaningfully in typography, composition, visual hierarchy, layout, component styling, and overall identity, not merely in color. |
+| DEC-010 | (OQ-01) Simple order and payment lifecycle as in BR-ORD-01, BR-ORD-02, and BR-PAY-01, **including a Delivery Failed order status**. Delivery Failed does not introduce returns management. |
+| DEC-011 | (OQ-03) Prices are tax-inclusive, with one rate; 18% is an editable demonstration value (BR-PRC-06). |
+| DEC-012 | (OQ-04) One flat delivery fee with an optional free-delivery threshold (BR-CHK-03). |
+| DEC-013 | (OQ-08) Catalog content: English required; Arabic and Hebrew optional with English fallback (BR-L10N-01). |
+| DEC-014 | (OQ-10) The proposed dashboard metric definitions are approved (BR-DSH-01, BR-DSH-02). |
+| DEC-015 | (OQ-11) The invoice is a printable demonstration document without legal tax validity (BR-PRC-07). |
+| DEC-016 | (OQ-14) At most two variant options per product (BR-CAT-03). |
+| DEC-017 | (OQ-15) English is the default language; the user's language choice persists (BR-L10N-01). |
+| DEC-018 | Payment **attempt** outcomes are recorded separately from the **order** payment status (BR-PAY-01, BR-PAY-08). |
+| DEC-019 | A duplicate successful payment must never change or corrupt an order's original Paid status (BR-PAY-06). |
+| DEC-020 | Zero-total orders have explicit acceptance criteria (AC-PRC-06). |
+| DEC-021 | Customer deactivation is enforced against sessions that already exist, not only at the next login (BR-USR-05, AC-USR-07). |
+| DEC-022 | Responsive coverage is verified at eight viewport widths: 320, 390, 430, 768, 1024, 1440, 1920, and 3840 px (AC-NFR-08). |
+
+| DEC-023 | Phase 02A explores three concepts (Editorial Luxury, Modern Digital Commerce, Bold Contemporary) with four representative screens each. The owner selects the winner. |
+| DEC-024 | Phase 02B: Concept B (Modern Digital Commerce) is the preferred **starting point**, not an approved design. It is refined, mobile first, for the same four screens in `docs/design/concepts/concept-b-refined/`; Concepts A, B, and C stay unchanged. The refined design needs the owner's visual approval. |
+| DEC-025 | UI/UX Pro Max v2.15.0 (commit `a38d04c3d5c298c851dbe5e6ee1965ee3de42cb5`, MIT) is installed in this project only, at `.claude/skills/ui-ux-pro-max/`. Project requirements take precedence over its advice. This ends the deferral in DEC-008. |
+| DEC-026 | On 2026-12-10 the owner approved **"Concept B Refined — Premium Modern Commerce"** as the final visual direction. This closes Phase 02B. No further visual exploration or alternative identities; the refined concept in `docs/design/concepts/concept-b-refined/` is preserved as the visual reference. |
+| DEC-027 | On 2026-12-10 the owner approved the final Phase 02C design: the design system, all 16 page groups, the responsive interactive prototype, and its verification. **Phase 02 is closed** ([closure report](docs/reports/PHASE_02C_CLOSURE_REPORT.md)). Known limitations stand: Chromium only, no WCAG 2.2 AA certification, native-language review pending, no real devices. |
+
+## Approved Architecture Decisions
+
+Approved by the owner on 2026-12-10 at the start of Phase 03. In each case the owner chose option B.
+
+| ID | Architecture ID | Decision |
+|---|---|---|
+| DEC-028 | ARCH-001 | **Technology stack:** Angular 21, TypeScript, ASP.NET Core 10 Web API, C#, Entity Framework Core 10, Microsoft SQL Server, ~~PrimeNG with the custom design system~~ (**superseded by DEC-040**), ngx-translate, OpenAPI, xUnit, Vitest, Playwright, Git and GitHub. No silent upgrade to another major version. ([ADR-001](docs/architecture/adr/ADR-001-technology-stack.md)) |
+| DEC-029 | ARCH-002 | **Pragmatic Clean Architecture:** one Angular application (storefront and admin), one ASP.NET Core backend, one SQL Server database, one repository; API, Application, Domain and Infrastructure separated; feature-oriented folders; no unnecessary abstractions. ([ADR-002](docs/architecture/adr/ADR-002-pragmatic-clean-architecture.md)) |
+| DEC-030 | ARCH-003 | **Professional relational database:** explicit relationships, referential integrity, constraints, transactions, optimistic concurrency where appropriate, order snapshots, translation tables for catalog content, EF Core migrations. ([ADR-003](docs/architecture/adr/ADR-003-sql-server-relational-database.md)) |
+| DEC-031 | ARCH-004 | **Professional security:** ASP.NET Core Identity; JWT access tokens held in memory; rotating refresh tokens in HttpOnly Secure cookies; server-side authorization and ownership; session revocation; secure recovery; rate limiting; secure uploads; audit logging; payment security; OWASP alignment. Only Admin and Customer. **One shared sign-in page**, with roles validated by the server. ([ADR-004](docs/architecture/adr/ADR-004-authentication-and-security.md)) |
+
+## Approved Business Rule Resolutions
+
+Approved by the owner on 2026-12-10, resolving the remaining open questions.
+
+| ID | Question | Decision |
+|---|---|---|
+| DEC-032 | OQ-02 | **Inventory:** adding to a cart reserves nothing. Stock is deducted atomically when an order is placed. Pending electronic orders expire after 30 minutes. Stock is restored exactly once when an eligible unpaid order expires or is cancelled. No overselling or double restoration; concurrent checkout, cancellation, expiry and payment confirmation must be safe. |
+| DEC-033 | OQ-05 | **Coupons:** one per order; percentage or fixed; active flag and validity period; optional minimum subtotal and total usage limit; no per-customer limit; validated on the server; redeemed and released atomically with the order lifecycle; totals never negative; the limit holds under concurrency. |
+| DEC-034 | OQ-06 | **Payment gateway:** an internal simulator. No real payments, merchant account or card data. Supports success, failure, delayed, duplicate and timeout; notifications are authenticated; processing is idempotent; attempts are kept apart from the order payment status. |
+| DEC-035 | OQ-07 | **Notifications:** development/test e-mail delivery for order events and password recovery. Local only by default; no real or paid e-mail service; no credentials in source control. |
+| DEC-036 | OQ-09 | **Refunds:** Refund Required is supported; an administrator records a simulated refund with an audit trail. No returns system. Late and duplicate successful payments must not corrupt valid payment states. |
+| DEC-037 | OQ-12 | **Demo accounts:** the first administrator is provisioned from external configuration; no default passwords; a reset and isolation policy is defined for a future public demo. Nothing is deployed now. |
+| DEC-038 | OQ-13 | **Quality targets:** define practical, measurable targets with environment, dataset, method and limitations. The numbers are proposed engineering acceptance criteria, not measurements. ([targets](docs/testing/QUALITY_GATES.md)) |
+| DEC-039 | OQ-16 | **Delivery Failed:** stock is not restored automatically; unpaid payments are voided; collected payments become Refund Required; the coupon use stays counted; restocking needs an explicit adjustment; the transition and its reason are recorded. |
+
+## Phase 03 Closure and Architecture Amendment
+
+Approved by the owner on 2026-12-11. **Phase 03 is closed** ([closure report](docs/reports/PHASE_03_CLOSURE_REPORT.md)).
+
+| ID | Decision |
+|---|---|
+| DEC-040 | **PrimeNG is rejected and prohibited** (`primeng`, `primeicons`, `@primeng/themes`, `@primeuix/themes`, PrimeFlex and any PrimeNG-specific code or styles). The UI foundation is Bootstrap 5.3.x, ng-bootstrap, Bootstrap Icons, custom SCSS, CSS custom properties and our own Angular components. No Bootstrap JavaScript bundle, no jQuery; no Angular Material, Tailwind, Angular CDK, NgRx or other UI framework without a demonstrated need and owner approval. The visual identity stays the approved design; Bootstrap does not define it. **Supersedes the PrimeNG part of DEC-028 and the original wording of PTD-05.** ([ADR-010](docs/architecture/adr/ADR-010-ui-foundation-bootstrap.md)) |
+| DEC-041 | ARCH-001 (as amended by DEC-040), ARCH-002, ARCH-003, ARCH-004, all business-rule resolutions and the completed Phase 03 architecture are approved. |
+| DEC-042 | (PTD-01) A payment confirmed after the 30-minute deadline is a late payment requiring a refund. It never reopens an expired or cancelled order. |
+| DEC-043 | (PTD-02) Guest carts may be kept in browser storage. No authentication tokens, sensitive personal data or authoritative prices there. The server validates all cart data. |
+| DEC-044 | (PTD-03) Password reset uses ASP.NET Core Identity's token mechanism: purpose-bound, expiring, unusable after a successful reset. Replay prevention is verified in Stage 02. |
+| DEC-045 | (PTD-04) Sessions: customers 30 days absolute, 7 days idle; administrators 24 hours absolute, 8 hours idle. Refresh tokens rotate and can be revoked. |
+| DEC-046 | (PTD-05, revised) UI dependencies are Bootstrap 5.3.x, a compatible ng-bootstrap, Bootstrap Icons and custom SCSS; verified open-source packages only. See DEC-040. |
+| DEC-047 | (PTD-06) Administrator accounts cannot make customer purchases. |
+| DEC-048 | (PTD-07) A delivery failure does not invalidate the invoice and sends no e-mail. Inventory and payment recovery rules (DEC-039) are unchanged. |
+| DEC-049 | (PTD-08, amended) **Revenue is attributed to the date the payment was successfully collected**, not the order date. Order counts use the order creation date. Electronic revenue uses the successful collection time; Cash on Delivery uses the recorded collection time. Days are Asia/Jerusalem days. Gross collected revenue, refunds and net revenue are shown separately; refunded amounts are excluded from net revenue; duplicate or unapplied payments never count; zero-total orders create no revenue. No accounting system. Replaces the sales definition of DEC-014 (order counts, customer counts, recent orders and best sellers are unchanged). |
+| DEC-050 | (PTD-09) The numbers in [QUALITY_GATES.md](docs/testing/QUALITY_GATES.md) are approved as initial engineering acceptance criteria. They are targets, not measurements. |
+| DEC-051 | (PTD-10) The sandbox payment screen gets development-only simulation controls (success, failure, delay, duplicate notification, interrupted response) in Stage 07. Unrestricted simulation controls are never exposed in production. |
+| DEC-052 | Stage 01 is authorised, including installing project-local dependencies and initialising a local Git repository. No remote, push or publishing. |
+| DEC-053 | The API is **controller-based** (replaces the minimal-API endpoint style described in the Phase 03 documents). |
+
+## Approved Design Decisions
+
+Approved by the owner before Phase 02A; recorded 2026-12-10. Only the names below were supplied; no further definition is recorded.
+
+| ID | Decision |
+|---|---|
+| DESIGN-001 | Modern Commerce |
+| DESIGN-002 | Modern Dual Layout |
+| DESIGN-003 | Customized Professional Design System |
+| DESIGN-004 | Premium Professional Page Design |
+| DESIGN-005 | Professional Adaptive Design |
+
+The Phase 02A concepts (Editorial Luxury, Modern Digital Commerce, Bold Contemporary) are exploration directions. Concept B was the starting point (DEC-024); its refinement is the **approved visual direction** (DEC-026). The design system and page designs built on it in Phase 02C (`docs/design/final/`) are approved (DEC-027).
+
+## Open Questions
+
+None. All were resolved (see below).
+
+## Proposed Technical Decisions (Awaiting Owner Review)
+
+PTD-01 to PTD-10 were decided on 2026-12-11 (DEC-042 to DEC-051). PTD-05 was replaced by DEC-040/DEC-046.
+
+| ID | Proposal | Effect if rejected |
+|---|---|---|
+| PTD-11 | **Refund-date reporting convention** (needed by DEC-049): a refund reduces net revenue on the day it is **recorded**, not on the day of the original payment, so figures for past days never change. Only refunds of charges that were counted as revenue are subtracted (refunds of late or duplicate charges are not). Money that is owed back but not yet recorded as refunded stays in net revenue and is shown by the existing "refunds owed" count. Net revenue for a day can therefore be negative. | Attribute refunds to the original collection date (past figures change), or subtract amounts as soon as a refund is owed. |
+
+## Resolved Questions
+
+| Question | Decision |
+|---|---|
+| OQ-01 | DEC-010 |
+| OQ-03 | DEC-011 |
+| OQ-04 | DEC-012 |
+| OQ-08 | DEC-013 |
+| OQ-10 | DEC-014 |
+| OQ-11 | DEC-015 |
+| OQ-14 | DEC-016 |
+| OQ-15 | DEC-017 |
+| OQ-02 | DEC-032 |
+| OQ-05 | DEC-033 |
+| OQ-06 | DEC-034 |
+| OQ-07 | DEC-035 |
+| OQ-09 | DEC-036 |
+| OQ-12 | DEC-037 |
+| OQ-13 | DEC-038 |
+| OQ-16 | DEC-039 |

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tessel · Concept B: before and after</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f2f3f8; color: #131839; font: 16px/1.5 'Instrument Sans', system-ui, sans-serif; }
+  header, main { max-width: 100rem; margin: 0 auto; padding: 1.25rem 1rem; }
+  h1 { font: 800 1.75rem/1.2 'Bricolage Grotesque', system-ui, sans-serif; margin: 0 0 .25rem; }
+  h2 { font: 700 1.125rem/1.3 'Bricolage Grotesque', system-ui, sans-serif; margin: 0; }
+  p { margin: .25rem 0; color: #545a7a; max-width: 46rem; }
+  a { color: #2436c4; }
+  .controls { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1rem; }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend { font-weight: 600; font-size: .875rem; margin-bottom: .25rem; padding: 0; }
+  .set { display: flex; flex-wrap: wrap; gap: .25rem; padding: .25rem; background: #fff; border-radius: 999px; }
+  .set button { min-height: 2.75rem; padding: 0 .875rem; border: 0; border-radius: 999px; background: none; color: inherit; font: inherit; font-weight: 600; font-size: .9375rem; cursor: pointer; }
+  .set button[aria-pressed="true"] { background: #2436c4; color: #fff; }
+  :focus-visible { outline: 3px solid #2436c4; outline-offset: 2px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
+  .pair.desktop { grid-template-columns: 1fr; }
+  figure { margin: 0; min-width: 0; }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .5rem; }
+  .frame { margin: 0 auto; overflow: hidden; background: #fff; border-radius: .75rem; box-shadow: 0 .5rem 1.5rem rgb(10 12 40 / .14); }
+  iframe { display: block; border: 0; transform-origin: top left; }
+  .shots { margin-top: 2rem; }
+  .shots ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .5rem; padding: 0; list-style: none; }
+  .shots a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; background: #fff; border-radius: .5rem; font-weight: 600; text-decoration: none; }
+  @media (max-width: 560px) { .pair { gap: .5rem; } header, main { padding-inline: .5rem; } figcaption h2 { font-size: .9375rem; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Concept B, before and after</h1>
+  <p>Both sides are the live prototypes with the same mock data. Scroll and tap inside each one. The refined design is waiting for the owner's visual approval.</p>
+  <div class="controls">
+    <fieldset><legend>Screen</legend><div class="set" data-key="screen">
+      <button type="button" data-v="home">Home</button><button type="button" data-v="product">Product</button><button type="button" data-v="dashboard">Dashboard</button><button type="button" data-v="products">Products</button>
+    </div></fieldset>
+    <fieldset><legend>Width</legend><div class="set" data-key="width">
+      <button type="button" data-v="320">320</button><button type="button" data-v="390">390</button><button type="button" data-v="430">430</button><button type="button" data-v="768">768</button><button type="button" data-v="1440">1440</button>
+    </div></fieldset>
+    <fieldset><legend>Language</legend><div class="set" data-key="lang">
+      <button type="button" data-v="en">English</button><button type="button" data-v="ar" lang="ar">العربية</button><button type="button" data-v="he" lang="he">עברית</button>
+    </div></fieldset>
+    <fieldset><legend>Theme</legend><div class="set" data-key="theme">
+      <button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button>
+    </div></fieldset>
+  </div>
+</header>
+<main>
+  <div class="pair" id="pair">
+    <figure><figcaption><h2>Before: Concept B</h2><a id="open-before" target="_blank">Open alone</a></figcaption><div class="frame"><iframe id="before" title="Concept B, original"></iframe></div></figure>
+    <figure><figcaption><h2>After: Concept B Refined</h2><a id="open-after" target="_blank">Open alone</a></figcaption><div class="frame"><iframe id="after" title="Concept B, refined"></iframe></div></figure>
+  </div>
+  <section class="shots">
+    <h2>Side-by-side screenshots (English, light)</h2>
+    <ul id="shots"></ul>
+    <p><a href="../index.html">All three original concepts</a></p>
+  </section>
+</main>
+<script>
+  const names = { home: 'Storefront home', product: 'Product details', dashboard: 'Admin dashboard', products: 'Product management' };
+  const q = new URLSearchParams(location.search);
+  const state = { screen: q.get('screen') || 'home', width: q.get('width') || '390', lang: q.get('lang') || 'en', theme: q.get('theme') || 'light' };
+
+  document.getElementById('shots').innerHTML = Object.entries(names).flatMap(([id, n]) => [390, 1440].map(w => `<li><a href="screenshots/compare/${id}--${w}--before-after.jpg">${n}, ${w} px</a></li>`)).join('');
+
+  const size = () => {
+    const w = Number(state.width), h = w >= 1000 ? 900 : w >= 700 ? 1024 : 844;
+    document.getElementById('pair').classList.toggle('desktop', w >= 1000);
+    for (const f of document.querySelectorAll('iframe')) {
+      const box = f.parentElement;
+      box.style.width = '100%';
+      const room = box.parentElement.clientWidth;
+      const k = Math.min(1, room / w);
+      f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.transform = `scale(${k})`;
+      box.style.width = w * k + 'px'; box.style.height = h * k + 'px';
+    }
+  };
+  const draw = () => {
+    const query = `?lang=${state.lang}&theme=${state.theme}`;
+    for (const [id, path] of [['before', '../concept-b/'], ['after', '']]) {
+      const url = `${path}${state.screen}.html${query}`;
+      document.getElementById(id).src = url;
+      document.getElementById('open-' + id).href = url;
+    }
+    document.querySelectorAll('.set').forEach(s => s.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === state[s.dataset.key])));
+    history.replaceState(null, '', '?' + new URLSearchParams(state));
+    size();
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.set button');
+    if (!b) return;
+    state[b.closest('.set').dataset.key] = b.dataset.v;
+    draw();
+  });
+  addEventListener('resize', size);
+  draw();
+</script>
+</body>
+</html>
