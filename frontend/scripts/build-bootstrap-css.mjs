@@ -18,7 +18,10 @@ const { css } = sass.compile(entry, {
   silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function'],
 });
 
+// Minified last: RTLCSS needs the directive comments that minifying removes.
+const minify = (source) => sass.compileString(source, { syntax: 'css', style: 'compressed' }).css;
+
 mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'bootstrap-ltr.css'), css);
-writeFileSync(join(out, 'bootstrap-rtl.css'), rtlcss.process(css));
+writeFileSync(join(out, 'bootstrap-ltr.css'), minify(css));
+writeFileSync(join(out, 'bootstrap-rtl.css'), minify(rtlcss.process(css)));
 console.log('Bootstrap CSS written to public/vendor (ltr and rtl).');
