@@ -75,5 +75,8 @@ describe('routes', () => {
     const page = await visit('/no/such/page');
 
     expect(page.textContent).toContain('common.notFound.title');
+    // Inside the storefront layout, so the language, theme and navigation stay available.
+    expect(page.querySelector('header')).not.toBeNull();
+    expect(page.querySelectorAll('main')).toHaveLength(1);
   });
 });

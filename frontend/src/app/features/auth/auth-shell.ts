@@ -8,7 +8,13 @@ import { TranslatePipe } from '@ngx-translate/core';
   template: `
     <div class="auth">
       <div class="stage stage-sun tessel auth-art">
-        <img src="images/auth-hero.png" width="1500" height="1100" [alt]="'auth.art' | translate" />
+        <img
+          src="images/auth-hero.webp"
+          width="900"
+          height="660"
+          fetchpriority="high"
+          [alt]="'auth.art' | translate"
+        />
       </div>
       <div class="auth-box"><ng-content /></div>
     </div>

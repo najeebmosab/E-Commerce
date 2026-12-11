@@ -37,12 +37,15 @@ import { SkipLink } from './skip-link';
     }
     .bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0 0.5rem;
       min-height: 3.75rem;
     }
     .tools {
       display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 0.25rem;
       margin-inline-start: auto;
     }

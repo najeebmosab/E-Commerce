@@ -1,0 +1,114 @@
+// Enlarged text, the smallest phone and keyboard focus beside the bars that stay on screen.
+import { Page, expect } from '@playwright/test';
+import { ADMIN_EMAIL, ADMIN_PASSWORD, register, signIn } from './accounts';
+import { LANGUAGES, expectStylesheet, preset, test } from './support';
+
+async function open(page: Page, path: string, direction: 'ltr' | 'rtl'): Promise<void> {
+  await page.goto(path);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expectStylesheet(page, direction);
+  await page.evaluate(() => document.fonts.ready);
+}
+
+const sidewaysScroll = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+async function expectNoSidewaysScroll(page: Page, path: string): Promise<void> {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+    await expect.poll(() => sidewaysScroll(page), `${path} at ${width}px, text 200%`).toBeLessThanOrEqual(1);
+    await page.evaluate(() => (document.documentElement.style.fontSize = ''));
+  }
+}
+
+for (const language of LANGUAGES) {
+  test(`public pages fit with text at 200% (${language.code})`, async ({ page }) => {
+    await preset(page, language.code, 'light');
+    for (const path of ['/', '/sign-in', '/register', '/forgot-password', '/reset-password', '/unauthorized']) {
+      await open(page, path, language.dir);
+      await expectNoSidewaysScroll(page, path);
+    }
+  });
+
+  test(`account page fits with text at 200% (${language.code})`, async ({ page }) => {
+    await register(page, undefined, 'Maximiliana-Alexandrina Wolfeschlegelsteinhausenbergerdorff');
+    await preset(page, language.code, 'light');
+    for (const path of ['/profile', '/']) {
+      await open(page, path, language.dir);
+      await expectNoSidewaysScroll(page, path);
+    }
+  });
+
+  test(`administration fits a 320px screen, also with text at 200% (${language.code})`, async ({ page }) => {
+    await page.goto('/sign-in');
+    await signIn(page, ADMIN_EMAIL, ADMIN_PASSWORD);
+    await expect(page).toHaveURL('/admin');
+    await preset(page, language.code, 'light');
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, '/admin', language.dir);
+    await expect.poll(() => sidewaysScroll(page)).toBeLessThanOrEqual(0);
+    await expectNoSidewaysScroll(page, '/admin');
+  });
+}
+
+for (const language of LANGUAGES.filter((l) => l.dir === 'rtl')) {
+  test(`labels and error messages read right to left (${language.code})`, async ({ page }) => {
+    await preset(page, language.code, 'light');
+    for (const path of ['/sign-in', '/register', '/forgot-password']) {
+      await open(page, path, 'rtl');
+      await page.locator('main button[type=submit]').click();
+      await expect(page.locator('.invalid-feedback').first()).toBeVisible();
+      for (const text of await page.locator('main .form-label, main .invalid-feedback').all()) {
+        await expect(text, path).toHaveCSS('direction', 'rtl');
+      }
+      // What is typed into an e-mail field still runs left to right.
+      await expect(page.locator('input[name=email]')).toHaveCSS('direction', 'ltr');
+    }
+  });
+}
+
+for (const language of LANGUAGES) {
+  test(`the header stays on one line on a 320px screen (${language.code})`, async ({ page }) => {
+    await preset(page, language.code, 'light');
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, '/sign-in', language.dir);
+
+    const header = await page.locator('header').boundingBox();
+
+    expect(header!.height).toBeLessThan(70);
+  });
+}
+
+for (const [width, height] of [
+  [320, 568],
+  [844, 390],
+]) {
+  test(`keyboard focus is never hidden behind the header or bottom bar (${width}x${height})`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    // Without smooth scrolling, so the position is final when it is read.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const path of ['/', '/sign-in', '/register']) {
+      await open(page, path, 'ltr');
+      for (let i = 0; i < 20; i++) {
+        await page.keyboard.press('Tab');
+        const hidden = await page.evaluate(async () => {
+          // Let the page draw any error message that the move produced.
+          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          const element = document.activeElement;
+          if (!element || !element.closest('main')) {
+            return null;
+          }
+          const box = element.getBoundingClientRect();
+          const header = document.querySelector('header')!.getBoundingClientRect();
+          const bar = document.querySelector('.tabbar')?.getBoundingClientRect();
+          const covered = box.top < header.bottom - 1 || (bar?.height && box.bottom > bar.top + 1);
+          return covered ? element.outerHTML.slice(0, 80) : null;
+        });
+        expect(hidden, path).toBeNull();
+      }
+    }
+  });
+}

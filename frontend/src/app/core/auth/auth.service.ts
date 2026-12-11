@@ -5,10 +5,13 @@ import { Observable, finalize, firstValueFrom, from, shareReplay, tap, timeout }
 import { API_BASE_URL } from '../api/api-base-url';
 import { ApiError } from '../api/api-error';
 import { AuthResult, RefreshOutcome, Registration, User } from './auth.models';
+import { homeFor } from './return-url';
 
 const LOCK = 'auth-session';
 const CHANNEL = 'auth';
 const SIGNED_OUT = 'signed-out';
+/** Followed by the user's id. */
+const SIGNED_IN = 'signed-in:';
 const SUPERSEDED_RETRY_MS = 500;
 
 /**
@@ -28,20 +31,30 @@ export class AuthService {
   private generation = 0;
   private refreshing: Observable<RefreshOutcome> | null = null;
   private readonly currentUser = signal<User | null>(null);
+  private readonly noAnswer = signal(false);
   private readonly channel =
     typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel(CHANNEL);
 
   readonly user = this.currentUser.asReadonly();
   readonly signedIn = computed(() => this.currentUser() !== null);
   readonly isAdmin = computed(() => this.currentUser()?.role === 'Admin');
+  /** The last attempt to restore the session got no answer, so being signed out is not certain. */
+  readonly unreachable = this.noAnswer.asReadonly();
 
   constructor() {
-    // Signing out in one tab signs out the others.
+    // All tabs share one cookie, so signing out in one signs out the others, and signing in with
+    // another account moves them to that account.
     if (this.channel) {
-      this.channel.onmessage = (event: MessageEvent) => {
-        if (event.data === SIGNED_OUT && this.signedIn()) {
+      this.channel.onmessage = (event: MessageEvent<string>) => {
+        const user = this.currentUser();
+        if (!user) {
+          return;
+        }
+        if (event.data === SIGNED_OUT) {
           this.forget();
           void this.router.navigateByUrl('/sign-in');
+        } else if (event.data.startsWith(SIGNED_IN) && event.data !== SIGNED_IN + user.id) {
+          this.followOtherAccount();
         }
       };
     }
@@ -55,13 +68,13 @@ export class AuthService {
   login(email: string, password: string): Observable<AuthResult> {
     return this.http
       .post<AuthResult>(`${this.url}/login`, { email, password })
-      .pipe(tap((result) => this.accept(result)));
+      .pipe(tap((result) => this.signInWith(result)));
   }
 
   register(registration: Registration): Observable<AuthResult> {
     return this.http
       .post<AuthResult>(`${this.url}/register`, registration)
-      .pipe(tap((result) => this.accept(result)));
+      .pipe(tap((result) => this.signInWith(result)));
   }
 
   forgotPassword(email: string, language: string): Observable<unknown> {
@@ -128,8 +141,10 @@ export class AuthService {
         return this.rotate(false);
       }
       if (error instanceof ApiError && error.status === 401) {
+        this.noAnswer.set(false);
         return 'ended';
       }
+      this.noAnswer.set(true);
       return 'failed';
     }
   }
@@ -140,7 +155,21 @@ export class AuthService {
     return locks ? (locks.request(LOCK, work) as Promise<T>) : work();
   }
 
+  private signInWith(result: AuthResult): void {
+    this.accept(result);
+    this.channel?.postMessage(SIGNED_IN + result.user.id);
+  }
+
+  private followOtherAccount(): void {
+    this.forget();
+    this.refresh().subscribe(() => {
+      const user = this.currentUser();
+      void this.router.navigateByUrl(user ? homeFor(user.role) : '/sign-in');
+    });
+  }
+
   private accept(result: AuthResult): void {
+    this.noAnswer.set(false);
     this.token = result.accessToken;
     this.currentUser.set(result.user);
   }

@@ -39,7 +39,7 @@
 
 <section class="mt-5" aria-labelledby="grid-heading">
   <h2 id="grid-heading" class="mb-3">{{ 'foundation.cards.title' | translate }}</h2>
-  <ul class="row row-cols-2 row-cols-md-4 g-3 list-unstyled">
+  <ul class="row row-cols-2 row-cols-md-4 g-3 list-unstyled cards">
     @for (card of cards; track card.key) {
       <li class="col">
         <div class="stage tessel card-stage {{ card.stage }}" aria-hidden="true">

@@ -34,6 +34,15 @@ describe('authentication pages', () => {
   const errorOf = (page: HTMLElement, name: string) =>
     page.querySelector(`#${name}-error`)?.textContent?.trim();
 
+  it('leaves no type attribute on the field itself, which would flip it left to right', async () => {
+    const page = await open('/sign-in');
+
+    const fields = [...page.querySelectorAll('app-form-field')];
+
+    expect(fields.length).toBe(2);
+    expect(fields.some((field) => field.hasAttribute('type'))).toBe(false);
+  });
+
   it('does not send an empty sign-in form, and marks the fields', async () => {
     const page = await open('/sign-in');
 

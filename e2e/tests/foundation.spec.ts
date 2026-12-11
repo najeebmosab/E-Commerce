@@ -155,4 +155,5 @@ test('an unknown address shows the not-found page', async ({ page }) => {
   await page.goto('/no/such/page');
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
+  await expect(page.getByTestId('language-toggle')).toBeVisible();
 });

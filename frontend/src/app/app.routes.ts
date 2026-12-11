@@ -60,8 +60,16 @@ export const routes: Routes = [
     loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
   },
   {
-    path: '**',
-    title: 'common.notFound.title',
-    loadComponent: () => import('./features/not-found/not-found.page').then((m) => m.NotFoundPage),
+    // After the administration routes, so that it only catches what nothing else matched.
+    path: '',
+    loadComponent: () => import('./layouts/storefront-layout').then((m) => m.StorefrontLayout),
+    children: [
+      {
+        path: '**',
+        title: 'common.notFound.title',
+        loadComponent: () =>
+          import('./features/not-found/not-found.page').then((m) => m.NotFoundPage),
+      },
+    ],
   },
 ];

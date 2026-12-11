@@ -15,7 +15,7 @@ import { SignOutButton } from '../../shared/ui/sign-out-button';
       </p>
       <p>{{ 'admin.notice' | translate }}</p>
       @if (auth.user(); as user) {
-        <p class="mb-3">
+        <p class="mb-3 signed-in">
           {{ 'admin.signedInAs' | translate }} <bdi data-testid="admin-user">{{ user.email }}</bdi>
         </p>
       }
@@ -26,6 +26,12 @@ import { SignOutButton } from '../../shared/ui/sign-out-button';
         <app-sign-out-button />
       </div>
     </div>
+  `,
+  // Not Bootstrap's .text-break: its right-to-left stylesheet leaves that class out.
+  styles: `
+    .signed-in {
+      overflow-wrap: anywhere;
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

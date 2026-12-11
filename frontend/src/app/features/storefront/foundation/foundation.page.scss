@@ -3,9 +3,12 @@
 }
 .hero {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 .hero-stage {
+  // Or the large icon, with enlarged text, would set a minimum width through the aspect ratio.
+  min-width: 0;
   aspect-ratio: 16 / 9;
   font-size: 5rem;
 }
@@ -13,6 +16,10 @@
   max-width: 30rem;
   color: var(--ink-2);
   font-size: 1.0625rem;
+}
+// Two to a row, unless enlarged text makes a price wider than half the screen.
+.cards > li {
+  min-width: min-content;
 }
 .card-stage {
   aspect-ratio: 4 / 5;
@@ -23,6 +30,12 @@
   font-family: var(--f-body);
   font-size: 1rem;
   font-weight: 600;
+}
+// Large sample text must break rather than widen a narrow screen.
+.display-sample,
+dt,
+dd {
+  overflow-wrap: anywhere;
 }
 .display-sample {
   font-family: var(--f-display);

@@ -6,11 +6,11 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'app-not-found-page',
   imports: [RouterLink, TranslatePipe],
   template: `
-    <main class="wrap py-5 text-center">
+    <div class="py-5 text-center">
       <h1>{{ 'common.notFound.title' | translate }}</h1>
       <p class="my-3">{{ 'common.notFound.text' | translate }}</p>
       <a class="btn btn-primary" routerLink="/">{{ 'common.notFound.home' | translate }}</a>
-    </main>
+    </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

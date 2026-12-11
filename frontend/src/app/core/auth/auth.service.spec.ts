@@ -129,6 +129,48 @@ describe('AuthService', () => {
     expect(auth.signedIn()).toBe(true);
   });
 
+  it('remembers that the session could not be restored until the server answers', async () => {
+    const first = firstValueFrom(auth.refresh());
+    (await expectRequest(REFRESH)).flush(null, { status: 503, statusText: 'Unavailable' });
+    await first;
+    expect(auth.unreachable()).toBe(true);
+
+    const second = firstValueFrom(auth.refresh());
+    (await expectRequest(REFRESH)).flush(null, { status: 401, statusText: 'Unauthorized' });
+    await second;
+
+    expect(auth.unreachable()).toBe(false);
+  });
+
+  it('moves to the other account when another tab signs in with it', async () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    signIn();
+    const otherTab = new BroadcastChannel('auth');
+
+    otherTab.postMessage('signed-in:u2');
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    const other = authResult('Admin', 'access-2');
+    (await expectRequest(REFRESH)).flush({ ...other, user: { ...other.user, id: 'u2' } });
+    await new Promise((resolve) => setTimeout(resolve));
+    otherTab.close();
+
+    expect(auth.user()?.id).toBe('u2');
+    expect(auth.accessToken()).toBe('access-2');
+    expect(navigate).toHaveBeenCalledWith('/admin');
+  });
+
+  it('does nothing when another tab signs in with the same account', async () => {
+    signIn();
+    const otherTab = new BroadcastChannel('auth');
+
+    otherTab.postMessage('signed-in:u1');
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    otherTab.close();
+
+    http.expectNone(REFRESH);
+    expect(auth.accessToken()).toBe('access-1');
+  });
+
   it('sends the user to sign-in, remembering the page, when the session expires', () => {
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     signIn();

@@ -7,8 +7,11 @@
 }
 .bar {
   display: flex;
+  // With enlarged text the buttons move to a second line instead of widening the page.
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  // No column gap on phones: at 320px the brand and the buttons only just share one line.
+  gap: 0;
   min-height: 3.75rem;
 }
 .home {
@@ -38,6 +41,8 @@
 }
 .tools {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 0.25rem;
   margin-inline-start: auto;

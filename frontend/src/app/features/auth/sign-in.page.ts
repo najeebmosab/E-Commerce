@@ -67,7 +67,10 @@ export class SignInPage {
   protected readonly returnUrl = this.query.get('returnUrl');
   protected readonly reason = this.query.get('reason');
   protected readonly pending = signal(false);
-  protected readonly failure = signal<Failure | null>(null);
+  // If the session could not be restored, say why the visitor is being asked to sign in.
+  protected readonly failure = signal<Failure | null>(
+    this.auth.unreachable() ? { title: 'auth.failure.network_error' } : null,
+  );
   protected readonly form = new FormGroup({
     email: textControl(...rules.email),
     password: textControl(...rules.existingPassword),

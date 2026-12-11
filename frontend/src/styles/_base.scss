@@ -1,3 +1,22 @@
+// The header and the phone tab bar stay on screen, so scrolling to a focused element must stop short
+// of them (WCAG 2.4.11, focus not obscured). The extra space at the bottom is for the error message
+// that appears above a field as the focus moves to it, and pushes it down.
+html {
+  scroll-padding-block: 4.5rem calc(var(--tabbar) + var(--safe-b) + 2.75rem);
+}
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-block: 5.5rem 1rem;
+  }
+}
+
+// A long word in a heading breaks rather than widening a narrow screen.
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+
 body {
   min-height: 100vh;
   overflow-x: clip;

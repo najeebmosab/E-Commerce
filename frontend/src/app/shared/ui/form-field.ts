@@ -62,7 +62,9 @@ import { TranslatePipe } from '@ngx-translate/core';
       </div>
     }
   `,
-  host: { class: 'd-block mb-3' },
+  // The `type` input would otherwise stay on this element as an attribute, where Bootstrap's
+  // right-to-left rule for [type=email] turns the label and the error left to right.
+  host: { class: 'd-block mb-3', '[attr.type]': 'null' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FormField implements OnInit {

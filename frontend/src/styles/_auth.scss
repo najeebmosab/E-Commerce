@@ -50,6 +50,10 @@
   padding-top: 0.5rem;
   text-align: center;
 }
+// The heading is focused so that it is read out. It is not a control, so it gets no focus ring.
+.auth-message h1:focus-visible {
+  outline: none;
+}
 .auth-message .btn {
   max-width: 24rem;
 }

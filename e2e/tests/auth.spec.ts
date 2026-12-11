@@ -233,6 +233,8 @@ test('two tabs reloading together both stay signed in', async ({ page, context }
   await register(page);
   const second = await context.newPage();
   await second.goto('/profile');
+  // Reloading a tab whose session is still being restored would throw away the new cookie.
+  await expect(second.getByTestId('profile-email')).toBeVisible();
 
   for (let i = 0; i < 3; i++) {
     await Promise.all([page.reload(), second.reload()]);
@@ -267,4 +269,44 @@ test('can be used with the keyboard alone', async ({ page }) => {
   await page.keyboard.press('Enter');
 
   await expect(page).toHaveURL('/profile');
+});
+
+test('does not show the account again with the back button after signing out', async ({ page }) => {
+  await register(page);
+  await signOut(page);
+
+  await page.goBack();
+
+  await expect(page).toHaveURL('/sign-in?returnUrl=%2Fprofile');
+  await expect(page.getByTestId('profile-email')).toHaveCount(0);
+});
+
+test('says the server cannot be reached when the session cannot be restored', async ({ page, allow }) => {
+  allow(503, '/api/v1/auth/refresh');
+  await register(page);
+  await page.route('**/api/v1/auth/refresh', (route) => route.fulfill({ status: 503, body: '' }));
+
+  await page.reload();
+
+  await expect(page.getByRole('alert')).toContainText('Cannot reach the server');
+  await page.unroute('**/api/v1/auth/refresh');
+  await page.reload();
+  await expect(page).toHaveURL('/profile');
+});
+
+test('follows another tab that signs in with a different account', async ({ page, context }) => {
+  // The second tab is opened as a visitor, before either account is signed in.
+  const second = await context.newPage();
+  await second.goto('/register');
+  await expect(second.locator('input[name=email]')).toBeVisible();
+  const first = await register(page);
+  await expect(page.getByTestId('profile-email')).toHaveText(first);
+
+  const other = newEmail();
+  await second.locator('input[name=fullName]').fill('Second Person');
+  await second.locator('input[name=email]').fill(other);
+  await second.locator('input[name=password]').fill(PASSWORD);
+  await second.locator('main button[type=submit]').click();
+
+  await expect(page.getByTestId('profile-email')).toHaveText(other);
 });
