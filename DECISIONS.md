@@ -104,6 +104,12 @@ Approved by the owner on 2026-12-11 after reviewing the [project audit](docs/rep
 | DEC-058 | **Blocking time** is investigated and measured again with only small, safe corrections. If the target is still unmet it stays an open finding ([PF-002](docs/reports/PERFORMANCE_FINDINGS.md)). Verification is mandatory before public deployment. |
 | DEC-059 | The owner authorised closing **Stage 01** and **Stage 02** when their mandatory requirements are met. Both were closed on 2026-12-11 ([Stage 01](docs/reports/STAGE_01_CLOSURE_REPORT.md), [Stage 02](docs/reports/STAGE_02_CLOSURE_REPORT.md)). Stage 03 is planned but not authorised to start. |
 
+## Stage 03
+
+| ID | Decision |
+|---|---|
+| DEC-060 | The owner authorised **Stage 03** (2026-12-11) and approved **progressive navigation** (plan option A): a navigation link appears only when its page is implemented. No broken, disabled or placeholder links, and no controls that only look like catalog, cart or search. The complete approved navigation may be shown in the development-only component gallery. Closing Stage 03 needs the owner's visual approval. |
+
 ## Awaiting Owner Confirmation
 
 Nothing is waiting. The table is kept as the record of what was pending before DEC-054 to DEC-058.

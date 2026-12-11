@@ -33,13 +33,14 @@ These reduce the likelihood; they do not remove the vulnerability.
 
 ### Review and expiry
 
-- Reviewed at **every implementation-stage closure** (next: Stage 03), whenever Angular dependencies change, and before any deployment.
+- Reviewed at **every implementation-stage closure** (next: Stage 04), whenever Angular dependencies change, and before any deployment.
 - **Expires before public deployment.** No public deployment while it is open, unless the owner approves a newly assessed release decision.
 - At each review: `npm audit` in `frontend/`, check for a compatible release, and add a line below.
 
 | Date | At | Result |
 |---|---|---|
 | 2026-12-11 | Stage 01 and 02 closure | Still present; no compatible fix. 18 audit findings: this high one and 17 moderate in the same build-tool chains. No other high or critical |
+| 2026-12-11 | Stage 03 verification | **Still present; not resolved.** `tar` 7.5.24; newest `@angular/cli` 21 is still 21.2.33, and `pacote` 21.5.3 and `node-gyp` 12.4.0 still require `tar` 7. 18 audit findings (1 high, 17 moderate); `npm audit --omit=dev`, `e2e/` and the .NET packages: 0. No dependency changed in Stage 03 |
 
 ### Advisories
 

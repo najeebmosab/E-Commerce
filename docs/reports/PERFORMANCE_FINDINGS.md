@@ -5,8 +5,8 @@ Open items against the [targets](../testing/QUALITY_GATES.md#performance-targets
 | ID | Measure | Target | Latest | State |
 |---|---|---|---|---|
 | PF-001 | Sign-in, p95, 10 concurrent | ≤ 800 ms | 898, 1020, 794 ms (three runs) | **FAIL**: not consistently met |
-| PF-002 | Total Blocking Time, Lighthouse | ≤ 300 ms | sign-in 0, register 0, temporary home **318** | **FAIL** on one page, marginally |
-| PF-003 | Largest Contentful Paint | ≤ 2.5 s on product list and detail | 3.96 to 4.18 s on today's pages | NOT APPLICABLE yet; a risk to watch |
+| PF-002 | Total Blocking Time, Lighthouse | ≤ 300 ms | Stage 03: home 7, sign-in 0 and 18, register 28 and 47 | Met on the development laptop; still to measure on the deployment environment |
+| PF-003 | Largest Contentful Paint | ≤ 2.5 s on product list and detail | 4.01 to 4.20 s on Stage 03 pages | NOT APPLICABLE yet; a risk to watch |
 
 All measured on the development laptop (i5-8250U, 8 GB). None is a production figure. PF-001 and PF-002 **must be measured on the deployment environment before public release** (DEC-057, DEC-058).
 
@@ -64,3 +64,24 @@ The only page over the target is the temporary foundation screen, which Stage 03
 ## PF-003 First paint
 
 Nothing is painted until Angular has started, so LCP is about 4 s in Lighthouse's slow-phone profile. The 2.5 s target applies to product list and detail, which do not exist, but they would miss it if built on today's start-up. Candidates to try in Stage 03 and 04, each kept only if measurement shows a gain: a static header and background in `index.html`, preloading the translation files and the two fonts used first.
+
+## Stage 03, 2026-12-11: before and after
+
+Same method as above, same laptop, measured one after the other. "Before" is the production build of `6af36b6` (end of Stage 02); "after" is Stage 03. Three runs per page, median.
+
+| Page | Blocking time | First paint | Largest paint | Score |
+|---|---|---|---|---|
+| `/` | 169 → 7 ms | 3.61 → 3.31 s | 4.08 → 4.01 s | 77 → 80 |
+| `/sign-in`, first pass | 0 → 18 ms | 3.38 → 3.30 s | 3.88 → 4.16 s | 81 → 79 |
+| `/sign-in`, second pass, order reversed | 0 → 0 ms | 3.37 → 3.30 s | 3.92 → 4.12 s | 81 → 80 |
+| `/register`, first pass | 0 → 47 ms | 3.37 → 3.32 s | 3.85 → 4.20 s | 81 → 79 |
+| `/register`, second pass, order reversed | 0 → 28 ms | 3.39 → 3.31 s | 3.86 → 4.16 s | 81 → 79 |
+
+Administration needs a session, so Lighthouse was not used. A Playwright script with the same slow-phone throttling and a session stubbed in the browser, five runs: first paint 2648 → 2744 ms, blocking time after first paint 0 → 0 ms. These numbers are comparable with each other, not with Lighthouse's.
+
+Initial bundle: 394.33 → 400.61 kB (97.27 → 97.34 kB transferred). No size-budget warning. The component gallery is not in the build.
+
+**Largest paint on sign-in and register is 0.2 to 0.3 s later, in both passes.** The element is the same picture. These pages now load about 4.5 kB more in their deferred parts (the new navigation and shared form components) and one request is arranged differently; that does not obviously account for the whole difference, and the cause was not established. No target applies to these pages. To look at again in Stage 04, together with PF-003.
+
+The home page's blocking time improved because the temporary screen it measured is gone, not because start-up changed.
+

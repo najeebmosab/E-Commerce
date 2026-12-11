@@ -79,6 +79,8 @@ Current approvals: licences outside the list, DEC-054 ([obligations](../../THIRD
 
 At each closure, every open [security exception](../security/SECURITY_EXCEPTIONS.md) is reviewed and its entry updated.
 
+Stage 03 also has its own gates, G01 to G25, in its [test report](../reports/STAGE_03_TEST_REPORT.md#quality-gates).
+
 ## Deferred verification
 
 Not done yet, and not required to close Stages 01 and 02: none of these is among their acceptance criteria or the stage gate above. Reviewed at the closure of Stage 02 (2026-12-11).

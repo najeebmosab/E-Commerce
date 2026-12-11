@@ -13,8 +13,9 @@ Updated after every step, so that an interrupted session resumes here. Plan: [ST
 | 07 | Storefront shell | Done | `b0e23f5` | 129 unit tests; lint; 97 browser tests (foundation, reflow, auth, responsive) |
 | 08 | Admin shell | Done | `17d7419` | 133 unit tests; lint; 37 browser tests (reflow, auth) |
 | 09 | Authentication screens | Done | `8b96b66` | 133 unit tests; lint; 94 browser tests (auth, auth layout, reflow) |
-| 10 | Gallery, home page, production exclusion | Done | this commit | 149 unit tests; lint; production build; gallery 41, shells/foundation/accessibility browser tests; 4 production-build checks |
-| — | Full verification, screenshots, review, reports | | | |
+| 10 | Gallery, home page, production exclusion | Done | `a0d9463` | 149 unit tests; lint; production build; gallery 41, shells/foundation/accessibility browser tests; 4 production-build checks |
+| — | Screenshots, visual review, self-review | Done | `9bf76ce`, `7aba776` | 113 screenshots; 10 defects fixed |
+| — | Full verification and reports | Done | this commit | 142 backend, 151 frontend, 224 browser, 4 production checks at `7aba776` |
 
 ## Notes for resuming
 
@@ -23,4 +24,4 @@ Updated after every step, so that an interrupted session resumes here. Plan: [ST
 
 ## Next
 
-Screenshots and visual review, full regression on the final source, performance, security, self-review, reports.
+Nothing left to build. Waiting for the owner's visual review. Do not close the stage or start Stage 04.

@@ -2,7 +2,7 @@
 
 A compact full-stack e-commerce application: a customer storefront and an admin dashboard for a single store with one warehouse, backed by a shared REST API and database.
 
-> **Status: Stages 01 (foundation) and 02 (authentication) are closed. Stage 03 is planned, not started. Not ready for public deployment.** Registration, sign-in, sessions, password recovery and roles work. There are no shop features yet: no catalog, cart or orders. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+> **Status: Stages 01 (foundation) and 02 (authentication) are closed. Stage 03 (design system and application shells) awaits the owner's visual review. Not ready for public deployment.** Registration, sign-in, sessions, password recovery and roles work. There are no shop features yet: no catalog, cart or orders. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Technology
 
@@ -66,10 +66,11 @@ npm --prefix frontend start                        # http://localhost:4200
 
 | Address | What |
 |---|---|
-| http://localhost:4200 | Storefront: the temporary foundation check screen |
+| http://localhost:4200 | Storefront home |
+| http://localhost:4200/dev/gallery | Every shared component (development build only) |
 | http://localhost:4200/sign-in | Sign in (customers and administrators); also `/register`, `/forgot-password` |
 | http://localhost:4200/profile | The signed-in account |
-| http://localhost:4200/admin | Administration placeholder, administrators only |
+| http://localhost:4200/admin | Administration, administrators only (no features yet) |
 | https://localhost:7080/api/v1/health | API and database status |
 | https://localhost:7080/health/live, `/health/ready` | Liveness and readiness probes |
 | https://localhost:7080/openapi/v1.json | Description of the **implemented** API (development only) |
@@ -92,7 +93,8 @@ Password-reset e-mails are not sent anywhere: in development each one is written
 | Build frontend | `npm --prefix frontend run build` |
 | Frontend tests, lint | `npm --prefix frontend test`, `npm --prefix frontend run lint` |
 | End-to-end tests | in `e2e/`: `npx playwright test` (starts its own servers; stop yours first) |
-| Refresh screenshots | in `e2e/`: `npm run screenshots` |
+| Check the production build | build the frontend, then in `e2e/`: `npx playwright test --config playwright.production.config.ts` |
+| Refresh screenshots | in `e2e/`: `npx playwright test screenshots-stage-03` |
 
 Integration tests create their own `ECommerce_Test_*` database and drop it afterwards. End-to-end tests drop and rebuild `ECommerce_Test_E2E` on each run. Neither touches `ECommerce_Dev`. To use another server, set `ECOMMERCE_TEST_SQLSERVER` to a connection string without a database name.
 
@@ -123,7 +125,7 @@ docs/       Requirements, approved design, architecture, reports
 | Document | Content |
 |---|---|
 | Closure of [Stage 01](docs/reports/STAGE_01_CLOSURE_REPORT.md) and [Stage 02](docs/reports/STAGE_02_CLOSURE_REPORT.md) | Gates, exceptions, deferred checks (Arabic) |
-| [Stage 03 plan](docs/implementation/STAGE_03_PLAN.md) | Next: design system and application shells |
+| Stage 03: [implementation](docs/reports/STAGE_03_IMPLEMENTATION_REPORT.md), [tests and gates](docs/reports/STAGE_03_TEST_REPORT.md), [visual](docs/reports/STAGE_03_VISUAL_REPORT.md), [self-review](docs/reports/STAGE_03_REVIEW_REPORT.md) | Design system and application shells ([plan](docs/implementation/STAGE_03_PLAN.md)) |
 | [Security exceptions](docs/security/SECURITY_EXCEPTIONS.md), [performance findings](docs/reports/PERFORMANCE_FINDINGS.md) | What is known and not yet fixed |
 | [Third-party notices](THIRD_PARTY_NOTICES.md) | Licences and their obligations |
 | [Project audit](docs/reports/audit/FULL_PROJECT_AUDIT_REPORT.md) | The full audit and its defects (Arabic summary; details in the same folder) |

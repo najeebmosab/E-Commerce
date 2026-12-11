@@ -4,9 +4,9 @@ Last updated: 2026-12-11
 
 ## State
 
-Phases 01 to 03 are **closed**. Phase 04: **Stage 01 and Stage 02 are closed** (2026-12-11, DEC-054 to DEC-059; code at `876f658`; 142 backend, 63 frontend, 169 browser tests). Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, not fixed), [performance findings](../reports/PERFORMANCE_FINDINGS.md), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification). Stage 03 has a [plan](../implementation/STAGE_03_PLAN.md) only. **Stopped, waiting for approval.**
+Phases 01 to 03 are **closed**. Phase 04: Stages 01 and 02 are closed (DEC-054 to DEC-059). **Stage 03 is implemented and verified at `7aba776` (DEC-060; 142 backend, 151 frontend, 224 browser, 4 production-build tests), awaiting the owner's visual review.** [Report](../reports/STAGE_03_IMPLEMENTATION_REPORT.md). Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, not fixed), [performance findings](../reports/PERFORMANCE_FINDINGS.md), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification).
 
-Do not begin Stage 03, push, publish or deploy without the owner's say-so.
+Do not close Stage 03 for the owner, begin Stage 04, push, publish or deploy without the owner's say-so.
 
 ## Rules From the Owner
 
@@ -29,7 +29,7 @@ Confirm with the owner what each later stage permits.
 ## Reading Order
 
 1. [PROJECT_STATUS.md](../../PROJECT_STATUS.md), [NEXT_TASKS.md](../../NEXT_TASKS.md), [DECISIONS.md](../../DECISIONS.md)
-2. [README.md](../../README.md) (setup, run, test), the [Stage 03 plan](../implementation/STAGE_03_PLAN.md) and the [defect register](../reports/audit/DEFECT_REGISTER.md)
+2. [README.md](../../README.md) (setup, run, test), the [Stage 03 report](../reports/STAGE_03_IMPLEMENTATION_REPORT.md) and the [defect register](../reports/audit/DEFECT_REGISTER.md)
 3. [Roadmap](../implementation/IMPLEMENTATION_ROADMAP.md) and the [architecture index](../architecture/README.md)
 4. [Business rules](../product/BUSINESS_RULES.md), [acceptance criteria](../product/ACCEPTANCE_CRITERIA.md), [page inventory](../product/PAGE_INVENTORY.md)
 5. Design: [design system](../design/final/DESIGN_SYSTEM.md), [page specifications](../design/final/PAGE_DESIGN_SPECIFICATIONS.md)
@@ -54,7 +54,12 @@ Stock is deducted atomically at order placement → unpaid electronic orders exp
 - `Microsoft.Identity.Client.NativeInterop` may not be redistributed; `ECommerce.Api.csproj` keeps it out of the output. Do not remove that line. Microsoft Entra interactive sign-in to SQL Server would not work without it.
 - Update `THIRD_PARTY_NOTICES.md` when dependencies change.
 - The header has about 2px to spare at 320px; `e2e/tests/reflow.spec.ts` fails if it wraps.
-- `screenshots.spec.ts` writes PNGs into `docs/reports/screenshots/stage-02/`; do not commit them by accident.
+- `screenshots.spec.ts` writes PNGs into `docs/reports/screenshots/stage-02/`; do not commit them by accident. Run Stage 03's alone: `npx playwright test screenshots-stage-03`.
+- A navigation link is added in `frontend/src/app/layouts/navigation.ts` only when its page exists (DEC-060).
+- The gallery (`src/app/dev/`, `dev-assets/`) must stay out of production: `e2e/production/` checks it.
+- Add every new component to the gallery, and its texts to all three languages.
+- Avoid class names Bootstrap already styles (`mark`, `row`, `small`) inside components.
+- In Git Bash, an argument starting with `/` is rewritten to a Windows path (`MSYS_NO_PATHCONV=1`).
 - A visitor without a session produces one expected 401 from `/auth/refresh` at start-up.
 - End-to-end tests need ports 7080 and 4200 free and rebuild `ECommerce_Test_E2E`.
 - `FK_Categories_Parent` is raw SQL in the migration; EF does not know about it.

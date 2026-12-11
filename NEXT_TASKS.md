@@ -2,8 +2,10 @@
 
 ## Owner
 
-1. Review the [Stage 03 plan](docs/implementation/STAGE_03_PLAN.md), including its one rule about navigation links, and approve starting it.
+1. **Review Stage 03 on screen** ([how to preview](docs/reports/STAGE_03_IMPLEMENTATION_REPORT.md#preview-locally), [screenshots](docs/reports/STAGE_03_VISUAL_REPORT.md)), then approve its closure or ask for changes.
 2. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.
+
+After closure, Stage 04 (catalog) needs its own approval.
 
 ## At Every Stage Closure
 
