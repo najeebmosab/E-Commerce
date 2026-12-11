@@ -6,7 +6,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'app-empty-state',
   imports: [TranslatePipe],
   template: `
-    <span class="mark" aria-hidden="true"><i class="bi" [class]="icon()"></i></span>
+    <span class="sign" aria-hidden="true"><i class="bi" [class]="icon()"></i></span>
     <h2>{{ heading() | translate }}</h2>
     @if (text(); as body) {
       <p>{{ body | translate }}</p>
@@ -21,7 +21,7 @@ import { TranslatePipe } from '@ngx-translate/core';
       padding-block: var(--space-10);
       text-align: center;
     }
-    .mark {
+    .sign {
       display: grid;
       place-items: center;
       width: 5rem;
@@ -34,7 +34,7 @@ import { TranslatePipe } from '@ngx-translate/core';
       border-start-start-radius: var(--r-l);
       border-end-end-radius: var(--r-l);
     }
-    :host(.danger) .mark {
+    :host(.danger) .sign {
       background: var(--danger-soft);
       color: var(--danger);
     }

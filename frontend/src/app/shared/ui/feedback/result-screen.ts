@@ -22,7 +22,7 @@ const ICONS: Record<Tone, string> = {
   selector: 'app-result-screen',
   imports: [TranslatePipe],
   template: `
-    <span class="mark" [class]="kind()" aria-hidden="true">
+    <span class="sign" [class]="kind()" aria-hidden="true">
       <i class="bi" [class]="icon()"></i>
     </span>
     <h1 #title tabindex="-1">{{ heading() | translate }}</h1>
@@ -39,7 +39,7 @@ const ICONS: Record<Tone, string> = {
       padding-block-start: var(--space-2);
       text-align: center;
     }
-    .mark {
+    .sign {
       display: grid;
       place-items: center;
       width: 5rem;
@@ -51,15 +51,15 @@ const ICONS: Record<Tone, string> = {
       background: var(--brand-soft);
       color: var(--brand-text);
     }
-    .mark.ok {
+    .sign.ok {
       background: var(--ok-soft);
       color: var(--ok);
     }
-    .mark.warn {
+    .sign.warn {
       background: var(--warn-soft);
       color: var(--warn);
     }
-    .mark.danger {
+    .sign.danger {
       background: var(--danger-soft);
       color: var(--danger);
     }

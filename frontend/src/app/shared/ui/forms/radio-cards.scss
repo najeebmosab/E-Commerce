@@ -1,5 +1,6 @@
 fieldset {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.625rem;
   min-width: 0;
   margin: 0;
@@ -43,6 +44,11 @@ input {
   height: 1.25rem;
   border-radius: 50%;
   box-shadow: inset 0 0 0 2px var(--line-strong);
+}
+// With enlarged text a long word breaks instead of widening the card.
+.face > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 b {
   display: block;

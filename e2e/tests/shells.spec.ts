@@ -110,6 +110,16 @@ test('on a phone, "More" holds what the tab bar cannot', async ({ page }) => {
   await more.click();
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByRole('button', { name: 'Sign out' })).toBeVisible();
+  await expect(page.locator('ngb-modal-window')).toHaveClass(/show/);
+  // The rows line up, whether they are links or buttons.
+  await expect
+    .poll(async () => {
+      const edges = await dialog
+        .locator('li i')
+        .evaluateAll((icons) => icons.map((i) => Math.round(i.getBoundingClientRect().left)));
+      return new Set(edges).size;
+    })
+    .toBe(1);
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(more).toBeFocused();

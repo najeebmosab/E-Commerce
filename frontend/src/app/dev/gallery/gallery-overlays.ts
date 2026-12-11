@@ -129,7 +129,7 @@ type Content = TemplateRef<{ close: () => void; dismiss: () => void }>;
         </h2>
         <button
           type="button"
-          class="icon-btn"
+          class="icon-btn ms-auto"
           [attr.aria-label]="'common.close' | translate"
           (click)="offcanvas.dismiss()"
         >

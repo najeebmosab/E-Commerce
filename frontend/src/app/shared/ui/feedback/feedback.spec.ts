@@ -64,7 +64,7 @@ describe('feedback components', () => {
 
     expect(element.querySelector('h2')?.textContent).toBe('list.empty');
     expect(element.querySelector('p')?.textContent).toBe('list.hint');
-    expect(element.querySelector('.mark')?.getAttribute('aria-hidden')).toBe('true');
+    expect(element.querySelector('.sign')?.getAttribute('aria-hidden')).toBe('true');
   });
 
   it('an error state is announced, shows the reference and asks to retry', async () => {

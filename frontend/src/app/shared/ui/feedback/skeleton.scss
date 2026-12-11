@@ -62,6 +62,7 @@
 }
 .stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 .narrow {
@@ -75,6 +76,7 @@
 }
 .detail {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
 }
 @include bp.from(bp.$tablet) {
@@ -82,7 +84,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .detail {
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     align-items: start;
   }
 }

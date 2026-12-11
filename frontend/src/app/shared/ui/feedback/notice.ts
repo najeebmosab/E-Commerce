@@ -18,7 +18,7 @@ export const TONE_ICONS: Record<Tone, string> = {
   selector: 'app-notice',
   imports: [TranslatePipe],
   template: `
-    <i class="bi mark" [class]="icon()" aria-hidden="true"></i>
+    <i class="bi sign" [class]="icon()" aria-hidden="true"></i>
     <div class="text">
       <span class="visually-hidden">{{ 'common.ui.tone.' + kind() | translate }}: </span>
       @if (heading(); as title) {
@@ -52,17 +52,17 @@ export const TONE_ICONS: Record<Tone, string> = {
     :host(.danger) {
       background: var(--danger-soft);
     }
-    .mark {
+    .sign {
       color: var(--brand-text);
       font-size: var(--fs-l);
     }
-    :host(.ok) .mark {
+    :host(.ok) .sign {
       color: var(--ok);
     }
-    :host(.warn) .mark {
+    :host(.warn) .sign {
       color: var(--warn);
     }
-    :host(.danger) .mark {
+    :host(.danger) .sign {
       color: var(--danger);
     }
     b {

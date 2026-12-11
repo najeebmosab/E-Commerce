@@ -5,7 +5,8 @@ import { LANGUAGES, expectStylesheet, preset, test } from './support';
 
 async function open(page: Page, path: string, direction: 'ltr' | 'rtl'): Promise<void> {
   await page.goto(path);
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  // The gallery shows sample result screens, each with a heading of its own.
+  await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
   await expectStylesheet(page, direction);
   await page.evaluate(() => document.fonts.ready);
 }
@@ -110,6 +111,32 @@ for (const [width, height] of [
         });
         expect(hidden, path).toBeNull();
       }
+    }
+  });
+}
+
+for (const language of LANGUAGES) {
+  test(`no word of the home heading is cut in two with text at 200% (${language.code})`, async ({
+    page,
+  }) => {
+    await preset(page, language.code, 'light');
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await open(page, '/', language.dir);
+      await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+      const cut = await page.locator('main h1').evaluate((heading) => {
+        const text = heading.firstChild as Text;
+        return [...text.data.matchAll(/[^\s\u05BE-]+/g)]
+          .filter((word) => {
+            const range = document.createRange();
+            range.setStart(text, word.index);
+            range.setEnd(text, word.index + word[0].length);
+            const lines = [...range.getClientRects()].map((r) => Math.round(r.top));
+            return new Set(lines).size > 1;
+          })
+          .map((word) => word[0]);
+      });
+      expect(cut, `${width}px`).toEqual([]);
     }
   });
 }

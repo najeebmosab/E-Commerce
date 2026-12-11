@@ -225,3 +225,21 @@ test('shows the complete approved navigation as samples only', async ({ page }) 
   await expect(admin.getByRole('button', { name: 'Orders' })).toHaveAttribute('aria-current', 'page');
   await expect(page).toHaveURL(GALLERY);
 });
+
+// Found by looking at the pictures: Bootstrap styles some short class names of its own.
+test('the icon of a message has no highlight behind it', async ({ page }) => {
+  await openGallery(page, 'ltr');
+
+  for (const icon of await page.locator('app-notice > i').all()) {
+    await expect(icon).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  }
+});
+
+test('a label on a list card is separated from its value', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openGallery(page, 'ltr');
+
+  const label = page.locator('app-data-list li .name').first();
+
+  expect(await label.evaluate((e) => parseFloat(getComputedStyle(e).marginInlineEnd))).toBeGreaterThan(2);
+});

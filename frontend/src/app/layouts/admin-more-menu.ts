@@ -53,6 +53,7 @@ export const ADMIN_MORE_TITLE_ID = 'admin-more-title';
       gap: 0.875rem;
       width: 100%;
       min-height: 3.5rem;
+      padding: 0;
       border: 0;
       background: transparent;
       color: var(--ink);

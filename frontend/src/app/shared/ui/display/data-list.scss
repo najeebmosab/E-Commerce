@@ -52,6 +52,9 @@ li > .meta {
   color: var(--muted);
   font-size: var(--fs-s);
 }
+.name {
+  margin-inline-end: 0.3em;
+}
 li > .actions {
   order: 6;
   display: flex;
