@@ -7,6 +7,9 @@
     <ProjectReference Include="..\ECommerce.Infrastructure\ECommerce.Infrastructure.csproj" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
     <PackageReference Include="Microsoft.Bcl.Cryptography" />
+    <!-- SqlClient brings this in for Microsoft Entra broker sign-in, which this application does not use.
+         Its licence does not allow redistribution, so none of its files may reach the output. -->
+    <PackageReference Include="Microsoft.Identity.Client.NativeInterop" ExcludeAssets="all" PrivateAssets="all" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
       <PrivateAssets>all</PrivateAssets>
