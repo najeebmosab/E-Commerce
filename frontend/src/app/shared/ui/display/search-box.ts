@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, model, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
-/** A search field. `value` follows the typing; `search` fires when Enter is pressed. */
+/** A search field. `value` follows the typing; `searched` fires when Enter is pressed. */
 @Component({
   selector: 'app-search-box',
   imports: [TranslatePipe],
@@ -59,10 +59,10 @@ export class SearchBox {
   /** Translation key. Also the placeholder. */
   readonly label = input.required<string>();
   readonly value = model('');
-  readonly search = output<string>();
+  readonly searched = output<string>();
 
   protected submit(event: Event): void {
     event.preventDefault();
-    this.search.emit(this.value().trim());
+    this.searched.emit(this.value().trim());
   }
 }

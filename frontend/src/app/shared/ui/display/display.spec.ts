@@ -136,7 +136,7 @@ describe('display components', () => {
   it('reports typing and Enter from the search box, which has a name', async () => {
     const { fixture, element } = await render(SearchBox, { label: 'search.products' });
     const searches: string[] = [];
-    fixture.componentInstance.search.subscribe((value) => searches.push(value));
+    fixture.componentInstance.searched.subscribe((value) => searches.push(value));
     const input = element.querySelector('input')!;
 
     input.value = ' lamp ';
