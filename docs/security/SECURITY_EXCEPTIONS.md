@@ -1,0 +1,46 @@
+# Security Exception Register
+
+A known vulnerability that the owner has decided to live with for a limited time. An entry here means **not fixed**.
+
+| ID | Subject | Severity | State | Expires |
+|---|---|---|---|---|
+| SE-001 | `tar` advisories in development tooling | High | Open, approved (DEC-055) | Before any public deployment |
+
+## SE-001 `tar` in the Angular CLI
+
+| | |
+|---|---|
+| Status | **Open. The vulnerability is not fixed** |
+| Approved | 2026-12-11, DEC-055 (gate G16) |
+| Exception owner | The project owner |
+| Package | `tar` 7.5.24, in `frontend/package-lock.json`, development only |
+| Dependency chain | `@angular/cli@21.2.33` → `pacote@21.5.1` → `tar`; and `pacote` → `@npmcli/run-script@10.0.4` → `node-gyp@12.4.0` → `tar` |
+| Severity | High. 22 advisories: 21 high, 1 moderate (listed below) |
+| What can happen | A crafted archive writes or links files outside its folder, forges entry names, or exhausts memory or the process |
+| What an attacker needs | To get a malicious archive unpacked by this copy of `tar`: a hostile or compromised package fetched by `ng add` or `ng update`, or hostile headers fetched by `node-gyp` |
+| Development and build exposure | The developer's machine, with the developer's rights, when those commands run. `ng serve`, `ng build` and `ng test` do not unpack archives. `npm ci` uses npm's own copy, which this entry does not cover |
+| Production exposure | None. `tar` is not in the browser bundle (checked) or in the .NET server; `npm audit --omit=dev` reports 0 |
+| Available fix | None compatible. Every `tar` 7 release is affected; fixes are in 8.x only. The newest `@angular/cli` 21 (21.2.33, installed), `pacote` 21 (21.5.3) and `node-gyp` 12 (12.4.0) still require `tar` 7. Forcing 8 through `overrides` is unsupported by those packages; `npm audit fix --force` would change Angular's major version |
+
+### Compensating controls
+
+1. Install only with `npm ci` from the committed lock file. Verified on 2026-12-11: all 701 entries of both lock files come from `registry.npmjs.org` and carry an integrity hash.
+2. Do not run `ng add` or `ng update` except for official, reviewed packages at an exact version; review the lock-file diff before committing.
+3. Never use these tools to unpack an archive from an untrusted source.
+4. Add no native module that would make `node-gyp` download and compile.
+
+These reduce the likelihood; they do not remove the vulnerability.
+
+### Review and expiry
+
+- Reviewed at **every implementation-stage closure** (next: Stage 03), whenever Angular dependencies change, and before any deployment.
+- **Expires before public deployment.** No public deployment while it is open, unless the owner approves a newly assessed release decision.
+- At each review: `npm audit` in `frontend/`, check for a compatible release, and add a line below.
+
+| Date | At | Result |
+|---|---|---|
+| 2026-12-11 | Stage 01 and 02 closure | Still present; no compatible fix. 18 audit findings: this high one and 17 moderate in the same build-tool chains. No other high or critical |
+
+### Advisories
+
+GHSA-25mm-r35j-6hgm, GHSA-343g-5v7x-x325, GHSA-3wwj-8j6r-q339, GHSA-4pf9-5fpx-xmr6, GHSA-5qxq-cgm8-6j7r, GHSA-6wwr-g865-f46r, GHSA-72fp-85cc-g945, GHSA-7c32-79xj-j3jp, GHSA-98v3-7xjr-fg83, GHSA-9239-v992-p74f, GHSA-9hmx-4f52-v64x, GHSA-ffhw-4r4q-5cwv, GHSA-gvrf-jx37-rjv5, GHSA-hqgx-p3r3-2cfg, GHSA-jmj2-9c5q-vw73, GHSA-mhqm-9wj8-w7r4, GHSA-mpg7-vg3p-wc3m, GHSA-qv2w-fc3h-pm27, GHSA-rgjp-p5j7-w36x, GHSA-wpwg-r92p-fjjh, GHSA-xm6h-2993-3ch9 (high); GHSA-p96f-8xj2-g85p (moderate).

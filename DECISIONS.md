@@ -91,16 +91,29 @@ Routine choices made while building the foundation, recorded for review. They ar
 - With no saved choice, the theme follows the operating system.
 - All translation files of the chosen language load at start-up.
 
+## Stage 01 and 02 Closure
+
+Approved by the owner on 2026-12-11 after reviewing the [project audit](docs/reports/audit/FULL_PROJECT_AUDIT_REPORT.md).
+
+| ID | Decision |
+|---|---|
+| DEC-054 | (Gate G04) **Licences accepted:** BlueOak-1.0.0, CC0-1.0, MIT-0, 0BSD, Python-2.0, CC-BY-3.0 and 4.0, and Microsoft's terms for `Microsoft.Data.SqlClient.SNI.runtime` and `Microsoft.Identity.Client.NativeInterop`. Their obligations are **not** waived, and no other commercial package is authorised. Obligations are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Verification found that NativeInterop may not be redistributed, so it is kept out of the build output. |
+| DEC-055 | (Gate G16) **Temporary security exception [SE-001](docs/security/SECURITY_EXCEPTIONS.md)** for the high-severity `tar` advisories in development tooling. The vulnerability is **not fixed**. Reviewed at every stage closure and before deployment; it **expires before any public deployment**, which is not permitted while it is open unless the owner approves a newly assessed release decision. No forced upgrade. |
+| DEC-056 | (PTD-11) **A refund is attributed to the business day on which it is recorded** (Asia/Jerusalem days). Order creation date, collection date and refund recording date stay distinct, as do gross collected revenue, recorded refunds and net revenue. Historical transaction data is preserved. Completes DEC-049. Reporting is built in Stage 08, not before. |
+| DEC-057 | **Password hashing is not weakened** (PBKDF2-HMAC-SHA512, 210,000 iterations) to improve a benchmark. The sign-in target stays p95 ≤ 800 ms and is recorded as **not consistently met** ([PF-001](docs/reports/PERFORMANCE_FINDINGS.md)). Measured again on the deployment environment before public release. |
+| DEC-058 | **Blocking time** is investigated and measured again with only small, safe corrections. If the target is still unmet it stays an open finding ([PF-002](docs/reports/PERFORMANCE_FINDINGS.md)). Verification is mandatory before public deployment. |
+| DEC-059 | The owner authorised closing **Stage 01** and **Stage 02** when their mandatory requirements are met. Both were closed on 2026-12-11 ([Stage 01](docs/reports/STAGE_01_CLOSURE_REPORT.md), [Stage 02](docs/reports/STAGE_02_CLOSURE_REPORT.md)). Stage 03 is planned but not authorised to start. |
+
 ## Awaiting Owner Confirmation
 
-Resolutions the owner proposed on 2026-12-11 when authorising Stage 02, to be recorded as pending until confirmed, plus one raised by the audit. **Stages 01 and 02 are not officially closed.**
+Nothing is waiting. The table is kept as the record of what was pending before DEC-054 to DEC-058.
 
 | Item | Proposed resolution | State |
 |---|---|---|
-| Gate G04 (licences) | Accept the documented free transitive licences ([list](docs/reports/STAGE_01_SECURITY_REPORT.md)), subject to their redistribution and attribution requirements. | Pending confirmation |
-| Gate G16 (`tar`, high severity, via Angular CLI, development only) | A **time-limited security exception**: the vulnerability is **not resolved**. Recheck whenever Angular dependencies are updated, and before any deployment, where the exception ends. No incompatible version is forced. Last checked 2026-12-11: still present. | Pending confirmation |
-| PTD-11 | Attribute refunds to the date they are actually recorded; historical gross revenue is never rewritten (full wording below). | Pending confirmation |
-| Sign-in speed (raised by the [audit](docs/reports/audit/PERFORMANCE_AUDIT_REPORT.md)) | None yet. p95 with ten concurrent sign-ins measured 794 to 1020 ms against 800 ms. The audit recommends keeping the password hashing cost and measuring again on the deployment machine. | Open |
+| Gate G04 (licences) | Accept the documented free transitive licences ([list](docs/reports/STAGE_01_SECURITY_REPORT.md)), subject to their redistribution and attribution requirements. | Approved: DEC-054 |
+| Gate G16 (`tar`, high severity, via Angular CLI, development only) | A **time-limited security exception**: the vulnerability is **not resolved**. Recheck whenever Angular dependencies are updated, and before any deployment, where the exception ends. No incompatible version is forced. Last checked 2026-12-11: still present. | Approved: DEC-055 |
+| PTD-11 | Attribute refunds to the date they are actually recorded; historical gross revenue is never rewritten (full wording below). | Approved: DEC-056 |
+| Sign-in speed (raised by the [audit](docs/reports/audit/PERFORMANCE_AUDIT_REPORT.md)) | None yet. p95 with ten concurrent sign-ins measured 794 to 1020 ms against 800 ms. The audit recommends keeping the password hashing cost and measuring again on the deployment machine. | Decided: DEC-057 |
 
 ## Stage 02 Implementation Notes
 
@@ -133,11 +146,11 @@ None. All were resolved (see below).
 
 ## Proposed Technical Decisions (Awaiting Owner Review)
 
-PTD-01 to PTD-10 were decided on 2026-12-11 (DEC-042 to DEC-051). PTD-05 was replaced by DEC-040/DEC-046.
+PTD-01 to PTD-10 were decided on 2026-12-11 (DEC-042 to DEC-051). PTD-05 was replaced by DEC-040/DEC-046. PTD-11 was approved as DEC-056; its wording is kept below. **No proposal is waiting.**
 
 | ID | Proposal | Effect if rejected |
 |---|---|---|
-| PTD-11 | **Refund-date reporting convention** (needed by DEC-049): a refund reduces net revenue on the day it is **recorded**, not on the day of the original payment, so figures for past days never change. Only refunds of charges that were counted as revenue are subtracted (refunds of late or duplicate charges are not). Money that is owed back but not yet recorded as refunded stays in net revenue and is shown by the existing "refunds owed" count. Net revenue for a day can therefore be negative. | Attribute refunds to the original collection date (past figures change), or subtract amounts as soon as a refund is owed. |
+| PTD-11 (approved, DEC-056) | **Refund-date reporting convention** (needed by DEC-049): a refund reduces net revenue on the day it is **recorded**, not on the day of the original payment, so figures for past days never change. Only refunds of charges that were counted as revenue are subtracted (refunds of late or duplicate charges are not). Money that is owed back but not yet recorded as refunded stays in net revenue and is shown by the existing "refunds owed" count. Net revenue for a day can therefore be negative. | Attribute refunds to the original collection date (past figures change), or subtract amounts as soon as a refund is owed. |
 
 ## Resolved Questions
 

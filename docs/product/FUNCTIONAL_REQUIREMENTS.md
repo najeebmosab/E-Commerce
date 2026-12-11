@@ -96,13 +96,13 @@ This file is the traceability matrix: requirement → business rules → pages (
 
 | ID | Requirement | Rules | Pages | Acceptance |
 |---|---|---|---|---|
-| FR-DSH-01 | Total sales. | BR-DSH-01 | PG-A01 | AC-DSH-01, AC-DSH-06, AC-DSH-07 |
+| FR-DSH-01 | Total sales. | BR-DSH-01 | PG-A01 | AC-DSH-01, AC-DSH-06, AC-DSH-07, AC-DSH-08 |
 | FR-DSH-02 | Total orders. | BR-DSH-02 | PG-A01 | AC-DSH-02 |
 | FR-DSH-03 | Total customers. | BR-DSH-02 | PG-A01 | AC-DSH-02 |
 | FR-DSH-04 | Low-stock products. | BR-INV-06 | PG-A01 | AC-INV-04 |
 | FR-DSH-05 | Recent orders. | BR-DSH-02 | PG-A01 | AC-DSH-03 |
 | FR-DSH-06 | Best-selling products. | BR-DSH-01 | PG-A01 | AC-DSH-04 |
-| FR-DSH-07 | Basic sales charts. | BR-DSH-01 | PG-A01 | AC-DSH-05 |
+| FR-DSH-07 | Basic sales charts. | BR-DSH-01 | PG-A01 | AC-DSH-05, AC-DSH-08 |
 
 ## Notifications, Activity Log, Settings
 

@@ -2,23 +2,25 @@
 
 ## Owner
 
-1. Decide the [open items](DECISIONS.md#awaiting-owner-confirmation) ([options and recommendations](docs/reports/audit/FINAL_VERIFICATION_REPORT.md#owner-decisions)).
-2. Try the application, then approve Stage 01 and Stage 02.
-3. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.
-4. Approve starting Stage 03.
+1. Review the [Stage 03 plan](docs/implementation/STAGE_03_PLAN.md), including its one rule about navigation links, and approve starting it.
+2. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.
+
+## At Every Stage Closure
+
+Review [SE-001](docs/security/SECURITY_EXCEPTIONS.md) and the [performance findings](docs/reports/PERFORMANCE_FINDINGS.md).
 
 ## Optional Engineering
 
-- Add coverage tooling and measure against the floors (needs approval for two packages).
 - Take the `Microsoft.Extensions.DependencyInjection.Abstractions` patch (10.0.16).
+- Coverage tooling, planned for Stage 04 (needs approval for two packages).
 
 ## Before Deployment
 
-Real e-mail delivery, forwarded-header configuration for rate limiting behind a proxy, dedicated SQL logins, serving the frontend build from the API, a performance run on the target machine, and a fresh vulnerability check (the `tar` exception ends here).
-
-## Still Needs a Person
-
-Screen-reader testing, a full WCAG 2.2 AA audit, real devices and other browsers, and native review of Arabic and Hebrew.
+- SE-001 resolved, or a newly assessed release decision by the owner. Public deployment is not permitted otherwise.
+- Sign-in and blocking time measured on the deployment environment (PF-001, PF-002).
+- [Deferred verification](docs/testing/QUALITY_GATES.md#deferred-verification) items marked as blocking release.
+- Real e-mail delivery, forwarded-header configuration for rate limiting behind a proxy, dedicated SQL logins, serving the frontend build from the API.
+- Publish `3rdpartylicenses.txt` with the site ([notices](THIRD_PARTY_NOTICES.md)).
 
 ## Later
 

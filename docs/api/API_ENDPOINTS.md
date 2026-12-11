@@ -534,7 +534,7 @@ Gateway callback (T3). The only way a payment result enters the system.
 
 ### `GET /admin/dashboard` (getDashboard)
 
-Totals, orders with a refund owed (including duplicate charges), recent orders, low stock, best sellers.
+Totals (gross collected revenue, recorded refunds, net revenue), orders with a refund owed (including duplicate charges), recent orders, low stock, best sellers.
 
 | | |
 |---|---|
@@ -546,7 +546,7 @@ Totals, orders with a refund owed (including duplicate charges), recent orders, 
 
 ### `GET /admin/dashboard/sales` (getSalesSeries)
 
-Daily collected revenue, refunds, net revenue and orders placed, in store time zone days (revenue by collection date).
+Daily collected revenue, refunds, net revenue and orders placed, in Asia/Jerusalem days (revenue by collection date, refunds by the date they are recorded).
 
 | | |
 |---|---|

@@ -4,7 +4,7 @@ Last updated: 2026-12-11
 
 ## State
 
-Phases 01 to 03 are **closed**. Phase 04: Stage 01 (foundation) and Stage 02 (authentication) are implemented and verified; a full [audit](../reports/audit/FULL_PROJECT_AUDIT_REPORT.md) fixed 13 defects (code at `7c10126`; 142 backend, 63 frontend, 169 browser tests pass). Both stages await the owner: licences, the `tar` exception, PTD-11 and the sign-in speed target are [open](../../DECISIONS.md#awaiting-owner-confirmation). **Stopped.**
+Phases 01 to 03 are **closed**. Phase 04: **Stage 01 and Stage 02 are closed** (2026-12-11, DEC-054 to DEC-059; code at `876f658`; 142 backend, 63 frontend, 169 browser tests). Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, not fixed), [performance findings](../reports/PERFORMANCE_FINDINGS.md), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification). Stage 03 has a [plan](../implementation/STAGE_03_PLAN.md) only. **Stopped, waiting for approval.**
 
 Do not begin Stage 03, push, publish or deploy without the owner's say-so.
 
@@ -29,7 +29,7 @@ Confirm with the owner what each later stage permits.
 ## Reading Order
 
 1. [PROJECT_STATUS.md](../../PROJECT_STATUS.md), [NEXT_TASKS.md](../../NEXT_TASKS.md), [DECISIONS.md](../../DECISIONS.md)
-2. [README.md](../../README.md) (setup, run, test) and the [defect register](../reports/audit/DEFECT_REGISTER.md)
+2. [README.md](../../README.md) (setup, run, test), the [Stage 03 plan](../implementation/STAGE_03_PLAN.md) and the [defect register](../reports/audit/DEFECT_REGISTER.md)
 3. [Roadmap](../implementation/IMPLEMENTATION_ROADMAP.md) and the [architecture index](../architecture/README.md)
 4. [Business rules](../product/BUSINESS_RULES.md), [acceptance criteria](../product/ACCEPTANCE_CRITERIA.md), [page inventory](../product/PAGE_INVENTORY.md)
 5. Design: [design system](../design/final/DESIGN_SYSTEM.md), [page specifications](../design/final/PAGE_DESIGN_SPECIFICATIONS.md)
@@ -51,6 +51,8 @@ Stock is deducted atomically at order placement → unpaid electronic orders exp
 - Time comes from `TimeProvider`; the tests move it. Identity's lockout and reset-token expiry use the real clock.
 - Do not put a `type` attribute on a component host: Bootstrap's right-to-left CSS styles `[type=email]` and flips everything inside.
 - Bootstrap's right-to-left build has no `.text-break`.
+- `Microsoft.Identity.Client.NativeInterop` may not be redistributed; `ECommerce.Api.csproj` keeps it out of the output. Do not remove that line. Microsoft Entra interactive sign-in to SQL Server would not work without it.
+- Update `THIRD_PARTY_NOTICES.md` when dependencies change.
 - The header has about 2px to spare at 320px; `e2e/tests/reflow.spec.ts` fails if it wraps.
 - `screenshots.spec.ts` writes PNGs into `docs/reports/screenshots/stage-02/`; do not commit them by accident.
 - A visitor without a session produces one expected 401 from `/auth/refresh` at start-up.

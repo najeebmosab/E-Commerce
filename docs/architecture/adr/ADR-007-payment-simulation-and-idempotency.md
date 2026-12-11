@@ -2,7 +2,7 @@
 
 - **Status:** Accepted. The parts under *Owner approved* are approved; the parts under *Proposed implementation* are technical choices open to owner review.
 - **Date:** 2026-12-10
-- **Related decisions:** OQ-06, OQ-09, DEC-005, DEC-018, DEC-019, DEC-034, DEC-036 ([DECISIONS.md](../../../DECISIONS.md))
+- **Related decisions:** OQ-06, OQ-09, DEC-005, DEC-018, DEC-019, DEC-034, DEC-036, DEC-056 ([DECISIONS.md](../../../DECISIONS.md))
 
 ## Context
 
@@ -17,6 +17,7 @@ A sandbox payment that behaves like a real gateway, including its awkward cases,
 - Refund Required and a manual, audited refund record; late and duplicate successes never corrupt a valid state
 - A success processed after the 30-minute deadline is late and needs a refund; it never reopens the order (DEC-042)
 - Unrestricted simulation controls are never exposed in production (DEC-051)
+- A refund is reported on the day it is recorded (Asia/Jerusalem); past revenue is not rewritten (DEC-056)
 
 **Proposed implementation**
 

@@ -1064,7 +1064,7 @@ Inbox of verified gateway notifications; rejects replays.
 
 ### Refunds
 
-Manual record that a charge was refunded outside the application.
+Manual record that a charge was refunded outside the application. Revenue reports count it on the Asia/Jerusalem day of `RecordedAtUtc` (DEC-056).
 
 - **Deletion:** Never deleted.
 - **Concurrency:** Unique `PaymentAttemptId`.

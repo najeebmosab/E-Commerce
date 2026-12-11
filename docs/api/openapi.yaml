@@ -2024,7 +2024,7 @@ paths:
       operationId: getDashboard
       tags:
       - 'Admin: dashboard'
-      summary: Totals, orders with a refund owed (including duplicate charges), recent orders, low stock, best sellers
+      summary: Totals (gross collected revenue, recorded refunds, net revenue), orders with a refund owed (including duplicate charges), recent orders, low stock, best sellers
       security:
       - bearer: []
       x-required-role: Admin
@@ -2074,7 +2074,7 @@ paths:
       operationId: getSalesSeries
       tags:
       - 'Admin: dashboard'
-      summary: Daily collected revenue, refunds, net revenue and orders placed, in store time zone days (revenue by collection date)
+      summary: Daily collected revenue, refunds, net revenue and orders placed, in Asia/Jerusalem days (revenue by collection date, refunds by the date they are recorded)
       security:
       - bearer: []
       x-required-role: Admin

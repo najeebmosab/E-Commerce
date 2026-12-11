@@ -109,6 +109,7 @@ Each criterion is pass/fail. The requirement mapping is in [FUNCTIONAL_REQUIREME
 | AC-DSH-05 | The sales chart shows daily values for 7 and 30 days that sum to the matching gross, refunded and net figures, with a text or table alternative. |
 | AC-DSH-06 | An order placed on one Asia/Jerusalem day and collected on the next counts in the order count of the first day and in the revenue of the second, including around midnight. |
 | AC-DSH-07 | A duplicate charge, a late payment, their refunds, and a zero-total order leave gross and net revenue unchanged. |
+| AC-DSH-08 | A refund recorded on a later Asia/Jerusalem day than its collection, including just after midnight, reduces net revenue on the day it was recorded; the gross, refund and net figures of the collection day do not change. A day with more refunds than collections shows negative net revenue. |
 
 ## Notifications, Log, Settings
 

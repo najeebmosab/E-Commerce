@@ -1,5 +1,7 @@
 # Final Verification
 
+> **Later:** the owner decided the open items and both stages were closed on 2026-12-11 (DEC-054 to DEC-059). The results below are the audit as it stood and are not rewritten. See the [Stage 01](../STAGE_01_CLOSURE_REPORT.md) and [Stage 02](../STAGE_02_CLOSURE_REPORT.md) closure reports.
+
 2026-12-11. Code revision verified: `7c10126`; later commits change documents and screenshots only. Self-review, **not** independent external review.
 
 ## Areas

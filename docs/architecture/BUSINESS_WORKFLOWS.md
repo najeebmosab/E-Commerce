@@ -286,6 +286,7 @@ Preconditions: stock 1. Actors: two Customers. Failure: the loser has no order, 
 | Recovery | The record is permanent; there is no undo |
 | Idempotency | Unique per charge |
 | Integrity | Full charge amount; no money moves |
+| Reporting | Counted on the Asia/Jerusalem day it is recorded; the collection day is not changed (DEC-056) |
 | Tests | T-PAY-03 |
 
 ## WF-17 Customer account deactivation

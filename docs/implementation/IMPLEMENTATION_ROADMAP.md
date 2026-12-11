@@ -1,6 +1,6 @@
 # Implementation Roadmap (Phase 04)
 
-Nine stages, built in order. Each ends with the [common gate](../testing/QUALITY_GATES.md#gate-at-the-end-of-every-implementation-stage) and the owner's review before the next starts. Stages 01 and 02 are implemented ([status](../../PROJECT_STATUS.md)). No time estimates are given.
+Nine stages, built in order. Each ends with the [common gate](../testing/QUALITY_GATES.md#gate-at-the-end-of-every-implementation-stage) and the owner's review before the next starts. Stages 01 and 02 are closed ([status](../../PROJECT_STATUS.md)). No time estimates are given.
 
 ```mermaid
 flowchart LR
@@ -38,6 +38,8 @@ The recommended order is kept. One dependency note: the sign-in **screens** need
 | Review gate | Security review of the session design as built |
 
 ## Stage 03 — Design system, application shell, shared components
+
+Detailed plan, not yet authorised: [STAGE_03_PLAN.md](STAGE_03_PLAN.md).
 
 | | |
 |---|---|
@@ -108,11 +110,11 @@ The largest and riskiest stage. Built in four steps, each tested before the next
 
 | | |
 |---|---|
-| Objective | The rest of the admin (revenue figures follow DEC-049; confirm PTD-11 first) |
+| Objective | The rest of the admin (revenue figures follow DEC-049 and DEC-056) |
 | Scope | Dashboard and chart (PG-A01), customers and deactivation (PG-A06), settings and activity log (PG-A08), notification switches |
 | Dependencies | 07 |
 | Deliverables | All 16 page groups working |
-| Acceptance | AC-DSH-01–07, AC-USR-04, AC-USR-07, AC-NTF-01, AC-LOG-01, AC-SET-01–03 |
+| Acceptance | AC-DSH-01–08, AC-USR-04, AC-USR-07, AC-NTF-01, AC-LOG-01, AC-SET-01–03 |
 | Tests | Dashboard figures against a known data set; E2E-07 |
 | Security checks | SEC-05, SEC-06 complete |
 | Review gate | — |

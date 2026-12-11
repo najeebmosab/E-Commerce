@@ -99,6 +99,8 @@ Middleware order in `BACKEND_ARCHITECTURE.md`; quality targets described as unap
 
 ## Open
 
+Status after the owner decisions of 2026-12-11: O-001 temporary exception [SE-001](../../security/SECURITY_EXCEPTIONS.md), not fixed; O-002 approved (DEC-054); O-003 and O-004 open as [PF-001 and PF-002](../PERFORMANCE_FINDINGS.md); O-005, O-008 and O-009 [deferred](../../testing/QUALITY_GATES.md#deferred-verification).
+
 | ID | Severity | Item | Needs |
 |---|---|---|---|
 | O-001 | High (development tool only) | `tar` 7.5.24 advisories, through Angular CLI | Owner decision |

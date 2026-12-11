@@ -2,7 +2,7 @@
 
 A compact full-stack e-commerce application: a customer storefront and an admin dashboard for a single store with one warehouse, backed by a shared REST API and database.
 
-> **Status: Stage 02 (authentication) implemented and verified, awaiting approval.** Registration, sign-in, sessions, password recovery and roles work. There are no shop features yet: no catalog, cart or orders. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+> **Status: Stages 01 (foundation) and 02 (authentication) are closed. Stage 03 is planned, not started. Not ready for public deployment.** Registration, sign-in, sessions, password recovery and roles work. There are no shop features yet: no catalog, cart or orders. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Technology
 
@@ -122,7 +122,11 @@ docs/       Requirements, approved design, architecture, reports
 
 | Document | Content |
 |---|---|
-| [Project audit](docs/reports/audit/FULL_PROJECT_AUDIT_REPORT.md) | Latest verified state, defects, open decisions (Arabic summary; details in the same folder) |
+| Closure of [Stage 01](docs/reports/STAGE_01_CLOSURE_REPORT.md) and [Stage 02](docs/reports/STAGE_02_CLOSURE_REPORT.md) | Gates, exceptions, deferred checks (Arabic) |
+| [Stage 03 plan](docs/implementation/STAGE_03_PLAN.md) | Next: design system and application shells |
+| [Security exceptions](docs/security/SECURITY_EXCEPTIONS.md), [performance findings](docs/reports/PERFORMANCE_FINDINGS.md) | What is known and not yet fixed |
+| [Third-party notices](THIRD_PARTY_NOTICES.md) | Licences and their obligations |
+| [Project audit](docs/reports/audit/FULL_PROJECT_AUDIT_REPORT.md) | The full audit and its defects (Arabic summary; details in the same folder) |
 | [Stage 02 report](docs/reports/STAGE_02_REPORT.md) | Authentication: what works, tests, security, screenshots (Arabic) |
 | [Stage 01 report](docs/reports/STAGE_01_FOUNDATION_REPORT.md) | The foundation and its quality gates (Arabic) |
 | Stage 01 [tests](docs/reports/STAGE_01_TEST_REPORT.md), [security](docs/reports/STAGE_01_SECURITY_REPORT.md), [review](docs/reports/STAGE_01_REVIEW_REPORT.md) | Evidence (Arabic) |
@@ -138,4 +142,4 @@ docs/       Requirements, approved design, architecture, reports
 | Earlier reports | [docs/reports/](docs/reports/) |
 | [Agent handoff](docs/handoff/MAIN_AGENT_HANDOFF.md) | Context for continuing the work |
 
-Fonts are self-hosted under the SIL Open Font License ([licences](frontend/public/fonts-licenses/)).
+Fonts are self-hosted under the SIL Open Font License ([licences](frontend/public/fonts-licenses/)). Other third-party components: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

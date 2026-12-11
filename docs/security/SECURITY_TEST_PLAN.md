@@ -24,6 +24,6 @@ Automated unless marked manual. Integration tests run the real API against SQL S
 | SEC-18 | Search logs and error responses after a full test run for passwords, tokens, e-mails, stack traces | None | 09 |
 | SEC-19 | Product name and address containing `<script>` shown in UI and e-mail; check response headers | Rendered as text; CSP and headers present | 04, 09 |
 | SEC-20 | Refresh and sign-out without `X-CSRF`, or with a foreign `Origin` | `403 csrf_rejected` | 02 |
-| SEC-21 | `npm audit`, `dotnet list package --vulnerable`, licence check | No high or critical findings; no PrimeNG or PrimeUI package | every stage |
+| SEC-21 | `npm audit`, `dotnet list package --vulnerable`, licence check | No high or critical findings outside a recorded [exception](SECURITY_EXCEPTIONS.md); no PrimeNG or PrimeUI package | every stage |
 | SEC-22 | Manual OWASP Top 10 checklist review (AC-NFR-07) | No unresolved high or critical finding | 09 |
 | SEC-23 | Runtime database login attempts to alter schema or delete audit rows | Permission denied | 09 |

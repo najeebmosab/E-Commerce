@@ -68,14 +68,16 @@ Worked check (AC-PRC-04): 200.00, 10% off, delivery 30.00, rate 18 → total 210
 - Zero total: possible only when a coupon covers the whole subtotal and delivery is 0. No payment attempt is created (DEC-020).
 - Invoice: `Invoices` stores a number (`INV-<year>-<6 digits>`, from a sequence; gaps are possible after rollbacks) and dates. The printable page is rendered from the order snapshot and is labelled a demonstration document without legal validity (DEC-015).
 
-## Revenue reporting (DEC-049)
+## Revenue reporting (DEC-049, DEC-056)
 
 | Figure | Definition |
 |---|---|
 | Gross collected revenue | Sum of `GrandTotal` of orders with `PaidAtUtc` in the period and `GrandTotal > 0`. `PaidAtUtc` is set once, when a payment is applied (electronic) or cash collection is recorded (Cash on Delivery, on Delivered). A later cancellation does not clear it |
-| Refunds | Sum of `Refunds.Amount` recorded in the period whose payment attempt has `IsApplied = 1` (proposed convention PTD-11) |
-| Net revenue | Gross collected revenue − refunds |
+| Refunds | Sum of `Refunds.Amount` with `RecordedAtUtc` in the period, whose payment attempt has `IsApplied = 1` (DEC-056) |
+| Net revenue | Gross collected revenue − refunds of the same period; can be negative |
 | Orders per day | Counted by `PlacedAtUtc` |
+
+Three dates stay apart: the order is counted on `PlacedAtUtc`, its money on `PaidAtUtc`, and a refund on `Refunds.RecordedAtUtc`. Each is stored in UTC and assigned to a day by Asia/Jerusalem boundaries. A refund adds a row and changes neither of the other two, so past gross figures never move. No schema change is needed.
 
 Late and duplicate charges are never applied and never set `PaidAtUtc`, so neither they nor their refunds appear. A Cash on Delivery order is never refunded through the application: it can only be cancelled or fail delivery before cash is collected. This is operational reporting, not accounting.
 

@@ -60,7 +60,7 @@ GROUPS = [
     ("Payments", [
         ("PaymentAttempts", "Each charge attempt and its own outcome, apart from the order's payment status.", "Never deleted.", "Changed only under the order lock."),
         ("PaymentNotifications", "Inbox of verified gateway notifications; rejects replays.", "Never deleted.", "Unique `EventId`."),
-        ("Refunds", "Manual record that a charge was refunded outside the application.", "Never deleted.", "Unique `PaymentAttemptId`."),
+        ("Refunds", "Manual record that a charge was refunded outside the application. Revenue reports count it on the Asia/Jerusalem day of `RecordedAtUtc` (DEC-056).", "Never deleted.", "Unique `PaymentAttemptId`."),
     ]),
     ("Notifications, settings, audit", [
         ("EmailOutbox", "Order e-mails waiting to be sent, written in the same transaction as the event.", "Sent rows purged after 90 days.", "Unique per order and type."),

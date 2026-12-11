@@ -10,7 +10,7 @@ Requirement text and pages: [FUNCTIONAL_REQUIREMENTS.md](../product/FUNCTIONAL_R
 |---|---|---|
 | Functional requirements | 61 | 61 |
 | Quality requirements | 18 | 18 |
-| Acceptance criteria | 86 | 86 |
+| Acceptance criteria | 87 | 87 |
 | API endpoints | 77 | 77 |
 | Workflows | 17 | 17 |
 
@@ -66,13 +66,13 @@ Requirement text and pages: [FUNCTIONAL_REQUIREMENTS.md](../product/FUNCTIONAL_R
 | FR-USR-04 | BR-USR-05 | AspNetUsers, AuthSessions | adminListOrders, adminListCustomers, adminGetCustomer, adminDeactivateCustomer, adminReactivateCustomer | WF-17 | AC-USR-04, AC-USR-07, E2E-07, SEC-05 | 08 |
 | FR-USR-05 | BR-USR-03 | AspNetRoles, AspNetUserRoles | register, login | WF-01 | AC-USR-05, T-AUTH-01 | 02 |
 | FR-USR-06 | BR-USR-03, BR-USR-04 | Orders, CustomerAddresses, Carts | updateAddress, getMyOrder | — | AC-USR-05, AC-USR-06, SEC-06, SEC-07, SEC-08 | 02, 06, 07 |
-| FR-DSH-01 | BR-DSH-01 | Orders | getDashboard | — | AC-DSH-01, AC-DSH-06, AC-DSH-07 | 08 |
+| FR-DSH-01 | BR-DSH-01 | Orders | getDashboard | — | AC-DSH-01, AC-DSH-06, AC-DSH-07, AC-DSH-08 | 08 |
 | FR-DSH-02 | BR-DSH-02 | Orders | getDashboard | — | AC-DSH-02 | 08 |
 | FR-DSH-03 | BR-DSH-02 | AspNetUsers | getDashboard | — | AC-DSH-02 | 08 |
 | FR-DSH-04 | BR-INV-06 | InventoryItems | getDashboard | — | AC-INV-04 | 08 |
 | FR-DSH-05 | BR-DSH-02 | Orders | getDashboard | — | AC-DSH-03 | 08 |
 | FR-DSH-06 | BR-DSH-01 | OrderItems, Orders | getDashboard | — | AC-DSH-04 | 08 |
-| FR-DSH-07 | BR-DSH-01 | Orders | getSalesSeries | — | AC-DSH-05 | 08 |
+| FR-DSH-07 | BR-DSH-01 | Orders | getSalesSeries | — | AC-DSH-05, AC-DSH-08 | 08 |
 | FR-NTF-01 | BR-NTF-01 | EmailOutbox, StoreSettings | adminGetSettings, adminUpdateSettings | WF-06 | AC-NTF-01 | 07, 08 |
 | FR-LOG-01 | BR-LOG-01 | AuditLogEntries | adminListActivity | WF-05, WF-15 | AC-LOG-01, SEC-23 | 02, 08 |
 | FR-SET-01 | BR-SET-01 | StoreSettings | getStoreInfo, adminGetSettings, adminUpdateSettings | — | AC-SET-01 | 08 |
