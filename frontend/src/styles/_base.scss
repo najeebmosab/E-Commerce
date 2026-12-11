@@ -50,6 +50,11 @@ body {
   top: 0.5rem;
 }
 
+// A heading that receives the focus after a navigation is read out; it is not a control.
+h1[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

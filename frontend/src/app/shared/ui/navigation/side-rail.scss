@@ -1,0 +1,74 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: none;
+  background: var(--rail);
+  color: var(--on-rail);
+}
+.inner {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  height: 100vh;
+  height: 100dvh;
+  overflow: auto;
+  padding: var(--space-5) 0.875rem;
+}
+app-logo {
+  align-self: flex-start;
+  padding-inline: 0.625rem;
+  color: var(--rail-strong);
+  --logo-mark: var(--rail-strong);
+}
+nav {
+  display: grid;
+  gap: var(--space-1);
+}
+.entry,
+.foot ::ng-deep a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--target);
+  padding-inline: var(--space-3);
+  border: 0;
+  border-radius: var(--r-m);
+  background: transparent;
+  color: inherit;
+  font-size: var(--fs-m);
+  font-weight: var(--fw-semibold);
+  text-align: start;
+  text-decoration: none;
+}
+.entry:hover,
+.foot ::ng-deep a:hover {
+  background: var(--rail-hover);
+  color: var(--rail-strong);
+}
+.entry[aria-current='page'] {
+  background: var(--rail-strong);
+  color: var(--on-rail-strong);
+}
+.entry:focus-visible,
+.foot ::ng-deep a:focus-visible {
+  outline-color: var(--rail-strong);
+}
+.foot {
+  margin-block-start: auto;
+}
+
+@include bp.from(bp.$desktop) {
+  :host {
+    display: block;
+  }
+}
+:host(.embedded) {
+  display: block;
+}
+:host(.embedded) .inner {
+  position: static;
+  height: auto;
+}

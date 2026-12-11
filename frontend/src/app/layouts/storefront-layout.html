@@ -9,20 +9,7 @@
     >
       <app-logo />
     </a>
-    <nav class="links" [attr.aria-label]="'storefront.nav.label' | translate">
-      <a
-        routerLink="/"
-        routerLinkActive
-        ariaCurrentWhenActive="page"
-        [routerLinkActiveOptions]="{ exact: true }"
-        >{{ 'storefront.nav.home' | translate }}</a
-      >
-      @if (auth.isAdmin()) {
-        <a routerLink="/admin" routerLinkActive ariaCurrentWhenActive="page">{{
-          'storefront.nav.admin' | translate
-        }}</a>
-      }
-    </nav>
+    <app-header-nav label="storefront.nav.label" [items]="headerItems()" />
     <div class="tools">
       <app-language-menu />
       <app-theme-toggle />
@@ -49,32 +36,11 @@
   <router-outlet />
 </main>
 
-<footer class="wrap footer">{{ 'storefront.footer' | translate }}</footer>
+<footer class="footer">
+  <div class="wrap">
+    <app-logo />
+    <p>{{ 'storefront.footer' | translate }}</p>
+  </div>
+</footer>
 
-<nav class="tabbar" [attr.aria-label]="'storefront.nav.label' | translate">
-  <a
-    routerLink="/"
-    routerLinkActive
-    ariaCurrentWhenActive="page"
-    [routerLinkActiveOptions]="{ exact: true }"
-  >
-    <span class="pill"><i class="bi bi-house" aria-hidden="true"></i></span>
-    <span>{{ 'storefront.nav.home' | translate }}</span>
-  </a>
-  @if (auth.isAdmin()) {
-    <a routerLink="/admin" routerLinkActive ariaCurrentWhenActive="page">
-      <span class="pill"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
-      <span>{{ 'storefront.nav.admin' | translate }}</span>
-    </a>
-  }
-  <a
-    [routerLink]="auth.signedIn() ? '/profile' : '/sign-in'"
-    routerLinkActive
-    ariaCurrentWhenActive="page"
-  >
-    <span class="pill"><i class="bi bi-person" aria-hidden="true"></i></span>
-    <span>{{
-      (auth.signedIn() ? 'storefront.nav.account' : 'storefront.nav.signIn') | translate
-    }}</span>
-  </a>
-</nav>
+<app-tab-bar label="storefront.nav.label" [items]="tabItems()" />

@@ -1,0 +1,33 @@
+import { NavItem } from '../shared/ui/navigation/nav-item';
+
+// Progressive navigation (owner decision): an entry is added here in the stage that builds its page.
+// The component gallery shows the complete navigation of the approved design.
+
+export function storeEntries(isAdmin: boolean): NavItem[] {
+  const entries: NavItem[] = [
+    { id: 'home', label: 'storefront.nav.home', icon: 'bi-house', link: '/', exact: true },
+  ];
+  // Hiding the link is a convenience. The route guard and the server decide who gets in.
+  if (isAdmin) {
+    entries.push({
+      id: 'admin',
+      label: 'storefront.nav.admin',
+      icon: 'bi-speedometer2',
+      link: '/admin',
+    });
+  }
+  return entries;
+}
+
+export function accountEntry(signedIn: boolean): NavItem {
+  return {
+    id: 'account',
+    label: signedIn ? 'storefront.nav.account' : 'storefront.nav.signIn',
+    icon: 'bi-person',
+    link: signedIn ? '/profile' : '/sign-in',
+  };
+}
+
+export const ADMIN_ENTRIES: readonly NavItem[] = [
+  { id: 'overview', label: 'admin.nav.overview', icon: 'bi-grid', link: '/admin', exact: true },
+];

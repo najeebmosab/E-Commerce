@@ -25,7 +25,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     svg {
       width: 1.375rem;
       height: 1.375rem;
-      fill: var(--brand-text);
+      fill: var(--logo-mark, var(--brand-text));
     }
   `,
   host: { dir: 'ltr' },
