@@ -1,0 +1,170 @@
+<section class="hero">
+  <div class="hero-copy">
+    <p>
+      <span class="chip chip-warn">{{ 'foundation.badge' | translate }}</span>
+    </p>
+    <h1>{{ 'foundation.title' | translate }}</h1>
+    <p class="lead-text">{{ 'foundation.intro' | translate }}</p>
+  </div>
+  <div class="stage stage-sun tessel hero-stage" aria-hidden="true">
+    <i class="bi bi-lamp"></i>
+  </div>
+</section>
+
+<section class="mt-4" aria-labelledby="api-heading">
+  <div class="panel tessel d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div>
+      <h2 id="api-heading" class="h3 mb-2">{{ 'foundation.api.title' | translate }}</h2>
+      <p class="mb-0" role="status" data-testid="api-status" [attr.data-status]="status()">
+        <span
+          class="chip"
+          [class.chip-ok]="status() === 'healthy'"
+          [class.chip-warn]="status() === 'unhealthy'"
+          [class.chip-danger]="status() === 'unreachable'"
+          >{{ 'foundation.api.' + status() | translate }}</span
+        >
+      </p>
+    </div>
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      [disabled]="status() === 'checking'"
+      (click)="checkApi()"
+    >
+      <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+      {{ 'foundation.api.retry' | translate }}
+    </button>
+  </div>
+</section>
+
+<section class="mt-5" aria-labelledby="grid-heading">
+  <h2 id="grid-heading" class="mb-3">{{ 'foundation.cards.title' | translate }}</h2>
+  <ul class="row row-cols-2 row-cols-md-4 g-3 list-unstyled">
+    @for (card of cards; track card.key) {
+      <li class="col">
+        <div class="stage tessel card-stage {{ card.stage }}" aria-hidden="true">
+          <i class="bi {{ card.icon }}"></i>
+        </div>
+        <h3 class="card-name">{{ 'foundation.cards.' + card.key | translate }}</h3>
+        <bdi dir="ltr" class="money fw-bold">{{ format.money(card.price) }}</bdi>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="mt-5" aria-labelledby="type-heading">
+  <h2 id="type-heading" class="mb-3">{{ 'foundation.type.title' | translate }}</h2>
+  <p class="display-sample">{{ 'foundation.type.display' | translate }}</p>
+  <p class="col-lg-8">{{ 'foundation.type.body' | translate }}</p>
+  <dl class="row small mb-0">
+    <dt class="col-4 col-md-2">{{ 'foundation.type.date' | translate }}</dt>
+    <dd class="col-8 col-md-10" data-testid="sample-date">{{ format.date(sampleDate) }}</dd>
+    <dt class="col-4 col-md-2">{{ 'foundation.type.price' | translate }}</dt>
+    <dd class="col-8 col-md-10">
+      <bdi dir="ltr" class="money">{{ format.money(1234.5) }}</bdi>
+    </dd>
+    <dt class="col-4 col-md-2">{{ 'foundation.type.number' | translate }}</dt>
+    <dd class="col-8 col-md-10">
+      <bdi dir="ltr" class="num">{{ format.number(1234567) }}</bdi>
+    </dd>
+  </dl>
+</section>
+
+<section class="mt-5" aria-labelledby="colour-heading">
+  <h2 id="colour-heading" class="mb-3">{{ 'foundation.colours.title' | translate }}</h2>
+  <ul class="swatches list-unstyled">
+    @for (colour of colours; track colour) {
+      <li>
+        <span class="swatch" [style.background]="'var(--' + colour + ')'"></span>
+        <code dir="ltr">--{{ colour }}</code>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="mt-5" aria-labelledby="button-heading">
+  <h2 id="button-heading" class="mb-3">{{ 'foundation.buttons.title' | translate }}</h2>
+  <div class="d-flex flex-wrap gap-2">
+    <button type="button" class="btn btn-primary">
+      <i class="bi bi-bag-plus" aria-hidden="true"></i>
+      {{ 'foundation.buttons.primary' | translate }}
+    </button>
+    <button type="button" class="btn btn-outline-secondary">
+      {{ 'foundation.buttons.secondary' | translate }}
+    </button>
+    <button type="button" class="btn btn-primary" disabled>
+      {{ 'foundation.buttons.disabled' | translate }}
+    </button>
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      data-testid="open-dialog"
+      (click)="openDialog(dialog)"
+    >
+      <i class="bi bi-window" aria-hidden="true"></i>
+      {{ 'foundation.dialog.open' | translate }}
+    </button>
+  </div>
+</section>
+
+<section class="mt-5" aria-labelledby="form-heading">
+  <h2 id="form-heading" class="mb-3">{{ 'foundation.form.title' | translate }}</h2>
+  <form class="row g-3" novalidate (submit)="$event.preventDefault()">
+    <div class="col-12 col-md-6 col-lg-4">
+      <label class="form-label" for="sample-name">{{ 'foundation.form.name' | translate }}</label>
+      <input id="sample-name" class="form-control" type="text" autocomplete="off" />
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+      <label class="form-label" for="sample-city">{{ 'foundation.form.city' | translate }}</label>
+      <select id="sample-city" class="form-select">
+        <option>{{ 'foundation.form.haifa' | translate }}</option>
+        <option>{{ 'foundation.form.nazareth' | translate }}</option>
+      </select>
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+      <label class="form-label" for="sample-email">{{ 'foundation.form.email' | translate }}</label>
+      <input
+        id="sample-email"
+        class="form-control is-invalid"
+        type="email"
+        dir="ltr"
+        value="name@"
+        aria-invalid="true"
+        aria-describedby="sample-email-error"
+        autocomplete="off"
+      />
+      <div id="sample-email-error" class="invalid-feedback">
+        {{ 'errors.invalid_format' | translate }}
+      </div>
+    </div>
+    <div class="col-12">
+      <div class="form-check form-switch">
+        <input id="sample-notify" class="form-check-input" type="checkbox" role="switch" checked />
+        <label class="form-check-label" for="sample-notify">{{
+          'foundation.form.notify' | translate
+        }}</label>
+      </div>
+    </div>
+  </form>
+</section>
+
+<ng-template #dialog let-modal>
+  <div class="modal-header">
+    <h2 id="dialog-title" class="modal-title h5">{{ 'foundation.dialog.title' | translate }}</h2>
+    <button
+      type="button"
+      class="btn-close ms-auto m-0"
+      [attr.aria-label]="'common.close' | translate"
+      (click)="modal.dismiss()"
+    ></button>
+  </div>
+  <div class="modal-body">{{ 'foundation.dialog.text' | translate }}</div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-secondary" (click)="modal.dismiss()">
+      {{ 'common.cancel' | translate }}
+    </button>
+    <button type="button" class="btn btn-primary" (click)="modal.close()">
+      {{ 'common.confirm' | translate }}
+    </button>
+  </div>
+</ng-template>

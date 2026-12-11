@@ -1,0 +1,136 @@
+// Bootstrap's custom properties follow the design tokens, in both colour modes.
+:root,
+[data-bs-theme='light'],
+[data-bs-theme='dark'] {
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--ink);
+  --bs-body-font-family: var(--f-body);
+  --bs-emphasis-color: var(--ink);
+  --bs-secondary-color: var(--muted);
+  --bs-secondary-bg: var(--surface-2);
+  --bs-tertiary-bg: var(--surface-2);
+  --bs-border-color: var(--line);
+  --bs-border-radius: var(--r-m);
+  --bs-border-radius-lg: var(--r-l);
+  --bs-link-color: var(--brand-text);
+  --bs-link-hover-color: var(--brand-text);
+  --bs-focus-ring-color: var(--focus);
+}
+
+.btn {
+  --bs-btn-border-radius: 999px;
+  --bs-btn-font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--tap);
+  padding-inline: 1.25rem;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-color: var(--on-brand);
+  --bs-btn-hover-bg: var(--brand-press);
+  --bs-btn-hover-border-color: var(--brand-press);
+  --bs-btn-hover-color: var(--on-brand);
+  --bs-btn-active-bg: var(--brand-press);
+  --bs-btn-active-border-color: var(--brand-press);
+  --bs-btn-active-color: var(--on-brand);
+  --bs-btn-disabled-bg: var(--brand);
+  --bs-btn-disabled-border-color: var(--brand);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--ink);
+  --bs-btn-border-color: var(--line-strong);
+  --bs-btn-hover-bg: var(--surface-2);
+  --bs-btn-hover-border-color: var(--line-strong);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-active-bg: var(--surface-2);
+  --bs-btn-active-border-color: var(--line-strong);
+  --bs-btn-active-color: var(--ink);
+  --bs-btn-disabled-color: var(--muted);
+  --bs-btn-disabled-border-color: var(--line-strong);
+}
+
+.form-control,
+.form-select {
+  min-height: var(--tap);
+  padding-inline: 0.875rem;
+  color: var(--ink);
+  background-color: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-m);
+}
+.form-select {
+  padding-inline-end: 2.5rem;
+}
+.form-control:focus,
+.form-select:focus {
+  color: var(--ink);
+  background-color: var(--surface);
+  border-color: var(--focus);
+}
+.form-control::placeholder {
+  color: var(--muted);
+}
+.form-label {
+  font-weight: 600;
+}
+.form-text {
+  color: var(--muted);
+}
+.form-control.is-invalid {
+  border-color: var(--danger);
+}
+.invalid-feedback {
+  color: var(--danger);
+  font-weight: 600;
+}
+.form-check-input {
+  border-color: var(--line-strong);
+}
+.form-check-input:checked {
+  background-color: var(--brand);
+  border-color: var(--brand);
+}
+
+.dropdown-menu {
+  --bs-dropdown-bg: var(--surface);
+  --bs-dropdown-color: var(--ink);
+  --bs-dropdown-border-color: var(--line-strong);
+  --bs-dropdown-link-color: var(--ink);
+  --bs-dropdown-link-hover-bg: var(--surface-2);
+  --bs-dropdown-link-hover-color: var(--ink);
+  --bs-dropdown-link-active-bg: var(--brand-soft);
+  --bs-dropdown-link-active-color: var(--brand-text);
+  --bs-dropdown-border-radius: var(--r-m);
+}
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--tap);
+}
+
+.modal {
+  --bs-modal-bg: var(--surface);
+  --bs-modal-color: var(--ink);
+  --bs-modal-border-color: var(--line);
+  --bs-modal-header-border-color: var(--line);
+  --bs-modal-footer-border-color: var(--line);
+  --bs-modal-border-radius: var(--r-l);
+  --bs-modal-inner-border-radius: var(--r-l);
+}
+.btn-close {
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border-radius: 999px;
+}
+[data-bs-theme='dark'] .btn-close {
+  filter: invert(1);
+}

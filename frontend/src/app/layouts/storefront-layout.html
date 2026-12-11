@@ -1,0 +1,51 @@
+<app-skip-link />
+<header class="header">
+  <div class="wrap bar">
+    <!-- The accessible name starts with the visible text, so voice control can target it. -->
+    <a
+      routerLink="/"
+      class="home"
+      [attr.aria-label]="'Tessel, ' + ('storefront.nav.home' | translate)"
+    >
+      <app-logo />
+    </a>
+    <nav class="links" [attr.aria-label]="'storefront.nav.label' | translate">
+      <a
+        routerLink="/"
+        routerLinkActive
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: true }"
+        >{{ 'storefront.nav.home' | translate }}</a
+      >
+      <a routerLink="/admin" routerLinkActive ariaCurrentWhenActive="page">{{
+        'storefront.nav.admin' | translate
+      }}</a>
+    </nav>
+    <div class="tools">
+      <app-language-menu />
+      <app-theme-toggle />
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="wrap content">
+  <router-outlet />
+</main>
+
+<footer class="wrap footer">{{ 'storefront.footer' | translate }}</footer>
+
+<nav class="tabbar" [attr.aria-label]="'storefront.nav.label' | translate">
+  <a
+    routerLink="/"
+    routerLinkActive
+    ariaCurrentWhenActive="page"
+    [routerLinkActiveOptions]="{ exact: true }"
+  >
+    <span class="pill"><i class="bi bi-house" aria-hidden="true"></i></span>
+    <span>{{ 'storefront.nav.home' | translate }}</span>
+  </a>
+  <a routerLink="/admin" routerLinkActive ariaCurrentWhenActive="page">
+    <span class="pill"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+    <span>{{ 'storefront.nav.admin' | translate }}</span>
+  </a>
+</nav>

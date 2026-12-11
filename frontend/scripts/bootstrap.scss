@@ -1,0 +1,24 @@
+// Bootstrap configured for the approved design. Colours and shapes that change with the theme
+// are set with CSS custom properties in src/styles/_bootstrap-theme.scss.
+$primary: #2436c4;
+$enable-dark-mode: true;
+$min-contrast-ratio: 4.5;
+
+// The widths the design was approved at.
+$grid-breakpoints: (
+  xs: 0,
+  sm: 360px,
+  md: 640px,
+  lg: 1024px,
+  xl: 1280px,
+  xxl: 2200px,
+);
+$container-max-widths: (
+  sm: 600px,
+  md: 720px,
+  lg: 976px,
+  xl: 1216px,
+  xxl: 1320px,
+);
+
+@import 'bootstrap/scss/bootstrap';

@@ -1,0 +1,10 @@
+{
+  "storefront": {
+    "nav": {
+      "label": "Main navigation",
+      "home": "Home",
+      "admin": "Admin"
+    },
+    "footer": "Tessel is a portfolio project. Nothing here is for sale."
+  }
+}
