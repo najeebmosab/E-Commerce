@@ -1,6 +1,6 @@
 # API Architecture
 
-REST over HTTPS, JSON, one ASP.NET Core application. Endpoints: [API_ENDPOINTS.md](API_ENDPOINTS.md). Contract: [openapi.yaml](openapi.yaml). Errors: [API_ERROR_CONTRACT.md](API_ERROR_CONTRACT.md). Status: design. Stage 01 implements only `GET /health`; the running API documents itself separately (development only).
+REST over HTTPS, JSON, one ASP.NET Core application. Endpoints: [API_ENDPOINTS.md](API_ENDPOINTS.md). Contract: [openapi.yaml](openapi.yaml). Errors: [API_ERROR_CONTRACT.md](API_ERROR_CONTRACT.md). Status: design. Implemented so far: `/health`, `/auth/*`, `/me` and `/me/password`; the running API documents itself separately (development only).
 
 ## Conventions
 

@@ -1,6 +1,6 @@
 # Security Test Plan
 
-Automated unless marked manual. Integration tests run the real API against SQL Server. None of these exist yet.
+Automated unless marked manual. Integration tests run the real API against SQL Server. Implemented: SEC-01 to SEC-06, SEC-08 (registration and profile) and SEC-20; the rest belong to later stages.
 
 | ID | Test | Expected | Stage |
 |---|---|---|---|

@@ -1,22 +1,21 @@
 # Next Tasks
 
+## To Finish Stage 02
+
+1. Close other programs to free memory, then run in `e2e/`: `npx playwright test`. Running one file at a time (`npx playwright test auth-layout.spec.ts`) needs less.
+2. Check that the header at 320px (Arabic, Hebrew) and the smaller sign-in picture resolve the failures in the [report](docs/reports/STAGE_02_REPORT.md).
+3. Review the screenshots the run writes to `docs/reports/screenshots/stage-02/` and add them to the report.
+
 ## Owner
 
-1. Review the [Stage 01 report](docs/reports/STAGE_01_FOUNDATION_REPORT.md), decide the licence and `tar` advisory questions in it, and approve the stage or name what to change.
-2. Accept or change [PTD-11](DECISIONS.md#proposed-technical-decisions-awaiting-owner-review). Needed before the dashboard stage, not before Stage 02.
+1. Confirm or change the [pending resolutions](DECISIONS.md#awaiting-owner-confirmation).
+2. Approve Stage 01 and Stage 02.
 3. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.
-4. Optional, before any data is entered: say whether `ECommerce_Dev` should keep the server's collation (`Arabic_CI_AS`) or use a specified one.
-5. Approve starting Stage 02.
+4. Approve starting Stage 03.
 
-## Stage 02: Authentication
+## Before Deployment
 
-Not started. See the [roadmap](docs/implementation/IMPLEMENTATION_ROADMAP.md): Identity, JWT and rotating refresh tokens (DEC-045), password recovery with replay prevention verified (DEC-044), sign-in rate limits, authorization, and the guard on the admin area.
-
-Things Stage 01 leaves for it:
-
-- Manual transactions must go through EF's execution strategy (retry on failure is enabled).
-- Dedicated SQL logins for runtime and migrations are still to be set up before deployment.
-- Check each new ng-bootstrap component in Arabic and Hebrew.
+Real e-mail delivery, forwarded-header configuration for rate limiting behind a proxy, dedicated SQL logins, expired-session cleanup, and a fresh vulnerability check (the `tar` exception ends here).
 
 ## Still Needs a Person
 

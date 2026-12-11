@@ -1,6 +1,6 @@
 # Security Architecture
 
-Professional Security (ARCH-004, DEC-031), aligned with the OWASP Top 10 and ASVS practices. This is a design; **nothing has been implemented or tested, and no conformance is claimed.**
+Professional Security (ARCH-004, DEC-031), aligned with the OWASP Top 10 and ASVS practices. This is the design. Stage 02 implemented the account, session, CSRF, authorization and rate-limiting parts ([what was verified](../reports/STAGE_02_REPORT.md)); uploads, payments and separate database logins are not built yet. **No conformance is claimed.**
 
 Related: [authentication flows](AUTHENTICATION_FLOWS.md) · [authorization matrix](AUTHORIZATION_MATRIX.md) · [threat model](THREAT_MODEL.md) · [test plan](SECURITY_TEST_PLAN.md)
 

@@ -91,6 +91,27 @@ Routine choices made while building the foundation, recorded for review. They ar
 - With no saved choice, the theme follows the operating system.
 - All translation files of the chosen language load at start-up.
 
+## Awaiting Owner Confirmation
+
+Resolutions the owner proposed on 2026-12-11 when authorising Stage 02, to be recorded as pending until confirmed. **Stage 01 is not officially closed.** None of these blocked Stage 02.
+
+| Item | Proposed resolution | State |
+|---|---|---|
+| Gate G04 (licences) | Accept the documented free transitive licences ([list](docs/reports/STAGE_01_SECURITY_REPORT.md)), subject to their redistribution and attribution requirements. | Pending confirmation |
+| Gate G16 (`tar`, high severity, via Angular CLI, development only) | A **time-limited security exception**: the vulnerability is **not resolved**. Recheck whenever Angular dependencies are updated, and before any deployment, where the exception ends. No incompatible version is forced. Last checked 2026-12-11: still present. | Pending confirmation |
+| PTD-11 | Attribute refunds to the date they are actually recorded; historical gross revenue is never rewritten (full wording below). | Pending confirmation |
+
+## Stage 02 Implementation Notes
+
+Routine choices made while building authentication, recorded for review. They are not owner decisions and can be changed.
+
+- The sign-in, registration and recovery pages were built to the final design now, instead of plain forms first (the roadmap's earlier note).
+- There is no "sign out everywhere" button: the API contract does not define one. A password reset ends every session, and a password change ends the others.
+- Address-book endpoints (`/me/addresses`) are left for the stage that needs them. There is no profile editing screen yet.
+- The common-password list is 1,000 entries of 8 or more characters from SecLists (MIT).
+- `Microsoft.Bcl.Cryptography` is pinned to 10.0.16, because the version pulled in transitively has a high-severity advisory.
+- `ECommerce_Dev` keeps its `Arabic_CI_AS` collation; it suits the account data ([check](docs/reports/STAGE_02_REPORT.md)).
+
 ## Approved Design Decisions
 
 Approved by the owner before Phase 02A; recorded 2026-12-10. Only the names below were supplied; no further definition is recorded.

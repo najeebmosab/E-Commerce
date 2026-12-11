@@ -2,7 +2,7 @@
 
 A compact full-stack e-commerce application: a customer storefront and an admin dashboard for a single store with one warehouse, backed by a shared REST API and database.
 
-> **Status: Stage 01 (project foundation) implemented and verified, awaiting owner approval.** The application runs, but has no shop features yet: no sign-in, catalog, cart or orders. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+> **Status: Stage 02 (authentication) implemented; browser verification incomplete.** Registration, sign-in, sessions, password recovery and roles work. There are no shop features yet: no catalog, cart or orders. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Technology
 
@@ -24,6 +24,8 @@ dotnet restore ECommerce.sln --locked-mode
 dotnet user-secrets set "ConnectionStrings:Default" "Server=localhost;Database=ECommerce_Dev;Integrated Security=True;Encrypt=True;TrustServerCertificate=True" --project src/ECommerce.Api
 dotnet ef database update --project src/ECommerce.Infrastructure --startup-project src/ECommerce.Api   # creates ECommerce_Dev
 dotnet run --project src/ECommerce.Api -- seed-reference      # two roles and the store settings; safe to repeat
+$key = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(48))
+dotnet user-secrets set "Auth:SigningKey" $key --project src/ECommerce.Api   # signs access tokens; never commit it
 dotnet dev-certs https --trust                                # only if the HTTPS certificate is not trusted yet
 
 # Frontend and end-to-end tests
@@ -36,6 +38,19 @@ cd ..
 ```
 
 Before the first `database update`, check that no other project already uses a database called `ECommerce_Dev` on your server.
+
+## First administrator
+
+Nobody can register as an administrator, and there is no default account. Choose an e-mail and a password of at least 12 characters, then run once from `backend/`:
+
+```powershell
+dotnet user-secrets set "Bootstrap:AdminEmail" "<your e-mail>" --project src/ECommerce.Api
+dotnet user-secrets set "Bootstrap:AdminPassword" "<a long password>" --project src/ECommerce.Api
+dotnet run --project src/ECommerce.Api -- seed-admin
+dotnet user-secrets remove "Bootstrap:AdminPassword" --project src/ECommerce.Api
+```
+
+It creates the account only if no administrator exists, and never changes an existing one.
 
 ## Run
 
@@ -52,12 +67,16 @@ npm --prefix frontend start                        # http://localhost:4200
 | Address | What |
 |---|---|
 | http://localhost:4200 | Storefront: the temporary foundation check screen |
-| http://localhost:4200/admin | Administration placeholder (no features until sign-in exists) |
+| http://localhost:4200/sign-in | Sign in (customers and administrators); also `/register`, `/forgot-password` |
+| http://localhost:4200/profile | The signed-in account |
+| http://localhost:4200/admin | Administration placeholder, administrators only |
 | https://localhost:7080/api/v1/health | API and database status |
 | https://localhost:7080/health/live, `/health/ready` | Liveness and readiness probes |
 | https://localhost:7080/openapi/v1.json | Description of the **implemented** API (development only) |
 
-The planned API is [docs/api/openapi.yaml](docs/api/openapi.yaml); only `GET /api/v1/health` exists today.
+The planned API is [docs/api/openapi.yaml](docs/api/openapi.yaml). Implemented today: `/health`, `/auth/*`, `/me` and `/me/password`.
+
+Password-reset e-mails are not sent anywhere: in development each one is written as an `.eml` file under `backend/src/ECommerce.Api/App_Data/mail/`. Open the newest file and follow its link.
 
 ## Build and test
 
@@ -72,16 +91,18 @@ The planned API is [docs/api/openapi.yaml](docs/api/openapi.yaml); only `GET /ap
 | Backend tests | in `backend/`: `dotnet test --solution ECommerce.sln` |
 | Build frontend | `npm --prefix frontend run build` |
 | Frontend tests, lint | `npm --prefix frontend test`, `npm --prefix frontend run lint` |
-| End-to-end tests | in `e2e/`: `npx playwright test` (starts both servers if they are not running) |
+| End-to-end tests | in `e2e/`: `npx playwright test` (starts its own servers; stop yours first) |
 | Refresh screenshots | in `e2e/`: `npm run screenshots` |
 
-Integration tests create their own `ECommerce_Test_*` database and drop it afterwards; they never touch `ECommerce_Dev`. To use another server, set `ECOMMERCE_TEST_SQLSERVER` to a connection string without a database name.
+Integration tests create their own `ECommerce_Test_*` database and drop it afterwards. End-to-end tests drop and rebuild `ECommerce_Test_E2E` on each run. Neither touches `ECommerce_Dev`. To use another server, set `ECOMMERCE_TEST_SQLSERVER` to a connection string without a database name.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
 | "ConnectionStrings:Default is missing" | Run the `user-secrets` command above. |
+| "Auth:SigningKey is missing or too short" | Run the two signing key lines of the setup. |
+| End-to-end tests say a port is already used | Stop the API and the dev server you started; the tests need ports 7080 and 4200. |
 | The page says the database is unavailable | Check that the SQL Server service runs and that `database update` was applied. |
 | The page says the server cannot be reached | Start the API; the dev server forwards `/api` to `https://localhost:7080`. |
 | Browser warns about the API certificate | `dotnet dev-certs https --trust` |
@@ -101,7 +122,8 @@ docs/       Requirements, approved design, architecture, reports
 
 | Document | Content |
 |---|---|
-| [Stage 01 report](docs/reports/STAGE_01_FOUNDATION_REPORT.md) | What was built and the quality gates (Arabic) |
+| [Stage 02 report](docs/reports/STAGE_02_REPORT.md) | Authentication: what works, tests, security, screenshots (Arabic) |
+| [Stage 01 report](docs/reports/STAGE_01_FOUNDATION_REPORT.md) | The foundation and its quality gates (Arabic) |
 | Stage 01 [tests](docs/reports/STAGE_01_TEST_REPORT.md), [security](docs/reports/STAGE_01_SECURITY_REPORT.md), [review](docs/reports/STAGE_01_REVIEW_REPORT.md) | Evidence (Arabic) |
 | [Decisions](DECISIONS.md) | Approved decisions |
 | [Next tasks](NEXT_TASKS.md) | What happens next |
