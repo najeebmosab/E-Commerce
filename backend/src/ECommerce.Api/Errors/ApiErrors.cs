@@ -40,9 +40,11 @@ public static class ApiErrors
         // message, which could reveal type names) is reported only as invalid_format.
         problem.Extensions["errors"] = context.ModelState
             .Where(entry => entry.Value?.ValidationState == ModelValidationState.Invalid)
+            // Grouped, because "" and "$..." keys both become "body".
+            .GroupBy(entry => ToCamelCase(entry.Key))
             .ToDictionary(
-                entry => ToCamelCase(entry.Key),
-                entry => entry.Value!.Errors
+                group => group.Key,
+                group => group.SelectMany(entry => entry.Value!.Errors)
                     .Select(error => new FieldError(ErrorCodes.Fields.Contains(error.ErrorMessage) ? error.ErrorMessage : "invalid_format"))
                     .ToArray());
         Complete(problem, context.HttpContext);
