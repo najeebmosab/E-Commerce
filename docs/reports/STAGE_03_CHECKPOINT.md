@@ -12,11 +12,15 @@ Updated after every step, so that an interrupted session resumes here. Plan: [ST
 | 06 | Overlays | Done | `38bbfac` | 124 unit tests; lint; browser checks come with the gallery |
 | 07 | Storefront shell | Done | `b0e23f5` | 129 unit tests; lint; 97 browser tests (foundation, reflow, auth, responsive) |
 | 08 | Admin shell | Done | `17d7419` | 133 unit tests; lint; 37 browser tests (reflow, auth) |
-| 09 | Authentication screens | Done | this commit | 133 unit tests; lint; 94 browser tests (auth, auth layout, reflow) |
-| 10 | Gallery, home page, production exclusion | Next | | |
+| 09 | Authentication screens | Done | `8b96b66` | 133 unit tests; lint; 94 browser tests (auth, auth layout, reflow) |
+| 10 | Gallery, home page, production exclusion | Done | this commit | 149 unit tests; lint; production build; gallery 41, shells/foundation/accessibility browser tests; 4 production-build checks |
 | — | Full verification, screenshots, review, reports | | | |
 
 ## Notes for resuming
 
 - Performance baseline: the production build of `6af36b6` is saved in the session scratchpad (`stage03/dist-before`). Initial bundle 394.33 kB raw, 97.27 kB transfer. If the scratchpad is gone, rebuild it from that commit in a separate worktree.
 - Field error texts moved from `auth.field.*` to `common.field.*`.
+
+## Next
+
+Screenshots and visual review, full regression on the final source, performance, security, self-review, reports.

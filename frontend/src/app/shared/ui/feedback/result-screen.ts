@@ -93,12 +93,18 @@ export class ResultScreen {
   /** Translation keys. */
   readonly heading = input.required<string>();
   readonly text = input.required<string>();
+  /** Off only where the screen is a sample among other things, as in the component gallery. */
+  readonly takeFocus = input(true);
 
   protected readonly icon = computed(() => ICONS[this.kind()]);
   private readonly title = viewChild.required<ElementRef<HTMLElement>>('title');
 
   constructor() {
     // Whatever was here before is gone, so the keyboard and screen reader move to the new heading.
-    afterNextRender(() => this.title().nativeElement.focus());
+    afterNextRender(() => {
+      if (this.takeFocus()) {
+        this.title().nativeElement.focus();
+      }
+    });
   }
 }

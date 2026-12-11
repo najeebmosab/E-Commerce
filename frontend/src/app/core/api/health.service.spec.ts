@@ -1,6 +1,7 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { testProviders } from '../../../testing/providers';
+import { ToastService } from '../notifications/toast.service';
 import { ApiError } from './api-error';
 import { ApiStatus, HealthService } from './health.service';
 import { HttpClient } from '@angular/common/http';
@@ -39,6 +40,12 @@ describe('HealthService', () => {
     );
 
     expect(status).toBe('unreachable');
+  });
+
+  it('adds no toast: the status is the message', () => {
+    check((http) => http.expectOne('/api/v1/health').error(new ProgressEvent('error')));
+
+    expect(TestBed.inject(ToastService).toasts()).toHaveLength(0);
   });
 
   it('turns a Problem Details response into an ApiError', () => {

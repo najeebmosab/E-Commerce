@@ -7,6 +7,13 @@
       "account": "Account",
       "signIn": "Sign in"
     },
-    "footer": "Tessel is a portfolio project. Nothing here is for sale."
+    "footer": "Tessel is a portfolio project. Nothing here is for sale.",
+    "home": {
+      "pageTitle": "Home",
+      "title": "Considered objects for everyday rooms",
+      "text": "The shop is still being built. You can create an account today; the products arrive in a coming version.",
+      "create": "Create an account",
+      "account": "Go to my account"
+    }
   }
 }

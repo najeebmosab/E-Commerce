@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect } from '@playwright/test';
-import { LANGUAGES, THEMES, preset, ready, test } from './support';
+import { LANGUAGES, THEMES, openGallery, preset, ready, test } from './support';
 
 // An automated scan finds only part of the possible problems. It is not a WCAG conformance claim.
 for (const language of LANGUAGES) {
@@ -17,6 +17,10 @@ for (const language of LANGUAGES) {
           (v) => `${v.id}: ${v.nodes.map((n) => `${n.target.join(' ')} (${n.failureSummary})`).join('; ')}`,
         );
 
+      expect(summary(await scan())).toEqual([]);
+
+      // Every shared component, then a dialog over them.
+      await openGallery(page, language.dir);
       expect(summary(await scan())).toEqual([]);
 
       await page.getByTestId('open-dialog').click();

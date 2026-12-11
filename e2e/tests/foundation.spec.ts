@@ -1,14 +1,20 @@
 import { expect } from '@playwright/test';
-import { LANGUAGES, expectStylesheet, preset, ready, test } from './support';
+import { LANGUAGES, expectStylesheet, openGallery, preset, ready, test } from './support';
 
-test('starts in English and reaches the server and database', async ({ page }) => {
+test('reaches the server and database', async ({ page }) => {
+  await openGallery(page, 'ltr');
+
+  await expect(page.getByTestId('api-status')).toHaveText('Connected');
+});
+
+test('starts in English', async ({ page }) => {
   await page.goto('/');
 
   await ready(page, 'ltr');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(LANGUAGES[0].title);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-  await expect(page).toHaveTitle('Foundation check · Tessel');
+  await expect(page).toHaveTitle('Home · Tessel');
 });
 
 test('switches between the three languages without reloading, and remembers the choice', async ({
@@ -97,8 +103,7 @@ for (const language of LANGUAGES) {
     page,
   }) => {
     await preset(page, language.code, 'dark');
-    await page.goto('/');
-    await ready(page, language.dir);
+    await openGallery(page, language.dir);
     const opener = page.getByTestId('open-dialog');
 
     await opener.focus();
@@ -143,6 +148,7 @@ test('works with the keyboard alone, with a visible focus indicator', async ({ p
   expect(await outline()).toBe('solid 3px');
 
   await page.keyboard.press('Enter');
+  await expect(page.getByTestId('language-menu')).toBeVisible();
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowDown');
   expect(await outline()).toBe('solid 3px');

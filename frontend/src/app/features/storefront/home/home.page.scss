@@ -1,0 +1,79 @@
+@use 'breakpoints' as bp;
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+.copy {
+  min-width: 0;
+}
+h1 {
+  font-size: clamp(2.25rem, 11vw, 3.25rem);
+}
+p {
+  max-width: 30rem;
+  color: var(--ink-2);
+  font-size: var(--fs-l);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.still {
+  --r-l: 3.5rem;
+  aspect-ratio: 1 / 0.8;
+}
+.still img {
+  width: 92%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+@include bp.from(bp.$tablet) {
+  .still {
+    aspect-ratio: 1 / 0.6;
+  }
+  .still img {
+    width: 70%;
+  }
+}
+@include bp.from(bp.$desktop) {
+  .hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+    margin-block-start: var(--space-6);
+  }
+  .copy {
+    align-self: center;
+  }
+  h1 {
+    font-size: clamp(3.5rem, 5.6vw, 5.75rem);
+    line-height: 0.98;
+  }
+  :host-context(html:lang(ar)) h1 {
+    font-size: clamp(3rem, 4.6vw, 4.75rem);
+    line-height: 1.3;
+  }
+  :host-context(html:lang(he)) h1 {
+    line-height: 1.08;
+  }
+  .still {
+    --r-l: 6rem;
+    aspect-ratio: 1 / 0.7;
+  }
+  .still img {
+    width: 88%;
+  }
+}
+@include bp.short-landscape {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  h1 {
+    font-size: 1.75rem;
+  }
+}

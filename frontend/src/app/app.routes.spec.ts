@@ -25,10 +25,10 @@ describe('routes', () => {
 
   const url = () => TestBed.inject(Router).url;
 
-  it('shows the storefront with the verification screen at /', async () => {
+  it('shows the storefront with the home page at /', async () => {
     const page = await visit('/');
 
-    expect(page.querySelector('app-foundation-page')).not.toBeNull();
+    expect(page.querySelector('app-home-page')).not.toBeNull();
     expect(page.querySelector('.tabbar')).not.toBeNull();
     expect(page.querySelector('a[href="/admin"]')).toBeNull();
   });

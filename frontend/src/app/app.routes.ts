@@ -1,15 +1,17 @@
 import { Routes } from '@angular/router';
 import { adminGuard, guestGuard, signedInGuard } from './core/auth/auth.guards';
+import { DEV_ROUTES } from './dev/dev-routes';
 
 export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./layouts/storefront-layout').then((m) => m.StorefrontLayout),
     children: [
+      ...DEV_ROUTES,
       {
         path: '',
         pathMatch: 'full',
-        title: 'foundation.pageTitle',
+        title: 'storefront.home.pageTitle',
         loadChildren: () =>
           import('./features/storefront/storefront.routes').then((m) => m.STOREFRONT_ROUTES),
       },

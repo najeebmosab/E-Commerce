@@ -1,9 +1,9 @@
 import { Page, expect, test as base } from '@playwright/test';
 
 export const LANGUAGES = [
-  { code: 'en', dir: 'ltr', title: 'The foundation is in place' },
-  { code: 'ar', dir: 'rtl', title: 'أساس المشروع جاهز' },
-  { code: 'he', dir: 'rtl', title: 'התשתית מוכנה' },
+  { code: 'en', dir: 'ltr', title: 'Considered objects for everyday rooms' },
+  { code: 'ar', dir: 'rtl', title: 'أشياء مختارة بعناية لغرف كل يوم' },
+  { code: 'he', dir: 'rtl', title: 'חפצים שנבחרו בקפידה לחדרים של יום־יום' },
 ] as const;
 export const THEMES = ['light', 'dark'] as const;
 
@@ -47,11 +47,21 @@ export const test = base.extend<{ problems: string[]; allow: Allow; allowed: [nu
   ],
 });
 
-/** Waits until the page is ready: texts, server answer, fonts and exactly one Bootstrap stylesheet. */
+/** The development-only component gallery. */
+export const GALLERY = '/dev/gallery';
+
+/** Waits until the page is ready: texts, fonts and exactly one Bootstrap stylesheet. */
 export async function ready(page: Page, direction: 'ltr' | 'rtl'): Promise<void> {
-  await expect(page.getByTestId('api-status')).toHaveAttribute('data-status', 'healthy');
+  await expect(page.locator('main h1').first()).toBeVisible();
   await expectStylesheet(page, direction);
   await page.evaluate(() => document.fonts.ready);
+}
+
+/** The gallery, once its texts have arrived and it has heard from the server. */
+export async function openGallery(page: Page, direction: 'ltr' | 'rtl'): Promise<void> {
+  await page.goto(GALLERY);
+  await expect(page.getByTestId('api-status')).toHaveAttribute('data-status', 'healthy');
+  await ready(page, direction);
 }
 
 export async function expectStylesheet(page: Page, direction: 'ltr' | 'rtl'): Promise<void> {
@@ -76,15 +86,28 @@ export async function preset(page: Page, language: string, theme: string): Promi
   );
 }
 
-/** Elements that stick out of the window horizontally. `overflow: clip` on body would otherwise hide them. */
+/**
+ * Elements that stick out of the window horizontally. `overflow: clip` on body would otherwise hide
+ * them. What sits in a row that scrolls sideways on purpose does not count, as long as the row
+ * itself fits.
+ */
 export async function overflowing(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const width = document.documentElement.clientWidth;
+    const outside = (element: Element) => {
+      const box = element.getBoundingClientRect();
+      return box.width > 0 && box.height > 0 && (box.left < -1 || box.right > width + 1);
+    };
+    const inScrollingRow = (element: Element) => {
+      for (let row = element.parentElement; row && row !== document.body; row = row.parentElement) {
+        if (['auto', 'scroll'].includes(getComputedStyle(row).overflowX) && !outside(row)) {
+          return true;
+        }
+      }
+      return false;
+    };
     return [...document.querySelectorAll<HTMLElement>('body *')]
-      .filter((element) => {
-        const box = element.getBoundingClientRect();
-        return box.width > 0 && box.height > 0 && (box.left < -1 || box.right > width + 1);
-      })
+      .filter((element) => outside(element) && !inScrollingRow(element))
       .map((element) => {
         const box = element.getBoundingClientRect();
         return `${element.tagName.toLowerCase()}.${element.className} ${Math.round(box.left)}..${Math.round(box.right)} of ${width}`;

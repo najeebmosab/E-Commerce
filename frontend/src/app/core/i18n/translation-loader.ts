@@ -4,14 +4,7 @@ import { TranslateLoader, TranslationObject } from '@ngx-translate/core';
 import { Observable, forkJoin, map } from 'rxjs';
 
 /** One file per feature and language: public/i18n/<feature>/<language>.json */
-export const TRANSLATION_FEATURES = [
-  'common',
-  'errors',
-  'foundation',
-  'storefront',
-  'admin',
-  'auth',
-] as const;
+export const TRANSLATION_FEATURES = ['common', 'storefront', 'admin', 'auth'] as const;
 
 @Injectable()
 export class FeatureTranslationLoader implements TranslateLoader {

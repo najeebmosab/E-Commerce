@@ -1,0 +1,175 @@
+{
+  "gallery": {
+    "pageTitle": "Component gallery",
+    "intro": "A development tool. Everything below is sample data; none of it is real store data.",
+    "preferences": "Language and theme",
+    "api": "Server and database",
+    "status": {
+      "checking": "Checking",
+      "healthy": "Connected",
+      "unhealthy": "Database unavailable",
+      "unreachable": "Server unreachable"
+    },
+    "date": "Today",
+    "section": {
+      "tokens": "Colour and type",
+      "buttons": "Buttons",
+      "forms": "Forms and validation",
+      "feedback": "Messages and states",
+      "products": "Products and status",
+      "lists": "Lists and filtering",
+      "overlays": "Dialogs and menus",
+      "shells": "Application shells"
+    },
+    "type": {
+      "display": "Display heading",
+      "title": "Section title",
+      "body": "Body text for reading: calm, clear and large enough on a phone.",
+      "small": "Small supporting text"
+    },
+    "button": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "danger": "Delete",
+      "quietDanger": "Remove",
+      "link": "Text action",
+      "icon": "Favourite",
+      "disabled": "Unavailable"
+    },
+    "form": {
+      "name": "Full name",
+      "email": "Email",
+      "password": "Password",
+      "phone": "Phone",
+      "quantity": "Number in stock",
+      "date": "Delivery date",
+      "city": "City",
+      "cityNone": "Choose a city",
+      "cityHaifa": "Haifa",
+      "cityNazareth": "Nazareth",
+      "notes": "Notes",
+      "notesHint": "For the courier.",
+      "locked": "A field that cannot be changed",
+      "terms": "I accept the terms",
+      "news": "Email me about new products",
+      "newsNote": "No more than once a month.",
+      "delivery": "Delivery",
+      "courier": "Courier",
+      "courierNote": "Two to four working days.",
+      "pickup": "Collect from the store",
+      "pickupNote": "Ready the next day.",
+      "submit": "Check the form",
+      "valid": "Everything is filled in correctly."
+    },
+    "notice": {
+      "info": "Prices include VAT.",
+      "ok": "Your changes are saved.",
+      "warn": "Only a few are left in stock.",
+      "danger": "The payment did not go through.",
+      "heading": "Please note"
+    },
+    "toast": {
+      "ok": "Show success",
+      "info": "Show information",
+      "danger": "Show error",
+      "undo": "Show with undo",
+      "saved": "Saved.",
+      "news": "A new version is available.",
+      "failed": "Could not save.",
+      "removed": "Removed from the list.",
+      "undoAction": "Undo"
+    },
+    "state": {
+      "emptyHeading": "No orders yet",
+      "emptyText": "Orders appear here after the first purchase.",
+      "content": "Content",
+      "loading": "Loading",
+      "error": "Error",
+      "empty": "Empty",
+      "choose": "Show state",
+      "loaded": "The data has arrived."
+    },
+    "result": {
+      "okHeading": "Order placed",
+      "okText": "A confirmation is on its way to your email.",
+      "failHeading": "Payment failed",
+      "failText": "No money was taken. You can try again.",
+      "again": "Try again"
+    },
+    "product": {
+      "lamp": "Dome table lamp",
+      "vase": "Ribbed stoneware vase",
+      "mug": "Cobalt mug",
+      "teapot": "A teapot with a deliberately long name that has to wrap onto several lines",
+      "add": "Add",
+      "picture": "A white table lamp"
+    },
+    "chip": {
+      "neutral": "Draft",
+      "brand": "New",
+      "ok": "Delivered",
+      "warn": "Waiting",
+      "danger": "Cancelled"
+    },
+    "list": {
+      "search": "Search the sample list",
+      "filter": "Filter by status",
+      "all": "All",
+      "label": "Sample orders",
+      "order": "Order",
+      "customer": "Customer",
+      "total": "Total",
+      "status": "Status",
+      "actions": "Actions",
+      "open": "Open order",
+      "tag": "In stock",
+      "tabsLabel": "Sample views",
+      "tabDetails": "Details",
+      "tabHistory": "History",
+      "segmented": "Sample period",
+      "week": "Week",
+      "month": "Month"
+    },
+    "overlay": {
+      "sheet": "Open a sheet",
+      "form": "Open a form",
+      "long": "Open long content",
+      "confirm": "Ask before deleting",
+      "drawer": "Open a side panel",
+      "menu": "Actions menu",
+      "menuEdit": "Edit",
+      "menuCopy": "Duplicate",
+      "title": "Sample dialog",
+      "text": "Focus stays inside until the dialog closes. Escape closes it.",
+      "paragraph": "This paragraph is repeated to show that long content scrolls inside the dialog while its title and buttons stay in place.",
+      "deleteTitle": "Delete this address?",
+      "deleteText": "It cannot be restored.",
+      "deleted": "You chose to delete.",
+      "kept": "Nothing was deleted.",
+      "save": "Save"
+    },
+    "shell": {
+      "note": "The complete navigation of the approved design, for review only. The application shows only the pages that exist.",
+      "store": "Storefront",
+      "admin": "Administration",
+      "header": "Storefront header sample",
+      "tabs": "Storefront tab bar sample",
+      "rail": "Administration side rail sample",
+      "adminTabs": "Administration tab bar sample"
+    },
+    "nav": {
+      "shop": "Shop",
+      "categories": "Categories",
+      "cart": "Cart",
+      "account": "Account",
+      "dashboard": "Dashboard",
+      "products": "Products",
+      "inventory": "Inventory",
+      "orders": "Orders",
+      "customers": "Customers",
+      "coupons": "Coupons",
+      "settings": "Settings",
+      "more": "More"
+    }
+  }
+}

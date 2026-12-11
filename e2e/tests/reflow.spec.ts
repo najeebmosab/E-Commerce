@@ -25,7 +25,8 @@ async function expectNoSidewaysScroll(page: Page, path: string): Promise<void> {
 for (const language of LANGUAGES) {
   test(`public pages fit with text at 200% (${language.code})`, async ({ page }) => {
     await preset(page, language.code, 'light');
-    for (const path of ['/', '/sign-in', '/register', '/forgot-password', '/reset-password', '/unauthorized']) {
+    const paths = ['/', '/sign-in', '/register', '/forgot-password', '/reset-password', '/unauthorized'];
+    for (const path of [...paths, '/dev/gallery']) {
       await open(page, path, language.dir);
       await expectNoSidewaysScroll(page, path);
     }
