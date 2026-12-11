@@ -1,0 +1,67 @@
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+
+export type Backdrop = 'sun' | 'sky' | 'sage' | 'rose' | 'stone' | 'blue';
+
+/** A product lit like an object in a studio: a coloured wall, a floor and the "tessel" corners. */
+@Component({
+  selector: 'app-product-stage',
+  template: `
+    @if (image(); as source) {
+      <img [src]="source" [alt]="alt()" loading="lazy" decoding="async" draggable="false" />
+    }
+    <ng-content />
+  `,
+  styles: `
+    :host {
+      --a: var(--bd-stone-a);
+      --b: var(--bd-stone-b);
+      position: relative;
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      color: var(--ink);
+      background:
+        radial-gradient(75% 55% at 38% 34%, var(--pool), transparent 70%),
+        linear-gradient(var(--a) 0 69%, var(--b) 69.2% 100%);
+      border-radius: var(--r-s);
+      border-start-start-radius: var(--r-l);
+      border-end-end-radius: var(--r-l);
+    }
+    :host([data-backdrop='sun']) {
+      --a: var(--bd-sun-a);
+      --b: var(--bd-sun-b);
+    }
+    :host([data-backdrop='sky']) {
+      --a: var(--bd-sky-a);
+      --b: var(--bd-sky-b);
+    }
+    :host([data-backdrop='sage']) {
+      --a: var(--bd-sage-a);
+      --b: var(--bd-sage-b);
+    }
+    :host([data-backdrop='rose']) {
+      --a: var(--bd-rose-a);
+      --b: var(--bd-rose-b);
+    }
+    :host([data-backdrop='blue']) {
+      --a: var(--bd-blue-a);
+      --b: var(--bd-blue-b);
+      color: #fff;
+    }
+    img {
+      width: var(--fit, 90%);
+      height: 100%;
+      object-fit: contain;
+    }
+  `,
+  host: { '[attr.data-backdrop]': 'backdrop()' },
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ProductStage {
+  readonly backdrop = input<Backdrop>('stone');
+  readonly image = input<string | null>(null);
+  /** Describes the picture. Leave empty when the name is written next to it. */
+  readonly alt = input('');
+}

@@ -1,0 +1,50 @@
+:host {
+  display: block;
+}
+nav {
+  display: flex;
+  gap: var(--space-5);
+  overflow-x: auto;
+  padding: 0.3125rem 0.3125rem 0;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target);
+  min-height: var(--tap);
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+a[aria-current='page'] {
+  color: var(--ink);
+  border-color: var(--brand-text);
+}
+
+:host([data-variant='segmented']) nav {
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  max-width: 32rem;
+  padding: var(--space-1);
+  border: 0;
+  border-radius: var(--r-sheet);
+  background: var(--surface-2);
+}
+:host([data-variant='segmented']) a {
+  flex: 1 1 auto;
+  min-height: var(--target);
+  padding-inline: var(--space-3);
+  border: 0;
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  font-size: var(--fs-m);
+}
+:host([data-variant='segmented']) a[aria-current='page'] {
+  background: var(--surface);
+  box-shadow: var(--shadow-raised);
+}

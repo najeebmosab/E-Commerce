@@ -1,0 +1,111 @@
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Price } from './price';
+import { Backdrop, ProductStage } from './product-stage';
+import { StockIndicator } from './stock-indicator';
+
+/**
+ * A product in a grid. With a link, the whole card opens it. An extra control (for example "add")
+ * is projected with the `cardAction` attribute and stays separately clickable.
+ */
+@Component({
+  selector: 'app-product-card',
+  imports: [RouterLink, ProductStage, Price, StockIndicator],
+  template: `
+    <div class="shot">
+      <app-product-stage [backdrop]="backdrop()" [image]="image()" />
+      <ng-content select="[cardAction]" />
+    </div>
+    <h3>
+      @if (link(); as target) {
+        <a [routerLink]="target" [queryParams]="queryParams()">
+          <bdi>{{ name() }}</bdi>
+        </a>
+      } @else {
+        <bdi>{{ name() }}</bdi>
+      }
+    </h3>
+    @if (brand(); as maker) {
+      <p class="brand">
+        <bdi>{{ maker }}</bdi>
+      </p>
+    }
+    <div class="facts">
+      <strong><app-price [amount]="price()" /></strong>
+      <app-stock-indicator [quantity]="quantity()" />
+    </div>
+  `,
+  styles: `
+    :host {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+    .shot {
+      position: relative;
+    }
+    app-product-stage {
+      aspect-ratio: 4 / 5;
+    }
+    .shot ::ng-deep [cardAction] {
+      position: absolute;
+      z-index: 2;
+      inset-inline-end: var(--space-2);
+      bottom: var(--space-2);
+    }
+    h3 {
+      margin: 0.625rem 0 0;
+      font-family: var(--f-body);
+      font-size: var(--fs-base);
+      font-weight: var(--fw-semibold);
+      letter-spacing: 0;
+      line-height: var(--lh-snug);
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    a::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+    :host:has(a:focus-visible) app-product-stage {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    a:focus-visible {
+      outline: 0;
+    }
+    .brand {
+      margin: 0;
+      color: var(--muted);
+      font-size: var(--fs-s);
+    }
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0 var(--space-3);
+      margin-block-start: var(--space-1);
+    }
+    strong {
+      font-family: var(--f-display);
+      font-size: 1.1875rem;
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ProductCard {
+  readonly name = input.required<string>();
+  readonly price = input.required<number>();
+  readonly quantity = input.required<number>();
+  readonly brand = input<string | null>(null);
+  readonly image = input<string | null>(null);
+  readonly backdrop = input<Backdrop>('stone');
+  readonly link = input<string | null>(null);
+  readonly queryParams = input<Record<string, string> | null>(null);
+}

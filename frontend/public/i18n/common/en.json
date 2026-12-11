@@ -37,7 +37,19 @@
       },
       "decrease": "Decrease",
       "increase": "Increase",
-      "quantity": "Quantity"
+      "quantity": "Quantity",
+      "stock": {
+        "in": "In stock",
+        "low": "Only {{count}} left",
+        "out": "Out of stock"
+      },
+      "removeFilter": "Remove filter: {{name}}",
+      "page": {
+        "label": "Pages",
+        "range": "{{from}}–{{to}} of {{total}}",
+        "previous": "Previous",
+        "next": "Next"
+      }
     },
     "field": {
       "required": "This field is required.",

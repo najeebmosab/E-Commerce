@@ -37,7 +37,19 @@
       },
       "decrease": "הפחתה",
       "increase": "הוספה",
-      "quantity": "כמות"
+      "quantity": "כמות",
+      "stock": {
+        "in": "במלאי",
+        "low": "יחידות אחרונות: {{count}}",
+        "out": "אזל מהמלאי"
+      },
+      "removeFilter": "הסרת המסנן: {{name}}",
+      "page": {
+        "label": "עמודים",
+        "range": "{{from}}–{{to}} מתוך {{total}}",
+        "previous": "הקודם",
+        "next": "הבא"
+      }
     },
     "field": {
       "required": "שדה חובה.",

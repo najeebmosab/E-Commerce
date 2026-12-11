@@ -7,9 +7,9 @@ Updated after every step, so that an interrupted session resumes here. Plan: [ST
 | 01 | Tokens, breakpoints, large screens | Done | `d369358` | 95 approved token values compared; build; 63 unit tests |
 | 02 | Bootstrap theme | Done | `ac4860d` | build; visual check comes with the gallery |
 | 03 | Feedback states, toasts | Done | `ac4860d` | 91 unit tests |
-| 04 | Form components | Done | this commit | 100 unit tests; lint; build; 94 browser tests (auth, auth layout, reflow) |
-| 05 | Display and selection | Next | | |
-| 06 | Overlays | | | |
+| 04 | Form components | Done | `878b763` | 100 unit tests; lint; build; 94 browser tests (auth, auth layout, reflow) |
+| 05 | Display and selection | Done | this commit | 118 unit tests; lint; visual check comes with the gallery |
+| 06 | Overlays | Next | | |
 | 07 | Storefront shell | | | |
 | 08 | Admin shell | | | |
 | 09 | Authentication screens | | | |

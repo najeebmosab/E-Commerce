@@ -37,7 +37,19 @@
       },
       "decrease": "إنقاص",
       "increase": "زيادة",
-      "quantity": "الكمية"
+      "quantity": "الكمية",
+      "stock": {
+        "in": "متوفر",
+        "low": "الكمية المتبقية: {{count}}",
+        "out": "غير متوفر"
+      },
+      "removeFilter": "إزالة عامل التصفية: {{name}}",
+      "page": {
+        "label": "الصفحات",
+        "range": "{{from}}–{{to}} من {{total}}",
+        "previous": "السابق",
+        "next": "التالي"
+      }
     },
     "field": {
       "required": "هذا الحقل مطلوب.",
