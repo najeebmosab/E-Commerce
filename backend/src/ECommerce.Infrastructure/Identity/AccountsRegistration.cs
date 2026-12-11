@@ -56,6 +56,8 @@ internal static class AccountsRegistration
         services.AddScoped<AdminBootstrapper>();
         services.AddSingleton<PasswordResetQueue>();
         services.AddHostedService<PasswordResetMailer>();
+        services.AddSingleton<SessionCleanupService>();
+        services.AddHostedService(provider => provider.GetRequiredService<SessionCleanupService>());
         services.AddSingleton<IEmailSender>(provider =>
         {
             var environment = provider.GetRequiredService<IHostEnvironment>();

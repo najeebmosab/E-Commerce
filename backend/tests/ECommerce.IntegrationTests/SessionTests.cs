@@ -2,6 +2,7 @@ using System.Net;
 using System.Text;
 using ECommerce.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace ECommerce.IntegrationTests;
 
@@ -192,6 +193,45 @@ public class SessionTests(TestDatabase database)
         Assert.Equal("session_expired", (await app.MeAsync(account.AccessToken)).Code);
         Assert.Equal("session_expired", (await app.RefreshAsync(account.RefreshToken)).Code);
         Assert.Equal(HttpStatusCode.OK, (await app.MeAsync(otherDevice.AccessToken)).Status);
+    }
+
+    [Fact]
+    public async Task Sessions_that_ended_over_thirty_days_ago_are_deleted_with_their_tokens()
+    {
+        await using var app = new AuthHarness(database);
+        var old = await app.NewCustomerAsync();
+        var recent = await app.NewCustomerAsync();
+        var live = await app.NewCustomerAsync();
+        var token = TestContext.Current.CancellationToken;
+
+        // Only these accounts' sessions are moved into the past: the database is shared with other tests.
+        async Task<Guid> EndedDaysAgo(Account account, int days)
+        {
+            await using var context = app.Db();
+            var session = await context.AuthSessions.SingleAsync(
+                s => context.Users.Any(u => u.Id == s.UserId && u.Email == account.Email), token);
+            if (days > 0)
+            {
+                session.CreatedAtUtc = DateTime.UtcNow.AddDays(-days - 30);
+                session.AbsoluteExpiresAtUtc = DateTime.UtcNow.AddDays(-days);
+                await context.SaveChangesAsync(token);
+            }
+
+            return session.Id;
+        }
+
+        var oldId = await EndedDaysAgo(old, 31);
+        var recentId = await EndedDaysAgo(recent, 29);
+        var liveId = await EndedDaysAgo(live, 0);
+
+        await app.Api.Services.GetRequiredService<SessionCleanupService>().PurgeAsync(token);
+
+        await using var db = app.Db();
+        Assert.False(await db.AuthSessions.AnyAsync(s => s.Id == oldId, token));
+        Assert.False(await db.RefreshTokens.AnyAsync(t => t.SessionId == oldId, token));
+        Assert.True(await db.AuthSessions.AnyAsync(s => s.Id == recentId, token));
+        Assert.True(await db.AuthSessions.AnyAsync(s => s.Id == liveId, token));
+        Assert.Equal(HttpStatusCode.OK, (await app.MeAsync(live.AccessToken)).Status);
     }
 
     [Fact]

@@ -153,6 +153,26 @@ public class RegistrationAndLoginTests(TestDatabase database)
         Assert.Equal("too_long", errors.GetProperty("password")[0].GetProperty("code").GetString());
     }
 
+    [Theory]
+    [InlineData("", HttpStatusCode.BadRequest)]
+    [InlineData("fr", HttpStatusCode.BadRequest)]
+    [InlineData("EN", HttpStatusCode.BadRequest)]
+    [InlineData(null, HttpStatusCode.Created)]
+    [InlineData("he", HttpStatusCode.Created)]
+    public async Task Registration_accepts_only_a_supported_language_or_none(string? language, HttpStatusCode expected)
+    {
+        await using var app = new AuthHarness(database);
+
+        var reply = await app.SendAsync(HttpMethod.Post, "auth/register",
+            new { fullName = "Test Customer", email = AuthHarness.NewEmail(), password = AuthHarness.Password, language });
+
+        Assert.Equal(expected, reply.Status);
+        if (expected == HttpStatusCode.BadRequest)
+        {
+            Assert.Equal("not_allowed", reply.Json.GetProperty("errors").GetProperty("language")[0].GetProperty("code").GetString());
+        }
+    }
+
     [Fact]
     public async Task Customers_and_administrators_sign_in_at_the_same_endpoint()
     {
@@ -255,6 +275,19 @@ public class RegistrationAndLoginTests(TestDatabase database)
             registered.RefreshToken, refreshed.RefreshToken, resetToken,
         ];
         Assert.All(secrets, secret => Assert.DoesNotContain(secret, logs, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public async Task The_request_log_names_the_signed_in_user_by_id_only()
+    {
+        await using var app = new AuthHarness(database);
+        var customer = await app.NewCustomerAsync();
+
+        var me = await app.MeAsync(customer.AccessToken);
+
+        var id = me.Json.GetProperty("id").GetString()!;
+        Assert.Contains(app.Api.Logs, entry => entry.Contains("/api/v1/me responded 200") && entry.Contains($"(user {id})"));
+        Assert.Contains(app.Api.Logs, entry => entry.Contains("/api/v1/auth/register") && entry.Contains("(user anonymous)"));
     }
 
     [Fact]

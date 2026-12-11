@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using ECommerce.Domain.Common;
 
 namespace ECommerce.Application.Features.Auth;
 
@@ -17,7 +18,7 @@ public sealed class RegisterRequest
     [Required(ErrorMessage = "required"), MaxLength(128, ErrorMessage = "too_long")]
     public string? Password { get; init; }
 
-    [RegularExpression(Formats.Language, ErrorMessage = "not_allowed")]
+    [SupportedLanguage]
     public string? Language { get; init; }
 }
 
@@ -37,7 +38,7 @@ public sealed class ForgotPasswordRequest
     [RegularExpression(Formats.Email, ErrorMessage = "invalid_format")]
     public string? Email { get; init; }
 
-    [RegularExpression(Formats.Language, ErrorMessage = "not_allowed")]
+    [SupportedLanguage]
     public string? Language { get; init; }
 }
 
@@ -62,7 +63,7 @@ public sealed class UpdateMeRequest
     [MaxLength(30, ErrorMessage = "too_long")]
     public string? Phone { get; init; }
 
-    [Required(ErrorMessage = "required"), RegularExpression(Formats.Language, ErrorMessage = "not_allowed")]
+    [Required(ErrorMessage = "required"), SupportedLanguage]
     public string? Language { get; init; }
 }
 
@@ -83,6 +84,16 @@ internal static class Formats
 {
     /// <summary>One @, something on both sides, a dot in the domain, no spaces or control characters.</summary>
     public const string Email = @"^[^@\s\p{C}]+@[^@\s\p{C}]+\.[^@\s\p{C}]+$";
+}
 
-    public const string Language = "^(en|ar|he)$";
+/// <summary>
+/// One of the languages of the application, or nothing. Not a regular expression: that attribute
+/// accepts an empty string, which the database then refuses.
+/// </summary>
+internal sealed class SupportedLanguageAttribute : ValidationAttribute
+{
+    public SupportedLanguageAttribute() => ErrorMessage = "not_allowed";
+
+    public override bool IsValid(object? value) =>
+        value is null or LanguageCodes.English or LanguageCodes.Arabic or LanguageCodes.Hebrew;
 }
