@@ -1,10 +1,12 @@
 using ECommerce.Application.Features.Health;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ECommerce.Api.Controllers;
 
 [ApiController]
 [Route("api/v1/health")]
+[AllowAnonymous]
 public sealed class HealthController(GetHealthHandler handler) : ControllerBase
 {
     /// <summary>Liveness and database reachability. No details.</summary>

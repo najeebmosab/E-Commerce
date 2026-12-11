@@ -1,9 +1,11 @@
 using System.Text.Json.Serialization;
+using ECommerce.Api.Authentication;
 using ECommerce.Api.Errors;
 using ECommerce.Api.Health;
 using ECommerce.Api.Middleware;
 using ECommerce.Application;
 using ECommerce.Infrastructure;
+using ECommerce.Infrastructure.Identity;
 using ECommerce.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 
@@ -28,6 +30,8 @@ builder.Logging.AddJsonConsole(console =>
 
 builder.Services.AddApplication().AddInfrastructure(builder.Configuration);
 builder.Services.AddApiErrors();
+builder.Services.AddApiAuthentication(builder.Configuration);
+builder.Services.AddSingleton<EndpointRateLimiters>();
 builder.Services.AddControllers().AddJsonOptions(json =>
 {
     json.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
@@ -60,6 +64,16 @@ if (args is ["seed-reference"])
     return;
 }
 
+if (args is ["seed-admin"])
+{
+    using var scope = app.Services.CreateScope();
+    var (succeeded, message) = await scope.ServiceProvider.GetRequiredService<AdminBootstrapper>()
+        .CreateFirstAdminAsync(CancellationToken.None);
+    Console.WriteLine(message);
+    Environment.ExitCode = succeeded ? 0 : 1;
+    return;
+}
+
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseMiddleware<RequestLoggingMiddleware>();
 app.UseMiddleware<SecurityHeadersMiddleware>();
@@ -80,19 +94,24 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseRateLimiter();
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapControllers();
-app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false });
+app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false }).AllowAnonymous();
 app.MapHealthChecks("/health/ready", new HealthCheckOptions
 {
     Predicate = check => check.Tags.Contains(DatabaseHealthCheck.ReadyTag),
-});
+}).AllowAnonymous();
 
 if (app.Environment.IsDevelopment())
 {
     // Describes what is implemented. The design contract is docs/api/openapi.yaml.
-    app.MapOpenApi();
+    app.MapOpenApi().AllowAnonymous();
 }
+
+// An address that matches nothing is simply not found, rather than "sign in first".
+app.MapFallback("{**path}", () => Results.NotFound()).AllowAnonymous();
 
 app.Run();
 

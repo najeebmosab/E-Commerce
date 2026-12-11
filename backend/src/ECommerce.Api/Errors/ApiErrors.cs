@@ -1,10 +1,14 @@
+using System.Text.Json.Serialization;
 using ECommerce.Api.Middleware;
+using ECommerce.Application.Features.Auth;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace ECommerce.Api.Errors;
 
-public sealed record FieldError(string Code);
+public sealed record FieldError(
+    string Code,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyDictionary<string, int>? Params = null);
 
 /// <summary>Every error response is RFC 9457 Problem Details with a code, a type and a trace id.</summary>
 public static class ApiErrors
@@ -19,6 +23,61 @@ public static class ApiErrors
         // PostConfigure, because AddControllers() sets its own factory and would otherwise win.
         services.PostConfigure<ApiBehaviorOptions>(options => options.InvalidModelStateResponseFactory = InvalidModel);
         return services;
+    }
+
+    /// <summary>An error response for an expected failure.</summary>
+    public static ObjectResult Result(HttpContext http, int status, string code)
+    {
+        var problem = new ProblemDetails { Status = status };
+        problem.Extensions["code"] = code;
+        return ToResult(problem, http);
+    }
+
+    public static ObjectResult Result(HttpContext http, Failure failure)
+    {
+        var (status, code) = failure.Error switch
+        {
+            AuthError.ValidationFailed => (StatusCodes.Status400BadRequest, ErrorCodes.ValidationFailed),
+            AuthError.DuplicateEmail => (StatusCodes.Status409Conflict, ErrorCodes.DuplicateEmail),
+            AuthError.InvalidCredentials => (StatusCodes.Status401Unauthorized, ErrorCodes.InvalidCredentials),
+            AuthError.AccountDeactivated => (StatusCodes.Status403Forbidden, ErrorCodes.AccountDeactivated),
+            AuthError.SessionExpired => (StatusCodes.Status401Unauthorized, ErrorCodes.SessionExpired),
+            AuthError.RefreshSuperseded => (StatusCodes.Status409Conflict, ErrorCodes.RefreshSuperseded),
+            AuthError.ResetTokenInvalid => (StatusCodes.Status422UnprocessableEntity, ErrorCodes.ResetTokenInvalid),
+            AuthError.PasswordIncorrect => (StatusCodes.Status422UnprocessableEntity, ErrorCodes.PasswordIncorrect),
+            _ => throw new ArgumentOutOfRangeException(nameof(failure), failure.Error, "Unmapped error."),
+        };
+        var problem = new ProblemDetails { Status = status };
+        problem.Extensions["code"] = code;
+        if (failure.Fields is { } fields)
+        {
+            problem.Extensions["errors"] = fields.GroupBy(f => f.Field).ToDictionary(
+                group => group.Key,
+                group => group.Select(f => new FieldError(
+                    f.Code, f.Min is { } min ? new Dictionary<string, int> { ["min"] = min } : null)).ToArray());
+        }
+
+        return ToResult(problem, http);
+    }
+
+    /// <summary>For responses written outside a controller.</summary>
+    public static Task WriteAsync(HttpContext http, int status, string code)
+    {
+        var problem = new ProblemDetails { Status = status };
+        problem.Extensions["code"] = code;
+        Complete(problem, http);
+        http.Response.StatusCode = status;
+        return http.Response.WriteAsJsonAsync(problem, options: null, contentType: "application/problem+json");
+    }
+
+    private static ObjectResult ToResult(ProblemDetails problem, HttpContext http)
+    {
+        Complete(problem, http);
+        return new ObjectResult(problem)
+        {
+            StatusCode = problem.Status,
+            ContentTypes = { "application/problem+json" },
+        };
     }
 
     private static void Complete(ProblemDetails problem, HttpContext http)
@@ -47,12 +106,7 @@ public static class ApiErrors
                 group => group.SelectMany(entry => entry.Value!.Errors)
                     .Select(error => new FieldError(ErrorCodes.Fields.Contains(error.ErrorMessage) ? error.ErrorMessage : "invalid_format"))
                     .ToArray());
-        Complete(problem, context.HttpContext);
-        return new ObjectResult(problem)
-        {
-            StatusCode = problem.Status,
-            ContentTypes = { "application/problem+json" },
-        };
+        return ToResult(problem, context.HttpContext);
     }
 
     private static string ToCamelCase(string key) =>

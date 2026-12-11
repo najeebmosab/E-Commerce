@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace ECommerce.Infrastructure.Identity;
 
-/// <summary>Identity's user table plus the application columns. No authentication flow uses it before Stage 02.</summary>
+/// <summary>Identity's user table plus the application columns.</summary>
 public class ApplicationUser : IdentityUser<Guid>
 {
     public string FullName { get; set; } = null!;

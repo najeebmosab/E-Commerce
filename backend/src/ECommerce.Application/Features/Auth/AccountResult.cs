@@ -1,0 +1,40 @@
+namespace ECommerce.Application.Features.Auth;
+
+/// <summary>Expected failures, named by the codes in docs/api/API_ERROR_CONTRACT.md.</summary>
+public enum AuthError
+{
+    ValidationFailed,
+    DuplicateEmail,
+    InvalidCredentials,
+    AccountDeactivated,
+    SessionExpired,
+    RefreshSuperseded,
+    ResetTokenInvalid,
+    PasswordIncorrect,
+}
+
+/// <param name="Field">The request field, in camelCase.</param>
+/// <param name="Code">A field code such as <c>too_short</c>.</param>
+/// <param name="Min">The minimum length, for <c>too_short</c>.</param>
+public sealed record FieldProblem(string Field, string Code, int? Min = null);
+
+public sealed record Failure(AuthError Error, IReadOnlyList<FieldProblem>? Fields = null);
+
+public sealed class Result<T>
+{
+    private Result(T? value, Failure? failure)
+    {
+        Value = value;
+        Failure = failure;
+    }
+
+    public T? Value { get; }
+    public Failure? Failure { get; }
+
+    public static implicit operator Result<T>(T value) => new(value, null);
+    public static implicit operator Result<T>(Failure failure) => new(default, failure);
+    public static implicit operator Result<T>(AuthError error) => new(default, new Failure(error));
+}
+
+/// <summary>For operations that return nothing on success.</summary>
+public readonly record struct Done;
