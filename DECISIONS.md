@@ -82,6 +82,15 @@ Approved by the owner on 2026-12-11. **Phase 03 is closed** ([closure report](do
 | DEC-052 | Stage 01 is authorised, including installing project-local dependencies and initialising a local Git repository. No remote, push or publishing. |
 | DEC-053 | The API is **controller-based** (replaces the minimal-API endpoint style described in the Phase 03 documents). |
 
+## Stage 01 Implementation Notes
+
+Routine choices made while building the foundation, recorded for review. They are not owner decisions and can be changed.
+
+- `UNIQUE` constraints from the schema reference are unique indexes with the same names ([why](docs/database/MIGRATION_STRATEGY.md#implemented-so-far)).
+- Tests run on Microsoft.Testing.Platform (xunit.v3).
+- With no saved choice, the theme follows the operating system.
+- All translation files of the chosen language load at start-up.
+
 ## Approved Design Decisions
 
 Approved by the owner before Phase 02A; recorded 2026-12-10. Only the names below were supplied; no further definition is recorded.

@@ -21,7 +21,7 @@ Most tests are domain and integration. End-to-end tests are few and cover journe
 **No EF in-memory or SQLite provider** for anything involving constraints, transactions, collation or concurrency: they behave differently from SQL Server.
 
 - A fixture creates `ECommerce_Test_<random>` on the local instance, applies the real migrations, and drops it afterwards.
-- `Respawn` clears data between tests.
+- Tests that change data do so in a transaction that is rolled back. A reset tool is added only if features make that insufficient.
 - The connection string comes from an environment variable. The fixture **refuses to run** against a database whose name does not start with `ECommerce_Test_`.
 - Time is controlled with `FakeTimeProvider`, so expiry and token lifetimes are tested without waiting.
 - E-mail and files go to temporary folders.
