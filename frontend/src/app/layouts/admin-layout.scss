@@ -1,0 +1,87 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+.admin {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.page {
+  min-width: 0;
+}
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  display: flex;
+  // With enlarged text the buttons move to a second line instead of widening the page.
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-2);
+  min-height: 3.75rem;
+  padding-inline: var(--gutter);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.area {
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--r-s);
+  background: var(--brand-soft);
+  color: var(--brand-text);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-semibold);
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  margin-inline-start: auto;
+}
+.main {
+  display: block;
+  width: 100%;
+  max-width: 92rem;
+  margin-inline: auto;
+  padding: var(--space-5) var(--gutter) calc(var(--tabbar) + var(--safe-b) + var(--space-6));
+}
+// At 320px the brand and the buttons need the whole line.
+@media (max-width: 22.49em) {
+  .area {
+    display: none;
+  }
+}
+@include bp.short-landscape {
+  .header {
+    position: static;
+  }
+}
+@include bp.from(bp.$desktop) {
+  .admin {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+  .header {
+    position: static;
+    min-height: 4.5rem;
+    border: 0;
+  }
+  // The side rail carries the brand.
+  .brand {
+    display: none;
+  }
+  .main {
+    padding-block-end: var(--space-10);
+  }
+}
+@include bp.from(bp.$wide) {
+  .admin {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}
+@include bp.from(bp.$huge) {
+  .main {
+    max-width: var(--content-max);
+  }
+}

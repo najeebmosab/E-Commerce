@@ -6,6 +6,12 @@
     "developmentOnly": "Under construction",
     "notice": "There are no administration features yet. Only administrators can open this area.",
     "backToStore": "Back to the store",
-    "signedInAs": "Signed in as"
+    "signedInAs": "Signed in as",
+    "nav": {
+      "label": "Administration navigation",
+      "overview": "Overview",
+      "more": "More"
+    },
+    "viewStore": "View store"
   }
 }

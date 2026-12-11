@@ -1,0 +1,40 @@
+<app-skip-link />
+<div class="admin">
+  <app-side-rail label="admin.nav.label" [items]="entries">
+    <a railFooter routerLink="/" data-testid="view-store">
+      <i class="bi bi-shop" aria-hidden="true"></i>
+      {{ 'admin.viewStore' | translate }}
+    </a>
+  </app-side-rail>
+
+  <div class="page">
+    <header class="header">
+      <a
+        routerLink="/"
+        class="brand text-decoration-none"
+        [attr.aria-label]="'Tessel, ' + ('admin.viewStore' | translate)"
+      >
+        <app-logo />
+      </a>
+      <span class="area">{{ 'admin.label' | translate }}</span>
+      <div class="tools">
+        <app-language-menu />
+        <app-theme-toggle />
+        <a
+          class="icon-btn text-decoration-none"
+          routerLink="/profile"
+          data-testid="account-link"
+          [attr.aria-label]="'storefront.nav.account' | translate"
+        >
+          <i class="bi bi-person-check-fill" aria-hidden="true"></i>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1" class="main">
+      <router-outlet />
+    </main>
+  </div>
+
+  <app-tab-bar label="admin.nav.label" [items]="tabs" (picked)="openMore()" />
+</div>

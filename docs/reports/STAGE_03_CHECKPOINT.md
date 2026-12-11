@@ -10,9 +10,9 @@ Updated after every step, so that an interrupted session resumes here. Plan: [ST
 | 04 | Form components | Done | `878b763` | 100 unit tests; lint; build; 94 browser tests (auth, auth layout, reflow) |
 | 05 | Display and selection | Done | `2c43d04`, `9fe765a` | 118 unit tests; lint; visual check comes with the gallery |
 | 06 | Overlays | Done | `38bbfac` | 124 unit tests; lint; browser checks come with the gallery |
-| 07 | Storefront shell | Done | this commit | 129 unit tests; lint; 97 browser tests (foundation, reflow, auth, responsive) |
-| 08 | Admin shell | Next | | |
-| 09 | Authentication screens | | | |
+| 07 | Storefront shell | Done | `b0e23f5` | 129 unit tests; lint; 97 browser tests (foundation, reflow, auth, responsive) |
+| 08 | Admin shell | Done | this commit | 133 unit tests; lint; 37 browser tests (reflow, auth) |
+| 09 | Authentication screens | Next | | |
 | 10 | Gallery, home page, production exclusion | | | |
 | — | Full verification, screenshots, review, reports | | | |
 

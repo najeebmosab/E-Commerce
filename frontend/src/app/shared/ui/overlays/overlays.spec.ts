@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
 import { NgbModal, NgbModalConfig } from '@ng-bootstrap/ng-bootstrap/modal';
 import { testProviders } from '../../../../testing/providers';
 import { LanguageService } from '../../../core/i18n/language.service';
@@ -33,7 +34,9 @@ describe('overlays', () => {
 
   beforeEach(() => {
     localStorage.clear();
-    TestBed.configureTestingModule({ providers: [...testProviders] });
+    TestBed.configureTestingModule({
+      providers: [...testProviders, provideRouter([{ path: '**', children: [] }])],
+    });
     // Without animation, so that a dialog is gone as soon as it is closed.
     TestBed.inject(NgbModalConfig).animation = false;
     dialogs = TestBed.inject(DialogService);
@@ -91,6 +94,16 @@ describe('overlays', () => {
     dialog()!.querySelector<HTMLButtonElement>('[aria-label="common.close"]')!.click();
 
     await expect(answer).resolves.toBe(false);
+  });
+
+  it('closes what is open when the visitor goes to another page', async () => {
+    const answer = dialogs.confirm(REMOVE);
+    TestBed.tick();
+
+    await TestBed.inject(Router).navigateByUrl('/elsewhere');
+
+    await expect(answer).resolves.toBe(false);
+    expect(dialog()).toBeNull();
   });
 
   it('changes language and theme from the preferences sheet and shows the current ones', async () => {

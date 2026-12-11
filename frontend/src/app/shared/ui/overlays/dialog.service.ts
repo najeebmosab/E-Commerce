@@ -1,5 +1,8 @@
 import { Injectable, TemplateRef, Type, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationStart, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap/modal';
+import { filter } from 'rxjs';
 import { ConfirmDialog, Confirmation } from './confirm-dialog';
 import { PREFERENCES_TITLE_ID, PreferencesSheet } from './preferences-sheet';
 
@@ -18,6 +21,16 @@ export interface SheetOptions {
 @Injectable({ providedIn: 'root' })
 export class DialogService {
   private readonly modal = inject(NgbModal);
+
+  constructor() {
+    // Leaving the page, also with the browser's back button, closes whatever is open.
+    inject(Router)
+      .events.pipe(
+        filter((event) => event instanceof NavigationStart),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => this.modal.dismissAll());
+  }
 
   /** For a bottom sheet or a form dialog whose content wraps itself in `<app-sheet-frame>`. */
   open(content: Type<unknown> | TemplateRef<unknown>, options: SheetOptions): NgbModalRef {
