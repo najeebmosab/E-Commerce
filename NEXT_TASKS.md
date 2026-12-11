@@ -1,21 +1,20 @@
 # Next Tasks
 
-## To Finish Stage 02
-
-1. Close other programs to free memory, then run in `e2e/`: `npx playwright test`. Running one file at a time (`npx playwright test auth-layout.spec.ts`) needs less.
-2. Check that the header at 320px (Arabic, Hebrew) and the smaller sign-in picture resolve the failures in the [report](docs/reports/STAGE_02_REPORT.md).
-3. Review the screenshots the run writes to `docs/reports/screenshots/stage-02/` and add them to the report.
-
 ## Owner
 
-1. Confirm or change the [pending resolutions](DECISIONS.md#awaiting-owner-confirmation).
-2. Approve Stage 01 and Stage 02.
+1. Decide the [open items](DECISIONS.md#awaiting-owner-confirmation) ([options and recommendations](docs/reports/audit/FINAL_VERIFICATION_REPORT.md#owner-decisions)).
+2. Try the application, then approve Stage 01 and Stage 02.
 3. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.
 4. Approve starting Stage 03.
 
+## Optional Engineering
+
+- Add coverage tooling and measure against the floors (needs approval for two packages).
+- Take the `Microsoft.Extensions.DependencyInjection.Abstractions` patch (10.0.16).
+
 ## Before Deployment
 
-Real e-mail delivery, forwarded-header configuration for rate limiting behind a proxy, dedicated SQL logins, expired-session cleanup, and a fresh vulnerability check (the `tar` exception ends here).
+Real e-mail delivery, forwarded-header configuration for rate limiting behind a proxy, dedicated SQL logins, serving the frontend build from the API, a performance run on the target machine, and a fresh vulnerability check (the `tar` exception ends here).
 
 ## Still Needs a Person
 

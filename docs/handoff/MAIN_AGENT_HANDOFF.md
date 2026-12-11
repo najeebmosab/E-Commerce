@@ -4,7 +4,7 @@ Last updated: 2026-12-11
 
 ## State
 
-Phases 01 to 03 are **closed**. Phase 04: Stage 01 (foundation) is implemented and verified; Stage 02 (authentication) is **implemented, with browser verification incomplete**: the last full Playwright run was stopped by low memory, its two defects are fixed but not re-run, and there are no screenshots yet. Both await approval ([Stage 02 report](../reports/STAGE_02_REPORT.md)). The licence gate, the `tar` exception and PTD-11 are [pending confirmation](../../DECISIONS.md#awaiting-owner-confirmation). **Stopped.**
+Phases 01 to 03 are **closed**. Phase 04: Stage 01 (foundation) and Stage 02 (authentication) are implemented and verified; a full [audit](../reports/audit/FULL_PROJECT_AUDIT_REPORT.md) fixed 13 defects (code at `7c10126`; 142 backend, 63 frontend, 169 browser tests pass). Both stages await the owner: licences, the `tar` exception, PTD-11 and the sign-in speed target are [open](../../DECISIONS.md#awaiting-owner-confirmation). **Stopped.**
 
 Do not begin Stage 03, push, publish or deploy without the owner's say-so.
 
@@ -29,7 +29,7 @@ Confirm with the owner what each later stage permits.
 ## Reading Order
 
 1. [PROJECT_STATUS.md](../../PROJECT_STATUS.md), [NEXT_TASKS.md](../../NEXT_TASKS.md), [DECISIONS.md](../../DECISIONS.md)
-2. [README.md](../../README.md) (setup, run, test) and the [Stage 02 report](../reports/STAGE_02_REPORT.md)
+2. [README.md](../../README.md) (setup, run, test) and the [defect register](../reports/audit/DEFECT_REGISTER.md)
 3. [Roadmap](../implementation/IMPLEMENTATION_ROADMAP.md) and the [architecture index](../architecture/README.md)
 4. [Business rules](../product/BUSINESS_RULES.md), [acceptance criteria](../product/ACCEPTANCE_CRITERIA.md), [page inventory](../product/PAGE_INVENTORY.md)
 5. Design: [design system](../design/final/DESIGN_SYSTEM.md), [page specifications](../design/final/PAGE_DESIGN_SPECIFICATIONS.md)
@@ -49,6 +49,10 @@ Stock is deducted atomically at order placement → unpaid electronic orders exp
 - Customer data is filtered by `ICurrentUser.UserId` inside the query; a foreign record is a 404.
 - Tests override secrets with `PostConfigure` in `ApiFactory`, because user secrets outrank `UseSetting` in Development.
 - Time comes from `TimeProvider`; the tests move it. Identity's lockout and reset-token expiry use the real clock.
+- Do not put a `type` attribute on a component host: Bootstrap's right-to-left CSS styles `[type=email]` and flips everything inside.
+- Bootstrap's right-to-left build has no `.text-break`.
+- The header has about 2px to spare at 320px; `e2e/tests/reflow.spec.ts` fails if it wraps.
+- `screenshots.spec.ts` writes PNGs into `docs/reports/screenshots/stage-02/`; do not commit them by accident.
 - A visitor without a session produces one expected 401 from `/auth/refresh` at start-up.
 - End-to-end tests need ports 7080 and 4200 free and rebuild `ECommerce_Test_E2E`.
 - `FK_Categories_Parent` is raw SQL in the migration; EF does not know about it.

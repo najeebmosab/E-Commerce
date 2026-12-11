@@ -1,6 +1,6 @@
 # Implementation Roadmap (Phase 04)
 
-Nine stages, built in order. Each ends with the [common gate](../testing/QUALITY_GATES.md#gate-at-the-end-of-every-implementation-stage) and the owner's review before the next starts. **No stage has started.** No time estimates are given.
+Nine stages, built in order. Each ends with the [common gate](../testing/QUALITY_GATES.md#gate-at-the-end-of-every-implementation-stage) and the owner's review before the next starts. Stages 01 and 02 are implemented ([status](../../PROJECT_STATUS.md)). No time estimates are given.
 
 ```mermaid
 flowchart LR
@@ -31,7 +31,7 @@ The recommended order is kept. One dependency note: the sign-in **screens** need
 | Objective | Secure accounts and a three-language shell |
 | Scope | Identity, bootstrap admin command, register, sign-in, refresh rotation, sign-out, password recovery with file e-mail, profile; policies; rate limiting; CSRF; security headers; audit service; frontend session store, interceptors, guards, language service, direction, translation loading |
 | Dependencies | 01 |
-| Deliverables | All `/auth` and `/me` endpoints; sign-in, register, forgot and reset working end to end |
+| Deliverables | All `/auth` endpoints, `/me` and `/me/password` (the address book, `/me/addresses`, is Stage 06); sign-in, register, forgot and reset working end to end |
 | Acceptance | AC-USR-01, AC-USR-02, AC-USR-05, AC-NFR-04 |
 | Tests | T-AUTH-01–04; translation key parity; guard and interceptor tests |
 | Security checks | SEC-01–06, SEC-08, SEC-20 |

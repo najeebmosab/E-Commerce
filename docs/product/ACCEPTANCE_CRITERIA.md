@@ -122,7 +122,7 @@ Each criterion is pass/fail. The requirement mapping is in [FUNCTIONAL_REQUIREME
 
 ## Quality
 
-The viewport widths in AC-NFR-08 are approved (DEC-022). AC-NFR-16 and the wider targets in [QUALITY_GATES.md](../testing/QUALITY_GATES.md) are proposed engineering criteria (DEC-038); nothing has been measured.
+The viewport widths in AC-NFR-08 are approved (DEC-022). AC-NFR-16 and the wider targets in [QUALITY_GATES.md](../testing/QUALITY_GATES.md) are approved as initial engineering acceptance criteria (DEC-038, DEC-050). They are targets; what has been measured so far is in the [performance audit](../reports/audit/PERFORMANCE_AUDIT_REPORT.md).
 
 | ID | Criterion |
 |---|---|

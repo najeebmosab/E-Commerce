@@ -2,7 +2,7 @@
 
 A compact full-stack e-commerce application: a customer storefront and an admin dashboard for a single store with one warehouse, backed by a shared REST API and database.
 
-> **Status: Stage 02 (authentication) implemented; browser verification incomplete.** Registration, sign-in, sessions, password recovery and roles work. There are no shop features yet: no catalog, cart or orders. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+> **Status: Stage 02 (authentication) implemented and verified, awaiting approval.** Registration, sign-in, sessions, password recovery and roles work. There are no shop features yet: no catalog, cart or orders. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Technology
 
@@ -122,6 +122,7 @@ docs/       Requirements, approved design, architecture, reports
 
 | Document | Content |
 |---|---|
+| [Project audit](docs/reports/audit/FULL_PROJECT_AUDIT_REPORT.md) | Latest verified state, defects, open decisions (Arabic summary; details in the same folder) |
 | [Stage 02 report](docs/reports/STAGE_02_REPORT.md) | Authentication: what works, tests, security, screenshots (Arabic) |
 | [Stage 01 report](docs/reports/STAGE_01_FOUNDATION_REPORT.md) | The foundation and its quality gates (Arabic) |
 | Stage 01 [tests](docs/reports/STAGE_01_TEST_REPORT.md), [security](docs/reports/STAGE_01_SECURITY_REPORT.md), [review](docs/reports/STAGE_01_REVIEW_REPORT.md) | Evidence (Arabic) |

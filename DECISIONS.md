@@ -93,13 +93,14 @@ Routine choices made while building the foundation, recorded for review. They ar
 
 ## Awaiting Owner Confirmation
 
-Resolutions the owner proposed on 2026-12-11 when authorising Stage 02, to be recorded as pending until confirmed. **Stage 01 is not officially closed.** None of these blocked Stage 02.
+Resolutions the owner proposed on 2026-12-11 when authorising Stage 02, to be recorded as pending until confirmed, plus one raised by the audit. **Stages 01 and 02 are not officially closed.**
 
 | Item | Proposed resolution | State |
 |---|---|---|
 | Gate G04 (licences) | Accept the documented free transitive licences ([list](docs/reports/STAGE_01_SECURITY_REPORT.md)), subject to their redistribution and attribution requirements. | Pending confirmation |
 | Gate G16 (`tar`, high severity, via Angular CLI, development only) | A **time-limited security exception**: the vulnerability is **not resolved**. Recheck whenever Angular dependencies are updated, and before any deployment, where the exception ends. No incompatible version is forced. Last checked 2026-12-11: still present. | Pending confirmation |
 | PTD-11 | Attribute refunds to the date they are actually recorded; historical gross revenue is never rewritten (full wording below). | Pending confirmation |
+| Sign-in speed (raised by the [audit](docs/reports/audit/PERFORMANCE_AUDIT_REPORT.md)) | None yet. p95 with ten concurrent sign-ins measured 794 to 1020 ms against 800 ms. The audit recommends keeping the password hashing cost and measuring again on the deployment machine. | Open |
 
 ## Stage 02 Implementation Notes
 

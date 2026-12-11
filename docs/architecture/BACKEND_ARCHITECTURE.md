@@ -52,7 +52,7 @@ Expected failures are `Result` values carrying a code from the [error contract](
 
 `Program.cs` calls `AddApplication()` and `AddInfrastructure(configuration)`, then registers authentication, authorization policies, rate limiting and OpenAPI. Options classes are validated at startup (`ValidateOnStart`): a missing signing key or connection string stops the application with a clear message.
 
-Middleware order: exception handler → HSTS and HTTPS redirect → security headers → correlation id → static files → routing → rate limiter → authentication → session check → authorization → endpoints.
+Middleware order: correlation id → request log → security headers → exception handler → status code pages → HSTS (outside development) and HTTPS redirect → routing → CORS (development only) → rate limiter → authentication (with the session check) → authorization → endpoints.
 
 ## Configuration
 
