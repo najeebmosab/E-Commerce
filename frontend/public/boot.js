@@ -19,4 +19,15 @@
   root.setAttribute('data-theme', theme);
   root.setAttribute('data-bs-theme', theme);
   document.getElementById('bootstrap-css').href = 'vendor/bootstrap-' + dir + '.css';
+
+  // The picture on the account pages is their largest paint, and would otherwise be asked for only
+  // after the application has started. Only those pages, so that no other page downloads it early.
+  if (/^\/(sign-in|register|forgot-password|reset-password)$/.test(location.pathname)) {
+    var picture = document.createElement('link');
+    picture.rel = 'preload';
+    picture.as = 'image';
+    picture.href = 'images/auth-hero.webp';
+    picture.setAttribute('fetchpriority', 'high');
+    document.head.appendChild(picture);
+  }
 })();
