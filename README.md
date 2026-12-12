@@ -2,7 +2,7 @@
 
 A compact full-stack e-commerce application: a customer storefront and an admin dashboard for a single store with one warehouse, backed by a shared REST API and database.
 
-> **Status: Stages 01 (foundation) and 02 (authentication) are closed. Stage 03 (design system and application shells) awaits the owner's visual review. Not ready for public deployment.** Registration, sign-in, sessions, password recovery and roles work. There are no shop features yet: no catalog, cart or orders. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+> **Status: Stages 01 (foundation), 02 (authentication) and 03 (design system and application shells) are closed. Not ready for public deployment.** Registration, sign-in, sessions, password recovery and roles work. There are no shop features yet: no catalog, cart or orders. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Technology
 

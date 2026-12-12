@@ -1,6 +1,6 @@
 # Implementation Roadmap (Phase 04)
 
-Nine stages, built in order. Each ends with the [common gate](../testing/QUALITY_GATES.md#gate-at-the-end-of-every-implementation-stage) and the owner's review before the next starts. Stages 01 and 02 are closed ([status](../../PROJECT_STATUS.md)). No time estimates are given.
+Nine stages, built in order. Each ends with the [common gate](../testing/QUALITY_GATES.md#gate-at-the-end-of-every-implementation-stage) and the owner's review before the next starts. Stages 01, 02 and 03 are closed ([status](../../PROJECT_STATUS.md)). No time estimates are given.
 
 ```mermaid
 flowchart LR
@@ -39,7 +39,7 @@ The recommended order is kept. One dependency note: the sign-in **screens** need
 
 ## Stage 03 — Design system, application shell, shared components
 
-Detailed plan, not yet authorised: [STAGE_03_PLAN.md](STAGE_03_PLAN.md).
+**Closed 2026-12-12** ([closure](../reports/STAGE_03_CLOSURE_REPORT.md); [plan](STAGE_03_PLAN.md)).
 
 | | |
 |---|---|

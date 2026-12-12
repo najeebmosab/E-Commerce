@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-12
 
-**Current state:** Stages 01 and 02 are **closed** (DEC-059). Stage 03 (design system and shells, DEC-060) had a first manual review by the owner; the problems found are [fixed and verified](docs/reports/STAGE_03_FINAL_CORRECTIONS_REPORT.md) (DEC-061, DEC-062). Its [closure report](docs/reports/STAGE_03_CLOSURE_REPORT.md) is **awaiting the owner's official approval**; it is not closed. Stage 04 has not started.
+**Current state:** Stages 01, 02 and 03 are **closed** (DEC-059, DEC-063). Stage 04 (catalog) is [planned](docs/implementation/STAGE_04_PLAN.md), **not authorised and not started**.
 
 | Phase | Name | Status |
 |---|---|---|
@@ -12,7 +12,7 @@ Last updated: 2026-12-12
 | 04 | Implementation | In progress ([roadmap](docs/implementation/IMPLEMENTATION_ROADMAP.md)) |
 | 04 / Stage 01 | Project foundation | **Closed** 2026-12-11 ([closure](docs/reports/STAGE_01_CLOSURE_REPORT.md)) |
 | 04 / Stage 02 | Authentication | **Closed** 2026-12-11 ([closure](docs/reports/STAGE_02_CLOSURE_REPORT.md)) |
-| 04 / Stage 03 | Design system and shells | **Awaiting official approval of closure** ([closure](docs/reports/STAGE_03_CLOSURE_REPORT.md), [corrections](docs/reports/STAGE_03_FINAL_CORRECTIONS_REPORT.md), [report](docs/reports/STAGE_03_IMPLEMENTATION_REPORT.md), [screenshots](docs/reports/STAGE_03_VISUAL_REPORT.md)) |
+| 04 / Stage 03 | Design system and shells | **Closed** 2026-12-12 ([closure](docs/reports/STAGE_03_CLOSURE_REPORT.md)) |
 | 04 / Stages 04 to 09 | Features | Not started |
 | 05 | Testing & Review | Not started |
 | 06 | GitHub & Deployment | Not started |

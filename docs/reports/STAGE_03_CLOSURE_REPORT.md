@@ -1,12 +1,12 @@
 # Stage 03 Closure Report
 
-Date: 2026-12-12. **Status: AWAITING THE OWNER'S OFFICIAL APPROVAL.** Stage 03 is not closed. Stage 04 has not started.
+Date: 2026-12-12. **Status: CLOSED.** The owner gave official approval on 2026-12-12 (DEC-063), accepting the implementation, visual results, corrections and verification. Verified baseline: `6858b23`; documentation at approval: `e86f648`. Stage 04 implementation has not started.
 
 **Final tested revision: `6858b23`** (application and test code; later commits change documents only). Baseline at the start of the corrections: `f1842a2`.
 
-## Recommendation
+## Decision
 
-**Approve closure.** All gates pass except G22, which stands on the approved exception SE-001. One thing only the owner can give: acceptance of the look on screen (G03).
+**Closed.** All gates pass except G22, which stands on the approved exception SE-001. Closing the stage does not make the application ready to publish ([deferred requirements](#deferred-release-requirements)).
 
 ## Completed scope
 
@@ -52,7 +52,7 @@ Also passed: TypeScript, ESLint, formatting of the application, development and 
 |---|---|---|---|
 | G01 | Isolation | PASS | Work stayed in the project; only disposable test databases; `ECommerce_Dev` not reset |
 | G02 | Scope | PASS | No business feature, API or migration; backend unchanged since `f1842a2` |
-| G03 | Design fidelity | **PASS, owner approval pending** | Visual review in the corrections report; design reference unchanged |
+| G03 | Design fidelity | PASS | Visual review in the corrections report; owner approval 2026-12-12 (DEC-063) |
 | G04 | Design tokens | PASS | Token values unchanged since verified at `7aba776` |
 | G05 | Bootstrap theme | PASS | Gallery, both themes and directions |
 | G06 | ng-bootstrap | PASS | `gallery`, `toast-dialog` |
@@ -87,7 +87,7 @@ Also passed: TypeScript, ESLint, formatting of the application, development and 
 | No claim of WCAG conformance; no independent security review | |
 | A new side panel must include `<app-dialog-toasts />` | [Handoff](../handoff/MAIN_AGENT_HANDOFF.md#things-that-will-bite) |
 
-[Observations for the owner](stage-03/DEFECT_REGISTER.md#observations-for-the-owner-not-classed-as-defects) are preferences, not defects, and do not block closure.
+[Observations for the owner](stage-03/DEFECT_REGISTER.md#observations-for-the-owner-not-classed-as-defects) are preferences, not defects, and did not block closure.
 
 ## Deferred release requirements
 
@@ -103,4 +103,4 @@ Also passed: TypeScript, ESLint, formatting of the application, development and 
 
 ## Next
 
-On approval: mark Stage 03 closed in the status and decision records. [Stage 04 plan](../implementation/STAGE_04_PLAN.md) then needs its own approval.
+The [Stage 04 plan](../implementation/STAGE_04_PLAN.md) needs its own approval before any implementation.

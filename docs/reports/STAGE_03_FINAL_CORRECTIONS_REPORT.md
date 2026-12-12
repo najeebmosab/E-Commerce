@@ -1,6 +1,6 @@
 # Stage 03 Final Corrections Report
 
-Date: 2026-12-12. Follows the owner's manual review. **Stage 03 is not closed; it awaits the owner's official approval** ([closure report](STAGE_03_CLOSURE_REPORT.md)). Stage 04 has not started.
+Date: 2026-12-12. Follows the owner's manual review. **Stage 03 was closed by the owner on 2026-12-12** ([closure report](STAGE_03_CLOSURE_REPORT.md)). Stage 04 has not started.
 
 **Final tested revision: `6858b23`**, completely verified. Baseline: `f1842a2` (code of `7aba776`).
 
@@ -107,4 +107,4 @@ All under [stage-03/final-review/](stage-03/final-review/). Earlier pictures are
 
 ## Readiness
 
-The corrections are made and verified, with the limitations above. **Closing Stage 03 is the owner's decision.**
+The corrections are made and verified, with the limitations above. The owner closed Stage 03 (DEC-063).

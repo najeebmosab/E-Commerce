@@ -2,7 +2,7 @@
 
 Date: 2026-12-11. Plan: [STAGE_03_PLAN.md](../implementation/STAGE_03_PLAN.md). Design reference: [docs/design/final/](../design/final/) (Concept B Refined), not modified.
 
-**State: implemented and verified. Awaiting the owner's visual review. Not closed.**
+**State when written: implemented and verified, awaiting the owner's visual review.** Since then corrected and **closed** on 2026-12-12 ([closure](STAGE_03_CLOSURE_REPORT.md)).
 
 Related: [tests and gates](STAGE_03_TEST_REPORT.md), [visual report](STAGE_03_VISUAL_REPORT.md), [self-review](STAGE_03_REVIEW_REPORT.md).
 

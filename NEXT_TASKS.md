@@ -2,9 +2,8 @@
 
 ## Owner
 
-1. **Approve closing Stage 03**, or ask for changes ([closure report](docs/reports/STAGE_03_CLOSURE_REPORT.md), [how to preview](docs/reports/STAGE_03_IMPLEMENTATION_REPORT.md#preview-locally), [observations](docs/reports/stage-03/DEFECT_REGISTER.md#observations-for-the-owner-not-classed-as-defects)).
-2. **Then decide on Stage 04** ([plan](docs/implementation/STAGE_04_PLAN.md#decisions-needed-before-starting)). It does not start without approval.
-3. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.
+1. **Decide on Stage 04** ([plan](docs/implementation/STAGE_04_PLAN.md), [its open decisions](docs/implementation/STAGE_04_PLAN.md#open-decisions)). It does not start without approval, and no package is installed before that.
+2. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.
 
 ## At Every Stage Closure
 

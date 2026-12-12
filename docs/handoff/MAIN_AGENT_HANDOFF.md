@@ -4,9 +4,9 @@ Last updated: 2026-12-12
 
 ## State
 
-Phases 01 to 03 are **closed**. Phase 04: Stages 01 and 02 are closed (DEC-054 to DEC-059). **Stage 03 is implemented, corrected after the owner's review (DEC-061, DEC-062) and completely verified at `6858b23` (142 backend, 163 frontend, 272 browser, 7 production-build tests). Its [closure report](../reports/STAGE_03_CLOSURE_REPORT.md) awaits the owner's official approval.** [Stage 04 plan](../implementation/STAGE_04_PLAN.md), not approved. Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, not fixed), [performance findings](../reports/PERFORMANCE_FINDINGS.md), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification).
+Phases 01 to 03 are **closed**. Phase 04: **Stages 01, 02 and 03 are closed** (DEC-054 to DEC-063). Stage 03 was verified at `6858b23` (142 backend, 163 frontend, 272 browser, 7 production-build tests; [closure](../reports/STAGE_03_CLOSURE_REPORT.md)). **Stage 04 is planned ([plan](../implementation/STAGE_04_PLAN.md)), not authorised: no code and no packages until the owner approves.** Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, not fixed), [performance findings](../reports/PERFORMANCE_FINDINGS.md), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification).
 
-Do not close Stage 03 for the owner, begin Stage 04, push, publish or deploy without the owner's say-so.
+Do not reopen Stage 03, begin Stage 04, push, publish or deploy without the owner's say-so.
 
 ## Rules From the Owner
 
