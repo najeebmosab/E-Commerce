@@ -6,6 +6,7 @@ Open items against the [targets](../testing/QUALITY_GATES.md#performance-targets
 |---|---|---|---|---|
 | PF-001 | Sign-in, p95, 10 concurrent | ≤ 800 ms | 898, 1020, 794 ms (three runs) | **FAIL**: not consistently met |
 | PF-002 | Total Blocking Time, Lighthouse | ≤ 300 ms | Stage 03: home 7, sign-in 0 and 18, register 28 and 47 | Met on the development laptop; still to measure on the deployment environment |
+| PF-004 | One picture size | No target of its own; affects LCP and data used | A 1600 px picture is downloaded for a tile about 90 to 200 px wide | **OPEN**: approved design, cost recorded |
 | PF-003 | Largest Contentful Paint | ≤ 2.5 s on product list and detail | 4.01 to 4.20 s on Stage 03 pages | NOT APPLICABLE yet; a risk to watch |
 
 All measured on the development laptop (i5-8250U, 8 GB). None is a production figure. PF-001 and PF-002 **must be measured on the deployment environment before public release** (DEC-057, DEC-058).
@@ -106,3 +107,44 @@ PF-003 stays **open**: about 3.9 s is still far from 2.5 s, which will apply to 
 ### Owner decision, 2026-12-12 (DEC-062)
 
 The loading performance is accepted for Stage 03; no further optimisation in this stage. The findings are **not** resolved: PF-001, PF-002 and PF-003 stay, to be verified on the deployment environment before public release.
+
+## Stage 04, 2026-12-12: the catalog
+
+Dataset of 500 products and 1,500 variants (`tools/performance/catalog-data.sql`) in a throwaway database, Release API, production frontend build behind a local gzip server, on the development laptop. Orders and customers of the performance dataset do not exist yet. Revision: before the final renaming commits; the measured queries and bundle did not change after it except for a component's name.
+
+**API**, 200 requests after 20 warm-up, 10 at a time (`tools/performance/measure-api.mjs`): every read endpoint within 500 ms.
+
+| Request | p50 | p95 |
+|---|---|---|
+| Categories / brands / store | 9–19 ms | 17–39 ms |
+| Product list: first, last page, filtered, by name, search | 66–92 ms | 89–161 ms |
+| Product detail / picture | 9–21 ms | 13–34 ms |
+| Administration lists and product | 10–80 ms | 19–131 ms |
+
+**SQL** (`sys.dm_exec_query_stats`): the slowest statement averaged 32 ms and peaked at 88 ms (target 100 ms). A list request takes at most 5 commands (`QueryCountTests`).
+
+**Lighthouse 12.8.2**, mobile preset, three runs:
+
+| Page | FCP | LCP | Layout shift | Blocking time | Score |
+|---|---|---|---|---|---|
+| `/products` | 3.69–3.73 s | **4.39–4.49 s** | 0.000 | 136–158 ms | 74–75 |
+| `/products/{slug}` | 3.55–3.76 s | **4.02–4.14 s** | 0.000–0.025 | 37–120 ms | 78–79 |
+
+Initial JavaScript is 102 KB compressed (target 300 KB). Shoppers download no administration screens; the shell's menu list, which names the administration addresses, is in the shared code.
+
+**PF-003 now applies and fails: LCP is about 4.0 to 4.5 s against 2.5 s.** The largest element is text, and almost all of its time is waiting for Angular to start (render delay about 3.7 to 3.9 s of it).
+
+*Tried and rejected:* preloading the four English translation files and the fonts, on the built files only. The list page got slower (LCP 4.55 to 4.62 s) and shifted (up to 0.214).
+
+*Options, each an owner decision:*
+
+1. **Server-side rendering or prerendering** of the storefront. The only option likely to reach 2.5 s; adds a Node rendering step to hosting and needs new packages.
+2. **A static header and search field in `index.html`**, painted before Angular starts. Cheap; improves what is seen first, but probably not the measured LCP, which is content.
+3. **Keep the target and measure on the deployment environment** (compression, caching, a faster network path) before deciding.
+4. **Re-decide the target** for a client-rendered application.
+
+## PF-004 One picture size
+
+The approved plan stores one size per upload, longest side 1600 px, with no thumbnails. Tiles and cards show it at about 90 to 200 px. The demo renders are small (18 KB on average, 33 KB at most), so the cost is not visible with them; photographs at 1600 px would be several times that (not measured). Angular's development warning NG0913 reports it; the browser tests let through that one message for uploaded pictures only.
+
+*Options:* store a second, small size at upload and offer it with `srcset` (changes the upload pipeline, the response and the approved plan), or accept it.
