@@ -4,7 +4,8 @@ import { Locator, Page, expect } from '@playwright/test';
 import { ADMIN_EMAIL, ADMIN_PASSWORD, register, signIn } from './accounts';
 import { LANGUAGES, expectStylesheet, openGallery, preset, ready, test } from './support';
 
-const ROOT = '../docs/reports/stage-03/screenshots';
+// SHOTS_DIR keeps an earlier set of pictures when they are taken again.
+const ROOT = process.env.SHOTS_DIR ?? '../docs/reports/stage-03/screenshots';
 const PHONE = { width: 390, height: 844 };
 const DESKTOP = { width: 1440, height: 900 };
 
