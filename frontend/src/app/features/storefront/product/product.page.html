@@ -22,7 +22,7 @@
   >
     @if (shown(); as item) {
       <div class="layout">
-        <app-gallery [images]="images()" [backdrop]="backdrop()" />
+        <app-product-pictures [images]="images()" [backdrop]="backdrop()" />
         <div class="info">
           @if (item.brandName) {
             <p class="brand">

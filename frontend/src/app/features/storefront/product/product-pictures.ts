@@ -13,7 +13,7 @@ import { Backdrop, ProductStage } from '../../../shared/ui/display/product-stage
 
 /** The pictures of a product: swiped through on a phone, with a button for each. */
 @Component({
-  selector: 'app-gallery',
+  selector: 'app-product-pictures',
   imports: [TranslatePipe, ProductStage],
   template: `
     <div class="frame">
@@ -128,7 +128,7 @@ import { Backdrop, ProductStage } from '../../../shared/ui/display/product-stage
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Gallery {
+export class ProductPictures {
   readonly images = input.required<readonly ProductImage[]>();
   readonly backdrop = input<Backdrop>('stone');
 
