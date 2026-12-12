@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { LanguageService } from '../../core/i18n/language.service';
 import { ToastService } from '../../core/notifications/toast.service';
 import { FilterChips, FilterChoice } from '../../shared/ui/display/filter-chips';
 import { EmptyState } from '../../shared/ui/feedback/empty-state';
@@ -9,6 +10,7 @@ import { Notice, Tone } from '../../shared/ui/feedback/notice';
 import { ResourceState } from '../../shared/ui/feedback/resource-state';
 import { ResultScreen } from '../../shared/ui/feedback/result-screen';
 import { Skeleton, SkeletonKind } from '../../shared/ui/feedback/skeleton';
+import { TextsUnavailable } from '../../shared/ui/feedback/texts-unavailable';
 
 @Component({
   selector: 'app-gallery-feedback',
@@ -22,6 +24,7 @@ import { Skeleton, SkeletonKind } from '../../shared/ui/feedback/skeleton';
     ResourceState,
     ResultScreen,
     Skeleton,
+    TextsUnavailable,
   ],
   template: `
     <section aria-labelledby="g-feedback">
@@ -75,6 +78,9 @@ import { Skeleton, SkeletonKind } from '../../shared/ui/feedback/skeleton';
         <p class="mt-3">{{ 'gallery.state.loaded' | translate }}</p>
       </app-resource-state>
 
+      <!-- What the application shows when no translation file can be loaded. -->
+      <app-texts-unavailable [language]="language.current().code" />
+
       <div class="columns">
         @for (kind of skeletons; track kind) {
           <app-skeleton [kind]="kind" />
@@ -106,6 +112,7 @@ import { Skeleton, SkeletonKind } from '../../shared/ui/feedback/skeleton';
 })
 export class GalleryFeedback {
   private readonly toasts = inject(ToastService);
+  protected readonly language = inject(LanguageService);
 
   protected readonly tones: readonly Tone[] = ['info', 'ok', 'warn', 'danger'];
   protected readonly skeletons: readonly SkeletonKind[] = [

@@ -36,7 +36,8 @@
       },
       "failure": {
         "network": "The server cannot be reached. Check your connection.",
-        "server": "Something went wrong on our side. Try again in a moment."
+        "server": "Something went wrong on our side. Try again in a moment.",
+        "language": "This language could not be loaded. Try again."
       },
       "decrease": "Decrease",
       "increase": "Increase",
