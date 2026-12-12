@@ -117,6 +117,7 @@ Approved by the owner on 2026-12-11 after reviewing the [project audit](docs/rep
 | DEC-066 | **Read-only additions to API responses** (2026-12-12): a picture for each category, the variant count and SKU information in the administration product list, and product counts per status. No database change. |
 | DEC-067 | **Translation loading stays as built** (2026-12-12): all translation files of the active language load at start-up, which is the behaviour made reliable in Stage 03. The localization document is corrected to match. |
 | DEC-068 | **Demo catalog in `ECommerce_Dev`** (2026-12-12): an additive, idempotent seed may run there only when the catalog is empty. Existing data is never deleted or reset. |
+| DEC-069 | **Larger demo catalog** (2026-12-12): the owner asked for about 150 products in `ECommerce_Dev`, added beside the existing data by an explicit, repeatable command. `seed-demo` keeps its behaviour. |
 
 ## Stage 04 Implementation Notes
 

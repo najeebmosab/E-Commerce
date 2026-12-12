@@ -23,7 +23,7 @@ Last updated: 2026-12-12
 - A running application with registration, sign-in, sessions, password recovery and Customer/Admin roles, and a catalog: public browsing, search and product pages; administration of categories, brands, products, variants and pictures. No cart or orders yet.
 - A design system: 36 shared components, a storefront shell, an administration shell, and a component gallery in development builds.
 - Tests passing at `5236c28`: 212 backend, 168 frontend, 340 browser, 7 production-build checks ([report](docs/reports/STAGE_04_TEST_REPORT.md)).
-- The `ECommerce_Dev` database with the full schema and the demo catalog. It has no account yet.
+- The `ECommerce_Dev` database with the full schema, a demo catalog of 150 products ([report](docs/reports/demo-catalog/REPORT.md)) and one administrator.
 - A local Git repository on `main`. No remote.
 
 ## Open Before Public Release

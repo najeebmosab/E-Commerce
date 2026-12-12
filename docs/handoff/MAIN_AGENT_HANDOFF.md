@@ -8,6 +8,8 @@ Phases 01 to 03 are **closed**. Phase 04: **Stages 01, 02 and 03 are closed** (D
 
 Do not reopen Stage 03, begin Stage 05, push, publish or deploy without the owner's say-so.
 
+After that verification the owner asked for a larger demo catalog (DEC-069, [report](../reports/demo-catalog/REPORT.md), [tool](../../tools/demo-catalog/README.md)): `ECommerce_Dev` holds 150 products and one administrator. Backend then 213/213; storefront and administration browser specs 20/20; the other suites were not rerun.
+
 ## Rules From the Owner
 
 - Work only inside `C:\Dev\e-ecommerc`; verify the directory before changing anything.
