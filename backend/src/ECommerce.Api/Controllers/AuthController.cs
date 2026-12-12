@@ -1,3 +1,4 @@
+using ECommerce.Application.Common;
 using ECommerce.Api.Authentication;
 using ECommerce.Api.Errors;
 using ECommerce.Api.Middleware;
@@ -37,7 +38,7 @@ public sealed class AuthController(IAccountService accounts, AccessTokenIssuer t
     public async Task<ActionResult<AuthResult>> Refresh(CancellationToken cancellationToken)
     {
         var result = await accounts.RefreshAsync(RefreshCookie.Read(Request), cancellationToken);
-        if (result.Failure?.Error == AuthError.SessionExpired)
+        if (result.Failure?.Error == AppError.SessionExpired)
         {
             RefreshCookie.Clear(Response);
         }

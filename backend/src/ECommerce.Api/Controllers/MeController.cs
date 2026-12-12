@@ -1,3 +1,4 @@
+using ECommerce.Application.Common;
 using ECommerce.Api.Errors;
 using ECommerce.Api.Middleware;
 using ECommerce.Application.Abstractions;

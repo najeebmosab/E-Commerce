@@ -5,6 +5,8 @@
     <ProjectReference Include="..\ECommerce.Domain\ECommerce.Domain.csproj" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Identity\Resources\common-passwords.txt" LogicalName="common-passwords.txt" />

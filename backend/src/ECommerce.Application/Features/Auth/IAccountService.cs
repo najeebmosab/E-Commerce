@@ -1,3 +1,5 @@
+using ECommerce.Application.Common;
+
 namespace ECommerce.Application.Features.Auth;
 
 /// <summary>A signed-in session. <paramref name="RefreshToken"/> goes into the cookie and nowhere else.</summary>

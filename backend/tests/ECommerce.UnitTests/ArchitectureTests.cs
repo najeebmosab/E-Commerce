@@ -13,9 +13,11 @@ public class ArchitectureTests
     private static string[] References(Assembly assembly) =>
         assembly.GetReferencedAssemblies().Select(a => a.Name!).ToArray();
 
+    // "netstandard" is a facade of the base class library. The coverage tool adds a reference to it
+    // while it measures.
     [Fact]
     public void Domain_references_only_the_base_class_library() =>
-        Assert.All(References(Domain), name => Assert.StartsWith("System", name));
+        Assert.All(References(Domain), name => Assert.True(name.StartsWith("System") || name == "netstandard", name));
 
     [Fact]
     public void Application_does_not_reference_infrastructure_api_web_or_database_provider() =>

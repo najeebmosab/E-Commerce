@@ -17,6 +17,7 @@ public static class RateLimitPolicies
     public const string ForgotPassword = "forgot-password";
     public const string ResetPassword = "reset-password";
     public const string ChangePassword = "change-password";
+    public const string Upload = "upload";
 
     internal static (int Permits, TimeSpan Window) Default(string policy) => policy switch
     {
@@ -24,6 +25,7 @@ public static class RateLimitPolicies
         Login => (5, TimeSpan.FromMinutes(1)),
         Refresh => (30, TimeSpan.FromMinutes(1)),
         ForgotPassword or ResetPassword or ChangePassword => (3, TimeSpan.FromMinutes(15)),
+        Upload => (20, TimeSpan.FromMinutes(1)),
         _ => throw new ArgumentOutOfRangeException(nameof(policy), policy, "Unknown rate limit policy."),
     };
 }
@@ -76,7 +78,7 @@ public sealed class EndpointRateLimitAttribute(string policy) : Attribute, IAsyn
         {
             key += "|" + email.Trim().ToUpperInvariant();
         }
-        else if (Policy == RateLimitPolicies.ChangePassword)
+        else if (Policy is RateLimitPolicies.ChangePassword or RateLimitPolicies.Upload)
         {
             key += "|" + http.User.FindFirst(ClaimNames.UserId)?.Value;
         }

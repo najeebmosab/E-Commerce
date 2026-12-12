@@ -5,6 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="xunit.v3" />
+    <PackageReference Include="coverlet.MTP" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\ECommerce.Domain\ECommerce.Domain.csproj" />

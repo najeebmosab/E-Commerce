@@ -1,3 +1,4 @@
+using ECommerce.Application.Common;
 using System.Buffers.Text;
 using System.Security.Cryptography;
 using System.Text;
@@ -33,7 +34,7 @@ public sealed partial class AccountService(
         var email = request.Email!.Trim();
         if (await users.FindByEmailAsync(email) is not null)
         {
-            return AuthError.DuplicateEmail;
+            return AppError.DuplicateEmail;
         }
 
         try
@@ -53,7 +54,7 @@ public sealed partial class AccountService(
                 if (!created.Succeeded)
                 {
                     return created.Errors.Any(e => e.Code is "DuplicateEmail" or "DuplicateUserName")
-                        ? AuthError.DuplicateEmail
+                        ? AppError.DuplicateEmail
                         : PasswordFailure("password", created);
                 }
 
@@ -65,7 +66,7 @@ public sealed partial class AccountService(
         catch (DbUpdateException exception) when (exception.InnerException is SqlException { Number: 2601 or 2627 })
         {
             // Two registrations for the same address at once: the unique index decides.
-            return AuthError.DuplicateEmail;
+            return AppError.DuplicateEmail;
         }
     }
 
@@ -77,7 +78,7 @@ public sealed partial class AccountService(
         {
             _decoyHash ??= users.PasswordHasher.HashPassword(new ApplicationUser(), Guid.NewGuid().ToString());
             users.PasswordHasher.VerifyHashedPassword(new ApplicationUser(), _decoyHash, request.Password!);
-            return AuthError.InvalidCredentials;
+            return AppError.InvalidCredentials;
         }
 
         var lockedOut = await users.IsLockedOutAsync(user);
@@ -85,19 +86,19 @@ public sealed partial class AccountService(
         if (lockedOut)
         {
             // Same answer as a wrong password, even when it is right.
-            return AuthError.InvalidCredentials;
+            return AppError.InvalidCredentials;
         }
 
         if (!correct)
         {
             await CountFailureAsync(user, cancellationToken);
-            return AuthError.InvalidCredentials;
+            return AppError.InvalidCredentials;
         }
 
         // Only someone who knows the password learns that the account is deactivated.
         if (!user.IsActive)
         {
-            return AuthError.AccountDeactivated;
+            return AppError.AccountDeactivated;
         }
 
         if (user.AccessFailedCount > 0)
@@ -113,7 +114,7 @@ public sealed partial class AccountService(
     {
         if (string.IsNullOrEmpty(refreshToken))
         {
-            return AuthError.SessionExpired;
+            return AppError.SessionExpired;
         }
 
         var hash = Hash(refreshToken);
@@ -128,26 +129,26 @@ public sealed partial class AccountService(
         if (found is null || found.Session.RevokedAtUtc is not null
             || found.Session.AbsoluteExpiresAtUtc <= now || !found.User.IsActive)
         {
-            return AuthError.SessionExpired;
+            return AppError.SessionExpired;
         }
 
         if (found.Token.ConsumedAtUtc is { } consumedAt)
         {
             if (now - consumedAt < SessionPolicy.SupersededWindow)
             {
-                return AuthError.RefreshSuperseded;
+                return AppError.RefreshSuperseded;
             }
 
             // An old token is being replayed: someone else has a copy. End the whole session.
             await RevokeAsync(db.AuthSessions.Where(s => s.Id == found.Session.Id), SessionRevocationReason.TokenReuse, cancellationToken);
             await AuditAsync("security.refresh_token_reuse", ActorType.System, found.User.Id, cancellationToken);
             LogTokenReuse(found.User.Id, found.Session.Id);
-            return AuthError.SessionExpired;
+            return AppError.SessionExpired;
         }
 
         if (found.Token.ExpiresAtUtc <= now)
         {
-            return AuthError.SessionExpired;
+            return AppError.SessionExpired;
         }
 
         var role = await RoleOfAsync(found.User);
@@ -159,7 +160,7 @@ public sealed partial class AccountService(
                 .ExecuteUpdateAsync(set => set.SetProperty(t => t.ConsumedAtUtc, now), cancellationToken);
             if (consumed == 0)
             {
-                return AuthError.RefreshSuperseded;
+                return AppError.RefreshSuperseded;
             }
 
             var expires = SessionPolicy.RefreshExpiry(now, role == RoleNames.Admin, found.Session.AbsoluteExpiresAtUtc);
@@ -192,7 +193,7 @@ public sealed partial class AccountService(
     {
         if (DecodeToken(request.Token!) is not { } token)
         {
-            return AuthError.ResetTokenInvalid;
+            return AppError.ResetTokenInvalid;
         }
 
         return await InTransaction<Result<Done>>(async () =>
@@ -200,7 +201,7 @@ public sealed partial class AccountService(
             var user = await users.FindByEmailAsync(request.Email!.Trim());
             if (user is null || !user.IsActive)
             {
-                return AuthError.ResetTokenInvalid;
+                return AppError.ResetTokenInvalid;
             }
 
             // Identity's token is signed, expires, is bound to this purpose, and carries the security
@@ -209,7 +210,7 @@ public sealed partial class AccountService(
             if (!reset.Succeeded)
             {
                 return reset.Errors.Any(e => e.Code is "InvalidToken" or "ConcurrencyFailure")
-                    ? AuthError.ResetTokenInvalid
+                    ? AppError.ResetTokenInvalid
                     : PasswordFailure("newPassword", reset);
             }
 
@@ -257,7 +258,7 @@ public sealed partial class AccountService(
             var user = await db.Users.SingleAsync(u => u.Id == userId, cancellationToken);
             if (!await users.CheckPasswordAsync(user, request.CurrentPassword!))
             {
-                return AuthError.PasswordIncorrect;
+                return AppError.PasswordIncorrect;
             }
 
             var changed = await users.ChangePasswordAsync(user, request.CurrentPassword!, request.NewPassword!);
@@ -390,7 +391,7 @@ public sealed partial class AccountService(
             // Anything else is a bug or an outage, not something the caller can correct.
             _ => throw new InvalidOperationException($"Identity operation failed: {error.Code}"),
         }).ToList();
-        return new Failure(AuthError.ValidationFailed, problems);
+        return new Failure(AppError.ValidationFailed, problems);
     }
 
     private static void Ensure(IdentityResult result)

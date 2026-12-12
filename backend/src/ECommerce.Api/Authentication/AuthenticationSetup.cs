@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using ECommerce.Api.Errors;
+using ECommerce.Api.Middleware;
 using ECommerce.Application.Abstractions;
 using ECommerce.Application.Features.Auth;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -98,6 +99,7 @@ public sealed class CurrentUser(IHttpContextAccessor accessor) : ICurrentUser
     public Guid UserId => Guid.Parse(Claim(ClaimNames.UserId));
     public Guid SessionId => Guid.Parse(Claim(ClaimNames.SessionId));
     public string Role => Claim(ClaimNames.Role);
+    public string? CorrelationId => accessor.HttpContext is { } http ? CorrelationIdMiddleware.Get(http) : null;
 
     private string Claim(string name) => accessor.HttpContext?.User.FindFirstValue(name)
         ?? throw new InvalidOperationException("There is no signed-in user on this request.");

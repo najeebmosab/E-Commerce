@@ -14,6 +14,7 @@ import { unexpectedErrorInterceptor } from './core/api/unexpected-error.intercep
 import { authInterceptor } from './core/auth/auth.interceptor';
 import { AuthService } from './core/auth/auth.service';
 import { LanguageService } from './core/i18n/language.service';
+import { languageInterceptor } from './core/i18n/language.interceptor';
 import { FALLBACK_LANGUAGE } from './core/i18n/languages';
 import { TranslatedTitleStrategy } from './core/i18n/translated-title-strategy';
 import { FeatureTranslationLoader } from './core/i18n/translation-loader';
@@ -24,7 +25,12 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })),
     // Responses pass back through these from last to first.
     provideHttpClient(
-      withInterceptors([authInterceptor, unexpectedErrorInterceptor, apiErrorInterceptor]),
+      withInterceptors([
+        authInterceptor,
+        languageInterceptor,
+        unexpectedErrorInterceptor,
+        apiErrorInterceptor,
+      ]),
     ),
     provideTranslateService({
       loader: provideTranslateLoader(FeatureTranslationLoader),

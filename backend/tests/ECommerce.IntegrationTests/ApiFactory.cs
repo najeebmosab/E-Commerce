@@ -35,6 +35,7 @@ internal sealed class ApiFactory(
     [
         RateLimitPolicies.Register, RateLimitPolicies.Login, RateLimitPolicies.Refresh,
         RateLimitPolicies.ForgotPassword, RateLimitPolicies.ResetPassword, RateLimitPolicies.ChangePassword,
+        RateLimitPolicies.Upload,
     ];
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)

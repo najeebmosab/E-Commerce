@@ -1,7 +1,7 @@
-namespace ECommerce.Application.Features.Auth;
+namespace ECommerce.Application.Common;
 
 /// <summary>Expected failures, named by the codes in docs/api/API_ERROR_CONTRACT.md.</summary>
-public enum AuthError
+public enum AppError
 {
     ValidationFailed,
     DuplicateEmail,
@@ -11,6 +11,17 @@ public enum AuthError
     RefreshSuperseded,
     ResetTokenInvalid,
     PasswordIncorrect,
+    NotFound,
+    ConcurrencyConflict,
+    DuplicateName,
+    DuplicateSku,
+    InUse,
+    CategoryDepthExceeded,
+    InvalidTransition,
+    PublishRequirementsNotMet,
+    FileTooLarge,
+    UnsupportedMediaType,
+    InvalidImage,
 }
 
 /// <param name="Field">The request field, in camelCase.</param>
@@ -18,7 +29,7 @@ public enum AuthError
 /// <param name="Min">The minimum length, for <c>too_short</c>.</param>
 public sealed record FieldProblem(string Field, string Code, int? Min = null);
 
-public sealed record Failure(AuthError Error, IReadOnlyList<FieldProblem>? Fields = null);
+public sealed record Failure(AppError Error, IReadOnlyList<FieldProblem>? Fields = null);
 
 public sealed class Result<T>
 {
@@ -33,7 +44,7 @@ public sealed class Result<T>
 
     public static implicit operator Result<T>(T value) => new(value, null);
     public static implicit operator Result<T>(Failure failure) => new(default, failure);
-    public static implicit operator Result<T>(AuthError error) => new(default, new Failure(error));
+    public static implicit operator Result<T>(AppError error) => new(default, new Failure(error));
 }
 
 /// <summary>For operations that return nothing on success.</summary>

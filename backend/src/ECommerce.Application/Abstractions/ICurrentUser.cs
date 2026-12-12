@@ -9,4 +9,7 @@ public interface ICurrentUser
     Guid UserId { get; }
     Guid SessionId { get; }
     string Role { get; }
+
+    /// <summary>Ties an audit entry to the request and its log lines.</summary>
+    string? CorrelationId { get; }
 }

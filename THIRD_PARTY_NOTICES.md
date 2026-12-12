@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Components written by others that this project uses, and what their licences require. Compiled from the lock files and installed packages on 2026-12-11. Update it when dependencies change. This is an engineering record, not legal advice.
+Components written by others that this project uses, and what their licences require. Compiled from the lock files and installed packages on 2026-12-11 and updated on 2026-12-12 for Stage 04. Update it when dependencies change. This is an engineering record, not legal advice.
 
 Intended distribution: a portfolio **source repository** (no third-party packages committed, except the font files) and later a **hosted demonstration**. No installer, container image or binary release is planned.
 
@@ -10,7 +10,7 @@ Intended distribution: a portfolio **source repository** (no third-party package
 |---|---|
 | Publishing the source repository | Keep this file and the licence folders next to every copy of the fonts. Packages are downloaded by whoever builds; they are not redistributed here |
 | Serving the web application | Publish `3rdpartylicenses.txt` (written by the Angular build next to `browser/`) with the site. Keep the Bootstrap banner in the generated CSS and the `fonts-licenses/` folder |
-| Distributing server binaries (not planned) | Include the licence texts and copyright lines of the server packages below; keep Apache-2.0 `NOTICE` files; meet the Microsoft conditions below |
+| Distributing server binaries (not planned) | Include the licence texts and copyright lines of the server packages below; keep Apache-2.0 `NOTICE` files; keep the `licenses/` folder of the publish output; meet the Microsoft and SkiaSharp conditions below |
 
 ## Shipped to the browser
 
@@ -68,6 +68,10 @@ The list of common passwords comes from SecLists, MIT, © 2018 Daniel Miessler (
 | Microsoft.IdentityModel.Tokens | 8.19.2 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.OpenApi | 2.13.0 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.SqlServer.Server | 1.0.0 | MIT | © Microsoft Corporation. All rights reserved. |
+| SkiaSharp | 4.159.0 | MIT (bundled libraries: see below) | © Microsoft Corporation. All rights reserved. |
+| SkiaSharp.NativeAssets.Linux.NoDependencies | 4.159.0 | MIT (bundled libraries: see below) | © Microsoft Corporation. All rights reserved. |
+| SkiaSharp.NativeAssets.macOS | 4.159.0 | MIT (bundled libraries: see below) | © Microsoft Corporation. All rights reserved. |
+| SkiaSharp.NativeAssets.Win32 | 4.159.0 | MIT (bundled libraries: see below) | © Microsoft Corporation. All rights reserved. |
 | System.ClientModel | 1.8.0 | MIT | © Microsoft Corporation. All rights reserved. |
 | System.Configuration.ConfigurationManager | 9.0.21 | MIT | © Microsoft Corporation. All rights reserved. |
 | System.IdentityModel.Tokens.Jwt | 8.19.2 | MIT | © Microsoft Corporation. All rights reserved. |
@@ -81,6 +85,22 @@ The list of common passwords comes from SecLists, MIT, © 2018 Daniel Miessler (
 |---|---|---|
 | `Microsoft.Data.SqlClient.SNI.runtime` 6.0.3 (production, Windows) | Object code may be distributed **as part of an application**, never on its own. A distributor must require downstream users to accept terms at least as protective, must **indemnify Microsoft** for claims about the application, and may not use Microsoft trademarks to suggest endorsement. Reverse engineering is not allowed | No binaries are distributed. Hosting the application is use, not distribution. Accept these conditions knowingly before ever shipping binaries |
 | `Microsoft.Identity.Client.NativeInterop` 0.20.6 (downloaded by restore, **not in the output**) | Use is allowed; **redistribution is not** (section 3 e) | Excluded from the build and publish output in `ECommerce.Api.csproj`. It serves Microsoft Entra broker sign-in, which the application does not use |
+
+### Libraries inside the SkiaSharp native file
+
+The image library is one native file per platform that contains other projects. Their full texts are in [`backend/src/ECommerce.Api/licenses/skiasharp/`](backend/src/ECommerce.Api/licenses/skiasharp/THIRD-PARTY-NOTICES.txt), copied to the publish output. Accepted by the owner in DEC-064.
+
+| Component | Licence | What redistribution requires |
+|---|---|---|
+| Skia, ANGLE, etc1, SPIR-V, sfntly | BSD or Apache-2.0 | Keep the copyright and licence text |
+| HarfBuzz, Expat, jsoncpp, imgui, gif, piex, libwebp, SDL | MIT-style, BSD, Apache-2.0 or MPL | Keep the copyright and licence text |
+| FreeType | FreeType License (chosen over GPL-2.0) | Credit in the documentation: "Portions of this software are copyright © The FreeType Project (www.freetype.org). All rights reserved." |
+| libjpeg-turbo | IJG, BSD-3-Clause, zlib | Credit in the documentation: "This software is based in part on the work of the Independent JPEG Group." |
+| libpng, zlib | libpng and zlib licences | Do not misrepresent the origin; keep the notice in source copies |
+| ICU | Unicode licence | Keep the copyright and permission notice |
+| Adobe DNG SDK | DNG SDK License Agreement | "This product includes DNG technology under license by Adobe Systems Incorporated." Include the notices with any distributed copy. **Distributing it in a commercial product means agreeing to indemnify Adobe**; do not use Adobe's trademarks |
+
+Nothing is distributed today: the repository holds no binaries, and hosting the application is use, not distribution. **Before any binary release, the DNG SDK indemnity needs a deliberate decision.**
 
 ## Licences outside the standard list (approved by the owner, DEC-054)
 
@@ -98,4 +118,4 @@ The standard list is MIT, Apache-2.0, BSD, ISC, MPL-2.0 and OFL ([quality gates]
 
 ## Test tools
 
-`@playwright/test` (Apache-2.0), `@axe-core/playwright` (MPL-2.0), `xunit.v3` (Apache-2.0). Not distributed.
+`@playwright/test` (Apache-2.0), `@axe-core/playwright` (MPL-2.0), `xunit.v3` (Apache-2.0), `coverlet.MTP` 10.1.1 (MIT), `@vitest/coverage-v8` 4.1.12 (MIT, with two BSD-3-Clause `istanbul` packages). Not distributed.

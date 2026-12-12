@@ -1,3 +1,4 @@
+using ECommerce.Application.Common;
 using System.Text.Json.Serialization;
 using ECommerce.Api.Middleware;
 using ECommerce.Application.Features.Auth;
@@ -37,14 +38,25 @@ public static class ApiErrors
     {
         var (status, code) = failure.Error switch
         {
-            AuthError.ValidationFailed => (StatusCodes.Status400BadRequest, ErrorCodes.ValidationFailed),
-            AuthError.DuplicateEmail => (StatusCodes.Status409Conflict, ErrorCodes.DuplicateEmail),
-            AuthError.InvalidCredentials => (StatusCodes.Status401Unauthorized, ErrorCodes.InvalidCredentials),
-            AuthError.AccountDeactivated => (StatusCodes.Status403Forbidden, ErrorCodes.AccountDeactivated),
-            AuthError.SessionExpired => (StatusCodes.Status401Unauthorized, ErrorCodes.SessionExpired),
-            AuthError.RefreshSuperseded => (StatusCodes.Status409Conflict, ErrorCodes.RefreshSuperseded),
-            AuthError.ResetTokenInvalid => (StatusCodes.Status422UnprocessableEntity, ErrorCodes.ResetTokenInvalid),
-            AuthError.PasswordIncorrect => (StatusCodes.Status422UnprocessableEntity, ErrorCodes.PasswordIncorrect),
+            AppError.ValidationFailed => (StatusCodes.Status400BadRequest, ErrorCodes.ValidationFailed),
+            AppError.DuplicateEmail => (StatusCodes.Status409Conflict, ErrorCodes.DuplicateEmail),
+            AppError.InvalidCredentials => (StatusCodes.Status401Unauthorized, ErrorCodes.InvalidCredentials),
+            AppError.AccountDeactivated => (StatusCodes.Status403Forbidden, ErrorCodes.AccountDeactivated),
+            AppError.SessionExpired => (StatusCodes.Status401Unauthorized, ErrorCodes.SessionExpired),
+            AppError.RefreshSuperseded => (StatusCodes.Status409Conflict, ErrorCodes.RefreshSuperseded),
+            AppError.ResetTokenInvalid => (StatusCodes.Status422UnprocessableEntity, ErrorCodes.ResetTokenInvalid),
+            AppError.PasswordIncorrect => (StatusCodes.Status422UnprocessableEntity, ErrorCodes.PasswordIncorrect),
+            AppError.NotFound => (StatusCodes.Status404NotFound, ErrorCodes.NotFound),
+            AppError.ConcurrencyConflict => (StatusCodes.Status409Conflict, ErrorCodes.ConcurrencyConflict),
+            AppError.DuplicateName => (StatusCodes.Status409Conflict, ErrorCodes.DuplicateName),
+            AppError.DuplicateSku => (StatusCodes.Status409Conflict, ErrorCodes.DuplicateSku),
+            AppError.InUse => (StatusCodes.Status409Conflict, ErrorCodes.InUse),
+            AppError.CategoryDepthExceeded => (StatusCodes.Status422UnprocessableEntity, ErrorCodes.CategoryDepthExceeded),
+            AppError.InvalidTransition => (StatusCodes.Status409Conflict, ErrorCodes.InvalidTransition),
+            AppError.PublishRequirementsNotMet => (StatusCodes.Status422UnprocessableEntity, ErrorCodes.PublishRequirementsNotMet),
+            AppError.FileTooLarge => (StatusCodes.Status413PayloadTooLarge, ErrorCodes.FileTooLarge),
+            AppError.UnsupportedMediaType => (StatusCodes.Status415UnsupportedMediaType, ErrorCodes.UnsupportedMediaType),
+            AppError.InvalidImage => (StatusCodes.Status422UnprocessableEntity, ErrorCodes.InvalidImage),
             _ => throw new ArgumentOutOfRangeException(nameof(failure), failure.Error, "Unmapped error."),
         };
         var problem = new ProblemDetails { Status = status };
@@ -109,6 +121,9 @@ public static class ApiErrors
         return ToResult(problem, context.HttpContext);
     }
 
+    /// <summary>"Name.En" becomes "name.en", so that a nested field is named as the client sent it.</summary>
     private static string ToCamelCase(string key) =>
-        key.Length == 0 || key[0] == '$' ? "body" : char.ToLowerInvariant(key[0]) + key[1..];
+        key.Length == 0 || key[0] == '$'
+            ? "body"
+            : string.Join('.', key.Split('.').Select(part => part.Length == 0 ? part : char.ToLowerInvariant(part[0]) + part[1..]));
 }

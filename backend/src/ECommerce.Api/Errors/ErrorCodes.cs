@@ -22,6 +22,14 @@ public static class ErrorCodes
     public const string ResetTokenInvalid = "reset_token_invalid";
     public const string PasswordIncorrect = "password_incorrect";
     public const string CsrfRejected = "csrf_rejected";
+    public const string ConcurrencyConflict = "concurrency_conflict";
+    public const string DuplicateName = "duplicate_name";
+    public const string DuplicateSku = "duplicate_sku";
+    public const string InUse = "in_use";
+    public const string CategoryDepthExceeded = "category_depth_exceeded";
+    public const string InvalidTransition = "invalid_transition";
+    public const string PublishRequirementsNotMet = "publish_requirements_not_met";
+    public const string InvalidImage = "invalid_image";
 
     /// <summary>Field-level codes allowed inside <c>errors</c>.</summary>
     public static readonly IReadOnlySet<string> Fields = new HashSet<string>
