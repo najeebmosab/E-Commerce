@@ -8,3 +8,6 @@ Defects found while building and testing Stage 04. Mistakes in a test itself are
 | S4-02 | Step 1 | Low | The domain reference test failed under coverage instrumentation, which adds `netstandard` | The test accepts it | Backend run with coverage |
 | S4-03 | Step 5 | High | Concurrent catalog writes deadlocked under serializable isolation and answered 500 once the retries ran out (24 of 60 parallel requests) | One transaction-scoped catalog lock (`sp_getapplock`) instead of serializable isolation | `CatalogConcurrencyTests` |
 | S4-04 | Step 7 | Medium | The largest picture of the product list loaded lazily, delaying the largest contentful paint | The pictures of the first row load eagerly | `storefront.spec.ts` (Angular warning NG0913 fails the test) |
+| S4-05 | Step 12, visual review | Low | A product card read "From₪389.00", with no space | A margin after the word | Screenshots |
+| S4-06 | Step 12, visual review | Low | Every filter field was marked "(optional)", which wrapped in the desktop side panel | The mark is off in the filter form | Screenshots; `forms.spec.ts` still checks the mark elsewhere |
+| S4-07 | Step 12, visual review | Low, open | On a phone the edit button of a long row in the administrator's product list moves to a line of its own | Not changed: the shared list wraps it by design and the button stays usable | Screenshots |

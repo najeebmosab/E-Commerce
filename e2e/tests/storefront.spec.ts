@@ -226,6 +226,8 @@ test('filters, sort and pages are kept in the address and narrow the list', asyn
   await page.getByTestId('open-filters').click();
   const dialog = page.getByRole('dialog', { name: 'Filters' });
   await expect(page.locator('ngb-modal-window')).toHaveClass(/show/);
+  // The number is there before anything is touched.
+  await expect(dialog.getByTestId('apply-filters')).toHaveText('Show products: 26');
   await dialog.getByRole('checkbox', { name: brand }).check();
   await dialog.getByRole('checkbox', { name: 'In stock only' }).check();
   await expect(dialog.getByTestId('apply-filters')).toHaveText('Show products: 2');

@@ -107,6 +107,7 @@ import { StockIndicator } from './stock-indicator';
       font-size: 1.1875rem;
     }
     small {
+      margin-inline-end: 0.3em;
       color: var(--muted);
       font-family: var(--f-body);
       font-size: var(--fs-s);

@@ -79,6 +79,7 @@ const price: ValidatorFn = (control) =>
         label="storefront.filters.category"
         type="select"
         [optional]="true"
+        [markOptional]="false"
         [options]="categoryOptions()"
         [control]="form.controls.category"
       />
@@ -100,6 +101,7 @@ const price: ValidatorFn = (control) =>
           label="storefront.filters.minPrice"
           type="number"
           [optional]="true"
+          [markOptional]="false"
           [control]="form.controls.minPrice"
         />
         <app-form-field
@@ -107,6 +109,7 @@ const price: ValidatorFn = (control) =>
           label="storefront.filters.maxPrice"
           type="number"
           [optional]="true"
+          [markOptional]="false"
           [control]="form.controls.maxPrice"
         />
       </div>

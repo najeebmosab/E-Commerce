@@ -25,7 +25,7 @@ const LEFT_TO_RIGHT: readonly FieldType[] = ['email', 'password', 'tel', 'number
     <label class="form-label" [for]="name()">
       {{ label() | translate }}
       <!-- The design marks the optional fields; every other field is required. -->
-      @if (optional()) {
+      @if (optional() && markOptional()) {
         <span class="optional">({{ 'common.field.optional' | translate }})</span>
       }
     </label>
@@ -141,6 +141,8 @@ export class FormField implements OnInit {
   readonly autocomplete = input<string | null>(null);
   readonly hint = input<string | null>(null);
   readonly optional = input(false);
+  /** Off where nothing is required, as among filters, so the word would be on every field. */
+  readonly markOptional = input(true);
   /** For codes such as an SKU, which read left to right although the type is text. */
   readonly ltr = input(false);
   /** For a translation: the field is written in that language's direction, whatever the page uses. */
