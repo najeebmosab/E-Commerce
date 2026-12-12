@@ -23,7 +23,7 @@ public class DemoCatalogTests
             await using var app = new AuthHarness(database);
             using var seeding = app.Api.WithWebHostBuilder(
                 builder => builder.ConfigureTestServices(s => s.AddScoped<ICurrentUser, SeedActor>()));
-            var images = Path.Combine(RepositoryRoot(), "docs", "design", "final", "assets", "img");
+            var images = Path.Combine(DemoFiles.RepositoryRoot(), "docs", "design", "final", "assets", "img");
             async Task<(bool Succeeded, string Message)> Seed()
             {
                 using var scope = seeding.Services.CreateScope();
@@ -54,8 +54,11 @@ public class DemoCatalogTests
             await database.DisposeAsync();
         }
     }
+}
 
-    private static string RepositoryRoot()
+internal static class DemoFiles
+{
+    public static string RepositoryRoot()
     {
         var folder = new DirectoryInfo(AppContext.BaseDirectory);
         while (folder is not null && !Directory.Exists(Path.Combine(folder.FullName, "docs", "design")))

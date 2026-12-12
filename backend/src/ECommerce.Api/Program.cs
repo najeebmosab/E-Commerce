@@ -56,7 +56,7 @@ if (builder.Environment.IsDevelopment())
         .WithExposedHeaders(CorrelationIdMiddleware.HeaderName)));
 }
 
-if (args is ["seed-demo"])
+if (args is ["seed-demo"] or ["expand-demo", ..])
 {
     // There is no request to take the administrator from.
     builder.Services.AddScoped<ICurrentUser, SeedActor>();
@@ -99,6 +99,37 @@ if (args is ["seed-demo"])
         CancellationToken.None);
     Console.WriteLine(message);
     Environment.ExitCode = succeeded ? 0 : 1;
+    return;
+}
+
+// The larger demo catalog of tools/demo-catalog; `--dry-run` reports what it would add.
+if (args is ["expand-demo"] or ["expand-demo", "--dry-run"])
+{
+    if (app.Environment.IsProduction())
+    {
+        Console.WriteLine("The demo catalog is never added to a production database.");
+        Environment.ExitCode = 1;
+        return;
+    }
+
+    using var scope = app.Services.CreateScope();
+    var (succeeded, message) = await scope.ServiceProvider.GetRequiredService<DemoCatalogExpander>().ExpandAsync(
+        Path.Combine(
+            app.Environment.ContentRootPath,
+            app.Configuration["Demo:ExpansionFolder"] ?? "App_Data/demo-expansion"),
+        dryRun: args.Length > 1,
+        Console.WriteLine,
+        CancellationToken.None);
+    Console.WriteLine(message);
+    Environment.ExitCode = succeeded ? 0 : 1;
+    return;
+}
+
+// A mistyped command must not fall through to starting the web server.
+if (args is ["expand-demo", ..])
+{
+    Console.WriteLine("Use: expand-demo [--dry-run]");
+    Environment.ExitCode = 1;
     return;
 }
 
