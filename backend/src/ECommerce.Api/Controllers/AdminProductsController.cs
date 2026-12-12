@@ -9,6 +9,11 @@ namespace ECommerce.Api.Controllers;
 [Route("api/v1/admin/products")]
 public sealed class AdminProductsController(IProductService products, IVariantService variants, IImageService images) : AdminControllerBase
 {
+    [HttpGet(Name = "adminListProducts")]
+    [ProducesResponseType<AdminProductPage>(StatusCodes.Status200OK)]
+    public async Task<AdminProductPage> List([FromQuery] AdminProductQuery query, CancellationToken cancellationToken) =>
+        await products.SearchAsync(query, RequestLanguage.Of(Request), cancellationToken);
+
     [HttpGet("{productId:int}", Name = "adminGetProduct")]
     [ProducesResponseType<AdminProduct>(StatusCodes.Status200OK)]
     public async Task<ActionResult<AdminProduct>> Get(int productId, CancellationToken cancellationToken) =>

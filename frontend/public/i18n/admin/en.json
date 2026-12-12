@@ -69,7 +69,15 @@
     },
     "products": {
       "title": "Products",
-      "add": "Add product"
+      "add": "Add product",
+      "search": "Search by name or SKU",
+      "anyStatus": "All",
+      "picture": "Picture",
+      "name": "Product",
+      "price": "Price from",
+      "stock": "Stock",
+      "actions": "Actions",
+      "empty": "No products found."
     },
     "brands": {
       "title": "Brands",

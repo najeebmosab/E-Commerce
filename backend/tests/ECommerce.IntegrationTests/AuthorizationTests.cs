@@ -64,6 +64,7 @@ public class AuthorizationTests(TestDatabase database)
             ["DELETE api/v1/admin/products/{productId:int}/images/{imageId:int}"] = "Admin",
             ["GET api/v1/admin/brands"] = "Admin",
             ["GET api/v1/admin/products/{productId:int}"] = "Admin",
+            ["GET api/v1/admin/products"] = "Admin",
             ["POST api/v1/admin/products"] = "Admin",
             ["PUT api/v1/admin/products/{productId:int}"] = "Admin",
             ["POST api/v1/admin/products/{productId:int}/status"] = "Admin",

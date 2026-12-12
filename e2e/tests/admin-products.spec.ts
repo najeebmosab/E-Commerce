@@ -1,6 +1,6 @@
 // PG-A02: the product editor.
 import { expect } from '@playwright/test';
-import { API, adminToken, png, post, signInAsAdmin, unique, violations } from './catalog';
+import { API, adminToken, png, post, publish, signInAsAdmin, unique, violations } from './catalog';
 import { LANGUAGES, overflowing, preset, ready, test } from './support';
 
 const PHONE = { width: 390, height: 844 };
@@ -241,4 +241,43 @@ test('the real server cuts off an oversized upload', async ({ request }) => {
   });
   expect(reply.status()).toBe(413);
   expect(((await reply.json()) as { code: string }).code).toBe('file_too_large');
+});
+
+test('the product list searches by name or SKU and filters by status', async ({
+  page,
+  request,
+}) => {
+  const token = await adminToken(request);
+  const { id: categoryId } = await post(request, token, 'admin/categories', {
+    name: { en: unique('Storage') },
+  });
+  const word = unique('Crate').replace(/\s/g, '');
+  await post(request, token, 'admin/products', { name: { en: `${word} draft` }, categoryId });
+  const onSale = await publish(request, token, { name: `${word} sold`, categoryId, stock: 7 });
+  await page.setViewportSize(PHONE);
+  await signInAsAdmin(page, '/admin/products');
+  await ready(page, 'ltr');
+
+  await page.getByRole('searchbox').fill(word);
+  await page.getByRole('searchbox').press('Enter');
+  const rows = page.locator('app-data-list li');
+  await expect(rows).toHaveCount(2);
+  await page.getByRole('button', { name: /Published/ }).click();
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first()).toContainText(`${word} sold`);
+  await expect(rows.first()).toContainText('7');
+  expect(await violations(page)).toEqual([]);
+  expect(await overflowing(page)).toEqual([]);
+
+  const sku = (await rows.first().locator('small').textContent())!.trim();
+  await page.getByRole('button', { name: /All/ }).click();
+  await page.getByRole('searchbox').fill(sku);
+  await page.getByRole('searchbox').press('Enter');
+  await expect(rows).toHaveCount(1);
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(page.locator('app-data-list table')).toBeVisible();
+  expect(await violations(page)).toEqual([]);
+  await page.getByRole('link', { name: `Edit ${onSale.name}` }).click();
+  await expect(page).toHaveURL(`/admin/products/${onSale.id}`);
 });

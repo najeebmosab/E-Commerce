@@ -16,6 +16,70 @@ public sealed class ProductService(AppDbContext db, AuditTrail audit, TimeProvid
 
     private DateTime Now => time.GetUtcNow().UtcDateTime;
 
+    public async Task<AdminProductPage> SearchAsync(
+        AdminProductQuery query, string language, CancellationToken cancellationToken)
+    {
+        var found = db.Products.AsNoTracking();
+        if (query.Q?.Trim() is { Length: > 0 } text)
+        {
+            found = found.Where(p =>
+                p.Translations.Any(t => t.Name.Contains(text)) || p.Variants.Any(v => v.Sku.Contains(text)));
+        }
+
+        var counts = await found.GroupBy(p => p.Status)
+            .Select(g => new { g.Key, Count = g.Count() })
+            .ToDictionaryAsync(g => g.Key, g => g.Count, cancellationToken);
+        if (query.Status is { } status)
+        {
+            found = found.Where(p => p.Status == status);
+        }
+
+        var pageSize = Math.Min(query.PageSize, ProductQuery.MaxPageSize);
+        var total = query.Status is { } wanted ? counts.GetValueOrDefault(wanted) : counts.Values.Sum();
+        var rows = await found
+            .OrderByDescending(p => p.UpdatedAtUtc).ThenByDescending(p => p.Id)
+            .Skip((query.Page - 1) * pageSize).Take(pageSize)
+            .Select(p => new
+            {
+                p.Id,
+                p.Status,
+                Names = p.Translations.Select(t => new { t.LanguageCode, t.Name }).ToList(),
+                Category = db.CategoryTranslations.Where(t => t.CategoryId == p.CategoryId)
+                    .Select(t => new { t.LanguageCode, t.Name }).ToList(),
+                Brand = db.Brands.Where(b => b.Id == p.BrandId).Select(b => b.Name).FirstOrDefault(),
+                Variants = p.Variants.OrderBy(v => v.Id).Select(v => new
+                {
+                    v.Sku,
+                    v.Price,
+                    v.IsActive,
+                    Stock = db.InventoryItems.Where(i => i.VariantId == v.Id).Sum(i => i.Quantity),
+                }).ToList(),
+                Image = p.Images.Where(i => i.IsPrimary).Select(i => i.StorageKey).FirstOrDefault(),
+            })
+            .AsSplitQuery()
+            .ToListAsync(cancellationToken);
+
+        var items = rows.Select(row => new AdminProductSummary(
+            row.Id,
+            CatalogSupport.Pick(row.Names, language, t => t.LanguageCode, t => t.Name) ?? "",
+            row.Status,
+            CatalogSupport.Pick(row.Category, language, t => t.LanguageCode, t => t.Name) ?? "",
+            row.Brand,
+            row.Variants.Where(v => v.IsActive).Select(v => (decimal?)v.Price).Min(),
+            row.Variants.Sum(v => v.Stock),
+            row.Image is null ? null : MediaUrl.For(row.Image),
+            row.Variants.Count,
+            row.Variants.Count > 0 ? row.Variants[0].Sku : null)).ToList();
+
+        return new AdminProductPage(
+            items, query.Page, pageSize, total, (total + pageSize - 1) / pageSize,
+            new ProductStatusCounts(
+                counts.Values.Sum(),
+                counts.GetValueOrDefault(ProductStatus.Draft),
+                counts.GetValueOrDefault(ProductStatus.Published),
+                counts.GetValueOrDefault(ProductStatus.Archived)));
+    }
+
     public async Task<Result<AdminProduct>> GetAsync(int id, CancellationToken cancellationToken) =>
         await db.DescribeAsync(id, cancellationToken) is { } product ? product : AppError.NotFound;
 

@@ -127,6 +127,40 @@ public class ProductTests(TestDatabase database)
     }
 
     [Fact]
+    public async Task The_list_finds_by_name_or_sku_counts_by_status_and_shows_each_rows_figures()
+    {
+        await using var app = new AuthHarness(database);
+        var admin = await app.NewAdminAsync();
+        var word = Unique("Listed").Replace(" ", "");
+        var plain = await app.NewProductAsync(admin, word + " plain");
+        var full = await app.NewProductAsync(admin, word + " full");
+        await app.AddImageAndVariantAsync(full.Id(), 30);
+        var sku = (await app.GetProductAsync(admin, full.Id())).GetProperty("variants")[0].GetProperty("sku").GetString()!;
+        Expect(HttpStatusCode.OK, await app.SetStatusAsync(admin, full.Id(), "Published", full.Version()));
+        async Task<JsonElement> List(string query) => Expect(HttpStatusCode.OK,
+            await app.SendAsync(HttpMethod.Get, "admin/products?" + query, bearer: admin.AccessToken));
+
+        var all = await List("q=" + word);
+        var published = await List($"q={word}&status=Published&pageSize=5000");
+        var bySku = await List("q=" + sku[2..12].ToUpperInvariant());
+
+        Assert.Equal([full.Id(), plain.Id()], all.GetProperty("items").EnumerateArray().Select(i => i.Id()));
+        var counts = published.GetProperty("statusCounts");
+        Assert.Equal((2, 1, 1, 0), (counts.GetProperty("all").GetInt32(), counts.GetProperty("draft").GetInt32(),
+            counts.GetProperty("published").GetInt32(), counts.GetProperty("archived").GetInt32()));
+        Assert.Equal((1, 100), (published.GetProperty("totalItems").GetInt32(), published.GetProperty("pageSize").GetInt32()));
+        var row = Assert.Single(published.GetProperty("items").EnumerateArray());
+        // The price on sale, the number of variants and the first one's SKU.
+        Assert.Equal((30m, 1, sku), (row.GetProperty("priceFrom").GetDecimal(),
+            row.GetProperty("variantCount").GetInt32(), row.GetProperty("sku").GetString()));
+        Assert.NotEmpty(row.GetProperty("categoryName").GetString()!);
+        Assert.StartsWith("/api/v1/media/", row.GetProperty("imageUrl").GetString());
+        Assert.Equal(full.Id(), Assert.Single(bySku.GetProperty("items").EnumerateArray()).Id());
+        var draft = (await List($"q={word}&status=Draft")).GetProperty("items")[0];
+        Assert.Equal(JsonValueKind.Null, draft.GetProperty("priceFrom").ValueKind);
+    }
+
+    [Fact]
     public async Task An_outdated_screen_cannot_overwrite_and_unknown_products_are_not_found()
     {
         await using var app = new AuthHarness(database);

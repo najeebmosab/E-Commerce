@@ -8,6 +8,7 @@ import {
   AdminCategory,
   AdminImage,
   AdminProduct,
+  AdminProductPage,
   AdminVariant,
   CategoryInput,
   ImageUpdate,
@@ -59,6 +60,16 @@ export class AdminCatalogApi {
 
   deleteBrand(id: number): Observable<void> {
     return this.http.delete<void>(`${this.base}/brands/${id}`);
+  }
+
+  products(query: {
+    q: string;
+    status: ProductStatus | '';
+    page: number;
+    pageSize: number;
+  }): Observable<AdminProductPage> {
+    const params = Object.fromEntries(Object.entries(query).filter(([, value]) => value !== ''));
+    return this.http.get<AdminProductPage>(`${this.base}/products`, { params });
   }
 
   product(id: number): Observable<AdminProduct> {

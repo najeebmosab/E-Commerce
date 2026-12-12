@@ -14,7 +14,8 @@ Stage 04, catalog management (DEC-064 to DEC-068). Updated after each step. **St
 | 5 Image upload and processing | Done | cc81f0f | Backend 191/191; unit 165/165; lint; browser: products 8/8 including a real 6 MB upload. Linux not verified |
 | 6 Public catalog listing | Done | 1e9a88e | Backend 205/205; unit 166/166; lint; browser: storefront, shells, translations, reflow 60/60 |
 | 7 Product details | Done | 0a9e820 | Unit 166/166; lint; browser: storefront and translations 26/26 |
-| 8 Search, filter, sort, paging | Done | see `git log` | Unit 168/168; lint; browser: storefront 7/7 |
+| 8 Search, filter, sort, paging | Done | 8f00a6a | Unit 168/168; lint; browser: storefront 7/7 |
+| 9 Administration product list | Done | see `git log` | Backend 206/206; unit 168/168; lint; browser: administration 18/18 |
 
 The full browser suite runs on the final revision (step 12); each step runs the specs it touches.
 

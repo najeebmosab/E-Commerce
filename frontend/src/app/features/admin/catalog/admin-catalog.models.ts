@@ -105,3 +105,25 @@ export interface ImageUpdate {
   isPrimary: boolean;
   sortOrder: number;
 }
+
+export interface AdminProductSummary {
+  id: number;
+  name: string;
+  status: ProductStatus;
+  categoryName: string;
+  brandName: string | null;
+  priceFrom: number | null;
+  totalStock: number;
+  imageUrl: string | null;
+  variantCount: number;
+  sku: string | null;
+}
+
+export interface AdminProductPage {
+  items: AdminProductSummary[];
+  page: number;
+  pageSize: number;
+  totalItems: number;
+  totalPages: number;
+  statusCounts: { all: number; draft: number; published: number; archived: number };
+}

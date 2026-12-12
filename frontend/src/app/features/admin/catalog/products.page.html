@@ -1,0 +1,86 @@
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+  <h1 class="page-title mb-0">{{ 'admin.products.title' | translate }}</h1>
+  <div class="d-flex flex-wrap gap-2">
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      data-testid="open-brands"
+      (click)="brands()"
+    >
+      {{ 'admin.brands.open' | translate }}
+    </button>
+    <a routerLink="new" class="btn btn-primary" data-testid="add-product">
+      {{ 'admin.products.add' | translate }}
+    </a>
+  </div>
+</div>
+
+<app-search-box
+  class="mb-3"
+  label="admin.products.search"
+  [(value)]="typed"
+  (searched)="search($event)"
+/>
+<app-filter-chips
+  class="mb-3"
+  label="admin.editor.status"
+  [choices]="choices()"
+  [selected]="status()"
+  (selectedChange)="choose($event)"
+/>
+
+<app-data-list
+  label="admin.products.title"
+  [columns]="columns"
+  [rows]="rows()"
+  [trackBy]="id"
+  [loading]="products.isLoading()"
+  [failed]="!!products.error()"
+  emptyHeading="admin.products.empty"
+  (retry)="products.reload()"
+>
+  <ng-template appDataCell="image" let-row>
+    @if (row.imageUrl) {
+      <img [src]="row.imageUrl" alt="" width="56" height="56" loading="lazy" />
+    } @else {
+      <span class="no-image" aria-hidden="true"><i class="bi bi-image"></i></span>
+    }
+  </ng-template>
+  <ng-template appDataCell="name" let-row>
+    <span class="words">
+      <b
+        ><bdi>{{ row.name }}</bdi></b
+      >
+      @if (row.sku) {
+        <small
+          ><bdi dir="ltr">{{ row.sku }}</bdi></small
+        >
+      }
+    </span>
+  </ng-template>
+  <ng-template appDataCell="price" let-row>
+    @if (row.priceFrom !== null) {
+      <app-price [amount]="row.priceFrom" />
+    } @else {
+      —
+    }
+  </ng-template>
+  <ng-template appDataCell="status" let-row>
+    <app-status-chip [label]="'admin.status.' + row.status" [tone]="tones[asStatus(row.status)]" />
+  </ng-template>
+  <ng-template appDataCell="category" let-row>
+    <bdi>{{ row.categoryName }}</bdi>
+  </ng-template>
+  <ng-template appDataCell="stock" let-row>{{ row.totalStock }}</ng-template>
+  <ng-template appDataCell="actions" let-row>
+    <a
+      class="icon-btn text-decoration-none"
+      [routerLink]="[row.id]"
+      [attr.aria-label]="'admin.editNamed' | translate: { name: row.name }"
+    >
+      <i class="bi bi-pencil" aria-hidden="true"></i>
+    </a>
+  </ng-template>
+</app-data-list>
+
+<app-pagination class="mt-3" [total]="total()" [pageSize]="pageSize" [(page)]="page" />
