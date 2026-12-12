@@ -4,9 +4,9 @@ Last updated: 2026-12-12
 
 ## State
 
-Phases 01 to 03 are **closed**. Phase 04: **Stages 01, 02 and 03 are closed** (DEC-054 to DEC-063). Stage 03 was verified at `6858b23` (142 backend, 163 frontend, 272 browser, 7 production-build tests; [closure](../reports/STAGE_03_CLOSURE_REPORT.md)). **Stage 04 is planned ([plan](../implementation/STAGE_04_PLAN.md)), not authorised: no code and no packages until the owner approves.** Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, not fixed), [performance findings](../reports/PERFORMANCE_FINDINGS.md), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification).
+Phases 01 to 03 are **closed**. Phase 04: **Stages 01, 02 and 03 are closed** (DEC-054 to DEC-063). **Stage 04 (catalog, DEC-064 to DEC-068) is implemented and verified at `5236c28` and awaits the owner's review; do not close it without approval** ([report](../reports/STAGE_04_IMPLEMENTATION_REPORT.md), [tests](../reports/STAGE_04_TEST_REPORT.md), [checkpoint](../implementation/STAGE_04_CHECKPOINT.md), [defects](../reports/STAGE_04_DEFECTS.md)). Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, not fixed), [performance findings](../reports/PERFORMANCE_FINDINGS.md) (LCP not met), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification).
 
-Do not reopen Stage 03, begin Stage 04, push, publish or deploy without the owner's say-so.
+Do not reopen Stage 03, begin Stage 05, push, publish or deploy without the owner's say-so.
 
 ## Rules From the Owner
 
@@ -57,6 +57,12 @@ Stock is deducted atomically at order placement → unpaid electronic orders exp
 - Update `THIRD_PARTY_NOTICES.md` when dependencies change.
 - The header has about 2px to spare at 320px; `e2e/tests/reflow.spec.ts` fails if it wraps.
 - `screenshots.spec.ts` writes PNGs into `docs/reports/screenshots/stage-02/`; do not commit them by accident. Run Stage 03's alone: `npx playwright test screenshots-stage-03`.
+- `screenshots-final-review.spec.ts` and `screenshots-stage-03.spec.ts` also overwrite earlier evidence; restore those folders after a run. `screenshots-stage-04` runs only with `SHOTS=1` and by itself.
+- A new catalog write that picks a slug or checks a shared name must take the catalog lock (`lockCatalog: true`).
+- A list request has at most 5 SQL commands (`QueryCountTests`).
+- A component name containing "gallery" fails the production check.
+- `dotnet publish -r <rid>` rewrites the lock files; restore them.
+- The API must be started from `backend/` with `dotnet run --project`, or from its project folder; elsewhere it finds neither its settings nor the pictures.
 - A navigation link is added in `frontend/src/app/layouts/navigation.ts` only when its page exists (DEC-060).
 - The gallery (`src/app/dev/`, `dev-assets/`) must stay out of production: `e2e/production/` checks it.
 - Add every new component to the gallery, and its texts to all three languages.

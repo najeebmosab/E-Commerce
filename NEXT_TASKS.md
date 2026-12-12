@@ -2,8 +2,11 @@
 
 ## Owner
 
-1. **Decide on Stage 04** ([plan](docs/implementation/STAGE_04_PLAN.md), [its open decisions](docs/implementation/STAGE_04_PLAN.md#open-decisions)). It does not start without approval, and no package is installed before that.
-2. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.
+1. **Review Stage 04** ([report](docs/reports/STAGE_04_IMPLEMENTATION_REPORT.md), [screenshots](docs/reports/stage-04/screenshots/)) and decide whether to close it. To try the administration screens, create the first administrator first ([README](README.md#first-administrator)).
+2. Decide on [PF-003](docs/reports/PERFORMANCE_FINDINGS.md) (largest paint) and [PF-004](docs/reports/PERFORMANCE_FINDINGS.md) (one picture size).
+3. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.
+
+Stage 05 does not start without approval.
 
 ## At Every Stage Closure
 
@@ -12,13 +15,14 @@ Review [SE-001](docs/security/SECURITY_EXCEPTIONS.md) and the [performance findi
 ## Optional Engineering
 
 - Take the `Microsoft.Extensions.DependencyInjection.Abstractions` patch (10.0.16).
-- Coverage tooling, planned for Stage 04 (needs approval for two packages).
+- Stage 04 observations without a change: [security](docs/reports/STAGE_04_SECURITY_REPORT.md#observations-no-change-made), [review](docs/reports/STAGE_04_REVIEW_REPORT.md#accepted-limits).
 
 ## Before Deployment
 
 - SE-001 resolved, or a newly assessed release decision by the owner. Public deployment is not permitted otherwise.
 - The host revalidates the translation files (`i18n/**`) or gives them a new name per release; a stale cached file would show keys for new texts.
 - Sign-in, blocking time and largest paint measured on the deployment environment (PF-001, PF-002, PF-003).
+- Keep the uploaded pictures (`Storage:Folder`) with the database in backups; run the SkiaSharp Linux library on the real host before relying on it.
 - [Deferred verification](docs/testing/QUALITY_GATES.md#deferred-verification) items marked as blocking release.
 - Real e-mail delivery, forwarded-header configuration for rate limiting behind a proxy, dedicated SQL logins, serving the frontend build from the API.
 - Publish `3rdpartylicenses.txt` with the site ([notices](THIRD_PARTY_NOTICES.md)).

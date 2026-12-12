@@ -118,6 +118,15 @@ Approved by the owner on 2026-12-11 after reviewing the [project audit](docs/rep
 | DEC-067 | **Translation loading stays as built** (2026-12-12): all translation files of the active language load at start-up, which is the behaviour made reliable in Stage 03. The localization document is corrected to match. |
 | DEC-068 | **Demo catalog in `ECommerce_Dev`** (2026-12-12): an additive, idempotent seed may run there only when the catalog is empty. Existing data is never deleted or reset. |
 
+## Stage 04 Implementation Notes
+
+Routine choices made while building the catalog, recorded for review. They are not owner decisions and can be changed.
+
+- Catalog writes that pick a unique address or check a shared name take one transaction-scoped lock (`sp_getapplock`) instead of serializable isolation, which deadlocked.
+- `seed-demo` needs no account and records its changes as made by the system.
+- Publishing again counts as newest.
+- The browser tests let through Angular's picture-size warning for uploaded pictures (PF-004).
+
 ## Awaiting Owner Confirmation
 
 Nothing is waiting. The table is kept as the record of what was pending before DEC-054 to DEC-058.

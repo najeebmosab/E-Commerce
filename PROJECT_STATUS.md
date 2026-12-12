@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-12
 
-**Current state:** Stages 01, 02 and 03 are **closed** (DEC-059, DEC-063). Stage 04 (catalog) is [planned](docs/implementation/STAGE_04_PLAN.md), **not authorised and not started**.
+**Current state:** Stages 01, 02 and 03 are **closed** (DEC-059, DEC-063). Stage 04 (catalog) is **implemented and verified at `5236c28`, awaiting owner review; not closed** (DEC-064; [report](docs/reports/STAGE_04_IMPLEMENTATION_REPORT.md)). Stage 05 has not started.
 
 | Phase | Name | Status |
 |---|---|---|
@@ -13,16 +13,17 @@ Last updated: 2026-12-12
 | 04 / Stage 01 | Project foundation | **Closed** 2026-12-11 ([closure](docs/reports/STAGE_01_CLOSURE_REPORT.md)) |
 | 04 / Stage 02 | Authentication | **Closed** 2026-12-11 ([closure](docs/reports/STAGE_02_CLOSURE_REPORT.md)) |
 | 04 / Stage 03 | Design system and shells | **Closed** 2026-12-12 ([closure](docs/reports/STAGE_03_CLOSURE_REPORT.md)) |
-| 04 / Stages 04 to 09 | Features | Not started |
+| 04 / Stage 04 | Catalog management | **Awaiting owner review** ([tests](docs/reports/STAGE_04_TEST_REPORT.md)) |
+| 04 / Stages 05 to 09 | Features | Not started |
 | 05 | Testing & Review | Not started |
 | 06 | GitHub & Deployment | Not started |
 
 ## What Exists
 
-- A running application with registration, sign-in, sessions, password recovery and Customer/Admin roles, in three languages. No shop features yet.
+- A running application with registration, sign-in, sessions, password recovery and Customer/Admin roles, and a catalog: public browsing, search and product pages; administration of categories, brands, products, variants and pictures. No cart or orders yet.
 - A design system: 36 shared components, a storefront shell, an administration shell, and a component gallery in development builds.
-- Tests passing at `6858b23`: 142 backend, 163 frontend, 272 browser, 7 production-build checks ([checkpoint](docs/reports/STAGE_03_FINAL_VERIFICATION_CHECKPOINT.md)).
-- The `ECommerce_Dev` database with the full schema.
+- Tests passing at `5236c28`: 212 backend, 168 frontend, 340 browser, 7 production-build checks ([report](docs/reports/STAGE_04_TEST_REPORT.md)).
+- The `ECommerce_Dev` database with the full schema and the demo catalog. It has no account yet.
 - A local Git repository on `main`. No remote.
 
 ## Open Before Public Release
@@ -34,5 +35,6 @@ Closed stages do **not** mean ready to publish.
 | High vulnerability in a development tool, **not fixed**; temporary exception | [SE-001](docs/security/SECURITY_EXCEPTIONS.md) |
 | Sign-in p95 not consistently within 800 ms | [PF-001](docs/reports/PERFORMANCE_FINDINGS.md) |
 | Blocking time to be measured on the deployment environment (within target on the laptop) | [PF-002](docs/reports/PERFORMANCE_FINDINGS.md) |
-| Largest paint about 3.9 s on the existing pages; accepted for Stage 03 only | [PF-003](docs/reports/PERFORMANCE_FINDINGS.md) |
+| Largest paint about 4.0 to 4.5 s on product list and detail; target 2.5 s not met | [PF-003](docs/reports/PERFORMANCE_FINDINGS.md) |
+| One picture size is served for every use | [PF-004](docs/reports/PERFORMANCE_FINDINGS.md) |
 | Native language review, screen reader, coverage, real devices, other browsers | [Deferred verification](docs/testing/QUALITY_GATES.md#deferred-verification) |

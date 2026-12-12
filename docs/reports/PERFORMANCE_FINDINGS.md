@@ -7,7 +7,7 @@ Open items against the [targets](../testing/QUALITY_GATES.md#performance-targets
 | PF-001 | Sign-in, p95, 10 concurrent | ≤ 800 ms | 898, 1020, 794 ms (three runs) | **FAIL**: not consistently met |
 | PF-002 | Total Blocking Time, Lighthouse | ≤ 300 ms | Stage 03: home 7, sign-in 0 and 18, register 28 and 47 | Met on the development laptop; still to measure on the deployment environment |
 | PF-004 | One picture size | No target of its own; affects LCP and data used | A 1600 px picture is downloaded for a tile about 90 to 200 px wide | **OPEN**: approved design, cost recorded |
-| PF-003 | Largest Contentful Paint | ≤ 2.5 s on product list and detail | 4.01 to 4.20 s on Stage 03 pages | NOT APPLICABLE yet; a risk to watch |
+| PF-003 | Largest Contentful Paint | ≤ 2.5 s on product list and detail | Stage 04: list 4.39 to 4.49 s, detail 4.02 to 4.14 s | **FAIL**: owner decision needed before release |
 
 All measured on the development laptop (i5-8250U, 8 GB). None is a production figure. PF-001 and PF-002 **must be measured on the deployment environment before public release** (DEC-057, DEC-058).
 
@@ -110,7 +110,7 @@ The loading performance is accepted for Stage 03; no further optimisation in thi
 
 ## Stage 04, 2026-12-12: the catalog
 
-Dataset of 500 products and 1,500 variants (`tools/performance/catalog-data.sql`) in a throwaway database, Release API, production frontend build behind a local gzip server, on the development laptop. Orders and customers of the performance dataset do not exist yet. Revision: before the final renaming commits; the measured queries and bundle did not change after it except for a component's name.
+Dataset of 500 products and 1,500 variants (`tools/performance/catalog-data.sql`) in a throwaway database, Release API, production frontend build behind a local gzip server, on the development laptop. Orders and customers of the performance dataset do not exist yet. Measured on `c1bbde3`; the only application change after it, to the tested `5236c28`, is a component's name.
 
 **API**, 200 requests after 20 warm-up, 10 at a time (`tools/performance/measure-api.mjs`): every read endpoint within 500 ms.
 

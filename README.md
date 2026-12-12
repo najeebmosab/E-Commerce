@@ -2,7 +2,7 @@
 
 A compact full-stack e-commerce application: a customer storefront and an admin dashboard for a single store with one warehouse, backed by a shared REST API and database.
 
-> **Status: Stages 01 (foundation), 02 (authentication) and 03 (design system and application shells) are closed. Not ready for public deployment.** Registration, sign-in, sessions, password recovery and roles work. There are no shop features yet: no catalog, cart or orders. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+> **Status: Stages 01 to 03 are closed; Stage 04 (catalog) is implemented and awaits owner review. Not ready for public deployment.** Accounts work, and the catalog can be browsed and administered. There is no cart and there are no orders yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Technology
 
@@ -95,6 +95,8 @@ Password-reset e-mails are not sent anywhere: in development each one is written
 | Frontend tests, lint | `npm --prefix frontend test`, `npm --prefix frontend run lint` |
 | End-to-end tests | in `e2e/`: `npx playwright test` (starts its own servers; stop yours first) |
 | Check the production build | build the frontend, then in `e2e/`: `npx playwright test --config playwright.production.config.ts` |
+| Catalog screenshots | in `e2e/`, by itself: `SHOTS=1 npx playwright test screenshots-stage-04` |
+| Speed measurement | `tools/performance/`, on a throwaway database |
 | Refresh screenshots | in `e2e/`: `npx playwright test screenshots-stage-03` |
 
 Integration tests create their own `ECommerce_Test_*` database and drop it afterwards. End-to-end tests drop and rebuild `ECommerce_Test_E2E` on each run. Neither touches `ECommerce_Dev`. To use another server, set `ECOMMERCE_TEST_SQLSERVER` to a connection string without a database name.

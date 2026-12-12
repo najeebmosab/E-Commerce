@@ -44,6 +44,7 @@ These reduce the likelihood; they do not remove the vulnerability.
 | 2026-12-12 | Stage 03 final corrections | **Still present; not resolved.** `tar` 7.5.24. Newest `tar` 7 is 7.5.24, `pacote` 21.5.3 still requires `tar` ^7.4.3, `node-gyp` 12.4.0 requires ^7.5.4, and `@angular/cli` 21 is still 21.2.33. 18 audit findings (1 high, 17 moderate); `npm audit --omit=dev` 0. No dependency changed |
 | 2026-12-12 | Stage 03 final verification, closure prepared | **Still present; not resolved.** 18 audit findings (1 high, 17 moderate); `npm audit --omit=dev` 0; no vulnerable .NET package |
 | 2026-12-12 | **Stage 03 closed** (DEC-063) | **Still open; not fixed.** The verification audit of the same day applies. Next review: Stage 04 |
+| 2026-12-12 | Stage 04 verification | **Still open; not fixed.** `tar` 7.5.24. 18 audit findings (1 high, 17 moderate), unchanged by the added packages; `npm audit --omit=dev` 0; `e2e/` and .NET: 0 |
 
 ### Advisories
 

@@ -17,7 +17,8 @@ Stage 04, catalog management (DEC-064 to DEC-068). Updated after each step. **St
 | 8 Search, filter, sort, paging | Done | 8f00a6a | Unit 168/168; lint; browser: storefront 7/7 |
 | 9 Administration product list | Done | d719702 | Backend 206/206; unit 168/168; lint; browser: administration 18/18 |
 | 10 Localization and validation | Done | 55aa964 | Keys and placeholders equal in en/ar/he; every catalog failure code has a message; browser: ar and he at 320 px, dark, 2/2 |
-| 11 Development seed data | Done | see `git log` | Backend 207/207; `seed-demo` run on ECommerce_Dev (empty catalog): 10/5/9 added, second run changed nothing |
+| 11 Development seed data | Done | 948eaff | Backend 207/207; `seed-demo` run on ECommerce_Dev (empty catalog): 10/5/9 added, second run changed nothing |
+| 12 Testing and final verification | Done | 5236c28 (tested) | Backend 212, unit 168, browser 340, production 7, none failed or skipped; [test report](../reports/STAGE_04_TEST_REPORT.md) |
 
 The full browser suite runs on the final revision (step 12); each step runs the specs it touches.
 
