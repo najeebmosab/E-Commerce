@@ -47,13 +47,13 @@ public sealed class ProductService(AppDbContext db, AuditTrail audit, TimeProvid
                 Category = db.CategoryTranslations.Where(t => t.CategoryId == p.CategoryId)
                     .Select(t => new { t.LanguageCode, t.Name }).ToList(),
                 Brand = db.Brands.Where(b => b.Id == p.BrandId).Select(b => b.Name).FirstOrDefault(),
-                Variants = p.Variants.OrderBy(v => v.Id).Select(v => new
-                {
-                    v.Sku,
-                    v.Price,
-                    v.IsActive,
-                    Stock = db.InventoryItems.Where(i => i.VariantId == v.Id).Sum(i => i.Quantity),
-                }).ToList(),
+                // Figures of the variants, taken in the same command as the product.
+                PriceFrom = p.Variants.Where(v => v.IsActive).Min(v => (decimal?)v.Price),
+                TotalStock = db.InventoryItems
+                    .Where(i => db.ProductVariants.Any(v => v.Id == i.VariantId && v.ProductId == p.Id))
+                    .Sum(i => (int?)i.Quantity) ?? 0,
+                VariantCount = p.Variants.Count,
+                Sku = p.Variants.OrderBy(v => v.Id).Select(v => v.Sku).FirstOrDefault(),
                 Image = p.Images.Where(i => i.IsPrimary).Select(i => i.StorageKey).FirstOrDefault(),
             })
             .AsSplitQuery()
@@ -65,11 +65,11 @@ public sealed class ProductService(AppDbContext db, AuditTrail audit, TimeProvid
             row.Status,
             CatalogSupport.Pick(row.Category, language, t => t.LanguageCode, t => t.Name) ?? "",
             row.Brand,
-            row.Variants.Where(v => v.IsActive).Select(v => (decimal?)v.Price).Min(),
-            row.Variants.Sum(v => v.Stock),
+            row.PriceFrom,
+            row.TotalStock,
             row.Image is null ? null : MediaUrl.For(row.Image),
-            row.Variants.Count,
-            row.Variants.Count > 0 ? row.Variants[0].Sku : null)).ToList();
+            row.VariantCount,
+            row.Sku)).ToList();
 
         return new AdminProductPage(
             items, query.Page, pageSize, total, (total + pageSize - 1) / pageSize,

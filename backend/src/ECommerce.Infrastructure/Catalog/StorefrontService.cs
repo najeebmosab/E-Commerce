@@ -44,13 +44,13 @@ public sealed class StorefrontService(AppDbContext db) : IStorefrontService
                 p.Slug,
                 Names = p.Translations.Select(t => new { t.LanguageCode, t.Name }).ToList(),
                 Brand = db.Brands.Where(b => b.Id == p.BrandId).Select(b => b.Name).FirstOrDefault(),
-                Variants = p.Variants.Where(v => v.IsActive)
-                    .Select(v => new
-                    {
-                        v.Id,
-                        v.Price,
-                        InStock = db.InventoryItems.Any(i => i.VariantId == v.Id && i.Quantity > 0),
-                    }).ToList(),
+                // Figures of the variants on sale, taken in the same command as the product.
+                Cheapest = p.Variants.Where(v => v.IsActive).Min(v => v.Price),
+                Dearest = p.Variants.Where(v => v.IsActive).Max(v => v.Price),
+                Variants = p.Variants.Count(v => v.IsActive),
+                FirstVariant = p.Variants.Where(v => v.IsActive).Min(v => v.Id),
+                InStock = p.Variants.Any(v =>
+                    v.IsActive && db.InventoryItems.Any(i => i.VariantId == v.Id && i.Quantity > 0)),
                 Image = p.Images.Where(i => i.IsPrimary)
                     .Select(i => new
                     {
@@ -64,7 +64,6 @@ public sealed class StorefrontService(AppDbContext db) : IStorefrontService
         var items = ids.Select(id => rows.Single(r => r.Id == id)).Select(row =>
         {
             var name = CatalogSupport.Pick(row.Names, language, t => t.LanguageCode, t => t.Name) ?? row.Slug;
-            var inStock = row.Variants.Any(v => v.InStock);
             var image = row.Image is null
                 ? null
                 : new ProductImageView(
@@ -80,11 +79,11 @@ public sealed class StorefrontService(AppDbContext db) : IStorefrontService
                 row.Slug,
                 name,
                 row.Brand,
-                row.Variants.Min(v => v.Price),
-                row.Variants.Min(v => v.Price) != row.Variants.Max(v => v.Price),
-                inStock,
+                row.Cheapest,
+                row.Cheapest != row.Dearest,
+                row.InStock,
                 // Set when there is nothing to choose.
-                row.Variants.Count == 1 && inStock ? row.Variants[0].Id : null,
+                row.Variants == 1 && row.InStock ? row.FirstVariant : null,
                 image);
         }).ToList();
 
