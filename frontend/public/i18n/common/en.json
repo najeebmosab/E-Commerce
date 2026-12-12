@@ -70,7 +70,8 @@
       "name_taken": "This name is already used.",
       "invalid_choice": "This choice is not allowed.",
       "out_of_range": "This number is out of range.",
-      "sku_taken": "This SKU is already used."
+      "sku_taken": "This SKU is already used.",
+      "too_many_images": "A product has at most 8 pictures."
     },
     "preferences": "Preferences"
   }

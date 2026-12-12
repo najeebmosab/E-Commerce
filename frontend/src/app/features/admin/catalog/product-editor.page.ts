@@ -28,6 +28,7 @@ import {
   localizedForm,
   toLocalizedText,
 } from './localized-fields';
+import { ProductImages } from './product-images';
 import { ProductVariants } from './product-variants';
 import { applyCatalogError } from './server-errors';
 
@@ -51,6 +52,7 @@ const NEXT: Record<ProductStatus, readonly ProductStatus[]> = {
     Notice,
     ResourceState,
     ProductVariants,
+    ProductImages,
   ],
   templateUrl: './product-editor.page.html',
   styleUrl: './product-editor.page.scss',

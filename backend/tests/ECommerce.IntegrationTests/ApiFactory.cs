@@ -27,6 +27,8 @@ internal sealed class ApiFactory(
 
     public string MailFolder { get; } = Path.Combine(Path.GetTempPath(), "ecommerce-test-mail", Guid.NewGuid().ToString("N"));
 
+    public string MediaFolder { get; } = Path.Combine(Path.GetTempPath(), "ecommerce-test-media", Guid.NewGuid().ToString("N"));
+
     /// <summary>A throwaway key, new for every host.</summary>
     private readonly string _signingKey = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
 
@@ -43,6 +45,7 @@ internal sealed class ApiFactory(
         builder.UseEnvironment(environment);
         builder.UseSetting("ConnectionStrings:Default", connectionString);
         builder.UseSetting("Email:Folder", MailFolder);
+        builder.UseSetting("Storage:Folder", MediaFolder);
         foreach (var policy in LimitedPolicies)
         {
             builder.UseSetting($"RateLimiting:Policies:{policy}", "10000");
@@ -78,6 +81,11 @@ internal sealed class ApiFactory(
         if (disposing && Directory.Exists(MailFolder))
         {
             Directory.Delete(MailFolder, recursive: true);
+        }
+
+        if (disposing && Directory.Exists(MediaFolder))
+        {
+            Directory.Delete(MediaFolder, recursive: true);
         }
     }
 

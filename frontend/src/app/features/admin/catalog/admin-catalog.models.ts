@@ -98,3 +98,10 @@ export interface VariantUpdate {
   isActive: boolean;
   rowVersion: string;
 }
+
+export interface ImageUpdate {
+  alt: LocalizedText;
+  optionValueId: number | null;
+  isPrimary: boolean;
+  sortOrder: number;
+}

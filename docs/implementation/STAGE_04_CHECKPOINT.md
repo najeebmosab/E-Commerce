@@ -10,7 +10,8 @@ Stage 04, catalog management (DEC-064 to DEC-068). Updated after each step. **St
 | 1 Categories | Done | 6bd8aac | Backend 149/149; unit 165/165; lint, Prettier, build; browser: categories 9/9, shells pass |
 | 2 Brands | Done | 4de21f3 | Backend 151/151; unit 165/165; lint; browser: brands and shells 18/18 |
 | 3 Products and lifecycle | Done | 117f0f3 | Backend 165/165; unit 165/165; lint; browser: products, brands, shells 23/23 |
-| 4 Variants and SKUs | Done | see `git log` | Backend 176/176; unit 165/165; lint; browser: products 6/6 |
+| 4 Variants and SKUs | Done | 259d083 | Backend 176/176; unit 165/165; lint; browser: products 6/6 |
+| 5 Image upload and processing | Done | see `git log` | Backend 191/191; unit 165/165; lint; browser: products 8/8 including a real 6 MB upload. Linux not verified |
 
 The full browser suite runs on the final revision (step 12); each step runs the specs it touches.
 

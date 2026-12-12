@@ -152,6 +152,30 @@
       "single": "Single variant",
       "saved": "Variant saved",
       "taken": "This combination cannot be used. It may exist already."
+    },
+    "images": {
+      "title": "Pictures",
+      "add": "Add picture",
+      "edit": "Edit picture",
+      "upload": "Upload",
+      "file": "Picture file",
+      "fileHint": "JPEG, PNG or WebP, up to 5 MB.",
+      "alt": {
+        "en": "Description of the picture in English",
+        "ar": "Description of the picture in Arabic",
+        "he": "Description of the picture in Hebrew"
+      },
+      "forValue": "Shows",
+      "everyValue": "Every variant",
+      "order": "Position",
+      "orderHint": "Lower numbers come first.",
+      "primary": "Main picture",
+      "makePrimary": "Use as main picture",
+      "empty": "No pictures yet.",
+      "saved": "Picture saved",
+      "deleted": "Picture deleted",
+      "deleteTitle": "Delete picture?",
+      "deleteMessage": "“{{name}}” will be removed. This cannot be undone."
     }
   }
 }

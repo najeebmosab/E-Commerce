@@ -37,6 +37,7 @@ export default defineConfig({
         Bootstrap__AdminEmail: process.env.E2E_ADMIN_EMAIL,
         Bootstrap__AdminPassword: process.env.E2E_ADMIN_PASSWORD,
         Email__Folder: MAIL_FOLDER,
+        Storage__Folder: resolve(__dirname, '.media'),
         // The suite signs in far more often than a person; the limits have their own tests.
         RateLimiting__PermitsPerMinute: '100000',
         RateLimiting__Policies__register: '10000',

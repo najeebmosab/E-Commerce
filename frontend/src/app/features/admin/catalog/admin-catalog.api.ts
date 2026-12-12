@@ -2,12 +2,15 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { API_BASE_URL } from '../../../core/api/api-base-url';
+import { LocalizedText } from '../../../core/catalog/catalog.models';
 import {
   AdminBrand,
   AdminCategory,
+  AdminImage,
   AdminProduct,
   AdminVariant,
   CategoryInput,
+  ImageUpdate,
   OptionInput,
   ProductInput,
   ProductStatus,
@@ -88,6 +91,37 @@ export class AdminCatalogApi {
       `${this.base}/products/${productId}/variants/${variantId}`,
       input,
     );
+  }
+
+  uploadImage(
+    productId: number,
+    file: File,
+    alt: LocalizedText,
+    optionValueId: number | null,
+  ): Observable<AdminImage> {
+    const form = new FormData();
+    form.append('file', file);
+    for (const [name, text] of [
+      ['altEn', alt.en],
+      ['altAr', alt.ar],
+      ['altHe', alt.he],
+    ] as const) {
+      if (text) {
+        form.append(name, text);
+      }
+    }
+    if (optionValueId !== null) {
+      form.append('optionValueId', String(optionValueId));
+    }
+    return this.http.post<AdminImage>(`${this.base}/products/${productId}/images`, form);
+  }
+
+  updateImage(productId: number, imageId: number, input: ImageUpdate): Observable<AdminImage> {
+    return this.http.put<AdminImage>(`${this.base}/products/${productId}/images/${imageId}`, input);
+  }
+
+  deleteImage(productId: number, imageId: number): Observable<void> {
+    return this.http.delete<void>(`${this.base}/products/${productId}/images/${imageId}`);
   }
 
   setStatus(id: number, status: ProductStatus, rowVersion: string): Observable<AdminProduct> {

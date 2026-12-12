@@ -9,7 +9,7 @@ namespace ECommerce.Api.Controllers;
 [ApiController]
 [Route("api/v1")]
 [AllowAnonymous]
-public sealed class CatalogController(ICategoryService categories, IBrandService brands) : ControllerBase
+public sealed class CatalogController(ICategoryService categories, IBrandService brands, IMediaStorage media) : ControllerBase
 {
     private string Language => RequestLanguage.Of(Request);
 
@@ -22,4 +22,18 @@ public sealed class CatalogController(ICategoryService categories, IBrandService
     [ProducesResponseType<BrandList>(StatusCodes.Status200OK)]
     public async Task<BrandList> Brands(CancellationToken cancellationToken) =>
         await brands.GetPublishedAsync(cancellationToken);
+
+    [HttpGet("media/{storageKey}", Name = "getImage")]
+    [ProducesResponseType<FileStreamResult>(StatusCodes.Status200OK, "image/webp")]
+    public IActionResult Image(string storageKey)
+    {
+        if (media.Open(storageKey) is not { } stream)
+        {
+            return NotFound();
+        }
+
+        // A name is never reused, so the picture behind it never changes.
+        Response.Headers.CacheControl = "public, max-age=31536000, immutable";
+        return File(stream, "image/webp");
+    }
 }

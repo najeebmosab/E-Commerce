@@ -1,4 +1,3 @@
-using System.Data;
 using ECommerce.Application.Common;
 using ECommerce.Application.Features.Catalog;
 using ECommerce.Domain.Catalog;
@@ -21,7 +20,7 @@ public sealed class ProductService(AppDbContext db, AuditTrail audit, TimeProvid
         await db.DescribeAsync(id, cancellationToken) is { } product ? product : AppError.NotFound;
 
     public Task<Result<AdminProduct>> CreateAsync(ProductInput input, CancellationToken cancellationToken) =>
-        // Serializable, so that two products with one name get different addresses.
+        // Under the catalog lock, so that two products with one name get different addresses.
         db.InTransactionAsync<AdminProduct>(async () =>
         {
             var problems = new List<FieldProblem>();
@@ -52,7 +51,7 @@ public sealed class ProductService(AppDbContext db, AuditTrail audit, TimeProvid
             audit.Add("product.created", Target, product.Id, new { name = texts.Names["en"] });
             await db.SaveChangesAsync(cancellationToken);
             return (await db.DescribeAsync(product.Id, cancellationToken))!;
-        }, cancellationToken, IsolationLevel.Serializable);
+        }, cancellationToken, lockCatalog: true);
 
     public Task<Result<AdminProduct>> UpdateAsync(int id, ProductInput input, CancellationToken cancellationToken) =>
         db.InTransactionAsync<AdminProduct>(async () =>
@@ -79,7 +78,7 @@ public sealed class ProductService(AppDbContext db, AuditTrail audit, TimeProvid
             audit.Add("product.updated", Target, id);
             await db.SaveChangesAsync(cancellationToken);
             return (await db.DescribeAsync(id, cancellationToken))!;
-        }, cancellationToken);
+        }, cancellationToken, lockCatalog: true);
 
     public Task<Result<AdminProduct>> SetStatusAsync(
         int id, ProductStatusRequest request, CancellationToken cancellationToken) =>

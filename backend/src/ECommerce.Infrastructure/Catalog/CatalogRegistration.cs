@@ -1,5 +1,7 @@
 using ECommerce.Application.Features.Catalog;
 using ECommerce.Infrastructure.Auditing;
+using ECommerce.Infrastructure.Catalog.Media;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ECommerce.Infrastructure.Catalog;
@@ -13,6 +15,10 @@ internal static class CatalogRegistration
         services.AddScoped<IBrandService, BrandService>();
         services.AddScoped<IProductService, ProductService>();
         services.AddScoped<IVariantService, VariantService>();
+        services.AddScoped<IImageService, ImageService>();
+        services.AddSingleton<ImageProcessor>();
+        services.AddSingleton<IMediaStorage>(provider => new FileMediaStorage(
+            provider.GetRequiredService<IConfiguration>()["Storage:Folder"] ?? "App_Data/media"));
         return services;
     }
 }

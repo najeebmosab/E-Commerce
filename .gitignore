@@ -49,6 +49,7 @@ __pycache__/
 
 # Runtime folders
 App_Data/
+.media/
 
 # Machine-specific tooling
 .claude/

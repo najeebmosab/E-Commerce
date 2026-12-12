@@ -1,4 +1,3 @@
-using System.Data;
 using ECommerce.Application.Common;
 using ECommerce.Application.Features.Catalog;
 using ECommerce.Domain.Catalog;
@@ -73,7 +72,7 @@ public sealed class BrandService(AppDbContext db, TimeProvider time) : IBrandSer
             db.Brands.Remove(brand);
             await db.SaveChangesAsync(cancellationToken);
             return default(Done);
-        }, cancellationToken, IsolationLevel.Serializable);
+        }, cancellationToken, lockCatalog: true);
 
     private async Task<Result<AdminBrand>> SaveAsync(Brand brand, int products, CancellationToken cancellationToken)
     {

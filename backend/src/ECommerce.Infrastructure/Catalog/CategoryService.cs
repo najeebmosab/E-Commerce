@@ -1,4 +1,3 @@
-using System.Data;
 using ECommerce.Application.Common;
 using ECommerce.Application.Features.Catalog;
 using ECommerce.Domain.Catalog;
@@ -65,7 +64,7 @@ public sealed class CategoryService(AppDbContext db, TimeProvider time) : ICateg
     }
 
     public Task<Result<AdminCategory>> CreateAsync(CategoryInput input, CancellationToken cancellationToken) =>
-        // Serializable, so that two requests cannot both find the name free.
+        // Under the catalog lock, so that two requests cannot both find the name free.
         db.InTransactionAsync<AdminCategory>(async () =>
         {
             var problems = new List<FieldProblem>();
@@ -96,7 +95,7 @@ public sealed class CategoryService(AppDbContext db, TimeProvider time) : ICateg
             db.Categories.Add(category);
             await db.SaveChangesAsync(cancellationToken);
             return ToAdmin(category, 0, 0);
-        }, cancellationToken, IsolationLevel.Serializable);
+        }, cancellationToken, lockCatalog: true);
 
     public Task<Result<AdminCategory>> UpdateAsync(int id, CategoryInput input, CancellationToken cancellationToken) =>
         db.InTransactionAsync<AdminCategory>(async () =>
@@ -140,7 +139,7 @@ public sealed class CategoryService(AppDbContext db, TimeProvider time) : ICateg
             await db.SaveChangesAsync(cancellationToken);
             var products = await db.Products.CountAsync(p => p.CategoryId == id, cancellationToken);
             return ToAdmin(category, products, childCount);
-        }, cancellationToken, IsolationLevel.Serializable);
+        }, cancellationToken, lockCatalog: true);
 
     public Task<Result<Done>> DeleteAsync(int id, CancellationToken cancellationToken) =>
         db.InTransactionAsync<Done>(async () =>
@@ -160,7 +159,7 @@ public sealed class CategoryService(AppDbContext db, TimeProvider time) : ICateg
             db.Categories.Remove(category);
             await db.SaveChangesAsync(cancellationToken);
             return default(Done);
-        }, cancellationToken, IsolationLevel.Serializable);
+        }, cancellationToken, lockCatalog: true);
 
     /// <summary>The parent must be a main category, and the English name free among its children.</summary>
     private async Task<Failure?> CheckPlaceAsync(

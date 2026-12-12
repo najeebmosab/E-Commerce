@@ -1,6 +1,6 @@
 // PG-A02: the product editor.
 import { expect } from '@playwright/test';
-import { adminToken, post, signInAsAdmin, unique, violations } from './catalog';
+import { API, adminToken, png, post, signInAsAdmin, unique, violations } from './catalog';
 import { LANGUAGES, overflowing, preset, ready, test } from './support';
 
 const PHONE = { width: 390, height: 844 };
@@ -167,4 +167,78 @@ test('options and variants: stock is set once, a SKU is refused twice and option
   await expect(dialog.getByRole('button', { name: 'Remove value 1' })).toBeDisabled();
   await page.waitForTimeout(400);
   expect(await violations(page)).toEqual([]);
+});
+
+test('pictures: bad files are refused, a real one is stored and the product is published', async ({
+  page,
+  request,
+  allow,
+}) => {
+  const token = await adminToken(request);
+  const category = await post(request, token, 'admin/categories', { name: { en: unique('Decor') } });
+  const product = await post<{ id: number }>(request, token, 'admin/products', {
+    name: { en: unique('Vase') },
+    categoryId: category.id,
+  });
+  await post(request, token, `admin/products/${product.id}/variants`, {
+    sku: unique('VAS').replace(/\s/g, '-'),
+    price: 45,
+    optionValueIds: [],
+    initialStock: 2,
+  });
+  await page.setViewportSize(PHONE);
+  await signInAsAdmin(page, `/admin/products/${product.id}`);
+  await ready(page, 'ltr');
+  const dialog = page.getByRole('dialog');
+  const file = (name: string, mimeType: string, buffer: Buffer) =>
+    page.locator('#image-file').setInputFiles({ name, mimeType, buffer });
+  const upload = dialog.getByRole('button', { name: 'Upload' });
+
+  await page.getByTestId('add-image').click();
+  await page.locator('#image-alt-en').fill('A blue vase');
+  await file('notes.txt', 'text/plain', Buffer.from('hello'));
+  await expect(page.locator('#image-file-error')).toHaveText('Only JPEG, PNG or WebP images can be uploaded.');
+  await file('huge.png', 'image/png', Buffer.alloc(5 * 1024 * 1024 + 1));
+  await upload.click();
+  await expect(page.locator('#image-file-error')).toContainText('5 MB');
+
+  // Looks like a picture by name and type, and is not one: the server decides.
+  allow(422, '/images');
+  await file('broken.png', 'image/png', png(200, 200).subarray(0, 60));
+  await upload.click();
+  await expect(dialog.getByRole('alert')).toBeVisible();
+  await page.waitForTimeout(400);
+  expect(await violations(page)).toEqual([]);
+  expect(await overflowing(page)).toEqual([]);
+
+  await file('vase.png', 'image/png', png(2000, 1000));
+  await upload.click();
+  await expect(dialog).toHaveCount(0);
+  const picture = page.getByRole('img', { name: 'A blue vase' });
+  await expect(picture).toBeVisible();
+  await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(1600);
+
+  await page.locator('#product-status').selectOption('Published');
+  await page.getByTestId('save-product').click();
+  await expect(page.locator('#product-status option')).toHaveText(['Published', 'Draft', 'Archived']);
+  expect(await violations(page)).toEqual([]);
+
+  allow(422, '/images/');
+  await page.getByRole('button', { name: 'Delete A blue vase' }).click();
+  await page.locator('[data-choice=confirm]').click();
+  await expect(page.getByText('A published product needs').first()).toBeVisible();
+  await expect(picture).toBeVisible();
+});
+
+test('the real server cuts off an oversized upload', async ({ request }) => {
+  const reply = await request.post(`${API}/admin/products/1/images`, {
+    headers: { Authorization: `Bearer ${await adminToken(request)}` },
+    multipart: {
+      altEn: 'x',
+      file: { name: 'huge.png', mimeType: 'image/png', buffer: Buffer.alloc(6 * 1024 * 1024) },
+    },
+    ignoreHTTPSErrors: true,
+  });
+  expect(reply.status()).toBe(413);
+  expect(((await reply.json()) as { code: string }).code).toBe('file_too_large');
 });

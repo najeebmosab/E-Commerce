@@ -1,4 +1,3 @@
-using System.Data;
 using ECommerce.Application.Common;
 using ECommerce.Application.Features.Catalog;
 using ECommerce.Domain.Common;
@@ -104,13 +103,18 @@ internal static class CatalogSupport
     /// </summary>
     public static Task<Result<T>> InTransactionAsync<T>(
         this AppDbContext db, Func<Task<Result<T>>> work, CancellationToken cancellationToken,
-        IsolationLevel isolation = IsolationLevel.ReadCommitted) =>
+        bool lockCatalog = false) =>
         db.Database.CreateExecutionStrategy().ExecuteAsync(async () =>
         {
             db.ChangeTracker.Clear();
-            await using var transaction = await db.Database.BeginTransactionAsync(isolation, cancellationToken);
+            await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
             try
             {
+                if (lockCatalog)
+                {
+                    await db.Database.ExecuteSqlRawAsync(CatalogLock, cancellationToken);
+                }
+
                 var result = await work();
                 if (result.Failure is null)
                 {
@@ -124,4 +128,14 @@ internal static class CatalogSupport
                 return AppError.ConcurrencyConflict;
             }
         });
+
+    // One writer of the category tree, of brand use and of product addresses at a time, until its
+    // transaction ends. These are rare administrator actions, and waiting in line cannot deadlock the
+    // way range locks do. Taken before any row lock.
+    private const string CatalogLock = """
+        DECLARE @result int;
+        EXEC @result = sp_getapplock @Resource = N'catalog', @LockMode = N'Exclusive',
+            @LockOwner = N'Transaction', @LockTimeout = 15000;
+        IF @result < 0 THROW 50000, 'The catalog lock could not be taken.', 1;
+        """;
 }

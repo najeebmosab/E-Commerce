@@ -83,6 +83,7 @@
   </form>
 
   @if (product(); as current) {
+    <app-product-images [product]="current" (changed)="refresh()" />
     <app-product-variants [product]="current" (changed)="refresh()" />
   }
 
