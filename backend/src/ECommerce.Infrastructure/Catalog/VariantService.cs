@@ -187,7 +187,7 @@ public sealed class VariantService(AppDbContext db, AuditTrail audit, ICurrentUs
                     Type = StockMovementType.Initial,
                     QuantityChange = stock,
                     QuantityAfter = stock,
-                    ActorUserId = caller.UserId,
+                    ActorUserId = caller.ActorId,
                     CreatedAtUtc = Now,
                 });
             }

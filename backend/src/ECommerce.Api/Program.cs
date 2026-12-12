@@ -4,7 +4,9 @@ using ECommerce.Api.Errors;
 using ECommerce.Api.Health;
 using ECommerce.Api.Middleware;
 using ECommerce.Application;
+using ECommerce.Application.Abstractions;
 using ECommerce.Infrastructure;
+using ECommerce.Infrastructure.Catalog;
 using ECommerce.Infrastructure.Identity;
 using ECommerce.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
@@ -54,6 +56,12 @@ if (builder.Environment.IsDevelopment())
         .WithExposedHeaders(CorrelationIdMiddleware.HeaderName)));
 }
 
+if (args is ["seed-demo"])
+{
+    // There is no request to take the administrator from.
+    builder.Services.AddScoped<ICurrentUser, SeedActor>();
+}
+
 var app = builder.Build();
 
 if (args is ["seed-reference"])
@@ -69,6 +77,26 @@ if (args is ["seed-admin"])
     using var scope = app.Services.CreateScope();
     var (succeeded, message) = await scope.ServiceProvider.GetRequiredService<AdminBootstrapper>()
         .CreateFirstAdminAsync(CancellationToken.None);
+    Console.WriteLine(message);
+    Environment.ExitCode = succeeded ? 0 : 1;
+    return;
+}
+
+if (args is ["seed-demo"])
+{
+    if (app.Environment.IsProduction())
+    {
+        Console.WriteLine("The demo catalog is never added to a production database.");
+        Environment.ExitCode = 1;
+        return;
+    }
+
+    using var scope = app.Services.CreateScope();
+    var (succeeded, message) = await scope.ServiceProvider.GetRequiredService<DemoCatalogSeeder>().SeedAsync(
+        Path.Combine(
+            app.Environment.ContentRootPath,
+            app.Configuration["Demo:ImagesFolder"] ?? "../../../docs/design/final/assets/img"),
+        CancellationToken.None);
     Console.WriteLine(message);
     Environment.ExitCode = succeeded ? 0 : 1;
     return;

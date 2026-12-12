@@ -24,6 +24,7 @@ dotnet restore ECommerce.sln --locked-mode
 dotnet user-secrets set "ConnectionStrings:Default" "Server=localhost;Database=ECommerce_Dev;Integrated Security=True;Encrypt=True;TrustServerCertificate=True" --project src/ECommerce.Api
 dotnet ef database update --project src/ECommerce.Infrastructure --startup-project src/ECommerce.Api   # creates ECommerce_Dev
 dotnet run --project src/ECommerce.Api -- seed-reference      # two roles and the store settings; safe to repeat
+dotnet run --project src/ECommerce.Api -- seed-demo           # optional: an invented catalog, only if there is none
 $key = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(48))
 dotnet user-secrets set "Auth:SigningKey" $key --project src/ECommerce.Api   # signs access tokens; never commit it
 dotnet dev-certs https --trust                                # only if the HTTPS certificate is not trusted yet

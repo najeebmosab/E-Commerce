@@ -22,6 +22,7 @@ Idempotent seeder, run by an explicit command.
 
 - Command `seed-demo`; refuses to run when the environment is Production.
 - Invented content matching the design prototype: 10 categories in two levels, 5 brands, 9 products (one with two options and six variants, one draft, one archived), 6 coupons in each status, about 9 customers with `@example.com` addresses, and about 30 orders covering every order and payment status.
+- Built so far (Stage 04): the catalog part. It needs no account; its changes are recorded as made by the system. Coupons, customers and orders follow in their stages.
 - Orders are created **through the application's own use cases** with a controlled clock, so stock, movements, history and totals are consistent by construction.
 - Product images are the project's own placeholder renders. Nothing comes from the legacy project.
 - Demo account passwords come from configuration, like the admin's.

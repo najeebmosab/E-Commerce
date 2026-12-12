@@ -15,8 +15,8 @@ public sealed class AuditTrail(AppDbContext db, ICurrentUser caller, TimeProvide
     public void Add(string action, string targetType, int targetId, object? details = null) =>
         db.AuditLogEntries.Add(new AuditLogEntry
         {
-            ActorType = ActorType.Admin,
-            ActorUserId = caller.UserId,
+            ActorType = caller.ActorId is null ? ActorType.System : ActorType.Admin,
+            ActorUserId = caller.ActorId,
             Action = action,
             TargetType = targetType,
             TargetId = targetId.ToString(System.Globalization.CultureInfo.InvariantCulture),
