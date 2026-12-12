@@ -9,7 +9,7 @@ namespace ECommerce.Api.Controllers;
 [ApiController]
 [Route("api/v1")]
 [AllowAnonymous]
-public sealed class CatalogController(ICategoryService categories) : ControllerBase
+public sealed class CatalogController(ICategoryService categories, IBrandService brands) : ControllerBase
 {
     private string Language => RequestLanguage.Of(Request);
 
@@ -17,4 +17,9 @@ public sealed class CatalogController(ICategoryService categories) : ControllerB
     [ProducesResponseType<CategoryList>(StatusCodes.Status200OK)]
     public async Task<CategoryList> Categories(CancellationToken cancellationToken) =>
         await categories.GetTreeAsync(Language, cancellationToken);
+
+    [HttpGet("brands", Name = "listBrands")]
+    [ProducesResponseType<BrandList>(StatusCodes.Status200OK)]
+    public async Task<BrandList> Brands(CancellationToken cancellationToken) =>
+        await brands.GetPublishedAsync(cancellationToken);
 }

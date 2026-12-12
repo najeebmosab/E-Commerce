@@ -23,9 +23,21 @@ describe('administration layout', () => {
     const page = await render();
 
     for (const href of links(page)) {
-      expect(['/', '/admin', '/admin/categories', '/profile', '#main']).toContain(href);
+      expect([
+        '/',
+        '/admin',
+        '/admin/products',
+        '/admin/categories',
+        '/profile',
+        '#main',
+      ]).toContain(href);
     }
-    expect(links(page.querySelector('app-side-rail')!)).toEqual(['/admin', '/admin/categories', '/']);
+    expect(links(page.querySelector('app-side-rail')!)).toEqual([
+      '/admin',
+      '/admin/products',
+      '/admin/categories',
+      '/',
+    ]);
   });
 
   it('has one main area and a way back to the store', async () => {

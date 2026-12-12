@@ -10,6 +10,7 @@ internal static class CatalogRegistration
     {
         services.AddScoped<AuditTrail>();
         services.AddScoped<ICategoryService, CategoryService>();
+        services.AddScoped<IBrandService, BrandService>();
         return services;
     }
 }

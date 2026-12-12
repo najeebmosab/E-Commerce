@@ -16,3 +16,10 @@ export interface CategoryInput {
   sortOrder?: number | null;
   rowVersion?: string;
 }
+
+export interface AdminBrand {
+  id: number;
+  name: string;
+  productCount: number;
+  rowVersion: string;
+}

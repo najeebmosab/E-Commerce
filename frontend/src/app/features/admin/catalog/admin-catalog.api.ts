@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { API_BASE_URL } from '../../../core/api/api-base-url';
-import { AdminCategory, CategoryInput } from './admin-catalog.models';
+import { AdminBrand, AdminCategory, CategoryInput } from './admin-catalog.models';
 
 /** Catalog management. The server admits administrators only. */
 @Injectable({ providedIn: 'root' })
@@ -24,5 +24,26 @@ export class AdminCatalogApi {
 
   deleteCategory(id: number): Observable<void> {
     return this.http.delete<void>(`${this.base}/categories/${id}`);
+  }
+
+  brands(): Observable<AdminBrand[]> {
+    return this.http
+      .get<{ items: AdminBrand[] }>(`${this.base}/brands`)
+      .pipe(map((list) => list.items));
+  }
+
+  addBrand(name: string): Observable<AdminBrand> {
+    return this.http.post<AdminBrand>(`${this.base}/brands`, { name });
+  }
+
+  renameBrand(brand: AdminBrand, name: string): Observable<AdminBrand> {
+    return this.http.put<AdminBrand>(`${this.base}/brands/${brand.id}`, {
+      name,
+      rowVersion: brand.rowVersion,
+    });
+  }
+
+  deleteBrand(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.base}/brands/${id}`);
   }
 }

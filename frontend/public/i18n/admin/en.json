@@ -61,6 +61,24 @@
       "network_error": "The server cannot be reached. Check your connection.",
       "not_found": "This no longer exists.",
       "unknown": "Something went wrong. Try again."
+    },
+    "products": {
+      "title": "Products"
+    },
+    "brands": {
+      "title": "Brands",
+      "open": "Brands",
+      "name": "Brand name",
+      "add": "Add brand",
+      "empty": "No brands yet.",
+      "saved": "Brand saved",
+      "deleted": "Brand deleted",
+      "rename": "Rename {{name}}",
+      "products": "Products: {{count}}",
+      "deleteTitle": "Delete brand?",
+      "deleteMessage": "“{{name}}” will be removed. This cannot be undone.",
+      "blockedTitle": "This brand cannot be deleted",
+      "blocked": "“{{name}}” is on {{count}} product(s). Change them first."
     }
   }
 }

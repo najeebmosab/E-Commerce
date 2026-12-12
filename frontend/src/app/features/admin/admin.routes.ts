@@ -7,6 +7,11 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./admin-placeholder.page').then((m) => m.AdminPlaceholderPage),
   },
   {
+    path: 'products',
+    title: 'admin.products.title',
+    loadComponent: () => import('./catalog/products.page').then((m) => m.ProductsPage),
+  },
+  {
     path: 'categories',
     title: 'admin.categories.title',
     loadComponent: () => import('./catalog/categories.page').then((m) => m.CategoriesPage),

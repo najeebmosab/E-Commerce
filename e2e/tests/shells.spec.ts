@@ -66,7 +66,7 @@ for (const [name, size] of [
     await expect(page.locator('main h1')).toBeVisible();
     const inAdmin = await shellLinks(page);
     for (const path of inAdmin) {
-      expect(['/', '/admin', '/admin/categories', '/profile']).toContain(path);
+      expect(['/', '/admin', '/admin/products', '/admin/categories', '/profile']).toContain(path);
     }
 
     await page.goto('/');
