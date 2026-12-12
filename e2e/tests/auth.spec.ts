@@ -161,6 +161,8 @@ test('recovers a forgotten password, and the link works only once', async ({ pag
   await signOut(page);
 
   await page.getByRole('link', { name: 'Forgot password?' }).click();
+  // The sign-in page has an email field too: wait until it has been replaced.
+  await expect(page).toHaveURL('/forgot-password');
   await page.locator('input[name=email]').fill(email);
   await page.locator('main button[type=submit]').click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Check your email');
