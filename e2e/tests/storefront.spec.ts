@@ -1,5 +1,5 @@
 // PG-S01 and PG-S02 as a visitor without an account sees them.
-import { expect } from '@playwright/test';
+import { APIRequestContext, expect } from '@playwright/test';
 import { API, adminToken, png, post, publish, unique, violations } from './catalog';
 import { LANGUAGES, overflowing, preset, ready, test } from './support';
 
@@ -177,4 +177,84 @@ test('a product that is not on sale has no page', async ({ page, request, allow 
 
   await expect(page.getByRole('heading', { name: 'This product is not available' })).toBeVisible();
   await expect(page.getByText('Secret chair')).toHaveCount(0);
+});
+
+/** A main category with 26 products of two brands, so that there is more than one page. */
+async function shelf(request: APIRequestContext) {
+  const token = await adminToken(request);
+  const name = unique('Kitchen');
+  const { id: categoryId } = await post(request, token, 'admin/categories', { name: { en: name } });
+  const word = unique('Pan').replace(/\s/g, '');
+  const brand = unique('Mitbach');
+  const { id: brandId } = await post(request, token, 'admin/brands', { name: brand });
+  for (let i = 1; i <= 26; i++) {
+    await publish(request, token, {
+      name: `${word} ${String(i).padStart(2, '0')}`,
+      categoryId,
+      brandId: i <= 3 ? brandId : null,
+      price: i * 10,
+      stock: i === 1 ? 0 : 5,
+    });
+  }
+  return { word, brand };
+}
+
+test('filters, sort and pages are kept in the address and narrow the list', async ({
+  page,
+  request,
+}) => {
+  test.setTimeout(120_000);
+  const { word, brand } = await shelf(request);
+  const names = page.locator('app-product-card h3');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/products?q=${word}`);
+  await ready(page, 'ltr');
+  await expect(page.getByText('Products: 26')).toBeVisible();
+  await expect(names).toHaveCount(24);
+  const first = await names.allTextContents();
+  await page.locator('[data-page=next]').click();
+  await expect(page).toHaveURL(/page=2/);
+  await expect(names).toHaveCount(2);
+  // Every match exactly once.
+  expect(new Set([...first, ...(await names.allTextContents())]).size).toBe(26);
+
+  await page.getByRole('combobox', { name: 'Sort by' }).selectOption('price_desc');
+  await expect(page).not.toHaveURL(/page=/);
+  await expect(names.first()).toHaveText(`${word} 26`);
+
+  await page.getByTestId('open-filters').click();
+  const dialog = page.getByRole('dialog', { name: 'Filters' });
+  await expect(page.locator('ngb-modal-window')).toHaveClass(/show/);
+  await dialog.getByRole('checkbox', { name: brand }).check();
+  await dialog.getByRole('checkbox', { name: 'In stock only' }).check();
+  await expect(dialog.getByTestId('apply-filters')).toHaveText('Show products: 2');
+  await dialog.locator('#filter-min').fill('50');
+  await dialog.locator('#filter-max').fill('10');
+  await dialog.getByTestId('apply-filters').click();
+  await expect(dialog.getByRole('alert')).toHaveText('The highest price is below the lowest.');
+  expect(await violations(page)).toEqual([]);
+  expect(await overflowing(page)).toEqual([]);
+  await dialog.locator('#filter-min').fill('');
+  await dialog.locator('#filter-max').fill('25');
+  await dialog.getByTestId('apply-filters').click();
+
+  await expect(dialog).toHaveCount(0);
+  await expect(names).toHaveText([`${word} 02`]);
+  await page.reload();
+  await expect(names).toHaveText([`${word} 02`]);
+  await page.getByRole('button', { name: /Remove filter: .*25/ }).click();
+  await expect(names).toHaveText([`${word} 03`, `${word} 02`]);
+  await page.goBack();
+  await expect(names).toHaveText([`${word} 02`]);
+
+  // The same filters beside the list on a desktop.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(page.getByTestId('open-filters')).toHaveCount(0);
+  const panel = page.getByRole('complementary', { name: 'Filters' });
+  await expect(panel.getByRole('checkbox', { name: brand })).toBeChecked();
+  await panel.getByRole('button', { name: 'Clear' }).click();
+  await expect(page.getByText('Products: 26')).toBeVisible();
+  expect(await violations(page)).toEqual([]);
+  expect(await overflowing(page)).toEqual([]);
 });

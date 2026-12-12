@@ -42,6 +42,26 @@
       "taxIncluded": "Includes VAT ({{rate}}%)",
       "sku": "SKU",
       "description": "Description"
+    },
+    "filters": {
+      "title": "Filters",
+      "category": "Category",
+      "anyCategory": "All categories",
+      "brand": "Brand",
+      "minPrice": "Lowest price",
+      "maxPrice": "Highest price",
+      "inStock": "In stock only",
+      "clear": "Clear",
+      "show": "Show products",
+      "showCount": "Show products: {{count}}",
+      "range": "The highest price is below the lowest."
+    },
+    "sort": {
+      "label": "Sort by",
+      "newest": "Newest",
+      "price_asc": "Price: low to high",
+      "price_desc": "Price: high to low",
+      "name": "Name"
     }
   }
 }

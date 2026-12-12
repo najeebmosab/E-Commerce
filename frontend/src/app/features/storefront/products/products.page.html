@@ -22,28 +22,77 @@
   </p>
 </div>
 
-<app-resource-state
-  skeleton="grid"
-  [loading]="products.isLoading()"
-  [failed]="!!products.error()"
-  [empty]="products.hasValue() && !products.value().totalItems"
-  emptyIcon="bi-search"
-  emptyHeading="storefront.products.none"
-  emptyText="storefront.products.noneText"
-  (retry)="products.reload()"
->
-  <a emptyAction routerLink="/products" class="btn btn-primary">{{
-    'storefront.products.clear' | translate
-  }}</a>
-  @if (products.hasValue()) {
-    <app-product-grid [products]="products.value().items" />
+<div class="layout">
+  <!-- Only one form exists at a time, so that its fields have unique ids. -->
+  @if (wide() && categories.hasValue() && brands.hasValue()) {
+    <aside [attr.aria-label]="'storefront.filters.title' | translate">
+      <app-product-filters
+        [value]="filters()"
+        [categories]="categories.value()"
+        [brands]="brands.value()"
+        [q]="q()"
+        (applied)="apply($event)"
+      />
+    </aside>
   }
-</app-resource-state>
 
-<app-pagination
-  class="pages"
-  [total]="total()"
-  [pageSize]="pageSize"
-  [page]="page()"
-  (pageChange)="turn($event)"
-/>
+  <div class="results">
+    <div class="tools">
+      @if (!wide()) {
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          data-testid="open-filters"
+          (click)="openFilters()"
+        >
+          <i class="bi bi-sliders" aria-hidden="true"></i>
+          {{ 'storefront.filters.title' | translate }}
+        </button>
+      }
+      <label class="sort">
+        <span class="visually-hidden">{{ 'storefront.sort.label' | translate }}</span>
+        <select class="form-select" (change)="order($any($event.target).value)">
+          @for (option of sorts; track option) {
+            <option [value]="option" [selected]="option === sort()">
+              {{ 'storefront.sort.' + option | translate }}
+            </option>
+          }
+        </select>
+      </label>
+    </div>
+
+    @if (tags().length) {
+      <ul class="tags">
+        @for (tag of tags(); track tag.id) {
+          <li><app-filter-tag [label]="tag.label" (removed)="remove(tag)" /></li>
+        }
+      </ul>
+    }
+
+    <app-resource-state
+      skeleton="grid"
+      [loading]="products.isLoading()"
+      [failed]="!!products.error()"
+      [empty]="products.hasValue() && !products.value().totalItems"
+      emptyIcon="bi-search"
+      emptyHeading="storefront.products.none"
+      emptyText="storefront.products.noneText"
+      (retry)="products.reload()"
+    >
+      <a emptyAction routerLink="/products" class="btn btn-primary">{{
+        'storefront.products.clear' | translate
+      }}</a>
+      @if (products.hasValue()) {
+        <app-product-grid [products]="products.value().items" />
+      }
+    </app-resource-state>
+
+    <app-pagination
+      class="pages"
+      [total]="total()"
+      [pageSize]="pageSize"
+      [page]="page()"
+      (pageChange)="turn($event)"
+    />
+  </div>
+</div>
