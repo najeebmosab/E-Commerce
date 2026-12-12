@@ -1,8 +1,8 @@
 # Stage 03 Final Corrections Report
 
-Date: 2026-12-12. Follows the owner's manual review. **Stage 03 is not closed; it awaits the owner's acceptance. Stage 04 has not started.**
+Date: 2026-12-12. Follows the owner's manual review. **Stage 03 is not closed; it awaits the owner's official approval** ([closure report](STAGE_03_CLOSURE_REPORT.md)). Stage 04 has not started.
 
-**Application source verified: `4e516e8`.** Final code revision: `6858b23`, which differs from it by one added wait in one browser test. **A complete run on `6858b23` was not finished** (see [Verification](#verification)). Baseline: `f1842a2` (code of `7aba776`).
+**Final tested revision: `6858b23`**, completely verified. Baseline: `f1842a2` (code of `7aba776`).
 
 ## Summary
 
@@ -11,8 +11,8 @@ Date: 2026-12-12. Follows the owner's manual review. **Stage 03 is not closed; i
 | VR-001 | Translation keys on the sign-in page | Fixed |
 | VR-002 | Translation keys in the tab title | Fixed |
 | VR-003 | Messages while a dialog is open | Fixed |
-| VR-004 | Largest paint | Account pages about 0.3 s faster; finding still open |
-| VR-005 | Password-like value in the email field | Investigated, not attributed; two form gaps fixed |
+| VR-004 | Largest paint | Account pages about 0.3 s faster; accepted by the owner for Stage 03, PF-003 kept (DEC-062) |
+| VR-005 | Password-like value in the email field | Investigated, not attributed; two form gaps fixed; closed, accepted by the owner (DEC-062) |
 | VR-006 | Timed message vanishing under the focus | Found and fixed |
 
 Full records: [defect register](stage-03/DEFECT_REGISTER.md).
@@ -27,20 +27,20 @@ Full records: [defect register](stage-03/DEFECT_REGISTER.md).
 
 ## Verification
 
-| Check, on `4e516e8` | Result |
+| Check, on `6858b23` | Result |
 |---|---|
 | TypeScript, lint, formatting of the application | Passed |
 | Frontend unit tests | **163 / 163** in 23 files (was 151) |
 | Development and production builds | Passed, no budget warning |
 | Production build checks, including gallery exclusion and the content security policy | **7 / 7** (was 4) |
-| Browser tests | **271 / 272, one failure** (was 224 / 224) |
+| Browser tests | **272 / 272** in five batches (was 224) |
 | Backend build and tests | 0 warnings, **142 / 142** |
 | Translation key parity, three languages | Passed (unit test) |
 | Screenshots | 27 / 27 capture tests. Taken before the picture preload was added, which changes nothing that is drawn |
 
-**The failure.** The password-recovery test typed the address before the recovery page had replaced the sign-in page, which has an e-mail field too, so the form was sent empty. The trace shows no recovery request. It is a timing race in the test; neither the application nor that test had changed there.
+None failed or skipped. Batch by batch: [verification checkpoint](STAGE_03_FINAL_VERIFICATION_CHECKPOINT.md).
 
-**After the fix (`6858b23`).** The corrected test passed 6 of 6 times. A second complete run was started; lint, TypeScript and formatting passed, then **Claude Code stopped the run during the unit tests because the machine was critically low on memory**. The remaining checks were not repeated, so there is **no single clean 272 / 272 run** of the final revision. To get one: `./test.ps1`, then in `e2e/`, after `npm --prefix ../frontend run build`, `npx playwright test --config playwright.production.config.ts`.
+**History.** A first run, on `4e516e8`, had one failure in 272: the password-recovery test typed the address before the recovery page had replaced the sign-in page, which has an e-mail field too. It was a timing race in the test; `6858b23` makes it wait. A repeat was then stopped by Claude Code because the machine was critically low on memory. The complete run above was made afterwards.
 
 `e2e/` test files are not all Prettier-formatted; eight were already so before this work.
 
@@ -107,4 +107,4 @@ All under [stage-03/final-review/](stage-03/final-review/). Earlier pictures are
 
 ## Readiness
 
-The corrections are made and checked, with the limitations above and **one item outstanding: a complete, clean test run on `6858b23`**. **Closing Stage 03 is the owner's decision.**
+The corrections are made and verified, with the limitations above. **Closing Stage 03 is the owner's decision.**

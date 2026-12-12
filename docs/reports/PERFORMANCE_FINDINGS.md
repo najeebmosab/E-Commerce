@@ -102,3 +102,7 @@ Same method, same laptop. "Before" is the production build of `f1842a2`; "after"
 | **Rejected:** preload the translation files | No gain measured |
 
 PF-003 stays **open**: about 3.9 s is still far from 2.5 s, which will apply to the product pages. Next check in Stage 04.
+
+### Owner decision, 2026-12-12 (DEC-062)
+
+The loading performance is accepted for Stage 03; no further optimisation in this stage. The findings are **not** resolved: PF-001, PF-002 and PF-003 stay, to be verified on the deployment environment before public release.

@@ -7,8 +7,8 @@ Opened 2026-12-12 after the owner's manual review. Fixed in `4be82f8` to `8bc7eb
 | VR-001 | Translation keys shown instead of text | High | **Fixed** (mechanism reproduced; what made the request fail on the owner's machine is not known) |
 | VR-002 | Translation keys in the tab title | Medium | **Fixed** |
 | VR-003 | Message hidden from screen readers and able to cover an open dialog | Medium | **Fixed** (screen reader not tested by ear) |
-| VR-004 | Late largest paint on account pages | Low (finding) | **Improved**, still open as PF-003 |
-| VR-005 | Password-like value in the email field | Low | Investigated; the value itself **not attributed**. Two gaps in the forms fixed |
+| VR-004 | Late largest paint on account pages | Low (finding) | **Improved; accepted by the owner for Stage 03** (DEC-062). PF-003 kept |
+| VR-005 | Password-like value in the email field | Low | **Closed, accepted by the owner** (DEC-062). Value **not attributed**; two form gaps fixed |
 | VR-006 | A timed message could disappear while it had the focus | Low | **Fixed** (found while correcting VR-003) |
 
 ## VR-001 Translation initialisation

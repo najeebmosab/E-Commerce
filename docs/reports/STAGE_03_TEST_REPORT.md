@@ -125,3 +125,5 @@ Still required for closure, outside these gates: **the owner's visual approval.*
 ## Final corrections, 2026-12-12
 
 The results above are those of `7aba776` and are kept as history. After the owner's review the application was corrected and verified again at `4e516e8`: 142 backend, 163 frontend and 7 production-build tests, and 271 of 272 browser tests, none skipped. The failing test was corrected in `6858b23`; a complete run of that revision was stopped for lack of memory and is outstanding. [Report](STAGE_03_FINAL_CORRECTIONS_REPORT.md).
+
+**Completed later the same day:** one complete run of `6858b23` passed: 142 backend, 163 frontend, 272 browser, 7 production-build; none failed or skipped ([checkpoint](STAGE_03_FINAL_VERIFICATION_CHECKPOINT.md)). The gates are restated in the [closure report](STAGE_03_CLOSURE_REPORT.md).

@@ -54,6 +54,8 @@ Detailed plan, not yet authorised: [STAGE_03_PLAN.md](STAGE_03_PLAN.md).
 
 ## Stage 04 — Catalog, categories, brands, variants, images
 
+Detailed plan, not yet authorised: [STAGE_04_PLAN.md](STAGE_04_PLAN.md).
+
 | | |
 |---|---|
 | Objective | Admin manages the catalog; everyone browses it |

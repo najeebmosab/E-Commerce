@@ -29,3 +29,5 @@ Nothing left to build. Waiting for the owner's visual review. Do not close the s
 ## Final corrections (2026-12-12)
 
 Owner review found VR-001 to VR-005; all handled, plus VR-006 ([register](stage-03/DEFECT_REGISTER.md)). Verified at `4e516e8` except one browser test, fixed in `6858b23`; a complete run of `6858b23` is outstanding (stopped for lack of memory). Waiting for the owner's acceptance. Do not close the stage or start Stage 04.
+
+**Update:** complete run of `6858b23` passed ([verification checkpoint](STAGE_03_FINAL_VERIFICATION_CHECKPOINT.md)); [closure report](STAGE_03_CLOSURE_REPORT.md) awaits the owner.

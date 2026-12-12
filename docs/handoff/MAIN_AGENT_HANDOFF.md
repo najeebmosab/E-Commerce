@@ -4,7 +4,7 @@ Last updated: 2026-12-12
 
 ## State
 
-Phases 01 to 03 are **closed**. Phase 04: Stages 01 and 02 are closed (DEC-054 to DEC-059). **Stage 03 is implemented, corrected after the owner's first review (DEC-061), and verified at `4e516e8` (142 backend, 163 frontend, 7 production-build, 271 of 272 browser tests; the failing test fixed in `6858b23`), awaiting the owner's acceptance. A complete run on `6858b23` is outstanding: it was stopped for lack of memory.** [Corrections](../reports/STAGE_03_FINAL_CORRECTIONS_REPORT.md). [Report](../reports/STAGE_03_IMPLEMENTATION_REPORT.md). Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, not fixed), [performance findings](../reports/PERFORMANCE_FINDINGS.md), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification).
+Phases 01 to 03 are **closed**. Phase 04: Stages 01 and 02 are closed (DEC-054 to DEC-059). **Stage 03 is implemented, corrected after the owner's review (DEC-061, DEC-062) and completely verified at `6858b23` (142 backend, 163 frontend, 272 browser, 7 production-build tests). Its [closure report](../reports/STAGE_03_CLOSURE_REPORT.md) awaits the owner's official approval.** [Stage 04 plan](../implementation/STAGE_04_PLAN.md), not approved. Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, not fixed), [performance findings](../reports/PERFORMANCE_FINDINGS.md), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification).
 
 Do not close Stage 03 for the owner, begin Stage 04, push, publish or deploy without the owner's say-so.
 
@@ -20,6 +20,8 @@ Do not close Stage 03 for the owner, begin Stage 04, push, publish or deploy wit
 - No additional skills, tools or dependencies without the owner's approval; no personal browser profiles or authenticated sessions; never fabricate screenshots, test results or runtime verification.
 - Preserve the approved design prototype and all historical concepts.
 - Use small sequential workloads; the machine has 8 GB of memory. Stop only processes you started.
+- Run long test suites in foreground batches and record each result: a background run was stopped when memory ran out ([checkpoint](../reports/STAGE_03_FINAL_VERIFICATION_CHECKPOINT.md)).
+- Stopping the `npm start` task can leave its `ng serve` child on port 4200; check the port.
 - Never drop or overwrite an existing database; destructive tests only on `ECommerce_Test_*`.
 - Local commits only; no remote.
 - Ask first for: destructive operations, system-wide installs or upgrades, changes to approved architecture or business policy, paid dependencies, deployment, publishing, credentials.
@@ -29,7 +31,7 @@ Confirm with the owner what each later stage permits.
 ## Reading Order
 
 1. [PROJECT_STATUS.md](../../PROJECT_STATUS.md), [NEXT_TASKS.md](../../NEXT_TASKS.md), [DECISIONS.md](../../DECISIONS.md)
-2. [README.md](../../README.md) (setup, run, test), the [Stage 03 report](../reports/STAGE_03_IMPLEMENTATION_REPORT.md) and the [defect register](../reports/audit/DEFECT_REGISTER.md)
+2. [README.md](../../README.md) (setup, run, test), the [Stage 03 report](../reports/STAGE_03_IMPLEMENTATION_REPORT.md) and the defect registers ([audit](../reports/audit/DEFECT_REGISTER.md), [Stage 03](../reports/stage-03/DEFECT_REGISTER.md))
 3. [Roadmap](../implementation/IMPLEMENTATION_ROADMAP.md) and the [architecture index](../architecture/README.md)
 4. [Business rules](../product/BUSINESS_RULES.md), [acceptance criteria](../product/ACCEPTANCE_CRITERIA.md), [page inventory](../product/PAGE_INVENTORY.md)
 5. Design: [design system](../design/final/DESIGN_SYSTEM.md), [page specifications](../design/final/PAGE_DESIGN_SPECIFICATIONS.md)
