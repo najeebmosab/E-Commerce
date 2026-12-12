@@ -260,3 +260,27 @@ test('filters, sort and pages are kept in the address and narrow the list', asyn
   expect(await violations(page)).toEqual([]);
   expect(await overflowing(page)).toEqual([]);
 });
+
+test('markup in a product name or description is shown as text and never run', async ({
+  page,
+  request,
+}) => {
+  const token = await adminToken(request);
+  const { id: categoryId } = await post(request, token, 'admin/categories', {
+    name: { en: unique('Odd') },
+  });
+  const name = `<img src=x onerror="window.injected=1"> ${unique('Cup')}`;
+  const product = await publish(request, token, { name, categoryId });
+
+  await page.goto(`/products/${product.slug}`);
+  await ready(page, 'ltr');
+
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
+  await expect(page.locator('main img[src="x"]')).toHaveCount(0);
+  expect(await page.evaluate(() => 'injected' in window)).toBe(false);
+  const reply = await request.get(`https://localhost:7080/api/v1/products/${product.slug}`, {
+    ignoreHTTPSErrors: true,
+  });
+  expect(reply.headers()['content-security-policy']).toContain("script-src 'self';");
+  expect(reply.headers()['x-content-type-options']).toBe('nosniff');
+});
