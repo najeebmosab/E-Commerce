@@ -30,6 +30,18 @@
       "none": "Nothing matches",
       "noneText": "Try another word or remove a filter.",
       "clear": "Show all products"
+    },
+    "product": {
+      "title": "Product",
+      "back": "All products",
+      "unavailable": "This product is not available",
+      "unavailableText": "It may have been removed from the store.",
+      "pictures": "Pictures",
+      "of": "{{number}} of {{total}}",
+      "show": "Show picture {{number}}",
+      "taxIncluded": "Includes VAT ({{rate}}%)",
+      "sku": "SKU",
+      "description": "Description"
     }
   }
 }

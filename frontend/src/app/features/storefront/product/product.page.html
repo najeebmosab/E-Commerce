@@ -1,0 +1,67 @@
+<a routerLink="/products" class="back">
+  <i class="bi bi-chevron-left" aria-hidden="true"></i>
+  {{ 'storefront.product.back' | translate }}
+</a>
+
+@if (unavailable()) {
+  <app-empty-state
+    icon="bi-box-seam"
+    heading="storefront.product.unavailable"
+    text="storefront.product.unavailableText"
+  >
+    <a routerLink="/products" class="btn btn-primary">{{
+      'storefront.products.clear' | translate
+    }}</a>
+  </app-empty-state>
+} @else {
+  <app-resource-state
+    skeleton="detail"
+    [loading]="product.isLoading()"
+    [failed]="!!product.error()"
+    (retry)="product.reload()"
+  >
+    @if (shown(); as item) {
+      <div class="layout">
+        <app-gallery [images]="images()" [backdrop]="backdrop()" />
+        <div class="info">
+          @if (item.brandName) {
+            <p class="brand">
+              <bdi>{{ item.brandName }}</bdi>
+            </p>
+          }
+          <h1>
+            <bdi>{{ item.name }}</bdi>
+          </h1>
+          @if (variant(); as chosen) {
+            <p class="price" aria-live="polite">
+              <strong><app-price [amount]="chosen.price" /></strong>
+              @if (taxRate(); as rate) {
+                <span>{{ 'storefront.product.taxIncluded' | translate: { rate } }}</span>
+              }
+            </p>
+            @for (option of item.options; track option.id) {
+              <app-option-picker
+                [option]="option"
+                [selected]="selected(option)"
+                (picked)="pick($event)"
+              />
+            }
+            <p aria-live="polite">
+              <app-stock-indicator [quantity]="chosen.availableQuantity" />
+            </p>
+            <p class="sku">
+              {{ 'storefront.product.sku' | translate }} <bdi dir="ltr">{{ chosen.sku }}</bdi>
+            </p>
+          }
+          @if (item.description) {
+            <section aria-labelledby="description-heading">
+              <h2 id="description-heading">{{ 'storefront.product.description' | translate }}</h2>
+              <!-- Plain text: line breaks are kept and nothing is read as markup. -->
+              <p class="description">{{ item.description }}</p>
+            </section>
+          }
+        </div>
+      </div>
+    }
+  </app-resource-state>
+}

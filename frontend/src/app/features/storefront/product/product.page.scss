@@ -1,0 +1,76 @@
+@use '../../../../styles/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target);
+  margin-block-end: var(--space-2);
+  color: var(--ink-2);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+}
+:host-context([dir='rtl']) .back i {
+  transform: scaleX(-1);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.brand {
+  margin: 0;
+  color: var(--muted);
+}
+h1 {
+  margin-block-end: var(--space-2);
+  font-size: var(--fs-2xl, 1.875rem);
+}
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+
+  strong {
+    font-family: var(--f-display);
+    font-size: 1.75rem;
+  }
+  span {
+    color: var(--muted);
+    font-size: var(--fs-s);
+  }
+}
+.sku {
+  color: var(--muted);
+  font-size: var(--fs-s);
+}
+section {
+  padding-block-start: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+h2 {
+  font-size: var(--fs-l);
+}
+.description {
+  color: var(--ink-2);
+  white-space: pre-line;
+}
+@include bp.from(bp.$desktop) {
+  .layout {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+    gap: 3rem;
+  }
+  .info {
+    position: sticky;
+    top: 5rem;
+  }
+}

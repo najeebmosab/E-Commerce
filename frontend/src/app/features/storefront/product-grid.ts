@@ -9,10 +9,11 @@ import { backdropOf } from './backdrops';
   imports: [ProductCard],
   template: `
     <ul>
-      @for (product of products(); track product.id) {
+      @for (product of products(); track product.id; let index = $index) {
         <li>
           <app-product-card
             [name]="product.name"
+            [eager]="index < firstRow"
             [brand]="product.brandName"
             [price]="product.priceFrom"
             [from]="product.hasPriceRange"
@@ -50,4 +51,6 @@ import { backdropOf } from './backdrops';
 export class ProductGrid {
   readonly products = input.required<readonly ProductSummary[]>();
   protected readonly backdrop = backdropOf;
+  // The most columns the grid has on a desktop: the pictures a visitor sees at once.
+  protected readonly firstRow = 6;
 }

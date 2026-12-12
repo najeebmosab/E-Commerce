@@ -65,6 +65,7 @@ async function choose(page: Page, language: string): Promise<void> {
 const PUBLIC_PAGES = [
   ['/', 'storefront.home.pageTitle'],
   ['/products', 'storefront.products.title'],
+  ['/products/no-such-product', 'storefront.product.title'],
   ['/sign-in', 'auth.signIn.title'],
   ['/register', 'auth.register.title'],
   ['/forgot-password', 'auth.forgot.title'],
@@ -76,7 +77,10 @@ const PUBLIC_PAGES = [
 for (const { code, dir } of LANGUAGES) {
   test(`${code}: every public address has a translated title, directly and after a reload`, async ({
     page,
+    allow,
   }) => {
+    // There is no such product, which the page says in words.
+    allow(404, '/api/v1/products/no-such-product');
     await preset(page, code, 'light');
     const keys = await watchForKeys(page);
     for (const [path, key] of PUBLIC_PAGES) {

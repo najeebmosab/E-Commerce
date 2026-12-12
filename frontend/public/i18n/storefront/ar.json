@@ -30,6 +30,18 @@
       "none": "لا يوجد ما يطابق",
       "noneText": "جرّب كلمة أخرى أو أزل أحد المرشحات.",
       "clear": "عرض كل المنتجات"
+    },
+    "product": {
+      "title": "المنتج",
+      "back": "كل المنتجات",
+      "unavailable": "هذا المنتج غير متوفر",
+      "unavailableText": "ربما أزيل من المتجر.",
+      "pictures": "الصور",
+      "of": "{{number}} من {{total}}",
+      "show": "عرض الصورة {{number}}",
+      "taxIncluded": "شامل ضريبة القيمة المضافة ({{rate}}%)",
+      "sku": "رمز SKU",
+      "description": "الوصف"
     }
   }
 }

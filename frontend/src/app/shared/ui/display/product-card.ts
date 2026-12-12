@@ -14,7 +14,7 @@ import { StockIndicator } from './stock-indicator';
   imports: [RouterLink, TranslatePipe, ProductStage, Price, StockIndicator],
   template: `
     <div class="shot">
-      <app-product-stage [backdrop]="backdrop()" [image]="image()" />
+      <app-product-stage [backdrop]="backdrop()" [image]="image()" [eager]="eager()" />
       <ng-content select="[cardAction]" />
     </div>
     <h3>
@@ -122,6 +122,7 @@ export class ProductCard {
   readonly quantity = input.required<number | null>();
   /** The price is the lowest of several. */
   readonly from = input(false);
+  readonly eager = input(false);
   readonly brand = input<string | null>(null);
   readonly image = input<string | null>(null);
   readonly backdrop = input<Backdrop>('stone');

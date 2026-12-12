@@ -12,4 +12,9 @@ export const STOREFRONT_ROUTES: Routes = [
     title: 'storefront.products.title',
     loadComponent: () => import('./products/products.page').then((m) => m.ProductsPage),
   },
+  {
+    path: 'products/:slug',
+    title: 'storefront.product.title',
+    loadComponent: () => import('./product/product.page').then((m) => m.ProductPage),
+  },
 ];

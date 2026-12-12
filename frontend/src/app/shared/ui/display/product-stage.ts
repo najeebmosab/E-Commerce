@@ -7,7 +7,13 @@ export type Backdrop = 'sun' | 'sky' | 'sage' | 'rose' | 'stone' | 'blue';
   selector: 'app-product-stage',
   template: `
     @if (image(); as source) {
-      <img [src]="source" [alt]="alt()" loading="lazy" decoding="async" draggable="false" />
+      <img
+        [src]="source"
+        [alt]="alt()"
+        [attr.loading]="eager() ? 'eager' : 'lazy'"
+        decoding="async"
+        draggable="false"
+      />
     }
     <ng-content />
   `,
@@ -64,4 +70,6 @@ export class ProductStage {
   readonly image = input<string | null>(null);
   /** Describes the picture. Leave empty when the name is written next to it. */
   readonly alt = input('');
+  /** For a picture that is on screen as soon as the page is. */
+  readonly eager = input(false);
 }

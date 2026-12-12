@@ -30,6 +30,18 @@
       "none": "אין התאמות",
       "noneText": "נסו מילה אחרת או הסירו מסנן.",
       "clear": "הצגת כל המוצרים"
+    },
+    "product": {
+      "title": "מוצר",
+      "back": "כל המוצרים",
+      "unavailable": "המוצר אינו זמין",
+      "unavailableText": "ייתכן שהוסר מהחנות.",
+      "pictures": "תמונות",
+      "of": "{{number}} מתוך {{total}}",
+      "show": "הצגת תמונה {{number}}",
+      "taxIncluded": "כולל מע״מ ({{rate}}%)",
+      "sku": "מק״ט",
+      "description": "תיאור"
     }
   }
 }
