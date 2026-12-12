@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-12
 
-**Current state:** Stages 01, 02 and 03 are **closed** (DEC-059, DEC-063). Stage 04 (catalog) is **implemented and verified at `5236c28`, awaiting owner review; not closed** (DEC-064; [report](docs/reports/STAGE_04_IMPLEMENTATION_REPORT.md)). Stage 05 has not started.
+**Current state:** Stages 01, 02 and 03 are **closed** (DEC-059, DEC-063). Stage 04 (catalog) is implemented, **not closed** (DEC-064; [report](docs/reports/STAGE_04_IMPLEMENTATION_REPORT.md)). The demo catalog was then expanded to 150 products (DEC-069; [report](docs/reports/demo-catalog/REPORT.md)); the owner is satisfied with the expansion. Code is at `04d45b6`. **Work stopped for the day on 2026-12-12**; the remaining Stage 04 tasks are in [NEXT_TASKS.md](NEXT_TASKS.md). Stage 05 has not started.
 
 | Phase | Name | Status |
 |---|---|---|
@@ -13,7 +13,7 @@ Last updated: 2026-12-12
 | 04 / Stage 01 | Project foundation | **Closed** 2026-12-11 ([closure](docs/reports/STAGE_01_CLOSURE_REPORT.md)) |
 | 04 / Stage 02 | Authentication | **Closed** 2026-12-11 ([closure](docs/reports/STAGE_02_CLOSURE_REPORT.md)) |
 | 04 / Stage 03 | Design system and shells | **Closed** 2026-12-12 ([closure](docs/reports/STAGE_03_CLOSURE_REPORT.md)) |
-| 04 / Stage 04 | Catalog management | **Awaiting owner review** ([tests](docs/reports/STAGE_04_TEST_REPORT.md)) |
+| 04 / Stage 04 | Catalog management | **Open**: tasks remain before closure ([list](NEXT_TASKS.md#stage-04-remaining-tasks)) |
 | 04 / Stages 05 to 09 | Features | Not started |
 | 05 | Testing & Review | Not started |
 | 06 | GitHub & Deployment | Not started |
@@ -22,7 +22,7 @@ Last updated: 2026-12-12
 
 - A running application with registration, sign-in, sessions, password recovery and Customer/Admin roles, and a catalog: public browsing, search and product pages; administration of categories, brands, products, variants and pictures. No cart or orders yet.
 - A design system: 36 shared components, a storefront shell, an administration shell, and a component gallery in development builds.
-- Tests passing at `5236c28`: 212 backend, 168 frontend, 340 browser, 7 production-build checks ([report](docs/reports/STAGE_04_TEST_REPORT.md)).
+- Full suites passed at `5236c28`: 212 backend, 168 frontend, 340 browser, 7 production-build checks ([report](docs/reports/STAGE_04_TEST_REPORT.md)). After the catalog expansion (code `04d45b6`): 213 backend and 20 catalog browser tests; the other suites were not rerun.
 - The `ECommerce_Dev` database with the full schema, a demo catalog of 150 products ([report](docs/reports/demo-catalog/REPORT.md)) and one administrator.
 - A local Git repository on `main`. No remote.
 

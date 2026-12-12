@@ -8,7 +8,11 @@ Phases 01 to 03 are **closed**. Phase 04: **Stages 01, 02 and 03 are closed** (D
 
 Do not reopen Stage 03, begin Stage 05, push, publish or deploy without the owner's say-so.
 
-After that verification the owner asked for a larger demo catalog (DEC-069, [report](../reports/demo-catalog/REPORT.md), [tool](../../tools/demo-catalog/README.md)): `ECommerce_Dev` holds 150 products and one administrator. Backend then 213/213; storefront and administration browser specs 20/20; the other suites were not rerun.
+After that verification the owner asked for a larger demo catalog (DEC-069, [report](../reports/demo-catalog/REPORT.md), [tool](../../tools/demo-catalog/README.md)) and is satisfied with it. `ECommerce_Dev` holds 150 products, 579 pictures and one administrator. Code is at `04d45b6`: backend 213/213, storefront and administration browser specs 20/20; the other suites were not rerun.
+
+**Stopped for the day on 2026-12-12.** No server or background job of the project was left running. **Next: [Stage 04 remaining tasks](../../NEXT_TASKS.md#stage-04-remaining-tasks), starting with picture colour associations.** Do not delete or replace pictures without the owner's approval; it was asked for and not given.
+
+To run the application again: in `backend/`, `dotnet run --project src/ECommerce.Api`; in `frontend/`, `npm start`; then http://localhost:4200.
 
 ## Rules From the Owner
 
