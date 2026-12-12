@@ -13,21 +13,21 @@ Two separate things are localized, in two separate ways:
 
 ## Interface text
 
-**Files:** `public/i18n/<feature>/<lang>.json` (`common`, `storefront`, `auth`, `admin`, `errors`).
+**Files:** `public/i18n/<feature>/<lang>.json` (`common`, `storefront`, `admin`, `auth`).
 
-**Loading:** `common` and `errors` for the current language load before first render. Each lazy route loads its own file with a route resolver that merges it into ngx-translate. Admin strings are never downloaded by shoppers.
+**Loading (DEC-067):** all four files of the active language are loaded together before the first render, and again on a language change. A file that fails is retried on its own. Shoppers therefore also download the administration texts, which are interface words and contain nothing private. Splitting the files by route can be reconsidered if their size starts to matter.
 
 **Keys:** `feature.area.item` in camelCase. Reserved groups:
 
 | Group | Example |
 |---|---|
-| API errors | `errors.api.out_of_stock` (one per [error code](../api/API_ERROR_CONTRACT.md#error-codes)) |
-| Field validation | `errors.field.too_short` with `{{min}}` |
-| Order status | `common.orderStatus.DeliveryFailed` |
-| Payment status | `common.paymentStatus.RefundRequired` |
-| Accessibility labels | `common.a11y.openMenu` |
+| Account failures | `auth.failure.*` |
+| Catalog administration failures | `admin.failure.<code>` (see the [error codes](../api/API_ERROR_CONTRACT.md#error-codes)) |
+| Field validation | `common.field.too_short` with `{{min}}` |
 
-Whole sentences with placeholders, never concatenated fragments. Counts use ICU-style plural keys (`Intl.PluralRules` selects `one`, `two`, `many`, `other`; Arabic and Hebrew need more forms than English).
+Order and payment status texts are added with the stages that show them.
+
+Whole sentences with placeholders, never concatenated fragments. Counts are worded as "label: number" (for example "Products: 4"), which needs no plural forms; plural selection is not built.
 
 **No user-facing string is written inside a reusable component**; it receives text or a key.
 
@@ -60,7 +60,7 @@ Native `Intl` APIs through two pipes, so no locale data packages are needed:
 - Tables: `CategoryTranslations`, `ProductTranslations`, `ProductOptionTranslations`, `ProductOptionValueTranslations`, `ProductImageTranslations`.
 - **English is mandatory**; Arabic and Hebrew are optional.
 - The server resolves each field separately: requested language, else English. A product with an Arabic name but no Arabic description shows the English description. Known limitation: the API does not say which fields fell back, so such text is not tagged `lang="en"` for screen readers.
-- Search matches the requested language and English.
+- Storefront search matches a product name in any of the three languages. The administrator can also search by SKU.
 - Brand names and SKUs are not translated.
 
 **Editing (Admin):** the product and category forms show English (required) with Arabic and Hebrew fields beside it, each input with its own `dir` and `lang`. Clearing an optional field removes that translation. This is the designed editor; there is no translation workflow or management module.
