@@ -55,6 +55,17 @@ import { FormAlert } from './form-alert';
           <h1>{{ 'auth.reset.heading' | translate }}</h1>
           <app-form-alert [failure]="failure()" />
           <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+            <!-- Not for people: it tells a password manager which account the new password is for. -->
+            <input
+              class="visually-hidden"
+              type="email"
+              name="username"
+              autocomplete="username"
+              tabindex="-1"
+              aria-hidden="true"
+              readonly
+              [value]="email"
+            />
             <app-form-field
               name="password"
               label="auth.newPassword"
@@ -87,7 +98,7 @@ export class ResetPasswordPage {
   private readonly auth = inject(AuthService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly query = inject(ActivatedRoute).snapshot.queryParamMap;
-  private readonly email = this.query.get('email');
+  protected readonly email = this.query.get('email');
   private readonly token = this.query.get('token');
 
   protected readonly state = signal<'form' | 'done' | 'expired'>(

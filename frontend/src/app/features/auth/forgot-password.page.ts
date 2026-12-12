@@ -38,7 +38,7 @@ import { FormAlert } from './form-alert';
             name="email"
             label="auth.email"
             type="email"
-            autocomplete="email"
+            autocomplete="username"
             [control]="form.controls.email"
           />
           <button class="btn btn-primary w-100" type="submit" [disabled]="pending()">
