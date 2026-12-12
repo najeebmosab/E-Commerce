@@ -82,6 +82,10 @@
     </div>
   </form>
 
+  @if (product(); as current) {
+    <app-product-variants [product]="current" (changed)="refresh()" />
+  }
+
   @if (isNew) {
     <app-notice>{{ 'admin.editor.saveFirst' | translate }}</app-notice>
   }

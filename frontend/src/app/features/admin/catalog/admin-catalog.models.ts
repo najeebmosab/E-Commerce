@@ -78,3 +78,23 @@ export interface ProductInput {
   brandId: number | null;
   rowVersion?: string;
 }
+
+export interface OptionInput {
+  id: number | null;
+  name: LocalizedText;
+  values: { id: number | null; name: LocalizedText; swatchHex: string | null }[];
+}
+
+export interface VariantCreate {
+  sku: string;
+  price: number;
+  optionValueIds: number[];
+  initialStock: number;
+}
+
+export interface VariantUpdate {
+  sku: string;
+  price: number;
+  isActive: boolean;
+  rowVersion: string;
+}

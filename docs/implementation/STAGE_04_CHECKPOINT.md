@@ -9,7 +9,8 @@ Stage 04, catalog management (DEC-064 to DEC-068). Updated after each step. **St
 | 0 Preparation | Done | 6db345c | Build 0 warnings; backend 142/142, also with coverage; unit 165/165; NuGet audit: none; npm audit unchanged (18: SE-001 and 17 moderate) |
 | 1 Categories | Done | 6bd8aac | Backend 149/149; unit 165/165; lint, Prettier, build; browser: categories 9/9, shells pass |
 | 2 Brands | Done | 4de21f3 | Backend 151/151; unit 165/165; lint; browser: brands and shells 18/18 |
-| 3 Products and lifecycle | Done | see `git log` | Backend 165/165; unit 165/165; lint; browser: products, brands, shells 23/23 |
+| 3 Products and lifecycle | Done | 117f0f3 | Backend 165/165; unit 165/165; lint; browser: products, brands, shells 23/23 |
+| 4 Variants and SKUs | Done | see `git log` | Backend 176/176; unit 165/165; lint; browser: products 6/6 |
 
 The full browser suite runs on the final revision (step 12); each step runs the specs it touches.
 

@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace ECommerce.Api.Controllers;
 
 [Route("api/v1/admin/products")]
-public sealed class AdminProductsController(IProductService products) : AdminControllerBase
+public sealed class AdminProductsController(IProductService products, IVariantService variants) : AdminControllerBase
 {
     [HttpGet("{productId:int}", Name = "adminGetProduct")]
     [ProducesResponseType<AdminProduct>(StatusCodes.Status200OK)]
@@ -26,4 +26,21 @@ public sealed class AdminProductsController(IProductService products) : AdminCon
     public async Task<ActionResult<AdminProduct>> SetStatus(
         int productId, ProductStatusRequest request, CancellationToken cancellationToken) =>
         this.Respond(await products.SetStatusAsync(productId, request, cancellationToken));
+
+    [HttpPut("{productId:int}/options", Name = "adminSetOptions")]
+    [ProducesResponseType<AdminProduct>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<AdminProduct>> SetOptions(int productId, OptionsInput input, CancellationToken cancellationToken) =>
+        this.Respond(await variants.SetOptionsAsync(productId, input, cancellationToken));
+
+    [HttpPost("{productId:int}/variants", Name = "adminCreateVariant")]
+    [ProducesResponseType<AdminVariant>(StatusCodes.Status201Created)]
+    public async Task<ActionResult<AdminVariant>> CreateVariant(
+        int productId, VariantCreate input, CancellationToken cancellationToken) =>
+        this.RespondCreated(await variants.CreateAsync(productId, input, cancellationToken));
+
+    [HttpPut("{productId:int}/variants/{variantId:int}", Name = "adminUpdateVariant")]
+    [ProducesResponseType<AdminVariant>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<AdminVariant>> UpdateVariant(
+        int productId, int variantId, VariantUpdate input, CancellationToken cancellationToken) =>
+        this.Respond(await variants.UpdateAsync(productId, variantId, input, cancellationToken));
 }

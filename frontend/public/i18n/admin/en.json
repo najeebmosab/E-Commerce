@@ -110,6 +110,48 @@
       "archiveMessage": "“{{name}}” will disappear from the store. It can be restored as a draft.",
       "archive": "Archive",
       "publishHint": "Publishing needs an English name, a category, a picture and an active priced variant."
+    },
+    "options": {
+      "title": "Options",
+      "option": "Option {{number}}",
+      "name": {
+        "en": "Option name in English",
+        "ar": "Option name in Arabic",
+        "he": "Option name in Hebrew"
+      },
+      "value": "Value {{number}}",
+      "valueName": {
+        "en": "Value in English",
+        "ar": "Value in Arabic",
+        "he": "Value in Hebrew"
+      },
+      "swatch": "Colour code",
+      "swatchHint": "For colours, such as #1F6FEB.",
+      "addOption": "Add option",
+      "removeOption": "Remove option {{number}}",
+      "addValue": "Add value",
+      "removeValue": "Remove value {{number}}",
+      "saved": "Options saved",
+      "frozen": "This product has variants, so its options are fixed. You can still add and rename values, and remove values nothing uses."
+    },
+    "variants": {
+      "title": "Variants",
+      "add": "Add variant",
+      "edit": "Edit variant",
+      "sku": "SKU",
+      "price": "Price",
+      "priceHint": "Above 0, with up to two decimals.",
+      "initialStock": "Opening stock",
+      "stockHint": "Set once. Later changes are made in the inventory.",
+      "stock": "Stock: {{count}}",
+      "active": "Active",
+      "activeNote": "Only active variants can be bought.",
+      "inactive": "Inactive",
+      "choose": "Choose a value",
+      "empty": "No variants yet.",
+      "single": "Single variant",
+      "saved": "Variant saved",
+      "taken": "This combination cannot be used. It may exist already."
     }
   }
 }

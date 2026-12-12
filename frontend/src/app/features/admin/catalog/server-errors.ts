@@ -50,7 +50,12 @@ export function applyCatalogError(
       let lost = 0;
       for (const [field, problems] of Object.entries(error.fields)) {
         const code = FIELD_CODES[problems[0].code] ?? problems[0].code;
-        if (setProblem(form.get(field), { code, params: problems[0].params })) {
+        if (
+          setProblem(form.get(field.replace(/\[(\d+)\]/g, '.$1')), {
+            code,
+            params: problems[0].params,
+          })
+        ) {
           placed++;
         } else {
           lost++;

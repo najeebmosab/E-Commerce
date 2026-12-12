@@ -6,9 +6,13 @@ import {
   AdminBrand,
   AdminCategory,
   AdminProduct,
+  AdminVariant,
   CategoryInput,
+  OptionInput,
   ProductInput,
   ProductStatus,
+  VariantCreate,
+  VariantUpdate,
 } from './admin-catalog.models';
 
 /** Catalog management. The server admits administrators only. */
@@ -62,6 +66,28 @@ export class AdminCatalogApi {
     return id === null
       ? this.http.post<AdminProduct>(`${this.base}/products`, input)
       : this.http.put<AdminProduct>(`${this.base}/products/${id}`, input);
+  }
+
+  setOptions(id: number, options: OptionInput[], rowVersion: string): Observable<AdminProduct> {
+    return this.http.put<AdminProduct>(`${this.base}/products/${id}/options`, {
+      options,
+      rowVersion,
+    });
+  }
+
+  addVariant(productId: number, input: VariantCreate): Observable<AdminVariant> {
+    return this.http.post<AdminVariant>(`${this.base}/products/${productId}/variants`, input);
+  }
+
+  updateVariant(
+    productId: number,
+    variantId: number,
+    input: VariantUpdate,
+  ): Observable<AdminVariant> {
+    return this.http.put<AdminVariant>(
+      `${this.base}/products/${productId}/variants/${variantId}`,
+      input,
+    );
   }
 
   setStatus(id: number, status: ProductStatus, rowVersion: string): Observable<AdminProduct> {

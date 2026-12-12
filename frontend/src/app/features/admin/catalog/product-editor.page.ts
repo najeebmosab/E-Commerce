@@ -28,6 +28,7 @@ import {
   localizedForm,
   toLocalizedText,
 } from './localized-fields';
+import { ProductVariants } from './product-variants';
 import { applyCatalogError } from './server-errors';
 
 /** What a product may become from each status, besides staying as it is. */
@@ -49,6 +50,7 @@ const NEXT: Record<ProductStatus, readonly ProductStatus[]> = {
     ErrorSummary,
     Notice,
     ResourceState,
+    ProductVariants,
   ],
   templateUrl: './product-editor.page.html',
   styleUrl: './product-editor.page.scss',
@@ -164,15 +166,28 @@ export class ProductEditorPage {
       });
   }
 
-  /** Reads the product again after a variant or a picture changed, keeping what is being typed. */
+  /**
+   * Reads the product again after its options, variants or pictures changed, keeping what is being
+   * typed. If someone else has changed the fields of the form meanwhile, the old version is kept, so
+   * that saving reports the conflict and does not overwrite their work.
+   */
   protected refresh(): void {
     if (this.id === null) {
       return;
     }
+    const fields = (p: AdminProduct) =>
+      JSON.stringify([p.name, p.description, p.categoryId, p.brandId, p.status]);
     this.api
       .product(this.id)
       .pipe(takeUntilDestroyed(this.destroyed))
-      .subscribe((product) => this.product.set(product));
+      .subscribe((latest) => {
+        const shown = this.product();
+        this.product.set(
+          shown && fields(shown) !== fields(latest)
+            ? { ...latest, rowVersion: shown.rowVersion }
+            : latest,
+        );
+      });
   }
 
   protected async save(summary: ErrorSummary): Promise<void> {

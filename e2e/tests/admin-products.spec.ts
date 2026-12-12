@@ -100,3 +100,71 @@ for (const language of LANGUAGES) {
     expect(await overflowing(page)).toEqual([]);
   });
 }
+
+test('options and variants: stock is set once, a SKU is refused twice and options freeze', async ({
+  page,
+  request,
+  allow,
+}) => {
+  const token = await adminToken(request);
+  const category = await post(request, token, 'admin/categories', { name: { en: unique('Seats') } });
+  const product = await post(request, token, 'admin/products', {
+    name: { en: unique('Bench') },
+    categoryId: category.id,
+  });
+  const sku = unique('BEN').replace(/\s/g, '-');
+  await page.setViewportSize(PHONE);
+  await signInAsAdmin(page, `/admin/products/${product.id}`);
+  await ready(page, 'ltr');
+  const dialog = page.getByRole('dialog');
+
+  await page.getByTestId('edit-options').click();
+  await page.getByTestId('add-option').click();
+  await page.locator('#option-0-en').fill('Size');
+  await page.locator('#value-0-0-en').fill('Small');
+  await dialog.getByRole('button', { name: 'Add value' }).click();
+  await page.locator('#value-0-1-en').fill('small');
+  allow(400, '/options');
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  await expect(page.locator('#value-0-1-en-error')).toBeVisible();
+  await page.locator('#value-0-1-en').fill('Large');
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  await expect(dialog).toHaveCount(0);
+
+  const addVariant = async (value: string, code: string) => {
+    await page.getByTestId('add-variant').click();
+    await page.locator('#variant-option-0').selectOption({ label: value });
+    await page.locator('#variant-sku').fill(code);
+    await page.locator('#variant-price').fill('149.90');
+    await page.locator('#variant-stock').fill('4');
+    await dialog.getByRole('button', { name: 'Save' }).click();
+  };
+  await addVariant('Small', sku);
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByText('Stock: 4')).toBeVisible();
+
+  allow(409, '/variants');
+  await addVariant('Large', sku.toLowerCase());
+  await expect(page.locator('#variant-sku-error')).toHaveText('This SKU is already used.');
+  await page.waitForTimeout(400);
+  expect(await violations(page)).toEqual([]);
+  expect(await overflowing(page)).toEqual([]);
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+
+  // Stock cannot be typed again, and the price can.
+  await page.getByRole('button', { name: `Edit ${sku}` }).click();
+  await expect(page.locator('#variant-stock')).toHaveCount(0);
+  await page.locator('#variant-price').fill('0');
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  await expect(page.locator('#variant-price-error')).toBeVisible();
+  await page.locator('#variant-price').fill('120');
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  await expect(dialog).toHaveCount(0);
+
+  await page.getByTestId('edit-options').click();
+  await expect(dialog).toContainText('options are fixed');
+  await expect(page.getByTestId('add-option')).toHaveCount(0);
+  await expect(dialog.getByRole('button', { name: 'Remove value 1' })).toBeDisabled();
+  await page.waitForTimeout(400);
+  expect(await violations(page)).toEqual([]);
+});
