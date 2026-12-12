@@ -109,6 +109,7 @@ Approved by the owner on 2026-12-11 after reviewing the [project audit](docs/rep
 | ID | Decision |
 |---|---|
 | DEC-060 | The owner authorised **Stage 03** (2026-12-11) and approved **progressive navigation** (plan option A): a navigation link appears only when its page is implemented. No broken, disabled or placeholder links, and no controls that only look like catalog, cart or search. The complete approved navigation may be shown in the development-only component gallery. Closing Stage 03 needs the owner's visual approval. |
+| DEC-061 | **Stage 03 final corrections** (2026-12-12). The owner asked for the problems found in the manual review to be fixed, with routine technical decisions made without further approval, and without closing Stage 03. Decisions made under that instruction: a language that cannot be loaded is never shown as keys (retry, then English or the previous language, then a short message written in code as the one exception to "no text in code"); messages raised while a dialog is open are drawn inside it; the account pages preload their picture. [Report](docs/reports/STAGE_03_FINAL_CORRECTIONS_REPORT.md). |
 
 ## Awaiting Owner Confirmation
 

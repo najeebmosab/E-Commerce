@@ -1,10 +1,10 @@
 # Main Agent Handoff
 
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 
 ## State
 
-Phases 01 to 03 are **closed**. Phase 04: Stages 01 and 02 are closed (DEC-054 to DEC-059). **Stage 03 is implemented and verified at `7aba776` (DEC-060; 142 backend, 151 frontend, 224 browser, 4 production-build tests), awaiting the owner's visual review.** [Report](../reports/STAGE_03_IMPLEMENTATION_REPORT.md). Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, not fixed), [performance findings](../reports/PERFORMANCE_FINDINGS.md), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification).
+Phases 01 to 03 are **closed**. Phase 04: Stages 01 and 02 are closed (DEC-054 to DEC-059). **Stage 03 is implemented, corrected after the owner's first review (DEC-061), and verified at `4e516e8` (142 backend, 163 frontend, 7 production-build, 271 of 272 browser tests; the failing test fixed in `6858b23`), awaiting the owner's acceptance. A complete run on `6858b23` is outstanding: it was stopped for lack of memory.** [Corrections](../reports/STAGE_03_FINAL_CORRECTIONS_REPORT.md). [Report](../reports/STAGE_03_IMPLEMENTATION_REPORT.md). Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, not fixed), [performance findings](../reports/PERFORMANCE_FINDINGS.md), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification).
 
 Do not close Stage 03 for the owner, begin Stage 04, push, publish or deploy without the owner's say-so.
 
@@ -58,6 +58,9 @@ Stock is deducted atomically at order placement → unpaid electronic orders exp
 - A navigation link is added in `frontend/src/app/layouts/navigation.ts` only when its page exists (DEC-060).
 - The gallery (`src/app/dev/`, `dev-assets/`) must stay out of production: `e2e/production/` checks it.
 - Add every new component to the gallery, and its texts to all three languages.
+- ngx-translate keeps a failed request: load languages only through `LanguageService`, which forgets failures (VR-001).
+- A dialog gets its message area from `app-sheet-frame`; any other overlay (a side panel) must include `<app-dialog-toasts />`.
+- In browser tests, wait for the new page before filling a field that the previous page also has.
 - Avoid class names Bootstrap already styles (`mark`, `row`, `small`) inside components.
 - In Git Bash, an argument starting with `/` is rewritten to a Windows path (`MSYS_NO_PATHCONV=1`).
 - A visitor without a session produces one expected 401 from `/auth/refresh` at start-up.

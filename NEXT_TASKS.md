@@ -1,8 +1,12 @@
 # Next Tasks
 
+## Before Closing Stage 03
+
+Run the complete tests once on the current revision: the run of 2026-12-12 was stopped for lack of memory ([what is left](docs/reports/STAGE_03_FINAL_CORRECTIONS_REPORT.md#verification)).
+
 ## Owner
 
-1. **Review Stage 03 on screen** ([how to preview](docs/reports/STAGE_03_IMPLEMENTATION_REPORT.md#preview-locally), [screenshots](docs/reports/STAGE_03_VISUAL_REPORT.md)), then approve its closure or ask for changes.
+1. **Look at Stage 03 again** ([what changed](docs/reports/STAGE_03_FINAL_CORRECTIONS_REPORT.md), [how to preview](docs/reports/STAGE_03_IMPLEMENTATION_REPORT.md#preview-locally), [observations](docs/reports/stage-03/DEFECT_REGISTER.md#observations-for-the-owner-not-classed-as-defects)), then approve its closure or ask for changes.
 2. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.
 
 After closure, Stage 04 (catalog) needs its own approval.
@@ -19,6 +23,7 @@ Review [SE-001](docs/security/SECURITY_EXCEPTIONS.md) and the [performance findi
 ## Before Deployment
 
 - SE-001 resolved, or a newly assessed release decision by the owner. Public deployment is not permitted otherwise.
+- The host revalidates the translation files (`i18n/**`) or gives them a new name per release; a stale cached file would show keys for new texts.
 - Sign-in and blocking time measured on the deployment environment (PF-001, PF-002).
 - [Deferred verification](docs/testing/QUALITY_GATES.md#deferred-verification) items marked as blocking release.
 - Real e-mail delivery, forwarded-header configuration for rate limiting behind a proxy, dedicated SQL logins, serving the frontend build from the API.

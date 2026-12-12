@@ -85,3 +85,20 @@ Initial bundle: 394.33 → 400.61 kB (97.27 → 97.34 kB transferred). No size-b
 
 The home page's blocking time improved because the temporary screen it measured is gone, not because start-up changed.
 
+## Stage 03 final corrections, 2026-12-12
+
+Same method, same laptop. "Before" is the production build of `f1842a2`; "after" is the corrected build. Medians of three runs. The baseline and the fixes without the preload were measured in two rounds in alternating order (both rounds agreed within 0.1 s; the table shows the first), the final build once.
+
+| Page | Blocking time | First paint | Largest paint |
+|---|---|---|---|
+| `/` | 0 → 0 ms | 3.29 → 3.36 s | 3.96 → 3.96 s |
+| `/sign-in` | 9 → 50 ms | 3.29 → 3.37 s | 4.12 → 3.85 s |
+| `/register` | 28 → 52 ms | 3.29 → 3.37 s | 4.12 → 3.85 s |
+
+| Change | Measured effect |
+|---|---|
+| Translation recovery and dialog messages | One more start-up request, about 1.8 kB compressed (97.34 → 99.16 kB). First paint 0.06 to 0.10 s later, largest paint unchanged |
+| **Kept:** account pages preload their picture | Largest paint about 0.3 s earlier on sign-in and register. Blocking time higher but far within 300 ms |
+| **Rejected:** preload the translation files | No gain measured |
+
+PF-003 stays **open**: about 3.9 s is still far from 2.5 s, which will apply to the product pages. Next check in Stage 04.

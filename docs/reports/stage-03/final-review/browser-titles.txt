@@ -1,0 +1,24 @@
+en | / -> / | Home · Tessel
+en | /admin -> /sign-in | Sign in · Tessel
+en | /register -> /register | Create an account · Tessel
+en | /forgot-password -> /forgot-password | Reset your password · Tessel
+en | /reset-password -> /reset-password | Choose a new password · Tessel
+en | /unauthorized -> /unauthorized | No access · Tessel
+en | /no-such-page -> /no-such-page | Page not found · Tessel
+en | /dev/gallery -> /dev/gallery | Component gallery · Tessel
+ar | / -> / | الرئيسية · Tessel
+ar | /admin -> /sign-in | تسجيل الدخول · Tessel
+ar | /register -> /register | إنشاء حساب · Tessel
+ar | /forgot-password -> /forgot-password | استعادة كلمة المرور · Tessel
+ar | /reset-password -> /reset-password | اختر كلمة مرور جديدة · Tessel
+ar | /unauthorized -> /unauthorized | لا تملك صلاحية · Tessel
+ar | /no-such-page -> /no-such-page | الصفحة غير موجودة · Tessel
+ar | /dev/gallery -> /dev/gallery | معرض المكوّنات · Tessel
+he | / -> / | דף הבית · Tessel
+he | /admin -> /sign-in | כניסה · Tessel
+he | /register -> /register | יצירת חשבון · Tessel
+he | /forgot-password -> /forgot-password | איפוס סיסמה · Tessel
+he | /reset-password -> /reset-password | בחרו סיסמה חדשה · Tessel
+he | /unauthorized -> /unauthorized | אין גישה · Tessel
+he | /no-such-page -> /no-such-page | הדף לא נמצא · Tessel
+he | /dev/gallery -> /dev/gallery | גלריית הרכיבים · Tessel

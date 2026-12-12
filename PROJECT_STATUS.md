@@ -1,8 +1,8 @@
 # Project Status
 
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 
-**Current state:** Stages 01 and 02 are **closed** (DEC-059). Stage 03 (design system and shells, DEC-060) is **implemented and verified, awaiting the owner's visual review**. It is not closed. Stage 04 has not started.
+**Current state:** Stages 01 and 02 are **closed** (DEC-059). Stage 03 (design system and shells, DEC-060) had a first manual review by the owner; the problems found are [fixed and verified](docs/reports/STAGE_03_FINAL_CORRECTIONS_REPORT.md) (DEC-061). It is **awaiting the owner's acceptance** and is not closed. Stage 04 has not started.
 
 | Phase | Name | Status |
 |---|---|---|
@@ -12,7 +12,7 @@ Last updated: 2026-12-11
 | 04 | Implementation | In progress ([roadmap](docs/implementation/IMPLEMENTATION_ROADMAP.md)) |
 | 04 / Stage 01 | Project foundation | **Closed** 2026-12-11 ([closure](docs/reports/STAGE_01_CLOSURE_REPORT.md)) |
 | 04 / Stage 02 | Authentication | **Closed** 2026-12-11 ([closure](docs/reports/STAGE_02_CLOSURE_REPORT.md)) |
-| 04 / Stage 03 | Design system and shells | **Awaiting owner visual review** ([report](docs/reports/STAGE_03_IMPLEMENTATION_REPORT.md), [screenshots](docs/reports/STAGE_03_VISUAL_REPORT.md)) |
+| 04 / Stage 03 | Design system and shells | **Awaiting owner acceptance** ([corrections](docs/reports/STAGE_03_FINAL_CORRECTIONS_REPORT.md), [report](docs/reports/STAGE_03_IMPLEMENTATION_REPORT.md), [screenshots](docs/reports/STAGE_03_VISUAL_REPORT.md)) |
 | 04 / Stages 04 to 09 | Features | Not started |
 | 05 | Testing & Review | Not started |
 | 06 | GitHub & Deployment | Not started |
@@ -21,7 +21,7 @@ Last updated: 2026-12-11
 
 - A running application with registration, sign-in, sessions, password recovery and Customer/Admin roles, in three languages. No shop features yet.
 - A design system: 36 shared components, a storefront shell, an administration shell, and a component gallery in development builds.
-- Tests passing at `7aba776`: 142 backend, 151 frontend, 224 browser, 4 production-build checks ([report](docs/reports/STAGE_03_TEST_REPORT.md)).
+- Tests at `4e516e8`: 142 backend, 163 frontend, 7 production-build checks and 271 of 272 browser tests; the one failing test was corrected in `6858b23`. A complete run on `6858b23` is still to be done ([report](docs/reports/STAGE_03_FINAL_CORRECTIONS_REPORT.md#verification)).
 - The `ECommerce_Dev` database with the full schema.
 - A local Git repository on `main`. No remote.
 
