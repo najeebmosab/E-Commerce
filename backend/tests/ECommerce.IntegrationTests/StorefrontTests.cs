@@ -166,7 +166,7 @@ public class StorefrontTests(TestDatabase database)
 
         Assert.Equal(Of(2, 0, 3, 4, 1), pages);
         Assert.Empty(Ids(await ListAsync(app, $"{scope}&pageSize=2&page=4")));
-        Assert.Equal(100, (await ListAsync(app, $"{scope}&pageSize=5000")).GetProperty("pageSize").GetInt32());
+        Assert.Equal(48, (await ListAsync(app, $"{scope}&pageSize=5000")).GetProperty("pageSize").GetInt32());
     }
 
     [Theory]

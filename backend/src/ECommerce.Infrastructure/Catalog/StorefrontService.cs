@@ -19,7 +19,7 @@ public sealed class StorefrontService(AppDbContext db) : IStorefrontService
         }
 
         var found = Filter(query);
-        var pageSize = Math.Min(query.PageSize, ProductQuery.MaxPageSize);
+        var pageSize = Math.Min(query.PageSize, ProductQuery.MaxStorefrontPageSize);
         var total = await found.CountAsync(cancellationToken);
         // Ties are broken by the identifier, so that every product appears on exactly one page.
         var ordered = query.Sort switch

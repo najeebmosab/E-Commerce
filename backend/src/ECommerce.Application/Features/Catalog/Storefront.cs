@@ -9,6 +9,9 @@ public sealed class ProductQuery
     public const int DefaultPageSize = 20;
     public const int MaxPageSize = 100;
 
+    /// <summary>The storefront's own, smaller cap (API contract).</summary>
+    public const int MaxStorefrontPageSize = 48;
+
     [MaxLength(100, ErrorMessage = "too_long")]
     public string? Q { get; init; }
 
