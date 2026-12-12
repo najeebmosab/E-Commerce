@@ -12,6 +12,16 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./catalog/products.page').then((m) => m.ProductsPage),
   },
   {
+    path: 'products/new',
+    title: 'admin.editor.newTitle',
+    loadComponent: () => import('./catalog/product-editor.page').then((m) => m.ProductEditorPage),
+  },
+  {
+    path: 'products/:productId',
+    title: 'admin.editor.editTitle',
+    loadComponent: () => import('./catalog/product-editor.page').then((m) => m.ProductEditorPage),
+  },
+  {
     path: 'categories',
     title: 'admin.categories.title',
     loadComponent: () => import('./catalog/categories.page').then((m) => m.CategoriesPage),

@@ -11,6 +11,7 @@ internal static class CatalogRegistration
         services.AddScoped<AuditTrail>();
         services.AddScoped<ICategoryService, CategoryService>();
         services.AddScoped<IBrandService, BrandService>();
+        services.AddScoped<IProductService, ProductService>();
         return services;
     }
 }

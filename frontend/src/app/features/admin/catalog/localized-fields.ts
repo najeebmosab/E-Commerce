@@ -50,6 +50,7 @@ export function fromLocalizedText(form: LocalizedForm, text: LocalizedText | nul
         [rows]="rows()"
         [optional]="language.code !== 'en' || !englishRequired()"
         [contentLanguage]="language.code"
+        [hint]="language.code === 'en' ? null : fallbackHint()"
         [control]="group().controls[language.code]"
       />
     }
@@ -65,5 +66,7 @@ export class LocalizedFields {
   readonly type = input<FieldType>('text');
   readonly rows = input(4);
   readonly englishRequired = input(true);
+  /** Translation key shown under the two translations. */
+  readonly fallbackHint = input<string | null>(null);
   protected readonly languages = LANGUAGES;
 }

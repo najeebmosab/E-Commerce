@@ -23,3 +23,58 @@ export interface AdminBrand {
   productCount: number;
   rowVersion: string;
 }
+
+export type ProductStatus = 'Draft' | 'Published' | 'Archived';
+
+export interface AdminOptionValue {
+  id: number;
+  name: LocalizedText;
+  swatchHex: string | null;
+}
+
+export interface AdminOption {
+  id: number;
+  name: LocalizedText;
+  values: AdminOptionValue[];
+}
+
+export interface AdminVariant {
+  id: number;
+  sku: string;
+  price: number;
+  isActive: boolean;
+  optionValueIds: number[];
+  stock: number;
+  rowVersion: string;
+}
+
+export interface AdminImage {
+  id: number;
+  url: string;
+  alt: LocalizedText;
+  optionValueId: number | null;
+  isPrimary: boolean;
+  sortOrder: number;
+}
+
+export interface AdminProduct {
+  id: number;
+  slug: string;
+  status: ProductStatus;
+  name: LocalizedText;
+  description: LocalizedText;
+  categoryId: number;
+  brandId: number | null;
+  options: AdminOption[];
+  variants: AdminVariant[];
+  images: AdminImage[];
+  rowVersion: string;
+}
+
+export interface ProductInput {
+  name: LocalizedText;
+  description: LocalizedText;
+  categoryId: number;
+  brandId: number | null;
+  rowVersion?: string;
+}

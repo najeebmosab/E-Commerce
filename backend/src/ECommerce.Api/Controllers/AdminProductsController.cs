@@ -1,0 +1,29 @@
+using ECommerce.Application.Features.Catalog;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ECommerce.Api.Controllers;
+
+[Route("api/v1/admin/products")]
+public sealed class AdminProductsController(IProductService products) : AdminControllerBase
+{
+    [HttpGet("{productId:int}", Name = "adminGetProduct")]
+    [ProducesResponseType<AdminProduct>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<AdminProduct>> Get(int productId, CancellationToken cancellationToken) =>
+        this.Respond(await products.GetAsync(productId, cancellationToken));
+
+    [HttpPost(Name = "adminCreateProduct")]
+    [ProducesResponseType<AdminProduct>(StatusCodes.Status201Created)]
+    public async Task<ActionResult<AdminProduct>> Create(ProductInput input, CancellationToken cancellationToken) =>
+        this.RespondCreated(await products.CreateAsync(input, cancellationToken));
+
+    [HttpPut("{productId:int}", Name = "adminUpdateProduct")]
+    [ProducesResponseType<AdminProduct>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<AdminProduct>> Update(int productId, ProductInput input, CancellationToken cancellationToken) =>
+        this.Respond(await products.UpdateAsync(productId, input, cancellationToken));
+
+    [HttpPost("{productId:int}/status", Name = "adminSetProductStatus")]
+    [ProducesResponseType<AdminProduct>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<AdminProduct>> SetStatus(
+        int productId, ProductStatusRequest request, CancellationToken cancellationToken) =>
+        this.Respond(await products.SetStatusAsync(productId, request, cancellationToken));
+}

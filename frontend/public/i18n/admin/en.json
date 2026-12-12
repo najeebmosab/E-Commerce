@@ -26,6 +26,11 @@
         "en": "Name in English",
         "ar": "Name in Arabic",
         "he": "Name in Hebrew"
+      },
+      "description": {
+        "en": "Description in English",
+        "ar": "Description in Arabic",
+        "he": "Description in Hebrew"
       }
     },
     "categories": {
@@ -63,7 +68,8 @@
       "unknown": "Something went wrong. Try again."
     },
     "products": {
-      "title": "Products"
+      "title": "Products",
+      "add": "Add product"
     },
     "brands": {
       "title": "Brands",
@@ -79,6 +85,31 @@
       "deleteMessage": "“{{name}}” will be removed. This cannot be undone.",
       "blockedTitle": "This brand cannot be deleted",
       "blocked": "“{{name}}” is on {{count}} product(s). Change them first."
+    },
+    "status": {
+      "Draft": "Draft",
+      "Published": "Published",
+      "Archived": "Archived"
+    },
+    "editor": {
+      "newTitle": "New product",
+      "editTitle": "Edit product",
+      "back": "Products",
+      "category": "Category",
+      "chooseCategory": "Choose a category",
+      "brand": "Brand",
+      "noBrand": "No brand",
+      "status": "Status",
+      "fallback": "English is shown if left empty.",
+      "create": "Create product",
+      "saveChanges": "Save changes",
+      "saved": "Product saved",
+      "saveFirst": "Save the product first. Then you can add its variants and pictures, and publish it.",
+      "reload": "Load the current version",
+      "archiveTitle": "Archive product?",
+      "archiveMessage": "“{{name}}” will disappear from the store. It can be restored as a draft.",
+      "archive": "Archive",
+      "publishHint": "Publishing needs an English name, a category, a picture and an active priced variant."
     }
   }
 }
