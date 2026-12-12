@@ -4,6 +4,7 @@ import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap/dropdown';
 import { NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap/offcanvas';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ToastService } from '../../core/notifications/toast.service';
+import { ToastOutlet } from '../../shared/ui/feedback/toast-outlet';
 import { FormField } from '../../shared/ui/form-field';
 import { DialogService } from '../../shared/ui/overlays/dialog.service';
 import { SheetFrame } from '../../shared/ui/overlays/sheet-frame';
@@ -12,7 +13,7 @@ type Content = TemplateRef<{ close: () => void; dismiss: () => void }>;
 
 @Component({
   selector: 'app-gallery-overlays',
-  imports: [NgbDropdownModule, TranslatePipe, FormField, SheetFrame],
+  imports: [NgbDropdownModule, TranslatePipe, FormField, SheetFrame, ToastOutlet],
   template: `
     <section aria-labelledby="g-overlays">
       <h2 id="g-overlays">{{ 'gallery.section.overlays' | translate }}</h2>
@@ -88,6 +89,14 @@ type Content = TemplateRef<{ close: () => void; dismiss: () => void }>;
         (closed)="dismiss()"
       >
         <p>{{ 'gallery.overlay.text' | translate }}</p>
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          data-testid="sheet-toast"
+          (click)="fail()"
+        >
+          {{ 'gallery.toast.danger' | translate }}
+        </button>
         <button sheetActions type="button" class="btn btn-primary" (click)="close()">
           {{ 'common.close' | translate }}
         </button>
@@ -138,7 +147,16 @@ type Content = TemplateRef<{ close: () => void; dismiss: () => void }>;
       </div>
       <div class="offcanvas-body">
         <p>{{ 'gallery.overlay.text' | translate }}</p>
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          data-testid="drawer-toast"
+          (click)="fail()"
+        >
+          {{ 'gallery.toast.danger' | translate }}
+        </button>
       </div>
+      <app-dialog-toasts />
     </ng-template>
   `,
   styleUrl: './gallery.scss',
@@ -159,6 +177,10 @@ export class GalleryOverlays {
   private readonly form = viewChild.required<Content>('form');
   private readonly longText = viewChild.required<Content>('longText');
   private readonly drawer = viewChild.required<TemplateRef<unknown>>('drawer');
+
+  protected fail(): void {
+    this.toasts.show('gallery.toast.failed', { kind: 'danger' });
+  }
 
   protected sheet(): void {
     this.dialogs.open(this.plain(), { titleId: 'sample-sheet-title' });

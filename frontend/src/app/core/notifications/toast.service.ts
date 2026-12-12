@@ -30,6 +30,32 @@ export class ToastService {
   private next = 0;
 
   readonly toasts = this.list.asReadonly();
+  private readonly outlets = signal<readonly object[]>([]);
+
+  /**
+   * One outlet draws the messages at a time: the last one attached, which is the one inside the
+   * topmost dialog, or else the page's own. Returns the function that detaches it.
+   */
+  attach(outlet: object): () => void {
+    this.outlets.update((all) => [...all, outlet]);
+    return () => this.outlets.update((all) => all.filter((o) => o !== outlet));
+  }
+
+  draws(outlet: object): boolean {
+    return this.outlets().at(-1) === outlet;
+  }
+
+  /** Stops the clock while someone is using the message, so that it does not vanish under them. */
+  hold(id: number): void {
+    clearTimeout(this.timers.get(id));
+  }
+
+  release(id: number): void {
+    const toast = this.list().find((t) => t.id === id);
+    if (toast) {
+      this.schedule(toast);
+    }
+  }
 
   /** The same message already on screen is not repeated; its time starts again. */
   show(message: string, options: ToastOptions = {}): number {

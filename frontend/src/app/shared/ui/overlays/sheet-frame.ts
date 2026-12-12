@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ToastOutlet } from '../feedback/toast-outlet';
 
 /**
  * The inside of every sheet and dialog: a title with a close button, a body that scrolls and,
@@ -7,7 +8,7 @@ import { TranslatePipe } from '@ngx-translate/core';
  */
 @Component({
   selector: 'app-sheet-frame',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, ToastOutlet],
   template: `
     <div class="head">
       <h2 [id]="titleId()">{{ title() | translate }}</h2>
@@ -21,6 +22,7 @@ import { TranslatePipe } from '@ngx-translate/core';
       </button>
     </div>
     <div class="body"><ng-content /></div>
+    <app-dialog-toasts />
     <div class="actions"><ng-content select="[sheetActions]" /></div>
   `,
   styles: `
