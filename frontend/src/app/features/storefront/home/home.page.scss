@@ -1,5 +1,46 @@
 @use 'breakpoints' as bp;
 
+.search {
+  margin-block-end: var(--space-5);
+}
+.categories {
+  margin-block: var(--space-6);
+  // Scrolls sideways when there are more than fit.
+  overflow-x: auto;
+
+  ul {
+    display: flex;
+    gap: var(--space-3);
+    margin: 0;
+    padding: var(--space-1);
+    list-style: none;
+  }
+  li {
+    flex: 0 0 5.5rem;
+  }
+  a {
+    display: grid;
+    gap: var(--space-2);
+    color: var(--ink);
+    font-size: var(--fs-s);
+    font-weight: var(--fw-semibold);
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  app-product-stage {
+    --r-l: 1.25rem;
+    aspect-ratio: 1;
+  }
+}
+h2 {
+  font-size: var(--fs-xl);
+}
+.all {
+  display: flex;
+  justify-content: center;
+  margin-block-start: var(--space-6);
+}
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

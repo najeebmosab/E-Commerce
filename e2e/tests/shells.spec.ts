@@ -12,7 +12,8 @@ const shellLinks = (page: Page) =>
   page.evaluate(() => [
     ...new Set(
       [...document.querySelectorAll<HTMLAnchorElement>('header a, nav a, footer a, aside a')]
-        .filter((a) => a.getClientRects().length > 0)
+        // Only addresses of this application: the store's phone and e-mail are not pages.
+        .filter((a) => a.protocol.startsWith('http') && a.getClientRects().length > 0)
         .map((a) => new URL(a.href).pathname),
     ),
   ]);
@@ -43,8 +44,7 @@ for (const [name, size] of [
 
     const links = await shellLinks(page);
 
-    expect(links.sort()).toEqual(['/', '/sign-in']);
-    await expect(page.locator('input[type=search]')).toHaveCount(0);
+    expect(links.sort()).toEqual(['/', '/products', '/sign-in']);
     await expectAllToExist(page, links);
   });
 
@@ -56,7 +56,7 @@ for (const [name, size] of [
 
     const links = await shellLinks(page);
 
-    expect(links.sort()).toEqual(['/', '/profile']);
+    expect(links.sort()).toEqual(['/', '/products', '/profile']);
     await expectAllToExist(page, links);
   });
 
@@ -66,13 +66,19 @@ for (const [name, size] of [
     await expect(page.locator('main h1')).toBeVisible();
     const inAdmin = await shellLinks(page);
     for (const path of inAdmin) {
-      expect(['/', '/admin', '/admin/products', '/admin/categories', '/profile']).toContain(path);
+      expect([
+        '/',
+        '/admin',
+        '/admin/products',
+        '/admin/categories',
+        '/profile',
+      ]).toContain(path);
     }
 
     await page.goto('/');
     await ready(page, 'ltr');
     const inStore = await shellLinks(page);
-    expect(inStore.sort()).toEqual(['/', '/admin', '/profile']);
+    expect(inStore.sort()).toEqual(['/', '/admin', '/products', '/profile']);
     await expectAllToExist(page, inStore);
   });
 }

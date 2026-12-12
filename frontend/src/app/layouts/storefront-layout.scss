@@ -65,3 +65,15 @@
     padding-block-end: var(--space-8);
   }
 }
+address {
+  display: grid;
+  justify-items: start;
+  margin: var(--space-4) 0 0;
+  overflow-wrap: anywhere;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+  }
+}

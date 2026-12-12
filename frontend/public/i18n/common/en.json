@@ -53,7 +53,8 @@
         "range": "{{from}}–{{to}} of {{total}}",
         "previous": "Previous",
         "next": "Next"
-      }
+      },
+      "priceFrom": "From"
     },
     "field": {
       "required": "This field is required.",

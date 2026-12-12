@@ -9,7 +9,8 @@ namespace ECommerce.Api.Controllers;
 [ApiController]
 [Route("api/v1")]
 [AllowAnonymous]
-public sealed class CatalogController(ICategoryService categories, IBrandService brands, IMediaStorage media) : ControllerBase
+public sealed class CatalogController(
+    ICategoryService categories, IBrandService brands, IStorefrontService storefront, IMediaStorage media) : ControllerBase
 {
     private string Language => RequestLanguage.Of(Request);
 
@@ -22,6 +23,22 @@ public sealed class CatalogController(ICategoryService categories, IBrandService
     [ProducesResponseType<BrandList>(StatusCodes.Status200OK)]
     public async Task<BrandList> Brands(CancellationToken cancellationToken) =>
         await brands.GetPublishedAsync(cancellationToken);
+
+    [HttpGet("store", Name = "getStoreInfo")]
+    [ProducesResponseType<StoreInfo>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<StoreInfo>> Store(CancellationToken cancellationToken) =>
+        this.Respond(await storefront.GetStoreAsync(cancellationToken));
+
+    [HttpGet("products", Name = "listProducts")]
+    [ProducesResponseType<ProductPage>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<ProductPage>> Products(
+        [FromQuery] ProductQuery query, CancellationToken cancellationToken) =>
+        this.Respond(await storefront.SearchAsync(query, Language, cancellationToken));
+
+    [HttpGet("products/{slug}", Name = "getProduct")]
+    [ProducesResponseType<ProductDetail>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<ProductDetail>> Product(string slug, CancellationToken cancellationToken) =>
+        this.Respond(await storefront.GetAsync(slug, Language, cancellationToken));
 
     [HttpGet("media/{storageKey}", Name = "getImage")]
     [ProducesResponseType<FileStreamResult>(StatusCodes.Status200OK, "image/webp")]

@@ -1,0 +1,49 @@
+<app-search-box
+  class="search"
+  label="storefront.search"
+  [(value)]="typed"
+  (searched)="search($event)"
+/>
+
+<div class="heading">
+  <h1>
+    @if (q()) {
+      {{ 'storefront.products.results' | translate: { q: q() } }}
+    } @else if (categoryName()) {
+      <bdi>{{ categoryName() }}</bdi>
+    } @else {
+      {{ 'storefront.products.all' | translate }}
+    }
+  </h1>
+  <p aria-live="polite">
+    @if (products.hasValue()) {
+      {{ 'storefront.products.count' | translate: { count: total() } }}
+    }
+  </p>
+</div>
+
+<app-resource-state
+  skeleton="grid"
+  [loading]="products.isLoading()"
+  [failed]="!!products.error()"
+  [empty]="products.hasValue() && !products.value().totalItems"
+  emptyIcon="bi-search"
+  emptyHeading="storefront.products.none"
+  emptyText="storefront.products.noneText"
+  (retry)="products.reload()"
+>
+  <a emptyAction routerLink="/products" class="btn btn-primary">{{
+    'storefront.products.clear' | translate
+  }}</a>
+  @if (products.hasValue()) {
+    <app-product-grid [products]="products.value().items" />
+  }
+</app-resource-state>
+
+<app-pagination
+  class="pages"
+  [total]="total()"
+  [pageSize]="pageSize"
+  [page]="page()"
+  (pageChange)="turn($event)"
+/>

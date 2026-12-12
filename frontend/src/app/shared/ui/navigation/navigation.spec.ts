@@ -58,8 +58,8 @@ describe('navigation', () => {
   });
 
   it('lists only pages that exist, and administration only for administrators', () => {
-    expect(storeEntries(false).map((e) => e.link)).toEqual(['/']);
-    expect(storeEntries(true).map((e) => e.link)).toEqual(['/', '/admin']);
+    expect(storeEntries(false).map((e) => e.link)).toEqual(['/', '/products']);
+    expect(storeEntries(true).map((e) => e.link)).toEqual(['/', '/products', '/admin']);
     expect(accountEntry(false).link).toBe('/sign-in');
     expect(accountEntry(true).link).toBe('/profile');
   });

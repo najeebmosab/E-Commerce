@@ -53,7 +53,8 @@
         "range": "{{from}}–{{to}} מתוך {{total}}",
         "previous": "הקודם",
         "next": "הבא"
-      }
+      },
+      "priceFrom": "החל מ־"
     },
     "field": {
       "required": "שדה חובה.",

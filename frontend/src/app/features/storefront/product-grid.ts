@@ -1,0 +1,53 @@
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ProductSummary } from '../../core/catalog/catalog.models';
+import { ProductCard } from '../../shared/ui/display/product-card';
+import { backdropOf } from './backdrops';
+
+/** Products in two columns on a phone and more on wider screens. */
+@Component({
+  selector: 'app-product-grid',
+  imports: [ProductCard],
+  template: `
+    <ul>
+      @for (product of products(); track product.id) {
+        <li>
+          <app-product-card
+            [name]="product.name"
+            [brand]="product.brandName"
+            [price]="product.priceFrom"
+            [from]="product.hasPriceRange"
+            [quantity]="product.inStock ? null : 0"
+            [image]="product.image?.url ?? null"
+            [backdrop]="backdrop(product.id)"
+            [link]="'/products/' + product.slug"
+          />
+        </li>
+      }
+    </ul>
+  `,
+  styles: `
+    ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6) 0.75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      display: grid;
+    }
+    @media (min-width: 40em) {
+      ul {
+        grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+        column-gap: var(--space-4);
+      }
+    }
+  `,
+  host: { class: 'd-block' },
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ProductGrid {
+  readonly products = input.required<readonly ProductSummary[]>();
+  protected readonly backdrop = backdropOf;
+}

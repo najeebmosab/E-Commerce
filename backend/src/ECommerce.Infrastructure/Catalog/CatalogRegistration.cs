@@ -16,6 +16,7 @@ internal static class CatalogRegistration
         services.AddScoped<IProductService, ProductService>();
         services.AddScoped<IVariantService, VariantService>();
         services.AddScoped<IImageService, ImageService>();
+        services.AddScoped<IStorefrontService, StorefrontService>();
         services.AddSingleton<ImageProcessor>();
         services.AddSingleton<IMediaStorage>(provider => new FileMediaStorage(
             provider.GetRequiredService<IConfiguration>()["Storage:Folder"] ?? "App_Data/media"));

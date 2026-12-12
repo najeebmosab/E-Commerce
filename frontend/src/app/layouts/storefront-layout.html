@@ -40,6 +40,20 @@
   <div class="wrap">
     <app-logo />
     <p>{{ 'storefront.footer' | translate }}</p>
+    @if (store.hasValue()) {
+      <address>
+        <b>{{ 'storefront.contact' | translate }}</b>
+        <span
+          ><bdi>{{ store.value().address }}</bdi></span
+        >
+        <a [href]="'tel:' + store.value().contactPhone" dir="ltr">{{
+          store.value().contactPhone
+        }}</a>
+        <a [href]="'mailto:' + store.value().contactEmail" dir="ltr">{{
+          store.value().contactEmail
+        }}</a>
+      </address>
+    }
   </div>
 </footer>
 

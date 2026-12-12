@@ -5,15 +5,31 @@
       "home": "Home",
       "admin": "Admin",
       "account": "Account",
-      "signIn": "Sign in"
+      "signIn": "Sign in",
+      "products": "Products"
     },
     "footer": "Tessel is a portfolio project. Nothing here is for sale.",
     "home": {
       "pageTitle": "Home",
       "title": "Considered objects for everyday rooms",
-      "text": "The shop is still being built. You can create an account today; the products arrive in a coming version.",
-      "create": "Create an account",
-      "account": "Go to my account"
+      "text": "Lamps, tableware and furniture chosen for daily use.",
+      "shop": "Shop all products",
+      "categories": "Categories",
+      "newest": "New arrivals",
+      "viewAll": "View all products",
+      "empty": "The shelves are being filled",
+      "emptyText": "Please come back soon."
+    },
+    "search": "Search products",
+    "contact": "Visit or write",
+    "products": {
+      "title": "Products",
+      "all": "All products",
+      "results": "Results for “{{q}}”",
+      "count": "Products: {{count}}",
+      "none": "Nothing matches",
+      "noneText": "Try another word or remove a filter.",
+      "clear": "Show all products"
     }
   }
 }

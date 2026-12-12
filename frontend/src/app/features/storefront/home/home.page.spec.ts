@@ -1,39 +1,76 @@
-import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
-import { authResult, testProviders } from '../../../../testing/providers';
-import { AuthService } from '../../../core/auth/auth.service';
+import { Router, provideRouter } from '@angular/router';
+import { of } from 'rxjs';
+import { emptyCatalog, productPage } from '../../../../testing/catalog';
+import { testProviders } from '../../../../testing/providers';
+import { CatalogApi } from '../../../core/catalog/catalog.api';
 import { HomePage } from './home.page';
 
-describe('home page', () => {
-  beforeEach(() =>
-    TestBed.configureTestingModule({ providers: [...testProviders, provideRouter([])] }),
-  );
+const lamp = {
+  id: 7,
+  slug: 'dome-lamp',
+  name: 'Dome lamp',
+  brandName: null,
+  priceFrom: 389,
+  hasPriceRange: true,
+  inStock: false,
+  defaultVariantId: null,
+  image: null,
+};
+const category = (id: number, slug: string, productCount: number) => ({
+  id,
+  slug,
+  name: slug,
+  productCount,
+  imageUrl: null,
+  children: [],
+});
 
-  async function render() {
+describe('home page', () => {
+  async function render(catalog: Partial<CatalogApi> = {}) {
+    TestBed.configureTestingModule({
+      providers: [
+        ...testProviders,
+        provideRouter([]),
+        { provide: CatalogApi, useValue: { ...emptyCatalog, ...catalog } },
+      ],
+    });
     const fixture = TestBed.createComponent(HomePage);
     await fixture.whenStable();
     const page = fixture.nativeElement as HTMLElement;
-    return {
-      page,
-      links: [...page.querySelectorAll('a')].map((a) => a.getAttribute('href')),
-    };
+    const links = () => [...page.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+    return { fixture, page, links };
   }
 
-  it('offers a guest an account, and nothing that does not exist yet', async () => {
+  it('says so when the store has nothing yet', async () => {
     const { page, links } = await render();
 
     expect(page.querySelectorAll('h1')).toHaveLength(1);
-    expect(links).toEqual(['/register', '/sign-in']);
-    expect(page.querySelector('input, [type=search]')).toBeNull();
+    expect(page.querySelector('app-empty-state')).not.toBeNull();
+    expect(links()).toEqual(['/products']);
   });
 
-  it('sends a signed-in visitor to their account', async () => {
-    TestBed.inject(AuthService).login('maya@example.com', 'secret-password').subscribe();
-    TestBed.inject(HttpTestingController).expectOne('/api/v1/auth/login').flush(authResult());
+  it('shows the newest products and the categories that have any', async () => {
+    const { page, links } = await render({
+      categories: () => of([category(1, 'lighting', 1), category(2, 'empty', 0)]),
+      products: () => of(productPage(lamp)),
+    });
 
-    const { links } = await render();
+    expect(links()).toContain('/products/dome-lamp');
+    expect(links()).toContain('/products?category=lighting');
+    expect(links()).not.toContain('/products?category=empty');
+    expect(page.querySelector('app-product-card')!.textContent).toContain('common.ui.stock.out');
+  });
 
-    expect(links).toEqual(['/profile']);
+  it('takes a search to the product list', async () => {
+    const { page } = await render();
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const box = page.querySelector<HTMLInputElement>('input[type=search]')!;
+
+    box.value = ' lamp ';
+    box.dispatchEvent(new Event('input'));
+    page.querySelector('form')!.dispatchEvent(new Event('submit'));
+
+    expect(navigate).toHaveBeenCalledWith(['/products'], { queryParams: { q: 'lamp' } });
   });
 });

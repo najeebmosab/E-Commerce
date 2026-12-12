@@ -53,7 +53,8 @@
         "range": "{{from}}–{{to}} من {{total}}",
         "previous": "السابق",
         "next": "التالي"
-      }
+      },
+      "priceFrom": "من"
     },
     "field": {
       "required": "هذا الحقل مطلوب.",

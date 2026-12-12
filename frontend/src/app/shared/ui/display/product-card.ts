@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Price } from './price';
 import { Backdrop, ProductStage } from './product-stage';
 import { StockIndicator } from './stock-indicator';
@@ -10,7 +11,7 @@ import { StockIndicator } from './stock-indicator';
  */
 @Component({
   selector: 'app-product-card',
-  imports: [RouterLink, ProductStage, Price, StockIndicator],
+  imports: [RouterLink, TranslatePipe, ProductStage, Price, StockIndicator],
   template: `
     <div class="shot">
       <app-product-stage [backdrop]="backdrop()" [image]="image()" />
@@ -31,8 +32,17 @@ import { StockIndicator } from './stock-indicator';
       </p>
     }
     <div class="facts">
-      <strong><app-price [amount]="price()" /></strong>
-      <app-stock-indicator [quantity]="quantity()" />
+      <strong>
+        @if (from()) {
+          <small>{{ 'common.ui.priceFrom' | translate }}</small>
+        }
+        <app-price [amount]="price()" />
+      </strong>
+      @if (quantity(); as left) {
+        <app-stock-indicator [quantity]="left" />
+      } @else if (quantity() === 0) {
+        <app-stock-indicator [quantity]="0" />
+      }
     </div>
   `,
   styles: `
@@ -96,13 +106,22 @@ import { StockIndicator } from './stock-indicator';
       font-family: var(--f-display);
       font-size: 1.1875rem;
     }
+    small {
+      color: var(--muted);
+      font-family: var(--f-body);
+      font-size: var(--fs-s);
+      font-weight: var(--fw-regular);
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductCard {
   readonly name = input.required<string>();
   readonly price = input.required<number>();
-  readonly quantity = input.required<number>();
+  /** How many are left, or null when only "there are some" is known, which is not said. */
+  readonly quantity = input.required<number | null>();
+  /** The price is the lowest of several. */
+  readonly from = input(false);
   readonly brand = input<string | null>(null);
   readonly image = input<string | null>(null);
   readonly backdrop = input<Backdrop>('stone');

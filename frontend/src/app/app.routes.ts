@@ -10,8 +10,6 @@ export const routes: Routes = [
       ...DEV_ROUTES,
       {
         path: '',
-        pathMatch: 'full',
-        title: 'storefront.home.pageTitle',
         loadChildren: () =>
           import('./features/storefront/storefront.routes').then((m) => m.STOREFRONT_ROUTES),
       },

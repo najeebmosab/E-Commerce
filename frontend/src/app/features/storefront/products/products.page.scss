@@ -1,0 +1,27 @@
+:host {
+  display: block;
+}
+.search {
+  margin-block-end: var(--space-4);
+}
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-block-end: var(--space-4);
+}
+h1 {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--fs-2xl, 1.75rem);
+  overflow-wrap: anywhere;
+}
+p {
+  margin: 0;
+  color: var(--muted);
+}
+.pages {
+  margin-block-start: var(--space-6);
+}

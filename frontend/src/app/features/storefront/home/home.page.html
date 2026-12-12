@@ -1,0 +1,56 @@
+<app-search-box class="search" label="storefront.search" (searched)="search($event)" />
+
+<section class="hero">
+  <div class="copy">
+    <h1>{{ 'storefront.home.title' | translate }}</h1>
+    <p>{{ 'storefront.home.text' | translate }}</p>
+    <a routerLink="/products" class="btn btn-primary">{{ 'storefront.home.shop' | translate }}</a>
+  </div>
+  <app-product-stage backdrop="sun" class="still">
+    <img
+      src="images/auth-hero.webp"
+      width="900"
+      height="660"
+      fetchpriority="high"
+      [alt]="'auth.art' | translate"
+    />
+  </app-product-stage>
+</section>
+
+@if (shown().length) {
+  <nav class="categories" [attr.aria-label]="'storefront.home.categories' | translate">
+    <ul>
+      @for (category of shown(); track category.id) {
+        <li>
+          <a routerLink="/products" [queryParams]="{ category: category.slug }">
+            <app-product-stage [backdrop]="backdrop(category.id)" [image]="category.imageUrl" />
+            <span
+              ><bdi>{{ category.name }}</bdi></span
+            >
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+}
+
+<section aria-labelledby="newest-heading">
+  <h2 id="newest-heading">{{ 'storefront.home.newest' | translate }}</h2>
+  <app-resource-state
+    skeleton="grid"
+    [loading]="newest.isLoading()"
+    [failed]="!!newest.error()"
+    [empty]="newest.hasValue() && !newest.value().totalItems"
+    emptyIcon="bi-shop"
+    emptyHeading="storefront.home.empty"
+    emptyText="storefront.home.emptyText"
+    (retry)="newest.reload()"
+  >
+    @if (newest.hasValue()) {
+      <app-product-grid [products]="newest.value().items" />
+      <a routerLink="/products" class="btn btn-outline-secondary all">
+        {{ 'storefront.home.viewAll' | translate }}
+      </a>
+    }
+  </app-resource-state>
+</section>

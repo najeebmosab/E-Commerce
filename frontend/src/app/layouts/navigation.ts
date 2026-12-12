@@ -6,6 +6,7 @@ import { NavItem } from '../shared/ui/navigation/nav-item';
 export function storeEntries(isAdmin: boolean): NavItem[] {
   const entries: NavItem[] = [
     { id: 'home', label: 'storefront.nav.home', icon: 'bi-house', link: '/', exact: true },
+    { id: 'products', label: 'storefront.nav.products', icon: 'bi-grid', link: '/products' },
   ];
   // Hiding the link is a convenience. The route guard and the server decide who gets in.
   if (isAdmin) {

@@ -73,3 +73,50 @@ export function png(width: number, height: number, [r, g, b] = [70, 110, 160]): 
     chunk('IEND', Buffer.alloc(0)),
   ]);
 }
+
+export interface Published {
+  id: number;
+  slug: string;
+  name: string;
+}
+
+/** A product on sale, with one picture and one variant, made through the administration API. */
+export async function publish(
+  request: APIRequestContext,
+  token: string,
+  {
+    name,
+    categoryId,
+    brandId = null,
+    price = 100,
+    stock = 5,
+  }: { name: string; categoryId: number; brandId?: number | null; price?: number; stock?: number },
+): Promise<Published> {
+  const product = await post<{ id: number; slug: string; rowVersion: string }>(
+    request,
+    token,
+    'admin/products',
+    { name: { en: name }, categoryId, brandId },
+  );
+  await post(request, token, `admin/products/${product.id}/variants`, {
+    sku: unique('P').replace(/\s/g, '-'),
+    price,
+    optionValueIds: [],
+    initialStock: stock,
+  });
+  const headers = { Authorization: `Bearer ${token}` };
+  const picture = await request.post(`${API}/admin/products/${product.id}/images`, {
+    headers,
+    multipart: {
+      altEn: `${name} on a table`,
+      file: { name: 'photo.png', mimeType: 'image/png', buffer: png(600, 600) },
+    },
+    ignoreHTTPSErrors: true,
+  });
+  expect(picture.status()).toBe(201);
+  await post(request, token, `admin/products/${product.id}/status`, {
+    status: 'Published',
+    rowVersion: product.rowVersion,
+  });
+  return { id: product.id, slug: product.slug, name };
+}

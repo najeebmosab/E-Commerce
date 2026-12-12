@@ -64,6 +64,7 @@ async function choose(page: Page, language: string): Promise<void> {
 
 const PUBLIC_PAGES = [
   ['/', 'storefront.home.pageTitle'],
+  ['/products', 'storefront.products.title'],
   ['/sign-in', 'auth.signIn.title'],
   ['/register', 'auth.register.title'],
   ['/forgot-password', 'auth.forgot.title'],
