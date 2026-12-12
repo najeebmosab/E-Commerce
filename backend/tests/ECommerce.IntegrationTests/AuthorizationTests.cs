@@ -53,6 +53,11 @@ public class AuthorizationTests(TestDatabase database)
             ["GET api/v1/me"] = "signed-in",
             ["PUT api/v1/me"] = "signed-in",
             ["POST api/v1/me/password"] = "signed-in",
+            ["GET api/v1/categories"] = "public",
+            ["GET api/v1/admin/categories"] = "Admin",
+            ["POST api/v1/admin/categories"] = "Admin",
+            ["PUT api/v1/admin/categories/{categoryId:int}"] = "Admin",
+            ["DELETE api/v1/admin/categories/{categoryId:int}"] = "Admin",
         };
 
         var actual = new SortedDictionary<string, string>(StringComparer.Ordinal);

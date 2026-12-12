@@ -10,8 +10,57 @@
     "nav": {
       "label": "Administration navigation",
       "overview": "Overview",
-      "more": "More"
+      "more": "More",
+      "categories": "Categories",
+      "products": "Products"
     },
-    "viewStore": "View store"
+    "viewStore": "View store",
+    "save": "Save",
+    "delete": "Delete",
+    "understood": "Got it",
+    "noMatch": "Nothing matches your search",
+    "editNamed": "Edit {{name}}",
+    "deleteNamed": "Delete {{name}}",
+    "fields": {
+      "name": {
+        "en": "Name in English",
+        "ar": "Name in Arabic",
+        "he": "Name in Hebrew"
+      }
+    },
+    "categories": {
+      "title": "Categories",
+      "add": "Add category",
+      "edit": "Edit category",
+      "search": "Search categories",
+      "parent": "Parent category",
+      "topLevel": "None (main category)",
+      "twoLevels": "Categories have two levels only.",
+      "staysMain": "It has subcategories, so it stays a main category.",
+      "saved": "Category saved",
+      "deleted": "Category deleted",
+      "emptyTitle": "No categories yet",
+      "emptyText": "Add the first one to start organising products.",
+      "products": "Products: {{count}}",
+      "subcategories": "Subcategories: {{count}}",
+      "deleteTitle": "Delete category?",
+      "deleteMessage": "“{{name}}” will be removed. This cannot be undone.",
+      "blockedTitle": "This category cannot be deleted",
+      "blocked": "“{{name}}” is in use. Products: {{products}}. Subcategories: {{subcategories}}. Move or remove them first."
+    },
+    "failure": {
+      "concurrency_conflict": "Someone else changed this in the meantime. Close, and open it again to see the current version.",
+      "in_use": "It is in use and cannot be deleted.",
+      "category_depth_exceeded": "Categories have two levels only.",
+      "invalid_transition": "The status cannot be changed that way.",
+      "publish_requirements_not_met": "A published product needs an English name, a category, an image and an active priced variant.",
+      "invalid_image": "This file is not a readable image, or it has too many pixels.",
+      "file_too_large": "The file is larger than 5 MB.",
+      "unsupported_media_type": "Only JPEG, PNG or WebP images can be uploaded.",
+      "rate_limited": "Too many requests. Wait a moment and try again.",
+      "network_error": "The server cannot be reached. Check your connection.",
+      "not_found": "This no longer exists.",
+      "unknown": "Something went wrong. Try again."
+    }
   }
 }

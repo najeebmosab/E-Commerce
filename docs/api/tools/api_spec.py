@@ -40,7 +40,7 @@ ERRORS = {
     "out_of_stock": (409, "Stock ran out while placing the order; `lines` lists them."),
     "total_changed": (409, "The total differs from `expectedTotal`; `quote` holds the new one."),
     "coupon_unavailable": (409, "The coupon stopped being valid while placing the order."),
-    "invalid_transition": (409, "The order cannot move to that state from its current one."),
+    "invalid_transition": (409, "The order or product cannot move to that state from its current one."),
     "order_not_payable": (409, "The order is not awaiting payment, or its payment window ended."),
     "insufficient_stock": (409, "The adjustment would make stock negative."),
     "refund_not_applicable": (409, "That charge is not flagged as needing a refund."),
@@ -84,7 +84,7 @@ schema("Address", id="int", label="str", recipientName="str", phone="str", city=
 schema("AddressList", items="[@Address]")
 # ---- public catalog
 schema("StoreInfo", name="str", contactEmail="email", contactPhone="str", address="str", deliveryFee="money", freeDeliveryThreshold="money?", taxRate="money")
-schema("Category", id="int", slug="str", name="str", productCount="int", children="[@Category]?")
+schema("Category", id="int", slug="str", name="str", productCount="int", imageUrl="str?", children="[@Category]?")
 schema("CategoryList", items="[@Category]")
 schema("Brand", id="int", name="str")
 schema("BrandList", items="[@Brand]")
@@ -127,8 +127,9 @@ schema("DashboardSummary", grossRevenue="money", refundedAmount="money", netReve
 schema("BestSeller", productId="int", name="str", unitsSold="int")
 schema("SalesDay", date="str", grossRevenue="money", refundedAmount="money", netRevenue="money", orderCount="int")
 schema("SalesSeries", days="[@SalesDay]", grossRevenue="money", refundedAmount="money", netRevenue="money", orderCount="int")
-schema("AdminProductSummary", id="int", name="str", status="@ProductStatus", categoryName="str", brandName="str?", priceFrom="money?", totalStock="int", imageUrl="str?")
-schema("AdminProductPage", items="[@AdminProductSummary]", page="int", pageSize="int", totalItems="int", totalPages="int")
+schema("AdminProductSummary", id="int", name="str", status="@ProductStatus", categoryName="str", brandName="str?", priceFrom="money?", totalStock="int", imageUrl="str?", variantCount="int", sku="str?")
+schema("ProductStatusCounts", all="int", draft="int", published="int", archived="int")
+schema("AdminProductPage", items="[@AdminProductSummary]", page="int", pageSize="int", totalItems="int", totalPages="int", statusCounts="@ProductStatusCounts")
 schema("ProductInput", name="@LocalizedName", description="@LocalizedText?", categoryId="int", brandId="int?", rowVersion="str?")
 schema("OptionValueInput", id="int?", name="@LocalizedName", swatchHex="str:7?")
 schema("OptionInput", id="int?", name="@LocalizedName", values="[@OptionValueInput]")
@@ -244,7 +245,7 @@ ep("adminListProducts", "get", "/admin/products", "admin", "All products with se
 ep("adminGetProduct", "get", "/admin/products/{productId}", "admin", "One product with all translations, variants and images", res="AdminProduct", errors=["not_found"], reqs="FR-CAT-01")
 ep("adminCreateProduct", "post", "/admin/products", "admin", "Create a draft product", req="ProductInput", res="AdminProduct", status=201, errors=["validation_failed"], reqs="FR-CAT-01 FR-CAT-02 FR-CAT-09 NFR-11", rules="BR-CAT-01, BR-L10N-01", validation="English name and an existing category required")
 ep("adminUpdateProduct", "put", "/admin/products/{productId}", "admin", "Edit names, descriptions, category and brand", req="ProductInput", res="AdminProduct", errors=["validation_failed", "not_found", "concurrency_conflict"], reqs="FR-CAT-01 FR-CAT-02", rules="BR-L10N-01")
-ep("adminSetProductStatus", "post", "/admin/products/{productId}/status", "admin", "Publish, unpublish or archive", req="ProductStatusRequest", res="AdminProduct", errors=["not_found", "publish_requirements_not_met", "concurrency_conflict"], reqs="FR-CAT-09", rules="BR-CAT-01, BR-CAT-08")
+ep("adminSetProductStatus", "post", "/admin/products/{productId}/status", "admin", "Publish, unpublish or archive", req="ProductStatusRequest", res="AdminProduct", errors=["not_found", "invalid_transition", "publish_requirements_not_met", "concurrency_conflict"], reqs="FR-CAT-09", rules="BR-CAT-01, BR-CAT-08")
 ep("adminSetOptions", "put", "/admin/products/{productId}/options", "admin", "Define up to two options and their values", req="OptionsInput", res="AdminProduct", errors=["validation_failed", "not_found", "in_use", "concurrency_conflict"], reqs="FR-CAT-04", rules="BR-CAT-03", validation="At most 2 options; a value used by a variant cannot be removed")
 ep("adminCreateVariant", "post", "/admin/products/{productId}/variants", "admin", "Add a variant with its SKU, price and opening stock", req="VariantCreate", res="AdminVariant", status=201, errors=["validation_failed", "not_found", "duplicate_sku"], reqs="FR-CAT-04 FR-CAT-05 FR-CAT-07 FR-INV-01 FR-PRC-01", rules="BR-CAT-03, BR-CAT-04, BR-PRC-01", validation="Price > 0, two decimals; one value per defined option; initialStock >= 0")
 ep("adminUpdateVariant", "put", "/admin/products/{productId}/variants/{variantId}", "admin", "Change SKU, price or active flag. Stock is changed only through inventory", req="VariantUpdate", res="AdminVariant", errors=["validation_failed", "not_found", "duplicate_sku", "publish_requirements_not_met", "concurrency_conflict"], reqs="FR-CAT-05 FR-CAT-07 FR-PRC-01", rules="BR-CAT-04, BR-CAT-08", validation="The last active variant of a published product cannot be deactivated")

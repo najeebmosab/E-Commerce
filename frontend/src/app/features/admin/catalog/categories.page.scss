@@ -1,0 +1,94 @@
+@use '../../../../styles/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+
+  app-search-box {
+    flex: 1;
+  }
+}
+.add {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--tap);
+  min-height: var(--tap);
+
+  // On a narrow screen the plus says it; the words stay for screen readers.
+  span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@include bp.from(bp.$tablet) {
+  .add span {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+}
+.tree,
+.tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tree > li {
+  border-bottom: 1px solid var(--line);
+}
+.tree ul {
+  margin-inline-start: 0.5rem;
+  padding-inline-start: 0.5rem;
+  border-inline-start: 2px solid var(--line);
+}
+@include bp.from(bp.$tablet) {
+  .tree ul {
+    margin-inline-start: 1.5rem;
+    padding-inline-start: 0.75rem;
+  }
+}
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.625rem;
+}
+.picture {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  --r-l: 0.875rem;
+  --fit: 100%;
+}
+.words {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  b {
+    display: block;
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-snug);
+  }
+  small {
+    color: var(--muted);
+    font-size: var(--fs-s);
+  }
+}
+.row-actions {
+  display: flex;
+  flex: none;
+}

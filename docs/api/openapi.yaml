@@ -2442,7 +2442,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Problem'
         '409':
-          description: 'Codes: concurrency_conflict'
+          description: 'Codes: invalid_transition, concurrency_conflict'
           content:
             application/problem+json:
               schema:
@@ -5133,6 +5133,8 @@ components:
         productCount:
           type: integer
           format: int64
+        imageUrl:
+          type: string
         children:
           type: array
           items:
@@ -6057,12 +6059,38 @@ components:
           format: int64
         imageUrl:
           type: string
+        variantCount:
+          type: integer
+          format: int64
+        sku:
+          type: string
       required:
       - id
       - name
       - status
       - categoryName
       - totalStock
+      - variantCount
+    ProductStatusCounts:
+      type: object
+      properties:
+        all:
+          type: integer
+          format: int64
+        draft:
+          type: integer
+          format: int64
+        published:
+          type: integer
+          format: int64
+        archived:
+          type: integer
+          format: int64
+      required:
+      - all
+      - draft
+      - published
+      - archived
     AdminProductPage:
       type: object
       properties:
@@ -6082,12 +6110,15 @@ components:
         totalPages:
           type: integer
           format: int64
+        statusCounts:
+          $ref: '#/components/schemas/ProductStatusCounts'
       required:
       - items
       - page
       - pageSize
       - totalItems
       - totalPages
+      - statusCounts
     ProductInput:
       type: object
       properties:

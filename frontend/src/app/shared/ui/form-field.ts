@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, input, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
+import { LanguageCode, findLanguage } from '../../core/i18n/languages';
 import { FieldError } from './forms/field-error';
 import { FieldProblem, problemOf, redrawOnChange } from './forms/field-state';
 
@@ -28,7 +29,7 @@ const LEFT_TO_RIGHT: readonly FieldType[] = ['email', 'password', 'tel', 'number
         <span class="optional">({{ 'common.field.optional' | translate }})</span>
       }
     </label>
-    <div class="control" [attr.dir]="leftToRight() ? 'ltr' : null">
+    <div class="control" [attr.dir]="direction()" [attr.lang]="contentLanguage()">
       @switch (type()) {
         @case ('select') {
           <select
@@ -142,6 +143,8 @@ export class FormField implements OnInit {
   readonly optional = input(false);
   /** For codes such as an SKU, which read left to right although the type is text. */
   readonly ltr = input(false);
+  /** For a translation: the field is written in that language's direction, whatever the page uses. */
+  readonly contentLanguage = input<LanguageCode | null>(null);
   readonly options = input<readonly SelectOption[]>([]);
   readonly rows = input(4);
 
@@ -149,6 +152,13 @@ export class FormField implements OnInit {
   protected readonly leftToRight = computed(
     () => this.ltr() || LEFT_TO_RIGHT.includes(this.type()),
   );
+  protected readonly direction = computed(() => {
+    const language = this.contentLanguage();
+    if (language) {
+      return findLanguage(language).direction;
+    }
+    return this.leftToRight() ? 'ltr' : null;
+  });
   private readonly watch = redrawOnChange();
 
   ngOnInit(): void {

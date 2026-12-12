@@ -30,4 +30,5 @@ export function accountEntry(signedIn: boolean): NavItem {
 
 export const ADMIN_ENTRIES: readonly NavItem[] = [
   { id: 'overview', label: 'admin.nav.overview', icon: 'bi-grid', link: '/admin', exact: true },
+  { id: 'categories', label: 'admin.nav.categories', icon: 'bi-tags', link: '/admin/categories' },
 ];

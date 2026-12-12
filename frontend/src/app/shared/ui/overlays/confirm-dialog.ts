@@ -13,6 +13,8 @@ export interface Confirmation {
   cancelLabel?: string;
   /** Something that cannot be taken back gets the red button. */
   destructive?: boolean;
+  /** Nothing to decide: the dialog only explains, with the one button. */
+  acknowledge?: boolean;
   params?: Record<string, string | number>;
 }
 
@@ -23,17 +25,19 @@ export interface Confirmation {
     @if (options(); as o) {
       <app-sheet-frame [title]="o.title" [titleId]="titleId" (closed)="modal.dismiss()">
         <p class="mb-0">{{ o.message | translate: o.params }}</p>
-        <!-- The safe choice has focus first, so that Enter alone never destroys anything. -->
-        <button
-          sheetActions
-          ngbAutofocus
-          type="button"
-          class="btn btn-outline-secondary"
-          data-choice="cancel"
-          (click)="modal.dismiss()"
-        >
-          {{ o.cancelLabel ?? 'common.cancel' | translate }}
-        </button>
+        @if (!o.acknowledge) {
+          <!-- The safe choice has focus first, so that Enter alone never destroys anything. -->
+          <button
+            sheetActions
+            ngbAutofocus
+            type="button"
+            class="btn btn-outline-secondary"
+            data-choice="cancel"
+            (click)="modal.dismiss()"
+          >
+            {{ o.cancelLabel ?? 'common.cancel' | translate }}
+          </button>
+        }
         <button
           sheetActions
           type="button"

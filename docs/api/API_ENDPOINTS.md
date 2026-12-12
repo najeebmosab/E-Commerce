@@ -569,7 +569,7 @@ All products with search by name or SKU and status filter.
 | Authentication / role | Bearer, Admin |
 | Ownership | - |
 | Query | `q` (name or SKU); `status`; `page` (1-based, default 1); `pageSize` (default 20; capped at 100 (48 on the storefront)) |
-| Response | 200, `AdminProductPage`: `items`, `page`, `pageSize`, `totalItems`, `totalPages` |
+| Response | 200, `AdminProductPage`: `items`, `page`, `pageSize`, `totalItems`, `totalPages`, `statusCounts` |
 | Pagination | `page`, `pageSize` |
 | Rate limit | 300 / minute per IP |
 | Rules / requirements | BR-CAT-07 / FR-CAT-01, FR-CAT-08 |
@@ -626,7 +626,7 @@ Publish, unpublish or archive.
 | Ownership | - |
 | Request `ProductStatusRequest` | `status`, `rowVersion` |
 | Response | 200, `AdminProduct`: `id`, `slug`, `status`, `name`, `description`, `categoryId`, `brandId`?, `options`, `variants`, `images`, `rowVersion` |
-| Errors | 404 `not_found`, 422 `publish_requirements_not_met`, 409 `concurrency_conflict` |
+| Errors | 404 `not_found`, 409 `invalid_transition`, 422 `publish_requirements_not_met`, 409 `concurrency_conflict` |
 | Rate limit | 300 / minute per IP |
 | Rules / requirements | BR-CAT-01, BR-CAT-08 / FR-CAT-09 |
 

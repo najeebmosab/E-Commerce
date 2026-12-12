@@ -1,0 +1,72 @@
+<div class="head">
+  <h1 class="page-title">{{ 'admin.categories.title' | translate }}</h1>
+</div>
+<div class="tools">
+  <app-search-box label="admin.categories.search" [(value)]="search" />
+  <button type="button" class="btn btn-primary add" data-testid="add-category" (click)="edit(null)">
+    <i class="bi bi-plus-lg" aria-hidden="true"></i>
+    <span>{{ 'admin.categories.add' | translate }}</span>
+  </button>
+</div>
+
+<app-resource-state
+  skeleton="list"
+  [loading]="categories.status() === 'loading'"
+  [failed]="!!categories.error()"
+  [empty]="!rows().length"
+  [emptyHeading]="search() ? 'admin.noMatch' : 'admin.categories.emptyTitle'"
+  [emptyText]="search() ? null : 'admin.categories.emptyText'"
+  (retry)="reload()"
+>
+  <ul class="tree">
+    @for (row of rows(); track row.category.id) {
+      <li>
+        <ng-container *ngTemplateOutlet="line; context: { $implicit: row }" />
+        @if (row.children.length) {
+          <ul>
+            @for (child of row.children; track child.category.id) {
+              <li>
+                <ng-container *ngTemplateOutlet="line; context: { $implicit: child }" />
+              </li>
+            }
+          </ul>
+        }
+      </li>
+    }
+  </ul>
+</app-resource-state>
+
+<ng-template #line let-row>
+  <div class="tree-row">
+    <app-product-stage class="picture" [image]="row.image" />
+    <span class="words">
+      <b
+        ><bdi>{{ row.name }}</bdi></b
+      >
+      <small>
+        {{ 'admin.categories.products' | translate: { count: row.category.productCount } }}
+        @if (row.category.childCount) {
+          · {{ 'admin.categories.subcategories' | translate: { count: row.category.childCount } }}
+        }
+      </small>
+    </span>
+    <span class="row-actions">
+      <button
+        type="button"
+        class="icon-btn"
+        [attr.aria-label]="'admin.editNamed' | translate: { name: row.name }"
+        (click)="edit(row.category)"
+      >
+        <i class="bi bi-pencil" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        class="icon-btn"
+        [attr.aria-label]="'admin.deleteNamed' | translate: { name: row.name }"
+        (click)="remove(row)"
+      >
+        <i class="bi bi-trash" aria-hidden="true"></i>
+      </button>
+    </span>
+  </div>
+</ng-template>

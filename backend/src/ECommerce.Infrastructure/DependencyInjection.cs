@@ -1,4 +1,5 @@
 using ECommerce.Application.Abstractions;
+using ECommerce.Infrastructure.Catalog;
 using ECommerce.Infrastructure.Identity;
 using ECommerce.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -38,6 +39,7 @@ public static class DependencyInjection
         services.AddScoped<ReferenceDataSeeder>();
         services.AddSingleton(TimeProvider.System);
         services.AddAccounts(configuration);
+        services.AddCatalog();
         return services;
     }
 }

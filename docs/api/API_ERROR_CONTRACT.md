@@ -78,7 +78,7 @@ Generated from [tools/api_spec.py](tools/api_spec.py).
 | `out_of_stock` | 409 | Stock ran out while placing the order; `lines` lists them. |
 | `total_changed` | 409 | The total differs from `expectedTotal`; `quote` holds the new one. |
 | `coupon_unavailable` | 409 | The coupon stopped being valid while placing the order. |
-| `invalid_transition` | 409 | The order cannot move to that state from its current one. |
+| `invalid_transition` | 409 | The order or product cannot move to that state from its current one. |
 | `order_not_payable` | 409 | The order is not awaiting payment, or its payment window ended. |
 | `insufficient_stock` | 409 | The adjustment would make stock negative. |
 | `refund_not_applicable` | 409 | That charge is not flagged as needing a refund. |

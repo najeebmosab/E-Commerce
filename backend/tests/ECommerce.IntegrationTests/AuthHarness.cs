@@ -49,7 +49,7 @@ internal sealed class AuthHarness : IAsyncDisposable
 
     public async Task<Reply> SendAsync(
         HttpMethod method, string path, object? body = null, string? bearer = null, string? cookie = null,
-        bool csrf = true, string? origin = null)
+        bool csrf = true, string? origin = null, string? language = null)
     {
         var request = new HttpRequestMessage(method, "/api/v1/" + path);
         if (body is not null)
@@ -70,6 +70,11 @@ internal sealed class AuthHarness : IAsyncDisposable
         if (csrf)
         {
             request.Headers.Add("X-CSRF", "1");
+        }
+
+        if (language is not null)
+        {
+            request.Headers.Add("Accept-Language", language);
         }
 
         if (origin is not null)
