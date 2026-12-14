@@ -4,9 +4,21 @@ Last updated: 2026-12-14
 
 ## State
 
-Phases 01 to 03 are **closed**. Phase 04: **Stages 01 to 06 are closed** (DEC-054 to DEC-076). Stage 05 was closed at `8045459` ([closure](../reports/STAGE_05_CLOSURE_REPORT.md)). Stage 06 was closed at `a0d0216` ([closure](../reports/STAGE_06_CLOSURE_REPORT.md)). `ECommerce_Dev` holds 150 products, 32 categories, 15 brands, 480 variants, 579 pictures (corrected 2026-12-14) and one administrator; its stock reconciles with its history. Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, not fixed), [performance findings](../reports/PERFORMANCE_FINDINGS.md) (LCP not met), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification).
+Phases 01 to 03 are **closed**. Phase 04: **Stages 01 to 06 are closed** (DEC-054 to DEC-076). Stage 05 was closed at `8045459` ([closure](../reports/STAGE_05_CLOSURE_REPORT.md)). Stage 06 was closed at `a0d0216` ([closure](../reports/STAGE_06_CLOSURE_REPORT.md)). `ECommerce_Dev` holds 150 products, 32 categories, 15 brands, 480 variants, 579 pictures (corrected 2026-12-14), one administrator and one customer (created by the owner in manual review) with a cart of 4 lines. Keep that data. One migration, `InitialSchema`. Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, not fixed), [performance findings](../reports/PERFORMANCE_FINDINGS.md) (LCP not met), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification).
 
-**Next:** the owner's manual review of the running application. Do not start Stage 07, push, publish or deploy without the owner's say-so.
+The owner reviewed the running application by hand and created a customer account (DEC-077). All project servers were stopped at the end of 2026-12-14.
+
+**Final tested revision:** `a0d0216` (814 passed, 0 failed, 0 skipped). Later commits change documents only.
+
+**Next:** prepare and review Stage 07 (checkout, orders, coupons and payments): write `docs/implementation/STAGE_07_PLAN.md` for the owner. **Stage 07 is not started.** Do not build it, push, publish or deploy without the owner's say-so.
+
+**Open, non-blocking, not to be worked on unasked:**
+
+- [SE-001](../security/SECURITY_EXCEPTIONS.md): `tar` in development tooling, not fixed.
+- [PF-001 to PF-003](../reports/PERFORMANCE_FINDINGS.md): sign-in p95, blocking time, largest paint.
+- [Deferred](../testing/QUALITY_GATES.md#deferred-verification): real devices, screen reader, browsers other than Chromium, native review of Arabic and Hebrew.
+- One merge key is remembered per cart ([limit](../reports/STAGE_06_IMPLEMENTATION_REPORT.md#limits-to-know)).
+- Administrator product options with `[null]`: from reading the code, unverified ([observation](../reports/STAGE_06_SECURITY_REVIEW_REPORT.md#observations-not-changed)).
 
 Keep `backend/src/ECommerce.Api/App_Data/demo-repair/` (its journal undoes the picture corrections) and the earlier picture files in `App_Data/media/`: 107 of them are no longer referred to and are kept for that rollback.
 

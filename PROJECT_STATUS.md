@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-14
 
-**Current state:** Stages 01 to 06 are **closed** (DEC-059, DEC-063, DEC-072, DEC-074, DEC-076). Stage 05, inventory management, was closed at revision `8045459` ([closure](docs/reports/STAGE_05_CLOSURE_REPORT.md)). Stage 06, accounts and shopping cart, was closed at revision `a0d0216` ([closure](docs/reports/STAGE_06_CLOSURE_REPORT.md)). Stage 07 is not started.
+**Current state:** Stages 01 to 06 are **closed** (DEC-059, DEC-063, DEC-072, DEC-074, DEC-076). Stage 05, inventory management, was closed at revision `8045459` ([closure](docs/reports/STAGE_05_CLOSURE_REPORT.md)). Stage 06, accounts and shopping cart, was closed at revision `a0d0216` ([closure](docs/reports/STAGE_06_CLOSURE_REPORT.md)). The owner then reviewed the running application by hand and created a customer account (DEC-077). Stage 07 is **not started**.
 
 | Phase | Name | Status |
 |---|---|---|
@@ -25,7 +25,7 @@ Last updated: 2026-12-14
 - A running application with registration, sign-in, sessions, password recovery and Customer/Admin roles; a catalog: public browsing, search and product pages, administration of categories, brands, products, variants and pictures; and inventory: stock per variant, adjustments with a reason, movement history; a customer address book and profile editing; and a guest and customer shopping cart. No checkout or orders yet.
 - A design system: 36 shared components, a storefront shell, an administration shell, and a component gallery in development builds.
 - Full suites passed at `a0d0216`: 269 backend, 207 frontend, 331 browser and 7 production-build checks ([report](docs/reports/STAGE_06_TEST_REPORT.md)).
-- The `ECommerce_Dev` database with the full schema, a demo catalog of 150 products ([report](docs/reports/demo-catalog/REPORT.md)) and one administrator.
+- The `ECommerce_Dev` database with the full schema, a demo catalog of 150 products ([report](docs/reports/demo-catalog/REPORT.md)) one administrator and, since the owner's review, one customer with a cart.
 - A local Git repository on `main`. No remote.
 
 ## Open Before Public Release
@@ -39,3 +39,6 @@ Closed stages do **not** mean ready to publish.
 | Blocking time to be measured on the deployment environment (within target on the laptop) | [PF-002](docs/reports/PERFORMANCE_FINDINGS.md) |
 | Largest paint about 4.0 to 4.5 s on product list and detail; target 2.5 s not met | [PF-003](docs/reports/PERFORMANCE_FINDINGS.md) |
 | Native language review, screen reader, coverage, real devices, other browsers | [Deferred verification](docs/testing/QUALITY_GATES.md#deferred-verification) |
+| One merge key is remembered per cart; a late retry can add items again (capped at stock) | [Stage 06 limit](docs/reports/STAGE_06_IMPLEMENTATION_REPORT.md#limits-to-know) |
+| Response times of the Stage 06 endpoints not measured | [Test report](docs/reports/STAGE_06_TEST_REPORT.md#not-verified) |
+| Administrator product options with `[null]` may fail; from reading the code, **unverified** | [Observation](docs/reports/STAGE_06_SECURITY_REVIEW_REPORT.md#observations-not-changed) |
