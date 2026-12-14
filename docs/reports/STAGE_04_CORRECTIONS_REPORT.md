@@ -1,6 +1,6 @@
 # Stage 04: final corrections and closure readiness
 
-2026-12-14. **Stage 04 is not closed**; closing it needs the owner's approval. Code at `5d83dff`.
+2026-12-14, code at `5d83dff`. **Later the same day the owner approved both open items and Stage 04 was closed** ([closure report](STAGE_04_CLOSURE_REPORT.md)). What follows is the state before that approval.
 
 ## Done
 
@@ -13,6 +13,8 @@
 | Picture corrections (S4-12, S4-13) | **Prepared and rehearsed, not applied to `ECommerce_Dev`** (below) |
 
 ## Picture corrections awaiting approval
+
+Applied on 2026-12-14 (DEC-072).
 
 | | |
 |---|---|
@@ -53,7 +55,7 @@ Requests per page are unchanged (about 29 for a list page). Largest paint (PF-00
 
 The general limit (300 a minute per address) counts pictures. An uncached list page is about 29 requests, so **11 new pages within a minute from one address would be refused** (calculated). A test at a reading pace (424 requests in 255 seconds) met no 429. Pictures are cached for a year, so seen ones cost nothing.
 
-**Proposal, not implemented** because it changes the approved limits: count `GET /media/*` in a bucket of its own, 1,200 a minute per address; everything else stays at 300, and the stricter sign-in, recovery and upload limits are untouched.
+**Approved and implemented** (DEC-071). The proposal, as made and then not implemented, because it changes the approved limits: count `GET /media/*` in a bucket of its own, 1,200 a minute per address; everything else stays at 300, and the stricter sign-in, recovery and upload limits are untouched.
 
 ## Verification
 

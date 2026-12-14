@@ -43,6 +43,6 @@ SkiaSharp decodes untrusted files with native code. It is the newest approved ve
 | Observation | Risk | Possible action |
 |---|---|---|
 | A picture is served to anyone who has its address, also for a draft or archived product | Addresses are random and only administrators see those of drafts; an archived product's were public before | Check the product's state when serving, at the cost of caching |
-| The general limit of 300 requests a minute per address also counts pictures | Many visitors behind one address, or fast browsing, could meet 429 | Set the limit for the deployment; exempt `/media` |
+| The general limit of 300 requests a minute per address also counts pictures | Many visitors behind one address, or fast browsing, could meet 429 | **Changed 2026-12-14** (DEC-071): pictures have their own limit of 1,200 a minute. Set both for the deployment |
 | A picture file is left behind if the process stops between saving it and the database commit | Unused disk space only | Periodic clean-up |
 | The image dialog, closed while uploading, lets the upload finish; the list shows it at the next reload | Cosmetic | Disable closing while uploading |

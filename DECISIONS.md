@@ -119,6 +119,8 @@ Approved by the owner on 2026-12-11 after reviewing the [project audit](docs/rep
 | DEC-068 | **Demo catalog in `ECommerce_Dev`** (2026-12-12): an additive, idempotent seed may run there only when the catalog is empty. Existing data is never deleted or reset. |
 | DEC-069 | **Larger demo catalog** (2026-12-12): the owner asked for about 150 products in `ECommerce_Dev`, added beside the existing data by an explicit, repeatable command. `seed-demo` keeps its behaviour. |
 | DEC-070 | **Responsive picture sizes** (2026-12-14): the owner's instruction to resume Stage 04 asked for them, with existing dependencies and no schema change unless needed, and without replacing stored pictures without approval. Built as narrower copies (320, 480, 800) made from the stored 1600 px picture on request. Changes the "no thumbnails" choice of the Stage 04 plan. |
+| DEC-071 | **A request limit of its own for pictures** (2026-12-14, owner approved): `GET /media/*` is limited to 1,200 a minute per address and counted apart. No other limit changes. |
+| DEC-072 | **Picture corrections applied and Stage 04 closed** (2026-12-14): the owner approved applying the rehearsed repair to `ECommerce_Dev`, keeping the backup and the rollback, and closing Stage 04 if the required gates stayed green; they did ([closure](docs/reports/STAGE_04_CLOSURE_REPORT.md)). Stage 05 is prepared, not authorised for implementation. |
 
 ## Stage 04 Implementation Notes
 

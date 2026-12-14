@@ -1,16 +1,14 @@
 # Next Tasks
 
+## Next
+
+**Stage 05, step 1:** `GET /api/v1/admin/inventory` (adminListInventory): one row per variant, search by name or SKU, the filters all, low and out, paging and the low-stock threshold, with its tests ([plan](docs/implementation/STAGE_05_PLAN.md)). **It starts only when the owner authorises Stage 05.**
+
 ## Owner
 
-The Stage 04 corrections are done except where a decision is needed ([report](docs/reports/STAGE_04_CORRECTIONS_REPORT.md)).
-
-1. **Apply the picture corrections** to `ECommerce_Dev`? 249 picture rows of the added products; reversible; rehearsed ([how](docs/reports/STAGE_04_CORRECTIONS_REPORT.md#picture-corrections-awaiting-approval)).
-2. **Request limit for pictures:** give `/media` its own 1,200 a minute, or keep one limit of 300 ([proposal](docs/reports/STAGE_04_CORRECTIONS_REPORT.md#request-limit)).
-3. **Close Stage 04?** ([readiness](docs/reports/STAGE_04_CORRECTIONS_REPORT.md#readiness-to-close))
-4. Decide on [PF-003](docs/reports/PERFORMANCE_FINDINGS.md) (largest paint).
-5. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.
-
-Stage 05 does not start without approval ([plan](docs/implementation/STAGE_05_PLAN.md)).
+1. Authorise Stage 05, and confirm that the adjust dialog takes a signed change ("+10"), not a new total ([plan](docs/implementation/STAGE_05_PLAN.md#questions-for-authorisation)).
+2. Decide on [PF-003](docs/reports/PERFORMANCE_FINDINGS.md) (largest paint) before public release.
+3. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.
 
 ## At Every Stage Closure
 

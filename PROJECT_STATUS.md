@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-14
 
-**Current state:** Stages 01, 02 and 03 are **closed** (DEC-059, DEC-063). Stage 04 (catalog) is implemented and corrected, **not closed** ([corrections and readiness](docs/reports/STAGE_04_CORRECTIONS_REPORT.md)). The demo catalog holds 150 products (DEC-069). Code is at `5d83dff`. **Waiting for the owner:** applying the prepared picture corrections, the request limit for pictures, and closing Stage 04. Stage 05 is [planned](docs/implementation/STAGE_05_PLAN.md), not started.
+**Current state:** Stages 01 to 04 are **closed** (DEC-059, DEC-063, DEC-072; [Stage 04 closure](docs/reports/STAGE_04_CLOSURE_REPORT.md)). Final code revision `c62a1de`. **Next: Stage 05, inventory management**, [planned](docs/implementation/STAGE_05_PLAN.md) and not authorised for implementation.
 
 | Phase | Name | Status |
 |---|---|---|
@@ -13,8 +13,9 @@ Last updated: 2026-12-14
 | 04 / Stage 01 | Project foundation | **Closed** 2026-12-11 ([closure](docs/reports/STAGE_01_CLOSURE_REPORT.md)) |
 | 04 / Stage 02 | Authentication | **Closed** 2026-12-11 ([closure](docs/reports/STAGE_02_CLOSURE_REPORT.md)) |
 | 04 / Stage 03 | Design system and shells | **Closed** 2026-12-12 ([closure](docs/reports/STAGE_03_CLOSURE_REPORT.md)) |
-| 04 / Stage 04 | Catalog management | **Open**: owner decisions remain ([list](NEXT_TASKS.md#owner)) |
-| 04 / Stages 05 to 09 | Features | Not started |
+| 04 / Stage 04 | Catalog management | **Closed** 2026-12-14 ([closure](docs/reports/STAGE_04_CLOSURE_REPORT.md)) |
+| 04 / Stage 05 | Inventory management | Next; [planned](docs/implementation/STAGE_05_PLAN.md), not started |
+| 04 / Stages 06 to 09 | Features | Not started |
 | 05 | Testing & Review | Not started |
 | 06 | GitHub & Deployment | Not started |
 
@@ -22,7 +23,7 @@ Last updated: 2026-12-14
 
 - A running application with registration, sign-in, sessions, password recovery and Customer/Admin roles, and a catalog: public browsing, search and product pages; administration of categories, brands, products, variants and pictures. No cart or orders yet.
 - A design system: 36 shared components, a storefront shell, an administration shell, and a component gallery in development builds.
-- Full suites passed at `5d83dff`: 215 backend, 174 frontend, 341 browser, 7 production-build checks ([report](docs/reports/STAGE_04_CORRECTIONS_REPORT.md#verification)).
+- Full suites passed at `5d83dff` (174 frontend, 341 browser, 7 production-build checks); after the last change, at `c62a1de`, 216 backend and 22 focused browser tests ([report](docs/reports/STAGE_04_CLOSURE_REPORT.md#test-results)).
 - The `ECommerce_Dev` database with the full schema, a demo catalog of 150 products ([report](docs/reports/demo-catalog/REPORT.md)) and one administrator.
 - A local Git repository on `main`. No remote.
 

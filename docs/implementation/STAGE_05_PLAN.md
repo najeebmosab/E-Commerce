@@ -4,6 +4,10 @@
 
 **Goal:** an administrator sees the stock of every variant, corrects it with a reason, and can explain every quantity from its history.
 
+## First task
+
+**Stage 05, step 1:** `GET /api/v1/admin/inventory` (adminListInventory): one row per variant, search by name or SKU, the filters all, low and out, paging and the low-stock threshold, with its tests. Then step 2. Nothing starts before the owner authorises the stage. Stage 04 was closed on 2026-12-14.
+
 ## Scope
 
 | Requirement | Rules | Acceptance | Step |

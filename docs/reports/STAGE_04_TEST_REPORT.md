@@ -57,7 +57,7 @@ Backend figures merge the unit and integration runs and leave out migrations and
 | Acceptance criteria | Pass, except the order parts of AC-CAT-09 (no orders yet) |
 | Security checks, dependency audit | Pass with the recorded exception SE-001 ([report](STAGE_04_SECURITY_REPORT.md)) |
 | Documentation and `openapi.yaml` match | Pass |
-| Owner review | **Pending** |
+| Owner review | Given 2026-12-14 ([closure](STAGE_04_CLOSURE_REPORT.md)) |
 
 Performance targets: see the [findings](PERFORMANCE_FINDINGS.md); **LCP is not met** (PF-003).
 

@@ -1,6 +1,6 @@
 # Stage 04 implementation report: catalog management
 
-2026-12-12. Authorised by DEC-064; decisions DEC-064 to DEC-068. **Stage 04 is complete for review and not closed**: closing it needs the owner's approval.
+2026-12-12. Authorised by DEC-064; decisions DEC-064 to DEC-068. **Stage 04 was closed on 2026-12-14** ([closure report](STAGE_04_CLOSURE_REPORT.md)); this report describes the state of 2026-12-12.
 
 Tested revision: `5236c28`. Steps and their commits: [checkpoint](../implementation/STAGE_04_CHECKPOINT.md).
 
