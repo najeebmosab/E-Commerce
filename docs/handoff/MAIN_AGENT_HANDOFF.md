@@ -4,9 +4,9 @@ Last updated: 2026-12-14
 
 ## State
 
-Phases 01 to 03 are **closed**. Phase 04: **Stages 01 to 04 are closed** (DEC-054 to DEC-072). **Stage 05 is implemented and verified at `f3143a8`, awaiting the owner's review; not closed** (DEC-073; [report](../reports/STAGE_05_IMPLEMENTATION_REPORT.md), [tests](../reports/STAGE_05_TEST_REPORT.md)). `ECommerce_Dev` holds 150 products, 32 categories, 15 brands, 480 variants, 579 pictures (corrected 2026-12-14) and one administrator; its stock reconciles with its history. Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, not fixed), [performance findings](../reports/PERFORMANCE_FINDINGS.md) (LCP not met), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification).
+Phases 01 to 03 are **closed**. Phase 04: **Stages 01 to 05 are closed** (DEC-054 to DEC-074). Stage 05 was closed at `8045459` ([closure](../reports/STAGE_05_CLOSURE_REPORT.md)). **Stage 06 is planned, not authorised** ([plan](../implementation/STAGE_06_PLAN.md)). `ECommerce_Dev` holds 150 products, 32 categories, 15 brands, 480 variants, 579 pictures (corrected 2026-12-14) and one administrator; its stock reconciles with its history. Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, not fixed), [performance findings](../reports/PERFORMANCE_FINDINGS.md) (LCP not met), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification).
 
-**Next:** the owner's review of Stage 05. Do not close it, start Stage 06, push, publish or deploy without the owner's say-so.
+**Next:** Stage 06, step 1, the address book API, once the owner authorises the stage. Do not start it, push, publish or deploy without the owner's say-so.
 
 Keep `backend/src/ECommerce.Api/App_Data/demo-repair/` (its journal undoes the picture corrections) and the earlier picture files in `App_Data/media/`: 107 of them are no longer referred to and are kept for that rollback.
 

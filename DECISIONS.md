@@ -122,6 +122,7 @@ Approved by the owner on 2026-12-11 after reviewing the [project audit](docs/rep
 | DEC-071 | **A request limit of its own for pictures** (2026-12-14, owner approved): `GET /media/*` is limited to 1,200 a minute per address and counted apart. No other limit changes. |
 | DEC-072 | **Picture corrections applied and Stage 04 closed** (2026-12-14): the owner approved applying the rehearsed repair to `ECommerce_Dev`, keeping the backup and the rollback, and closing Stage 04 if the required gates stayed green; they did ([closure](docs/reports/STAGE_04_CLOSURE_REPORT.md)). Stage 05 is prepared, not authorised for implementation. |
 | DEC-073 | **Stage 05 authorised** (2026-12-14): inventory management as [planned](docs/implementation/STAGE_05_PLAN.md). A stock adjustment takes a signed change, never a replacement total. No migration without approval. The stage is not closed without the owner's approval. |
+| DEC-074 | **Stage 05 closed, with one correction** (2026-12-14): the same `clientRequestId` with the same adjustment returns the original movement; with different data the request is rejected explicitly (`422 idempotency_key_reused`, the code the contract already had). The stage was closed after the focused tests passed ([closure](docs/reports/STAGE_05_CLOSURE_REPORT.md)). Stage 06 is prepared, not authorised for implementation. |
 
 ## Stage 05 Implementation Notes
 
@@ -129,7 +130,7 @@ Routine choices, recorded for review. They are not owner decisions and can be ch
 
 - The inventory contract gained two fields, `imageUrl` on a row and `counts` on the page, which the approved page design shows.
 - "Low stock" includes out of stock (BR-INV-06).
-- A reused `clientRequestId` returns the first movement (T7), also when the values differ; the dialog detects that and says so.
+- "The same adjustment" is the same variant, change and reason, compared after trimming (DEC-074).
 - One adjustment changes at most 1,000,000 units.
 - The conditional stock update is inside the inventory service until Stage 07 needs `IStockWriter`.
 

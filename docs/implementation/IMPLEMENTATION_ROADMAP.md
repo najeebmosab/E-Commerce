@@ -82,6 +82,8 @@ Detailed plan, not yet authorised: [STAGE_04_PLAN.md](STAGE_04_PLAN.md).
 
 ## Stage 06 — Customer accounts and shopping cart
 
+Detailed plan, not yet authorised: [STAGE_06_PLAN.md](STAGE_06_PLAN.md).
+
 | | |
 |---|---|
 | Objective | Addresses, guest and customer carts |

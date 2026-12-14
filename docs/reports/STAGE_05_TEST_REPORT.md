@@ -1,6 +1,6 @@
 # Stage 05 test report
 
-2026-12-14, revision `f3143a8`, development laptop, SQL Server 2022.
+2026-12-14, revision `f3143a8`, development laptop, SQL Server 2022. The closing correction (`8045459`) was checked by focused tests, listed in the [closure report](STAGE_05_CLOSURE_REPORT.md#test-results); the figures below are those of `f3143a8`.
 
 ## Results
 
@@ -29,6 +29,7 @@ The screenshot specs are left out of a plain run. `screenshots-stage-05` was run
 | Below zero, zero, no reason, a new total instead of a change: refused, nothing written | `StockAdjustmentTests` |
 | The audit entry cannot be written → no stock change, no movement | `StockAdjustmentTests` |
 | The same request again, and ten times at once (5 rounds): one change | `StockAdjustmentTests` (T-INV-01) |
+| The same key with another variant, change or reason, also at once: refused, one change (added at `8045459`) | `StockAdjustmentTests`, `admin-inventory.spec.ts` |
 | 30 removals at once from 7: exactly 7 succeed, stock ends at 0 | `StockAdjustmentTests` |
 | 40 changes both ways at once; history adds up line by line | `StockAdjustmentTests` |
 | Keyboard only; history; refusals; stock changed by another administrator | `admin-inventory.spec.ts` |

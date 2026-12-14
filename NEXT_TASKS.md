@@ -2,11 +2,11 @@
 
 ## Next
 
-**Owner review of Stage 05** ([report](docs/reports/STAGE_05_IMPLEMENTATION_REPORT.md), [screenshots](docs/reports/stage-05/screenshots/)). The stage is closed only with the owner's approval. Stage 06 starts only when the owner authorises it.
+**Stage 06, step 1: the address book API** ([plan](docs/implementation/STAGE_06_PLAN.md#first-task)). It starts only when the owner authorises the stage. Stage 05 was closed on 2026-12-14 ([closure](docs/reports/STAGE_05_CLOSURE_REPORT.md)).
 
 ## Owner
 
-1. Review Stage 05 and decide whether to close it. Optional: should a reused `clientRequestId` with different values be refused ([observation](docs/reports/STAGE_05_SECURITY_REVIEW_REPORT.md#observations-no-change-made))?
+1. Authorise Stage 06 and answer its [two questions](docs/implementation/STAGE_06_PLAN.md#to-decide-at-authorisation).
 2. Decide on [PF-003](docs/reports/PERFORMANCE_FINDINGS.md) (largest paint) before public release.
 3. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.
 

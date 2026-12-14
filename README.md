@@ -2,7 +2,7 @@
 
 A compact full-stack e-commerce application: a customer storefront and an admin dashboard for a single store with one warehouse, backed by a shared REST API and database.
 
-> **Status: Stages 01 to 04 are closed; Stage 05 (inventory) awaits review. Not ready for public deployment.** Accounts work, the catalog can be browsed and administered, and stock can be adjusted with a history. There is no cart and there are no orders yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+> **Status: Stages 01 to 05 are closed. Not ready for public deployment.** Accounts work, the catalog can be browsed and administered, and stock can be adjusted with a history. There is no cart and there are no orders yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Technology
 
