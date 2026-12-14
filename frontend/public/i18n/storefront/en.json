@@ -51,6 +51,8 @@
       "minPrice": "Lowest price",
       "maxPrice": "Highest price",
       "inStock": "In stock only",
+      "allBrands": "Show all brands ({{count}})",
+      "fewerBrands": "Show fewer brands",
       "clear": "Clear",
       "show": "Show products",
       "showCount": "Show products: {{count}}",

@@ -51,6 +51,8 @@
       "minPrice": "מחיר מינימלי",
       "maxPrice": "מחיר מקסימלי",
       "inStock": "רק מה שבמלאי",
+      "allBrands": "הצגת כל המותגים ({{count}})",
+      "fewerBrands": "הצגת פחות מותגים",
       "clear": "ניקוי",
       "show": "הצגת המוצרים",
       "showCount": "הצגת מוצרים: {{count}}",

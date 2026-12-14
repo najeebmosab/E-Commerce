@@ -43,6 +43,9 @@ export const NO_FILTERS: Filters = {
   inStock: false,
 };
 
+/** How many brands are listed before the rest are asked for. */
+const FEW_BRANDS = 6;
+
 const PRICE = /^\d{1,7}(\.\d{1,2})?$/;
 
 /** A price from an address or a field, or nothing if it is not one. */
@@ -83,18 +86,6 @@ const price: ValidatorFn = (control) =>
         [options]="categoryOptions()"
         [control]="form.controls.category"
       />
-      @if (brands().length) {
-        <fieldset>
-          <legend>{{ 'storefront.filters.brand' | translate }}</legend>
-          @for (brand of brands(); track brand.id) {
-            <app-checkbox
-              [name]="'filter-brand-' + brand.id"
-              [label]="brand.name"
-              [control]="form.controls.brands.controls[brand.id]"
-            />
-          }
-        </fieldset>
-      }
       <div class="prices">
         <app-form-field
           name="filter-min"
@@ -123,6 +114,36 @@ const price: ValidatorFn = (control) =>
         label="storefront.filters.inStock"
         [control]="form.controls.inStock"
       />
+      @if (brands().length) {
+        <fieldset>
+          <legend>{{ 'storefront.filters.brand' | translate }}</legend>
+          <div id="filter-brands">
+            @for (brand of shownBrands(); track brand.id) {
+              <app-checkbox
+                [name]="'filter-brand-' + brand.id"
+                [label]="brand.name"
+                [control]="form.controls.brands.controls[brand.id]"
+              />
+            }
+          </div>
+          @if (brands().length > fewBrands) {
+            <button
+              type="button"
+              class="btn btn-link more"
+              data-testid="more-brands"
+              aria-controls="filter-brands"
+              [attr.aria-expanded]="allBrands()"
+              (click)="allBrands.set(!allBrands())"
+            >
+              @if (allBrands()) {
+                {{ 'storefront.filters.fewerBrands' | translate }}
+              } @else {
+                {{ 'storefront.filters.allBrands' | translate: { count: brands().length } }}
+              }
+            </button>
+          }
+        </fieldset>
+      }
       <div class="actions">
         <button type="button" class="btn btn-outline-secondary" (click)="applied.emit(none)">
           {{ 'storefront.filters.clear' | translate }}
@@ -146,6 +167,10 @@ const price: ValidatorFn = (control) =>
     }
     fieldset app-checkbox {
       margin-block-end: 0;
+    }
+    .more {
+      min-height: var(--target);
+      padding-inline: 0;
     }
     legend {
       float: none;
@@ -183,6 +208,8 @@ export class ProductFilters implements OnInit, OnChanges {
   readonly applied = output<Filters>();
 
   protected readonly none = NO_FILTERS;
+  protected readonly fewBrands = FEW_BRANDS;
+  protected readonly allBrands = signal(false);
   protected readonly categoryOptions = computed<SelectOption[]>(() => [
     { value: '', label: 'storefront.filters.anyCategory' },
     ...this.categories().flatMap((main) => [
@@ -229,6 +256,14 @@ export class ProductFilters implements OnInit, OnChanges {
     if (changes['value'] && !changes['value'].firstChange) {
       this.fill();
     }
+  }
+
+  /** The first few, and any that is ticked: a choice is never hidden. */
+  protected shownBrands(): readonly Brand[] {
+    const ticked = this.form.controls.brands.value;
+    return this.allBrands()
+      ? this.brands()
+      : this.brands().filter((brand, i) => i < FEW_BRANDS || ticked[String(brand.id)]);
   }
 
   private fill(): void {

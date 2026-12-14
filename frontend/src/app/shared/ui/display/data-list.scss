@@ -55,12 +55,19 @@ li > .meta {
 .name {
   margin-inline-end: 0.3em;
 }
+// The buttons of a record keep a column of their own at the end of its card, so that a long line of
+// details never pushes them onto a line by themselves.
+li:has(> .actions) {
+  position: relative;
+  padding-inline-end: calc(var(--target) + var(--space-2));
+}
 li > .actions {
-  order: 6;
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: 0.875rem;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: var(--space-1);
-  margin-inline-start: auto;
 }
 
 // ---------- table ----------

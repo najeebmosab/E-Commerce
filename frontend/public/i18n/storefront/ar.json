@@ -51,6 +51,8 @@
       "minPrice": "أدنى سعر",
       "maxPrice": "أعلى سعر",
       "inStock": "المتوفر فقط",
+      "allBrands": "عرض كل العلامات التجارية ({{count}})",
+      "fewerBrands": "عرض علامات تجارية أقل",
       "clear": "مسح",
       "show": "عرض المنتجات",
       "showCount": "عرض المنتجات: {{count}}",
