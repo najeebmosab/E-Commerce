@@ -2,11 +2,11 @@
 
 ## Next
 
-**The owner reviews Stage 06** ([report](docs/reports/STAGE_06_IMPLEMENTATION_REPORT.md), [tests](docs/reports/STAGE_06_TEST_REPORT.md), [screenshots](docs/reports/stage-06/screenshots/)). Nothing further starts before that.
+Stage 06 is closed ([closure](docs/reports/STAGE_06_CLOSURE_REPORT.md)). **The owner reviews the running application.** Stage 07 starts only when the owner authorises it.
 
 ## Owner
 
-1. Approve closing Stage 06, or ask for changes. Note the [merge limit](docs/reports/STAGE_06_IMPLEMENTATION_REPORT.md#limits-to-know).
+1. Say when Stage 07 may begin.
 2. Decide on [PF-003](docs/reports/PERFORMANCE_FINDINGS.md) (largest paint) before public release.
 3. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.
 

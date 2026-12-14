@@ -1,6 +1,6 @@
 # Stage 06 test report
 
-2026-12-14, development laptop, SQL Server 2022. Final revision `a0d0216`.
+2026-12-14, development laptop, SQL Server 2022. Final revision `a0d0216`. The stage was closed on these results (DEC-076, [closure](STAGE_06_CLOSURE_REPORT.md)); the suites were not run again for the closure.
 
 ## Results
 

@@ -1,6 +1,6 @@
 # Stage 06 implementation report: accounts and shopping cart
 
-2026-12-14. Built as [planned](../implementation/STAGE_06_PLAN.md), authorised by DEC-075. **The stage is not closed**: closure needs the owner's approval. Checkout, orders and payments are not started.
+2026-12-14. Built as [planned](../implementation/STAGE_06_PLAN.md), authorised by DEC-075. **The stage is closed** (DEC-076, [closure](STAGE_06_CLOSURE_REPORT.md)), at revision `a0d0216`. Checkout, orders and payments are not started.
 
 ## What works
 

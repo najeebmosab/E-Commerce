@@ -1,6 +1,6 @@
 # Stage 06 security review
 
-2026-12-14. A review by the implementer of the Stage 06 code, with the tests named. It is not an independent review.
+2026-12-14. A review by the implementer of the Stage 06 code, with the tests named. It is not an independent review. The stage was closed with the observations and the exception below recorded as non-blocking (DEC-076, [closure](STAGE_06_CLOSURE_REPORT.md)).
 
 ## Checked
 

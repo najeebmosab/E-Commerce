@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-14
 
-**Current state:** Stages 01 to 05 are **closed** (DEC-059, DEC-063, DEC-072, DEC-074). Stage 05, inventory management, was closed at revision `8045459` ([closure](docs/reports/STAGE_05_CLOSURE_REPORT.md)). Stage 06, accounts and shopping cart (DEC-075), is **built and verified, awaiting the owner's approval to close** ([report](docs/reports/STAGE_06_IMPLEMENTATION_REPORT.md)). Stage 07 is not started.
+**Current state:** Stages 01 to 06 are **closed** (DEC-059, DEC-063, DEC-072, DEC-074, DEC-076). Stage 05, inventory management, was closed at revision `8045459` ([closure](docs/reports/STAGE_05_CLOSURE_REPORT.md)). Stage 06, accounts and shopping cart, was closed at revision `a0d0216` ([closure](docs/reports/STAGE_06_CLOSURE_REPORT.md)). Stage 07 is not started.
 
 | Phase | Name | Status |
 |---|---|---|
@@ -15,7 +15,7 @@ Last updated: 2026-12-14
 | 04 / Stage 03 | Design system and shells | **Closed** 2026-12-12 ([closure](docs/reports/STAGE_03_CLOSURE_REPORT.md)) |
 | 04 / Stage 04 | Catalog management | **Closed** 2026-12-14 ([closure](docs/reports/STAGE_04_CLOSURE_REPORT.md)) |
 | 04 / Stage 05 | Inventory management | **Closed** 2026-12-14 ([closure](docs/reports/STAGE_05_CLOSURE_REPORT.md)) |
-| 04 / Stage 06 | Accounts and shopping cart | **Awaiting closure approval** ([report](docs/reports/STAGE_06_IMPLEMENTATION_REPORT.md)) |
+| 04 / Stage 06 | Accounts and shopping cart | **Closed** 2026-12-14 ([closure](docs/reports/STAGE_06_CLOSURE_REPORT.md)) |
 | 04 / Stages 07 to 09 | Features | Not started |
 | 05 | Testing & Review | Not started |
 | 06 | GitHub & Deployment | Not started |
