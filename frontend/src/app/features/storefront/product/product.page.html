@@ -16,7 +16,7 @@
 } @else {
   <app-resource-state
     skeleton="detail"
-    [loading]="product.isLoading()"
+    [loading]="product.isLoading() && !shown()"
     [failed]="!!product.error()"
     (retry)="product.reload()"
   >
@@ -49,6 +49,12 @@
             <p aria-live="polite">
               <app-stock-indicator [quantity]="chosen.availableQuantity" />
             </p>
+            <app-add-to-cart
+              [variantId]="chosen.id"
+              [price]="chosen.price"
+              [available]="chosen.availableQuantity"
+              (stale)="product.reload()"
+            />
             <p class="sku">
               {{ 'storefront.product.sku' | translate }} <bdi dir="ltr">{{ chosen.sku }}</bdi>
             </p>

@@ -17,6 +17,13 @@ h3 {
   overflow-wrap: break-word;
 }
 
+// The phone buy bar of the product page covers the end of the page; the footer leaves room for it.
+@media (max-width: 63.99em) {
+  body:has(app-add-to-cart .buy) app-storefront-layout .footer {
+    padding-block-end: calc(var(--tabbar) + var(--safe-b) + var(--space-8) + 4.5rem);
+  }
+}
+
 body {
   min-height: 100vh;
   overflow-x: clip;

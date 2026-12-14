@@ -13,6 +13,20 @@
     <div class="tools">
       <app-language-menu />
       <app-theme-toggle />
+      @if (cart.shopper() !== 'none') {
+        <!-- On phones the cart is in the tab bar, and the header has no room for it. -->
+        <a
+          class="icon-btn cart-link text-decoration-none"
+          data-testid="cart-link"
+          routerLink="/cart"
+          [attr.aria-label]="'storefront.nav.cartCount' | translate: { count: cart.count() }"
+        >
+          <i class="bi bi-bag" aria-hidden="true"></i>
+          @if (cart.count()) {
+            <span class="count" aria-hidden="true" data-testid="cart-count">{{ cart.count() }}</span>
+          }
+        </a>
+      }
       <a
         class="icon-btn account-link text-decoration-none"
         data-testid="account-link"

@@ -20,6 +20,17 @@ export function storeEntries(isAdmin: boolean): NavItem[] {
   return entries;
 }
 
+/** Administrators do not buy, so they have no cart. */
+export function cartEntry(count: number): NavItem {
+  return {
+    id: 'cart',
+    label: 'storefront.nav.cart',
+    icon: 'bi-bag',
+    link: '/cart',
+    badge: count || undefined,
+  };
+}
+
 export function accountEntry(signedIn: boolean): NavItem {
   return {
     id: 'account',

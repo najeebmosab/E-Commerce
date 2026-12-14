@@ -6,7 +6,9 @@
       "admin": "Admin",
       "account": "Account",
       "signIn": "Sign in",
-      "products": "Products"
+      "products": "Products",
+      "cart": "Cart",
+      "cartCount": "Cart, items: {{count}}"
     },
     "footer": "Tessel is a portfolio project. Nothing here is for sale.",
     "home": {
@@ -41,7 +43,15 @@
       "show": "Show picture {{number}}",
       "taxIncluded": "Includes VAT ({{rate}}%)",
       "sku": "SKU",
-      "description": "Description"
+      "description": "Description",
+      "addToCart": "Add to cart",
+      "added": "Added to your cart",
+      "addFailure": {
+        "limit": "Your cart already holds as many of these as are in stock.",
+        "full": "Your cart is full. Remove something before adding more.",
+        "unavailable": "This item can no longer be bought.",
+        "failed": "The item could not be added. Try again."
+      }
     },
     "filters": {
       "title": "Filters",
@@ -64,6 +74,49 @@
       "price_asc": "Price: low to high",
       "price_desc": "Price: high to low",
       "name": "Name"
+    },
+    "cart": {
+      "title": "Your cart",
+      "view": "View cart",
+      "emptyHeading": "Your cart is empty",
+      "emptyText": "Things you add will wait for you here.",
+      "browse": "Browse products",
+      "keepShopping": "Keep shopping",
+      "summary": "Summary",
+      "subtotal": "Subtotal",
+      "delivery": "Delivery",
+      "free": "Free",
+      "total": "Total",
+      "freeLeft": "Add {{amount}} more for free delivery",
+      "freeReached": "Delivery is free for this order",
+      "each": "{{price}} each",
+      "remove": "Remove",
+      "removeItem": "Remove {{name}}",
+      "removed": "Item removed",
+      "undo": "Undo",
+      "unknownItem": "An item",
+      "unavailable": "No longer available",
+      "blocked": "Some items are no longer available. Remove them from your cart.",
+      "priceChangedHeading": "A price changed since you added it",
+      "priceChangedText": "{{name}} is now {{now}} (was {{was}}).",
+      "cappedText": "There is less stock than some quantities in your cart. Lower them below.",
+      "changeTo": "Change {{from}} to {{to}}",
+      "guestNote": "Sign in and your cart comes with you.",
+      "staffHeading": "Administrators do not shop",
+      "staffText": "Use a customer account to add things to a cart.",
+      "mergeChanged": "Your cart was changed when you signed in",
+      "mergeFailed": "Your cart could not be moved to your account yet. It is kept and will be tried again.",
+      "gotIt": "Got it",
+      "merge": {
+        "capped": "{{name}}: the quantity was lowered to {{count}}, all that is in stock.",
+        "removed": "{{name}}: could not be added, because it is no longer available."
+      },
+      "failure": {
+        "quantity_exceeds_stock": "There is not enough stock for that quantity.",
+        "cart_item_unavailable": "This item can no longer be bought.",
+        "rate_limited": "Too many changes at once. Wait a moment and try again.",
+        "unknown": "The cart could not be changed. Try again."
+      }
     }
   }
 }

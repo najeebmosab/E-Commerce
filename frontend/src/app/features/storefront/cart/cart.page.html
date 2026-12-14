@@ -1,0 +1,221 @@
+<h1 class="page-title mb-3">{{ 'storefront.cart.title' | translate }}</h1>
+
+@if (carts.shopper() === 'none') {
+  <app-empty-state
+    icon="bi-bag"
+    heading="storefront.cart.staffHeading"
+    text="storefront.cart.staffText"
+  >
+    <a routerLink="/admin" class="btn btn-primary">{{ 'storefront.nav.admin' | translate }}</a>
+  </app-empty-state>
+} @else {
+  <app-resource-state
+    skeleton="list"
+    [loading]="cart.isLoading() && !shown()"
+    [failed]="!!cart.error()"
+    (retry)="cart.reload()"
+  >
+    @if (carts.adjustments().length) {
+      <app-notice kind="warn" heading="storefront.cart.mergeChanged" data-testid="merge-notice">
+        <ul class="adjustments">
+          @for (change of carts.adjustments(); track $index) {
+            <li>
+              {{
+                'storefront.cart.merge.' + change.reason
+                  | translate
+                    : {
+                        name:
+                          change.productName || ('storefront.cart.unknownItem' | translate),
+                        count: change.quantity,
+                      }
+              }}
+            </li>
+          }
+        </ul>
+        <button
+          noticeAction
+          type="button"
+          class="btn btn-outline-secondary"
+          (click)="carts.dismissAdjustments()"
+        >
+          {{ 'storefront.cart.gotIt' | translate }}
+        </button>
+      </app-notice>
+    }
+
+    @if (empty()) {
+      <app-empty-state
+        icon="bi-bag"
+        heading="storefront.cart.emptyHeading"
+        text="storefront.cart.emptyText"
+      >
+        <a routerLink="/products" class="btn btn-primary">{{
+          'storefront.cart.browse' | translate
+        }}</a>
+      </app-empty-state>
+    } @else if (shown(); as current) {
+      @if (blocked()) {
+        <app-notice kind="danger">{{ 'storefront.cart.blocked' | translate }}</app-notice>
+      }
+      @for (line of priceChanges(); track line.variantId) {
+        <app-notice kind="warn" heading="storefront.cart.priceChangedHeading">
+          {{
+            'storefront.cart.priceChangedText'
+              | translate
+                : {
+                    name: line.productName,
+                    now: format.money(line.unitPrice),
+                    was: format.money(line.previousUnitPrice!),
+                  }
+          }}
+        </app-notice>
+      }
+      @if (capped().length) {
+        <app-notice kind="warn">{{ 'storefront.cart.cappedText' | translate }}</app-notice>
+      }
+
+      <div class="layout">
+        <ul class="lines">
+          @for (
+            line of current.lines;
+            track line.variantId + ':' + revision();
+            let position = $index
+          ) {
+            <li [class.unavailable]="line.issue === 'unavailable'" data-testid="cart-line">
+              <div class="thumb">
+                @if (line.image; as image) {
+                  <img [src]="picture(image.url)" [alt]="image.alt" width="96" height="96" />
+                } @else {
+                  <i class="bi bi-box-seam" aria-hidden="true"></i>
+                }
+              </div>
+              <div class="about">
+                @if (line.productSlug && line.issue !== 'unavailable') {
+                  <a [routerLink]="['/products', line.productSlug]" class="name"
+                    ><bdi>{{ line.productName }}</bdi></a
+                  >
+                } @else {
+                  <span class="name"
+                    ><bdi>{{
+                      line.productName || ('storefront.cart.unknownItem' | translate)
+                    }}</bdi></span
+                  >
+                }
+                @if (line.options) {
+                  <small
+                    ><bdi>{{ line.options }}</bdi></small
+                  >
+                }
+                @if (line.issue === 'unavailable') {
+                  <small class="gone">{{ 'storefront.cart.unavailable' | translate }}</small>
+                } @else {
+                  <small>
+                    {{
+                      'storefront.cart.each' | translate: { price: format.money(line.unitPrice) }
+                    }}
+                  </small>
+                  <app-stock-indicator [quantity]="line.availableQuantity" />
+                }
+              </div>
+              @if (line.issue !== 'unavailable') {
+                <strong class="total" data-testid="line-total"
+                  ><app-price [amount]="line.lineTotal"
+                /></strong>
+              }
+              <div class="actions">
+                @if (line.issue === 'quantity_capped') {
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    data-testid="use-available"
+                    (click)="setQuantity(line, most(line))"
+                  >
+                    {{
+                      'storefront.cart.changeTo'
+                        | translate: { from: line.quantity, to: most(line) }
+                    }}
+                  </button>
+                } @else if (line.issue !== 'unavailable') {
+                  <app-quantity-stepper
+                    [ngModel]="line.quantity"
+                    (ngModelChange)="setQuantity(line, $event)"
+                    [max]="most(line)"
+                  />
+                }
+                <button
+                  type="button"
+                  class="btn btn-link remove"
+                  data-testid="remove-line"
+                  [attr.aria-label]="
+                    'storefront.cart.removeItem'
+                      | translate
+                        : {
+                            name:
+                              line.productName || ('storefront.cart.unknownItem' | translate),
+                          }
+                  "
+                  (click)="remove(line, position)"
+                >
+                  <i class="bi bi-trash" aria-hidden="true"></i>
+                  {{ 'storefront.cart.remove' | translate }}
+                </button>
+              </div>
+            </li>
+          }
+        </ul>
+
+        <aside class="panel tessel summary" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">{{ 'storefront.cart.summary' | translate }}</h2>
+          <p>
+            @if (current.freeDeliveryRemaining !== null) {
+              {{
+                'storefront.cart.freeLeft'
+                  | translate: { amount: format.money(current.freeDeliveryRemaining) }
+              }}
+            } @else if (current.deliveryFee === 0 && current.subtotal > 0) {
+              {{ 'storefront.cart.freeReached' | translate }}
+            }
+          </p>
+          <span class="meter" aria-hidden="true"
+            ><span [style.inline-size.%]="progress() * 100"></span
+          ></span>
+          <dl aria-live="polite">
+            <div>
+              <dt>{{ 'storefront.cart.subtotal' | translate }}</dt>
+              <dd data-testid="subtotal"><app-price [amount]="current.subtotal" /></dd>
+            </div>
+            <div>
+              <dt>{{ 'storefront.cart.delivery' | translate }}</dt>
+              <dd data-testid="delivery">
+                @if (current.deliveryFee === 0) {
+                  {{ 'storefront.cart.free' | translate }}
+                } @else {
+                  <app-price [amount]="current.deliveryFee" />
+                }
+              </dd>
+            </div>
+            <div class="grand">
+              <dt>{{ 'storefront.cart.total' | translate }}</dt>
+              <dd data-testid="total"><app-price [amount]="current.total" /></dd>
+            </div>
+          </dl>
+          @if (carts.shopper() === 'guest') {
+            <p class="fine">
+              {{ 'storefront.cart.guestNote' | translate }}
+              <a
+                routerLink="/sign-in"
+                [queryParams]="{ returnUrl: '/cart' }"
+                class="text-link"
+                data-testid="cart-sign-in"
+                >{{ 'storefront.nav.signIn' | translate }}</a
+              >
+            </p>
+          }
+          <a routerLink="/products" class="text-link">{{
+            'storefront.cart.keepShopping' | translate
+          }}</a>
+        </aside>
+      </div>
+    }
+  </app-resource-state>
+}

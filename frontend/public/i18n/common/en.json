@@ -74,7 +74,8 @@
       "sku_taken": "This SKU is already used.",
       "too_many_images": "A product has at most 8 pictures.",
       "signed_number": "Enter a whole number other than 0, such as +10 or -3.",
-      "below_zero": "Stock cannot go below 0."
+      "below_zero": "Stock cannot go below 0.",
+      "password_incorrect": "The current password is wrong."
     },
     "preferences": "Preferences"
   }

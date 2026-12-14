@@ -51,7 +51,18 @@
     "profile": {
       "title": "My account",
       "heading": "My account",
-      "role": "Account type"
+      "role": "Account type",
+      "tab": {
+        "profile": "Profile",
+        "password": "Password",
+        "addresses": "Addresses"
+      },
+      "phone": "Phone",
+      "save": "Save details",
+      "saved": "Your details were saved",
+      "currentPassword": "Current password",
+      "changePassword": "Change password",
+      "passwordChanged": "Your password was changed"
     },
     "role": {
       "Customer": "Customer",
@@ -69,6 +80,39 @@
       "network_error": "Cannot reach the server. Check your connection and try again.",
       "unknown": "Something went wrong. Please try again.",
       "reference": "Reference:"
+    },
+    "address": {
+      "add": "Add address",
+      "edit": "Edit address",
+      "editShort": "Edit",
+      "editNamed": "Edit address {{name}}",
+      "label": "Name this address",
+      "recipientName": "Recipient name",
+      "city": "City",
+      "street": "Street and number",
+      "building": "Building or apartment",
+      "postalCode": "Postal code",
+      "notes": "Delivery notes",
+      "useAsDefault": "Use as my default address",
+      "default": "Default",
+      "makeDefault": "Make default",
+      "makeDefaultNamed": "Make {{name}} the default address",
+      "delete": "Delete",
+      "deleteNamed": "Delete address {{name}}",
+      "deleteTitle": "Delete this address?",
+      "deleteText": "“{{name}}” will be removed from your address book.",
+      "none": "No saved addresses",
+      "noneText": "Add one to have it ready when you order.",
+      "save": "Save address",
+      "saved": "Address saved",
+      "deleted": "Address deleted",
+      "limit": "You have {{max}} addresses, the most there can be."
+    },
+    "accountFailure": {
+      "unknown": "Something went wrong. Please try again.",
+      "rate_limited": "Too many attempts. Wait a while and try again.",
+      "network_error": "Cannot reach the server. Check your connection and try again.",
+      "not_found": "This address no longer exists."
     }
   }
 }

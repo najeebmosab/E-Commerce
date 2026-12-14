@@ -11,6 +11,7 @@ import { StockIndicator } from '../../../shared/ui/display/stock-indicator';
 import { EmptyState } from '../../../shared/ui/feedback/empty-state';
 import { ResourceState } from '../../../shared/ui/feedback/resource-state';
 import { backdropOf } from '../backdrops';
+import { AddToCart } from './add-to-cart';
 import { ProductPictures } from './product-pictures';
 import { OptionPicker, ProductOption } from './option-picker';
 
@@ -28,6 +29,7 @@ type Variant = ProductDetail['variants'][number];
     StockIndicator,
     EmptyState,
     ResourceState,
+    AddToCart,
   ],
   templateUrl: './product.page.html',
   styleUrl: './product.page.scss',
