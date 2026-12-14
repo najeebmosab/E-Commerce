@@ -161,7 +161,8 @@ test('the price and availability follow the chosen variant', async ({ page, requ
 
   await page.getByRole('group', { name: 'Size' }).getByRole('radio', { name: 'Large' }).check();
   await expect(page.locator('.price strong')).toHaveText('₪180.00');
-  await expect(page.getByText('Out of stock')).toBeVisible();
+  await expect(page.locator('app-stock-indicator').getByText('Out of stock')).toBeVisible();
+  await expect(page.getByTestId('add-to-cart')).toBeDisabled();
 
   // An 800 px picture on a 390 px phone: the 480 px copy is enough, and it says how large it is.
   const shown = page.locator('app-product-pictures img').first();
