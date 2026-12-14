@@ -31,7 +31,8 @@ import { backdropOf } from './backdrops';
   styles: `
     ul {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      /* Two at most; one when enlarged text would no longer fit two, so that a price never sticks out. */
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8.5rem, 40%)), 1fr));
       gap: var(--space-6) 0.75rem;
       margin: 0;
       padding: 0;
