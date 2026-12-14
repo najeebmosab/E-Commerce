@@ -71,6 +71,7 @@ for (const [name, size] of [
         '/admin',
         '/admin/products',
         '/admin/categories',
+        '/admin/inventory',
         '/profile',
       ]).toContain(path);
     }

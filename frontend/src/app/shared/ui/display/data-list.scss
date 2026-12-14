@@ -70,12 +70,12 @@ li > .actions {
   gap: var(--space-1);
 }
 
-// Buttons with words do not fit in that column: they take a line of their own at the end of the card.
+// Buttons with words do not fit in that column: they sit at the end of the last line, or below it.
 li > .toolbar {
   order: 6;
   display: flex;
-  flex-basis: 100%;
-  justify-content: flex-end;
+  align-items: center;
+  margin-inline-start: auto;
   gap: var(--space-2);
 }
 
@@ -114,6 +114,11 @@ td.toolbar {
   padding-inline-end: 0;
   text-align: end;
   white-space: nowrap;
+}
+// A button with words and one with an icon have different baselines.
+td.toolbar > * {
+  margin-inline-start: var(--space-2);
+  vertical-align: middle;
 }
 th.media,
 td.media {

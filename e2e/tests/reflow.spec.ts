@@ -51,6 +51,10 @@ for (const language of LANGUAGES) {
     await open(page, '/admin', language.dir);
     await expect.poll(() => sidewaysScroll(page)).toBeLessThanOrEqual(0);
     await expectNoSidewaysScroll(page, '/admin');
+    // Five entries in the tab bar now, on the widest page of the area.
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, '/admin/inventory', language.dir);
+    await expectNoSidewaysScroll(page, '/admin/inventory');
   });
 }
 
