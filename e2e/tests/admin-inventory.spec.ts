@@ -216,3 +216,25 @@ for (const language of LANGUAGES) {
     });
   }
 }
+
+test('when an adjusted variant leaves the filtered list, the focus goes to the heading', async ({
+  page,
+  request,
+}) => {
+  const token = await adminToken(request);
+  const variant = await stocked(request, token, 2);
+  await page.setViewportSize(DESKTOP);
+  await signInAsAdmin(page, '/admin/inventory');
+  await ready(page, 'ltr');
+  await page.getByRole('button', { name: /^Low stock/ }).click();
+  const record = await find(page, variant.sku);
+
+  await record.locator('[data-action=adjust]').click();
+  await dialog(page);
+  await page.locator('#adjust-change').fill('+20');
+  await page.locator('#adjust-note').fill('Restocked');
+  await page.getByTestId('save-adjustment').click();
+
+  await expect(page.getByText('Nothing matches your search')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
+});
