@@ -78,9 +78,10 @@ import { QuantityStepper } from '../../../shared/ui/forms/quantity-stepper';
         position: fixed;
         z-index: 1025;
         inset-inline: 0;
-        bottom: calc(var(--tabbar) + var(--safe-b));
+        /* Reaches under the tab bar, so that the page never shows between the two. */
+        bottom: calc(var(--tabbar) + var(--safe-b) - var(--space-2));
         margin: 0;
-        padding: var(--space-2) var(--gutter);
+        padding: var(--space-2) var(--gutter) var(--space-4);
         background: var(--surface);
         border-top: 1px solid var(--line);
       }

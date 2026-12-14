@@ -302,7 +302,7 @@ test('markup in a product name or description is shown as text and never run', a
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
   await expect(page.locator('main img[src="x"]')).toHaveCount(0);
   expect(await page.evaluate(() => 'injected' in window)).toBe(false);
-  const reply = await request.get(`https://localhost:7080/api/v1/products/${product.slug}`, {
+  const reply = await request.get(`${API}/products/${product.slug}`, {
     ignoreHTTPSErrors: true,
   });
   expect(reply.headers()['content-security-policy']).toContain("script-src 'self';");

@@ -18,14 +18,18 @@ run('sqlcmd', [
   '-S', 'localhost', '-E', '-C', '-b', '-d', 'master', '-Q',
   `IF DB_ID('${database}') IS NOT NULL BEGIN ALTER DATABASE [${database}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [${database}]; END`,
 ]);
-run('dotnet', ['build', 'src/ECommerce.Api', '--disable-build-servers', '-v', 'q']);
+const configuration = process.env.E2E_CONFIGURATION ?? 'Debug';
+run('dotnet', ['build', 'src/ECommerce.Api', '-c', configuration, '--disable-build-servers', '-v', 'q']);
 run('dotnet', ['tool', 'restore']);
 run('dotnet', [
-  'ef', 'database', 'update', '--no-build',
+  'ef', 'database', 'update', '--no-build', '--configuration', configuration,
   '--project', 'src/ECommerce.Infrastructure', '--startup-project', 'src/ECommerce.Api',
   '--connection', connection,
 ]);
-const app = ['run', '--no-build', '--project', 'src/ECommerce.Api', '--launch-profile', 'https'];
+// The launch profile would fix the port, so the address and environment are given directly.
+process.env.ASPNETCORE_URLS = process.env.E2E_API_URL;
+process.env.ASPNETCORE_ENVIRONMENT = 'Development';
+const app = ['run', '--no-build', '-c', configuration, '--project', 'src/ECommerce.Api', '--no-launch-profile'];
 run('dotnet', [...app, '--', 'seed-reference']);
 run('dotnet', [...app, '--', 'seed-admin']);
 

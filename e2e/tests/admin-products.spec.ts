@@ -61,7 +61,7 @@ test('an outdated form is not saved over newer work', async ({ page, request, al
   await ready(page, 'ltr');
   await expect(page.locator('#product-name-en')).toHaveValue(/Stool/);
 
-  const reply = await request.put(`https://localhost:7080/api/v1/admin/products/${product.id}`, {
+  const reply = await request.put(`${API}/admin/products/${product.id}`, {
     data: { name: { en: 'Changed elsewhere' }, categoryId: category.id, rowVersion: product.rowVersion },
     headers: { Authorization: `Bearer ${token}` },
     ignoreHTTPSErrors: true,

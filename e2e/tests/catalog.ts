@@ -1,9 +1,10 @@
 import { crc32, deflateSync } from 'node:zlib';
 import { APIRequestContext, Page, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { API_ORIGIN } from '../ports';
 import { ADMIN_EMAIL, ADMIN_PASSWORD, signIn } from './accounts';
 
-export const API = 'https://localhost:7080/api/v1';
+export const API = `${API_ORIGIN}/api/v1`;
 
 export async function signInAsAdmin(page: Page, path = '/admin'): Promise<void> {
   await page.goto('/sign-in');

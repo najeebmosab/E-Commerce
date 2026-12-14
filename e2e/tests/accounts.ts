@@ -2,6 +2,7 @@ import { Page, expect } from '@playwright/test';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { MAIL_FOLDER } from '../playwright.config';
+import { WEB_ORIGIN } from '../ports';
 
 export const PASSWORD = 'correct horse battery staple';
 export const ADMIN_EMAIL = process.env.E2E_ADMIN_EMAIL!;
@@ -37,7 +38,7 @@ export async function resetLink(email: string): Promise<string> {
       for (const file of readdirSync(MAIL_FOLDER).filter((name) => name.endsWith('.eml'))) {
         const text = readFileSync(join(MAIL_FOLDER, file), 'utf8');
         if (text.includes(`To: ${email}\r\n`)) {
-          link = /http:\/\/localhost:4200\/reset-password\?\S+/.exec(text)?.[0] ?? '';
+          link = new RegExp(`${WEB_ORIGIN}/reset-password\\?\\S+`).exec(text)?.[0] ?? '';
         }
       }
       return link;

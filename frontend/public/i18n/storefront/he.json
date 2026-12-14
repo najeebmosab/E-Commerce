@@ -91,7 +91,7 @@
       "freeReached": "המשלוח להזמנה זו חינם",
       "each": "{{price}} ליחידה",
       "remove": "הסרה",
-      "removeItem": "הסרת {{name}}",
+      "removeItem": "הסרה: {{name}}",
       "removed": "הפריט הוסר",
       "undo": "ביטול",
       "unknownItem": "פריט",

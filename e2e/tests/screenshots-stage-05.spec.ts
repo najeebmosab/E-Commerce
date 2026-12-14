@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { Page, expect } from '@playwright/test';
 import { E2E_CONNECTION } from '../database';
-import { adminToken, signInAsAdmin } from './catalog';
+import { API, adminToken, signInAsAdmin } from './catalog';
 import { adjustByApi } from './inventory';
 import { expectStylesheet, preset, ready, test } from './support';
 
@@ -70,7 +70,7 @@ for (const [language, theme] of [
     // Some history to show, once.
     if (language === 'en') {
       const token = await adminToken(request);
-      const first = await request.get('https://localhost:7080/api/v1/admin/inventory?pageSize=4', {
+      const first = await request.get(`${API}/admin/inventory?pageSize=4`, {
         headers: { Authorization: `Bearer ${token}` },
         ignoreHTTPSErrors: true,
       });

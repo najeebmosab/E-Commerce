@@ -56,7 +56,7 @@ for (const [name, size] of [
 
     const links = await shellLinks(page);
 
-    expect(links.sort()).toEqual(['/', '/products', '/profile']);
+    expect(links.sort()).toEqual(['/', '/cart', '/products', '/profile']);
     await expectAllToExist(page, links);
   });
 

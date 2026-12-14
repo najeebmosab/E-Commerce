@@ -42,8 +42,7 @@ import { ADDRESS_TITLE_ID, AddressDialog } from './address-dialog';
               <p>
                 <bdi>{{ address.recipientName }}</bdi
                 ><br />
-                <bdi>{{ address.street }}</bdi
-                >, <bdi>{{ address.building }}</bdi
+                <bdi>{{ address.street }}, {{ address.building }}</bdi
                 ><br />
                 <bdi>{{ address.city }}</bdi>
                 @if (address.postalCode) {

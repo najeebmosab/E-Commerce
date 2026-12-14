@@ -1,3 +1,4 @@
+import { WEB_ORIGIN } from '../ports';
 import { expect } from '@playwright/test';
 import { sql } from '../database';
 import {
@@ -34,7 +35,7 @@ test('keeps tokens out of reach of scripts and web storage', async ({ page, cont
   });
   await register(page);
 
-  const [cookie] = (await context.cookies('http://localhost:4200/api/v1/auth/refresh')).filter(
+  const [cookie] = (await context.cookies(`${WEB_ORIGIN}/api/v1/auth/refresh`)).filter(
     (c) => c.name === '__Secure-rt',
   );
   expect(cookie).toMatchObject({
@@ -150,7 +151,7 @@ for (const target of ['https://evil.example/', '//evil.example/', '/\\evil.examp
     await page.goto(`/sign-in?returnUrl=${encodeURIComponent(target)}`);
     await signIn(page, email);
 
-    await expect(page).toHaveURL('http://localhost:4200/profile');
+    await expect(page).toHaveURL(`${WEB_ORIGIN}/profile`);
   });
 }
 
