@@ -1,6 +1,6 @@
 # Main Agent Handoff
 
-Last updated: 2026-12-12
+Last updated: 2026-12-14
 
 ## State
 
@@ -8,11 +8,11 @@ Phases 01 to 03 are **closed**. Phase 04: **Stages 01, 02 and 03 are closed** (D
 
 Do not reopen Stage 03, begin Stage 05, push, publish or deploy without the owner's say-so.
 
-After that verification the owner asked for a larger demo catalog (DEC-069, [report](../reports/demo-catalog/REPORT.md), [tool](../../tools/demo-catalog/README.md)) and is satisfied with it. `ECommerce_Dev` holds 150 products, 579 pictures and one administrator. Code is at `04d45b6`: backend 213/213, storefront and administration browser specs 20/20; the other suites were not rerun.
+**2026-12-14:** the remaining corrections were made and all suites passed at `5d83dff` ([report](../reports/STAGE_04_CORRECTIONS_REPORT.md)). Pictures are served in several widths (DEC-070). `ECommerce_Dev` is unchanged: 150 products, 579 pictures, one administrator.
 
-**Stopped for the day on 2026-12-12.** No server or background job of the project was left running. **Next: [Stage 04 remaining tasks](../../NEXT_TASKS.md#stage-04-remaining-tasks), starting with picture colour associations.** Do not delete or replace pictures without the owner's approval; it was asked for and not given.
+**Waiting for the owner:** applying the staged picture corrections (`repair-demo-pictures`, never without approval), the request limit for pictures, and closing Stage 04. Keep `backend/src/ECommerce.Api/App_Data/demo-repair/`. Stage 05 is planned, not authorised.
 
-To run the application again: in `backend/`, `dotnet run --project src/ECommerce.Api`; in `frontend/`, `npm start`; then http://localhost:4200.
+To run the application: in `backend/`, `dotnet run --project src/ECommerce.Api --launch-profile https`; in `frontend/`, `npm start`; then http://localhost:4200.
 
 ## Rules From the Owner
 

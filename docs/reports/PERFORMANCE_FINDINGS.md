@@ -6,7 +6,7 @@ Open items against the [targets](../testing/QUALITY_GATES.md#performance-targets
 |---|---|---|---|---|
 | PF-001 | Sign-in, p95, 10 concurrent | ≤ 800 ms | 898, 1020, 794 ms (three runs) | **FAIL**: not consistently met |
 | PF-002 | Total Blocking Time, Lighthouse | ≤ 300 ms | Stage 03: home 7, sign-in 0 and 18, register 28 and 47 | Met on the development laptop; still to measure on the deployment environment |
-| PF-004 | One picture size | No target of its own; affects LCP and data used | A 1600 px picture is downloaded for a tile about 90 to 200 px wide | **OPEN**: approved design, cost recorded |
+| PF-004 | One picture size | No target of its own; affects LCP and data used | Narrower copies served since 2026-12-14 (DEC-070) | **Resolved** |
 | PF-003 | Largest Contentful Paint | ≤ 2.5 s on product list and detail | Stage 04: list 4.39 to 4.49 s, detail 4.02 to 4.14 s | **FAIL**: owner decision needed before release |
 
 All measured on the development laptop (i5-8250U, 8 GB). None is a production figure. PF-001 and PF-002 **must be measured on the deployment environment before public release** (DEC-057, DEC-058).
@@ -147,4 +147,4 @@ Initial JavaScript is 102 KB compressed (target 300 KB). Shoppers download no ad
 
 The approved plan stores one size per upload, longest side 1600 px, with no thumbnails. Tiles and cards show it at about 90 to 200 px. The demo renders are small (18 KB on average, 33 KB at most), so the cost is not visible with them; photographs at 1600 px would be several times that (not measured). Angular's development warning NG0913 reports it; the browser tests let through that one message for uploaded pictures only.
 
-*Options:* store a second, small size at upload and offer it with `srcset` (changes the upload pipeline, the response and the approved plan), or accept it.
+**Resolved 2026-12-14 (DEC-070):** the server makes copies of 320, 480 and 800 px on request and the pages offer them with `srcset`. A list page's pictures went from 417 to 171 KB on a 2x phone ([measurements](STAGE_04_CORRECTIONS_REPORT.md#measurements)). The NG0913 exception in the browser tests is removed.

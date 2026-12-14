@@ -118,6 +118,7 @@ Approved by the owner on 2026-12-11 after reviewing the [project audit](docs/rep
 | DEC-067 | **Translation loading stays as built** (2026-12-12): all translation files of the active language load at start-up, which is the behaviour made reliable in Stage 03. The localization document is corrected to match. |
 | DEC-068 | **Demo catalog in `ECommerce_Dev`** (2026-12-12): an additive, idempotent seed may run there only when the catalog is empty. Existing data is never deleted or reset. |
 | DEC-069 | **Larger demo catalog** (2026-12-12): the owner asked for about 150 products in `ECommerce_Dev`, added beside the existing data by an explicit, repeatable command. `seed-demo` keeps its behaviour. |
+| DEC-070 | **Responsive picture sizes** (2026-12-14): the owner's instruction to resume Stage 04 asked for them, with existing dependencies and no schema change unless needed, and without replacing stored pictures without approval. Built as narrower copies (320, 480, 800) made from the stored 1600 px picture on request. Changes the "no thumbnails" choice of the Stage 04 plan. |
 
 ## Stage 04 Implementation Notes
 
