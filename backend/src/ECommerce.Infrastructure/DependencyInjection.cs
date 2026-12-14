@@ -1,4 +1,5 @@
 using ECommerce.Application.Abstractions;
+using ECommerce.Infrastructure.Carts;
 using ECommerce.Infrastructure.Catalog;
 using ECommerce.Infrastructure.Identity;
 using ECommerce.Infrastructure.Persistence;
@@ -40,6 +41,7 @@ public static class DependencyInjection
         services.AddSingleton(TimeProvider.System);
         services.AddAccounts(configuration);
         services.AddCatalog();
+        services.AddCustomerShopping();
         return services;
     }
 }

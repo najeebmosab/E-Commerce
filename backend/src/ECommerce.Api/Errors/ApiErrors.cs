@@ -59,6 +59,8 @@ public static class ApiErrors
             AppError.InvalidImage => (StatusCodes.Status422UnprocessableEntity, ErrorCodes.InvalidImage),
             AppError.InsufficientStock => (StatusCodes.Status409Conflict, ErrorCodes.InsufficientStock),
             AppError.IdempotencyKeyReused => (StatusCodes.Status422UnprocessableEntity, ErrorCodes.IdempotencyKeyReused),
+            AppError.QuantityExceedsStock => (StatusCodes.Status409Conflict, ErrorCodes.QuantityExceedsStock),
+            AppError.CartItemUnavailable => (StatusCodes.Status409Conflict, ErrorCodes.CartItemUnavailable),
             _ => throw new ArgumentOutOfRangeException(nameof(failure), failure.Error, "Unmapped error."),
         };
         var problem = new ProblemDetails { Status = status };

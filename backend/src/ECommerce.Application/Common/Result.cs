@@ -24,6 +24,8 @@ public enum AppError
     InvalidImage,
     InsufficientStock,
     IdempotencyKeyReused,
+    QuantityExceedsStock,
+    CartItemUnavailable,
 }
 
 /// <param name="Field">The request field, in camelCase.</param>

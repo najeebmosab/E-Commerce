@@ -32,6 +32,8 @@ public static class ErrorCodes
     public const string InvalidImage = "invalid_image";
     public const string InsufficientStock = "insufficient_stock";
     public const string IdempotencyKeyReused = "idempotency_key_reused";
+    public const string QuantityExceedsStock = "quantity_exceeds_stock";
+    public const string CartItemUnavailable = "cart_item_unavailable";
 
     /// <summary>Field-level codes allowed inside <c>errors</c>.</summary>
     public static readonly IReadOnlySet<string> Fields = new HashSet<string>
