@@ -74,7 +74,7 @@ Per-endpoint rules: [AUTHORIZATION_MATRIX.md](AUTHORIZATION_MATRIX.md).
 
 ## Rate limiting
 
-ASP.NET Core rate limiter, in memory, per the limits listed on each endpoint in [API_ENDPOINTS.md](../api/API_ENDPOINTS.md). Sign-in and recovery are keyed by IP **and** submitted e-mail. Rejections return `429` with `Retry-After`. Behind a proxy, the client address is taken only from configured trusted proxies.
+ASP.NET Core rate limiter, in memory, per the limits listed on each endpoint in [API_ENDPOINTS.md](../api/API_ENDPOINTS.md). Sign-in and recovery are keyed by IP **and** submitted e-mail. `GET /media/*` has its own count of 1200 a minute per address, apart from the general 300 (DEC-071), so that browsing pictures does not use up the limit of everything else. Rejections return `429` with `Retry-After`. Behind a proxy, the client address is taken only from configured trusted proxies.
 
 ## File uploads
 

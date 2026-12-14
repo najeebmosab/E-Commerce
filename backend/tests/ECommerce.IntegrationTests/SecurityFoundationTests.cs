@@ -65,6 +65,31 @@ public class SecurityFoundationTests(TestDatabase database)
     }
 
     [Fact]
+    public async Task Pictures_have_a_limit_of_their_own_and_leave_the_general_one_as_it_was()
+    {
+        await using var api = new ApiFactory(database.ConnectionString);
+        var client = api.CreateHttpsClient();
+        // No such picture: the limiter counts the request all the same.
+        const string picture = "/api/v1/media/00000000000000000000000000000000.webp";
+
+        async Task<HttpStatusCode> Status(string path) => (await client.GetAsync(path, Token)).StatusCode;
+
+        for (var i = 0; i < 1200; i++)
+        {
+            Assert.Equal(HttpStatusCode.NotFound, await Status(i % 2 == 0 ? picture : picture + "?w=320"));
+        }
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, await Status(picture));
+        // The general limit is still 300, and none of the pictures counted against it.
+        for (var i = 0; i < 300; i++)
+        {
+            Assert.Equal(HttpStatusCode.OK, await Status("/api/v1/health"));
+        }
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, await Status("/api/v1/health"));
+    }
+
+    [Fact]
     public async Task Requests_over_the_limit_get_429_with_retry_after_while_probes_stay_open()
     {
         await using var api = new ApiFactory(

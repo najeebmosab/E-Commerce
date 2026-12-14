@@ -193,7 +193,7 @@ ep("listProducts", "get", "/products", "public", "Search, filter, sort and page 
    errors=["validation_failed"], validation="minPrice <= maxPrice; unknown sort rejected")
 ep("getProduct", "get", "/products/{slug}", "public", "One published product with variants, availability and images", res="ProductDetail", errors=["not_found"], reqs="FR-CAT-04 FR-CAT-06 FR-CAT-07", rules="BR-CAT-01, BR-CAT-03", validation="Draft and archived products are 404")
 ep("getImage", "get", "/media/{storageKey}", "public", "An uploaded image (WebP), long-lived cache", res="binary", errors=["not_found"], reqs="FR-CAT-06", rules="BR-CAT-05", validation="storageKey must match the server's name format; no path segments. w serves a narrower copy, never a wider one; any other w is 404",
-   query=[("w", "int", "320, 480 or 800; left out for the stored picture")])
+   query=[("w", "int", "320, 480 or 800; left out for the stored picture")], limit="media")
 ep("getHealth", "get", "/health", "public", "Liveness and database reachability. No details", res="Health", reqs="NFR-18")
 
 TAG = "Authentication"
@@ -296,6 +296,7 @@ ep("adminListActivity", "get", "/admin/activity-log", "admin", "Read-only admini
 
 RATE_LIMITS = {
     "default": "300 / minute per IP",
+    "media": "1200 / minute per IP, counted apart from the other limits",
     "login": "5 / minute per IP and e-mail",
     "register": "5 / hour per IP",
     "recovery": "3 / 15 minutes per IP and e-mail",

@@ -5,12 +5,15 @@ using Microsoft.AspNetCore.Mvc;
 namespace ECommerce.Api.Middleware;
 
 /// <summary>
-/// A general per-address limit. Stricter per-endpoint policies (sign-in, recovery) are added with those endpoints.
+/// A general per-address limit, and a larger one of their own for pictures, which a page asks for by the dozen
+/// (DEC-071). Stricter per-endpoint policies (sign-in, recovery) are added with those endpoints.
 /// </summary>
 public static class RateLimiting
 {
     public const string PermitsKey = "RateLimiting:PermitsPerMinute";
     private const int DefaultPermitsPerMinute = 300;
+    public const string MediaPermitsKey = "RateLimiting:MediaPermitsPerMinute";
+    private const int DefaultMediaPermitsPerMinute = 1200;
 
     public static IServiceCollection AddApiRateLimiting(this IServiceCollection services, IConfiguration configuration)
     {
@@ -23,9 +26,15 @@ public static class RateLimiting
                     return RateLimitPartition.GetNoLimiter("probes");
                 }
 
-                var permits = configuration.GetValue(PermitsKey, DefaultPermitsPerMinute);
+                var address = context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+                // Only reading a picture. Everything else on that path counts against the general limit.
+                var media = HttpMethods.IsGet(context.Request.Method)
+                    && context.Request.Path.StartsWithSegments("/api/v1/media");
+                var permits = media
+                    ? configuration.GetValue(MediaPermitsKey, DefaultMediaPermitsPerMinute)
+                    : configuration.GetValue(PermitsKey, DefaultPermitsPerMinute);
                 return RateLimitPartition.GetFixedWindowLimiter(
-                    context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                    media ? "media|" + address : address,
                     _ => new FixedWindowRateLimiterOptions { PermitLimit = permits, Window = TimeSpan.FromMinutes(1) });
             });
 

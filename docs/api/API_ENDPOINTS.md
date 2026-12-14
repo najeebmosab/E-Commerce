@@ -103,7 +103,7 @@ An uploaded image (WebP), long-lived cache.
 | Response | 200, `binary` |
 | Validation | storageKey must match the server's name format; no path segments. w serves a narrower copy, never a wider one; any other w is 404 |
 | Errors | 404 `not_found` |
-| Rate limit | 300 / minute per IP |
+| Rate limit | 1200 / minute per IP, counted apart from the other limits |
 | Rules / requirements | BR-CAT-05 / FR-CAT-06 |
 
 ### `GET /health` (getHealth)

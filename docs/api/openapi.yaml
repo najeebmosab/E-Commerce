@@ -273,7 +273,7 @@ paths:
       x-requirements:
       - FR-CAT-06
       description: storageKey must match the server's name format; no path segments. w serves a narrower copy, never a wider one; any other w is 404
-      x-rate-limit: 300 / minute per IP
+      x-rate-limit: 1200 / minute per IP, counted apart from the other limits
       parameters:
       - name: storageKey
         in: path

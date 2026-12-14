@@ -40,6 +40,7 @@ export default defineConfig({
         Storage__Folder: resolve(__dirname, '.media'),
         // The suite signs in far more often than a person; the limits have their own tests.
         RateLimiting__PermitsPerMinute: '100000',
+        RateLimiting__MediaPermitsPerMinute: '100000',
         RateLimiting__Policies__register: '10000',
         RateLimiting__Policies__upload: '10000',
         RateLimiting__Policies__login: '10000',
