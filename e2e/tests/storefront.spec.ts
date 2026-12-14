@@ -270,7 +270,7 @@ test('filters, sort and pages are kept in the address and narrow the list', asyn
   await expect(names).toHaveText([`${word} 02`]);
   await page.reload();
   await expect(names).toHaveText([`${word} 02`]);
-  await page.getByRole('button', { name: /Remove filter: ≤/ }).click();
+  await page.getByRole('button', { name: /Remove filter: .?≤/ }).click();
   await expect(names).toHaveText([`${word} 03`, `${word} 02`]);
   await page.goBack();
   await expect(names).toHaveText([`${word} 02`]);
