@@ -48,6 +48,7 @@ These reduce the likelihood; they do not remove the vulnerability.
 | 2026-12-14 | Stage 04 corrections | **Still open; not fixed.** 18 audit findings (1 high, 17 moderate); `npm audit --omit=dev` 0; .NET: none. No dependency changed |
 | 2026-12-14 | Stage 05 verification | **Still open; not fixed.** 18 audit findings (1 high, 17 moderate); `npm audit --omit=dev`, `e2e/` and .NET: 0. No dependency changed |
 | 2026-12-14 | **Stage 05 closed** (DEC-074) | **Still open; not fixed.** `tar` 7.5.24, `@angular/cli` 21.2.33: no newer release. 18 audit findings (1 high, 17 moderate); `e2e/` and .NET: 0. Next review: Stage 06 |
+| 2026-12-14 | Stage 06 verification | **Still open; not fixed.** 18 audit findings (1 high, 17 moderate); `npm audit --omit=dev`, `e2e/` and .NET: 0. No dependency changed |
 | 2026-12-12 | Stage 04 verification | **Still open; not fixed.** `tar` 7.5.24. 18 audit findings (1 high, 17 moderate), unchanged by the added packages; `npm audit --omit=dev` 0; `e2e/` and .NET: 0 |
 
 ### Advisories

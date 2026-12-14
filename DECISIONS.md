@@ -123,6 +123,20 @@ Approved by the owner on 2026-12-11 after reviewing the [project audit](docs/rep
 | DEC-072 | **Picture corrections applied and Stage 04 closed** (2026-12-14): the owner approved applying the rehearsed repair to `ECommerce_Dev`, keeping the backup and the rollback, and closing Stage 04 if the required gates stayed green; they did ([closure](docs/reports/STAGE_04_CLOSURE_REPORT.md)). Stage 05 is prepared, not authorised for implementation. |
 | DEC-073 | **Stage 05 authorised** (2026-12-14): inventory management as [planned](docs/implementation/STAGE_05_PLAN.md). A stock adjustment takes a signed change, never a replacement total. No migration without approval. The stage is not closed without the owner's approval. |
 | DEC-074 | **Stage 05 closed, with one correction** (2026-12-14): the same `clientRequestId` with the same adjustment returns the original movement; with different data the request is rejected explicitly (`422 idempotency_key_reused`, the code the contract already had). The stage was closed after the focused tests passed ([closure](docs/reports/STAGE_05_CLOSURE_REPORT.md)). Stage 06 is prepared, not authorised for implementation. |
+| DEC-075 | **Stage 06 authorised** (2026-12-14): accounts and shopping cart as [planned](docs/implementation/STAGE_06_PLAN.md). No checkout button in the cart until Stage 07 implements checkout. The `mergeKey` contract stays: the same merge again changes nothing, and no migration is added to change that. No migration, destructive operation, architectural or scope change without approval. The stage is not closed without the owner's approval. |
+
+## Stage 06 Implementation Notes
+
+Routine choices, recorded for review. They are not owner decisions and can be changed.
+
+- The first address is the default. Deleting the default makes the oldest remaining one the default, so a customer with addresses always has exactly one. `isDefault: false` leaves the choice as it is.
+- An 11th address is `validation_failed` on `addresses`.
+- A server cart holds at most 50 lines, like a guest's. A merge reports lines beyond that as removed.
+- A stored quantity is not lowered when stock drops: the line is flagged and `canCheckout` is false (AC-CART-05). Unavailable lines are left out of the subtotal. A changed price does not block; setting the quantity accepts it.
+- A product never published shows nothing in a preview, and adding it is a 404; one taken off sale is `cart_item_unavailable`.
+- No delivery fee for an empty cart or at the free threshold.
+- A merge never exceeds the stock; an unavailable guest line is reported as removed, and a line the account already had stays.
+- The profile, password and address forms are tabs of the profile page (PG-S07).
 
 ## Stage 05 Implementation Notes
 

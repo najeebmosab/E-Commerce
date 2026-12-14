@@ -2,11 +2,11 @@
 
 ## Next
 
-**Stage 06, step 1: the address book API** ([plan](docs/implementation/STAGE_06_PLAN.md#first-task)). It starts only when the owner authorises the stage. Stage 05 was closed on 2026-12-14 ([closure](docs/reports/STAGE_05_CLOSURE_REPORT.md)).
+**The owner reviews Stage 06** ([report](docs/reports/STAGE_06_IMPLEMENTATION_REPORT.md), [tests](docs/reports/STAGE_06_TEST_REPORT.md), [screenshots](docs/reports/stage-06/screenshots/)). Nothing further starts before that.
 
 ## Owner
 
-1. Authorise Stage 06 and answer its [two questions](docs/implementation/STAGE_06_PLAN.md#to-decide-at-authorisation).
+1. Approve closing Stage 06, or ask for changes. Note the [merge limit](docs/reports/STAGE_06_IMPLEMENTATION_REPORT.md#limits-to-know).
 2. Decide on [PF-003](docs/reports/PERFORMANCE_FINDINGS.md) (largest paint) before public release.
 3. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.
 
@@ -17,6 +17,7 @@ Review [SE-001](docs/security/SECURITY_EXCEPTIONS.md) and the [performance findi
 ## Optional Engineering
 
 - Take the `Microsoft.Extensions.DependencyInjection.Abstractions` patch (10.0.16).
+- Refuse `[null]` entries in the product options request ([observation](docs/reports/STAGE_06_SECURITY_REVIEW_REPORT.md#observations-not-changed)).
 - Stage 07: extract the conditional stock update behind `IStockWriter` when order placement needs it ([report](docs/reports/STAGE_05_IMPLEMENTATION_REPORT.md#choices-made-while-building)).
 - Measure the read latency of the inventory endpoints.
 - Stage 04 observations without a change: [security](docs/reports/STAGE_04_SECURITY_REPORT.md#observations-no-change-made), [review](docs/reports/STAGE_04_REVIEW_REPORT.md#accepted-limits).
