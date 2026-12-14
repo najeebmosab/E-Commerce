@@ -235,7 +235,7 @@ test('filters, sort and pages are kept in the address and narrow the list', asyn
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`/products?q=${word}`);
   await ready(page, 'ltr');
-  await expect(page.getByText('Products: 26')).toBeVisible();
+  await expect(page.getByText('Products: 26', { exact: true })).toBeVisible();
   await expect(names).toHaveCount(24);
   const first = await names.allTextContents();
   await page.locator('[data-page=next]').click();
@@ -281,7 +281,7 @@ test('filters, sort and pages are kept in the address and narrow the list', asyn
   const panel = page.getByRole('complementary', { name: 'Filters' });
   await expect(panel.getByRole('checkbox', { name: brand })).toBeChecked();
   await panel.getByRole('button', { name: 'Clear' }).click();
-  await expect(page.getByText('Products: 26')).toBeVisible();
+  await expect(page.getByText('Products: 26', { exact: true })).toBeVisible();
   expect(await violations(page)).toEqual([]);
   expect(await overflowing(page)).toEqual([]);
 });
