@@ -145,7 +145,9 @@ describe('adjust stock dialog', () => {
 
     await type('#adjust-change', '+2');
     await submit();
-    http().expectOne(ADDRESS).flush({ quantityChange: 1, note: 'Found one', quantityAfter: 6 });
+    http()
+      .expectOne(ADDRESS)
+      .flush({ code: 'idempotency_key_reused' }, { status: 422, statusText: 'Unprocessable' });
     await fixture.whenStable();
 
     expect(modal.close).not.toHaveBeenCalled();

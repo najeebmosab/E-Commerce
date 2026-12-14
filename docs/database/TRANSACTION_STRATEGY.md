@@ -107,7 +107,7 @@ Write history, audit and, for Shipped and Delivered, the outbox row.
 
 ### T7. Manual stock adjustment
 
-If `ClientRequestId` was already used, return that movement. Otherwise run the conditional update `Quantity = Quantity + @delta WHERE VariantId = @v AND Quantity + @delta >= 0`; zero rows → `409 insufficient_stock`. Insert the `Adjustment` movement (note required) and an audit entry. After a delivery failure, this is how an admin puts goods back, if they came back.
+If `ClientRequestId` was already used, return that movement when the variant, change and note are the same, and `422 idempotency_key_reused` when any of them differs. Otherwise run the conditional update `Quantity = Quantity + @delta WHERE VariantId = @v AND Quantity + @delta >= 0`; zero rows → `409 insufficient_stock`. Insert the `Adjustment` movement (note required) and an audit entry. After a delivery failure, this is how an admin puts goods back, if they came back.
 
 ### T8. Record a refund
 

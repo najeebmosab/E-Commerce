@@ -3572,6 +3572,12 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Problem'
+        '422':
+          description: 'Codes: idempotency_key_reused'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
         '429':
           description: 'Codes: rate_limited'
           content:

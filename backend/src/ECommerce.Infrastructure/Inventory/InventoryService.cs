@@ -153,7 +153,7 @@ public sealed class InventoryService(AppDbContext db, AuditTrail audit, ICurrent
         {
             return await db.InTransactionAsync<Movement>(async () =>
             {
-                if (await FindAsync(key, cancellationToken) is { } first)
+                if (await RepeatAsync(key, variantId, change, note, cancellationToken) is { } first)
                 {
                     return first;
                 }
@@ -169,7 +169,7 @@ public sealed class InventoryService(AppDbContext db, AuditTrail audit, ICurrent
                 if (after.Count == 0)
                 {
                     // The same request may have taken the last of the stock while this one waited.
-                    if (await FindAsync(key, cancellationToken) is { } twin)
+                    if (await RepeatAsync(key, variantId, change, note, cancellationToken) is { } twin)
                     {
                         return twin;
                     }
@@ -200,7 +200,7 @@ public sealed class InventoryService(AppDbContext db, AuditTrail audit, ICurrent
         {
             // The same request arrived twice at once. This copy was rolled back, stock change included.
             db.ChangeTracker.Clear();
-            return (await FindAsync(key, cancellationToken))!;
+            return (await RepeatAsync(key, variantId, change, note, cancellationToken))!;
         }
     }
 
@@ -221,6 +221,31 @@ public sealed class InventoryService(AppDbContext db, AuditTrail audit, ICurrent
                 .Skip((query.Page - 1) * pageSize).Take(pageSize))
             .ToListAsync(cancellationToken);
         return new MovementPage(items, query.Page, pageSize, total, (total + pageSize - 1) / pageSize);
+    }
+
+    /// <summary>
+    /// The answer to a request identifier that has been used: its movement when the request is the same
+    /// one, a refusal when it asks for anything else, and null when the identifier is new.
+    /// </summary>
+    private async Task<Result<Movement>?> RepeatAsync(
+        Guid key, int variantId, int change, string note, CancellationToken cancellationToken)
+    {
+        var used = await db.StockMovements.AsNoTracking().Where(m => m.ClientRequestId == key)
+            .Select(m => new { m.VariantId, m.QuantityChange, m.Note })
+            .SingleOrDefaultAsync(cancellationToken);
+        if (used is null)
+        {
+            return null;
+        }
+
+        // The reason is compared exactly, as stored: both are trimmed.
+        if (used.VariantId != variantId || used.QuantityChange != change
+            || !string.Equals(used.Note, note, StringComparison.Ordinal))
+        {
+            return AppError.IdempotencyKeyReused;
+        }
+
+        return (await FindAsync(key, cancellationToken))!;
     }
 
     private Task<Movement?> FindAsync(Guid key, CancellationToken cancellationToken) =>

@@ -267,7 +267,7 @@ ep("adminDeleteCategory", "delete", "/admin/categories/{categoryId}", "admin", "
 
 TAG = "Admin: inventory"
 ep("adminListInventory", "get", "/admin/inventory", "admin", "Stock per variant", res="InventoryPage", query=[("q", "str", "name or SKU"), ("filter", "enum:all|low|out", "default all")] + PAGE, reqs="FR-INV-01 FR-INV-04", rules="BR-INV-01, BR-INV-06")
-ep("adminAdjustStock", "post", "/admin/inventory/{variantId}/adjustments", "admin", "Add or remove stock with a reason (T7)", req="AdjustmentRequest", res="Movement", status=201, errors=["validation_failed", "not_found", "insufficient_stock"], reqs="FR-INV-02 FR-INV-03", rules="BR-INV-05", idem="`clientRequestId`: a repeat returns the first movement", validation="quantityChange != 0; note required")
+ep("adminAdjustStock", "post", "/admin/inventory/{variantId}/adjustments", "admin", "Add or remove stock with a reason (T7)", req="AdjustmentRequest", res="Movement", status=201, errors=["validation_failed", "not_found", "insufficient_stock", "idempotency_key_reused"], reqs="FR-INV-02 FR-INV-03", rules="BR-INV-05", idem="`clientRequestId`: the same request again returns the first movement; a different one with the same value is refused", validation="quantityChange != 0; note required")
 ep("adminListMovements", "get", "/admin/inventory/{variantId}/movements", "admin", "Stock history of a variant", res="MovementPage", query=PAGE, errors=["not_found"], reqs="FR-INV-03", rules="BR-INV-05")
 
 TAG = "Admin: orders"

@@ -240,20 +240,18 @@ export class AdjustStockDialog {
       clientRequestId: this.requestId,
     };
     this.api.adjust(variant.variantId, sent).subscribe({
-      next: (movement) => {
-        // The answer to a repeated request is the first movement. If the fields were changed since,
-        // what is on screen was not saved, and saying "saved" would be wrong.
-        if (movement.quantityChange !== sent.quantityChange || movement.note !== sent.note) {
-          this.pending.set(false);
-          this.superseded.set(true);
-          this.failure.set('admin.inventory.earlierSaved');
-          return;
-        }
+      next: () => {
         this.toasts.show('admin.inventory.saved');
         this.modal.close(true);
       },
       error: (error: unknown) => {
         this.pending.set(false);
+        // The fields were changed after an attempt whose answer was lost, and that attempt was saved.
+        if (error instanceof ApiError && error.code === 'idempotency_key_reused') {
+          this.superseded.set(true);
+          this.failure.set('admin.inventory.earlierSaved');
+          return;
+        }
         if (error instanceof ApiError && error.code === 'insufficient_stock') {
           this.failure.set('admin.inventory.insufficient');
           this.refresh(variant.variantId);

@@ -171,6 +171,72 @@ public class StockAdjustmentTests(TestDatabase database)
         }
     }
 
+    [Theory]
+    [InlineData(-3, "Damaged", false)]
+    [InlineData(4, "Damaged", false)]
+    [InlineData(-4, "Lost", false)]
+    [InlineData(-4, "damaged", false)]
+    [InlineData(-4, "Damaged", true)]
+    public async Task The_same_key_for_a_different_request_is_refused_and_changes_nothing(
+        int change, string note, bool anotherVariant)
+    {
+        await using var app = new AuthHarness(database);
+        var admin = await app.NewAdminAsync();
+        var variant = (await app.NewStockedAsync(admin, 4)).Id();
+        var other = (await app.NewStockedAsync(admin, 9)).Id();
+        var key = Guid.NewGuid();
+        Expect(HttpStatusCode.Created, await app.AdjustAsync(admin, variant, -4, "Damaged", key));
+
+        // The first variant has nothing left: the answer is still about the key, not about the stock.
+        var reply = await app.AdjustAsync(admin, anotherVariant ? other : variant, change, note, key);
+
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, reply.Status);
+        Assert.Equal("idempotency_key_reused", reply.Code);
+        Assert.Equal(new Stock(0, 2, 0, 1), await StockOfAsync(app, variant));
+        Assert.Equal(new Stock(9, 1, 9, 0), await StockOfAsync(app, other));
+    }
+
+    [Fact]
+    public async Task Spaces_around_the_reason_do_not_make_it_a_different_request()
+    {
+        await using var app = new AuthHarness(database);
+        var admin = await app.NewAdminAsync();
+        var variant = (await app.NewStockedAsync(admin, 4)).Id();
+        var key = Guid.NewGuid();
+
+        var first = Expect(HttpStatusCode.Created, await app.AdjustAsync(admin, variant, 1, "Found one", key));
+        var again = Expect(HttpStatusCode.Created, await app.AdjustAsync(admin, variant, 1, "  Found one ", key));
+
+        Assert.Equal(first.GetRawText(), again.GetRawText());
+        Assert.Equal(new Stock(5, 2, 5, 1), await StockOfAsync(app, variant));
+    }
+
+    [Fact]
+    public async Task Different_requests_with_one_key_at_once_apply_only_one()
+    {
+        await using var app = new AuthHarness(database);
+        var admin = await app.NewAdminAsync();
+        var one = (await app.NewStockedAsync(admin, 20)).Id();
+        var two = (await app.NewStockedAsync(admin, 20)).Id();
+
+        for (var round = 1; round <= 5; round++)
+        {
+            var key = Guid.NewGuid();
+            // Four different requests (two variants, two changes), three copies of each.
+            var replies = await Task.WhenAll(Enumerable.Range(0, 12)
+                .Select(i => app.AdjustAsync(admin, i % 2 == 0 ? one : two, i % 4 < 2 ? 1 : 2, "Sent at once", key)));
+
+            var accepted = replies.Where(reply => reply.Status == HttpStatusCode.Created).ToList();
+            Assert.Equal(3, accepted.Count);
+            Assert.Single(accepted.Select(reply => reply.Json.GetProperty("id").GetInt64()).Distinct());
+            Assert.Equal(9, replies.Count(reply => reply.Code == "idempotency_key_reused"));
+            var (first, second) = (await StockOfAsync(app, one), await StockOfAsync(app, two));
+            Assert.Equal(2 + round, first.Movements + second.Movements);
+            Assert.Equal(round, first.Audits + second.Audits);
+            Assert.Equal((first.Moved, second.Moved), (first.Quantity, second.Quantity));
+        }
+    }
+
     [Fact]
     public async Task Removals_at_once_take_only_what_is_there()
     {

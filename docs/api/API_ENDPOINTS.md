@@ -856,8 +856,8 @@ Add or remove stock with a reason (T7).
 | Request `AdjustmentRequest` | `quantityChange`, `note`, `clientRequestId` |
 | Response | 201, `Movement`: `id`, `type`, `quantityChange`, `quantityAfter`, `orderNumber`?, `actorName`?, `note`?, `createdAt` |
 | Validation | quantityChange != 0; note required |
-| Errors | 400 `validation_failed`, 404 `not_found`, 409 `insufficient_stock` |
-| Idempotency | `clientRequestId`: a repeat returns the first movement |
+| Errors | 400 `validation_failed`, 404 `not_found`, 409 `insufficient_stock`, 422 `idempotency_key_reused` |
+| Idempotency | `clientRequestId`: the same request again returns the first movement; a different one with the same value is refused |
 | Rate limit | 300 / minute per IP |
 | Rules / requirements | BR-INV-05 / FR-INV-02, FR-INV-03 |
 

@@ -51,7 +51,10 @@ public sealed class AdjustmentRequest
     [Required(ErrorMessage = "required"), MaxLength(NoteLength, ErrorMessage = "too_long")]
     public string? Note { get; init; }
 
-    /// <summary>The same value again returns the first movement and changes nothing.</summary>
+    /// <summary>
+    /// The same value again with the same request returns the first movement and changes nothing; with a
+    /// different request it is refused.
+    /// </summary>
     [Required(ErrorMessage = "required")]
     public Guid? ClientRequestId { get; init; }
 }

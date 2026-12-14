@@ -23,6 +23,7 @@ public enum AppError
     UnsupportedMediaType,
     InvalidImage,
     InsufficientStock,
+    IdempotencyKeyReused,
 }
 
 /// <param name="Field">The request field, in camelCase.</param>

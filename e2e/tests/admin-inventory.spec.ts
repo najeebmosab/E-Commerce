@@ -160,9 +160,72 @@ test('a request whose answer is lost, sent again, changes the stock once', async
   expect(keys).toHaveLength(2);
   expect(keys[1]).toBe(keys[0]);
   await expect(record.locator('.value, td.value')).toContainText('7');
-  expect((await history(request, token, variant.variantId)).map((m) => m.quantityChange)).toEqual([2, 5]);
+  expect((await history(request, token, variant.variantId)).map((m) => m.quantityChange)).toEqual([
+    2, 5,
+  ]);
   // The connection was reset on purpose; anything else still fails the test.
-  problems.splice(0, problems.length, ...problems.filter((p) => !p.includes('ERR_CONNECTION_RESET')));
+  problems.splice(
+    0,
+    problems.length,
+    ...problems.filter((p) => !p.includes('ERR_CONNECTION_RESET')),
+  );
+});
+
+test('a changed entry sent after a lost answer is refused, and only the first is applied', async ({
+  page,
+  request,
+  allow,
+  problems,
+}) => {
+  const token = await adminToken(request);
+  const variant = await stocked(request, token, 5);
+  await page.setViewportSize(PHONE);
+  await signInAsAdmin(page, '/admin/inventory');
+  await ready(page, 'ltr');
+  const record = await find(page, variant.sku);
+  await record.locator('[data-action=adjust]').click();
+  const window = await dialog(page);
+
+  const keys: string[] = [];
+  let lose = true;
+  await page.route('**/adjustments', async (route) => {
+    keys.push((route.request().postDataJSON() as { clientRequestId: string }).clientRequestId);
+    if (!lose) {
+      return route.continue();
+    }
+    lose = false;
+    await route.fetch();
+    await route.abort('connectionreset');
+  });
+  const save = page.getByTestId('save-adjustment');
+  await page.locator('#adjust-change').fill('+2');
+  await page.locator('#adjust-note').fill('Found two more');
+  await save.click();
+  await expect(window.getByRole('alert').first()).toBeVisible();
+
+  allow(422, '/adjustments');
+  await page.locator('#adjust-change').fill('+3');
+  const refused = page.waitForResponse((r) => r.url().endsWith('/adjustments'));
+  await save.click();
+  const answer = await refused;
+  expect(answer.status()).toBe(422);
+  expect(((await answer.json()) as { code: string }).code).toBe('idempotency_key_reused');
+  await expect(window.getByRole('alert')).toContainText('this change was not applied');
+  await expect(save).toBeDisabled();
+  expect(keys).toHaveLength(2);
+  expect(keys[1]).toBe(keys[0]);
+  expect((await history(request, token, variant.variantId)).map((m) => m.quantityChange)).toEqual([
+    2, 5,
+  ]);
+
+  await window.locator('button[type=button]').filter({ hasText: 'Close' }).click();
+  await expect(record.locator('.value, td.value')).toContainText('7');
+  // The connection was reset on purpose; anything else still fails the test.
+  problems.splice(
+    0,
+    problems.length,
+    ...problems.filter((p) => !p.includes('ERR_CONNECTION_RESET')),
+  );
 });
 
 for (const language of LANGUAGES) {
@@ -177,7 +240,13 @@ for (const language of LANGUAGES) {
         ar: unique('وعاء تقديم خزفي باسم وصفي طويل جدا'),
         he: unique('קערת הגשה מקרמיקה עם שם תיאורי ארוך מאוד'),
       });
-      await adjustByApi(request, token, variant.variantId, 1, 'A reason long enough to wrap onto a second line');
+      await adjustByApi(
+        request,
+        token,
+        variant.variantId,
+        1,
+        'A reason long enough to wrap onto a second line',
+      );
       await signInAsAdmin(page);
       await preset(page, language.code, theme);
       await page.setViewportSize(PHONE);
