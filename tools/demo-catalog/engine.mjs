@@ -343,7 +343,9 @@ export function render(parts, { size = 720, el = 0.22, zoom = 1 } = {}) {
       for (const h of [0.05, 0.14, 0.3]) contact += clamp(1 - map(x, h, z, h + 0.05) / h, 0, 1);
       contact /= 3;
       const fade = clamp((reach - d) / (reach * 0.55), 0, 1);
-      return [0, 0, 0, clamp((1 - sh) * 0.26 + contact * contact * 0.5, 0, 0.72) * fade];
+      // A large item's shadow can reach past the frame: it fades out before the sides and the bottom.
+      const room = clamp(Math.min(px, W - px, H - py) / (W * 0.12), 0, 1);
+      return [0, 0, 0, clamp((1 - sh) * 0.26 + contact * contact * 0.5, 0, 0.72) * fade * room * room * (3 - 2 * room)];
     }
     return [0, 0, 0, 0];
   };

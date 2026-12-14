@@ -56,7 +56,7 @@ if (builder.Environment.IsDevelopment())
         .WithExposedHeaders(CorrelationIdMiddleware.HeaderName)));
 }
 
-if (args is ["seed-demo"] or ["expand-demo", ..])
+if (args is ["seed-demo"] or ["expand-demo", ..] or ["repair-demo-pictures", ..])
 {
     // There is no request to take the administrator from.
     builder.Services.AddScoped<ICurrentUser, SeedActor>();
@@ -125,7 +125,36 @@ if (args is ["expand-demo"] or ["expand-demo", "--dry-run"])
     return;
 }
 
+// Corrected demo pictures; `--dry-run` reports, `--rollback` puts the earlier ones back.
+if (args is ["repair-demo-pictures"] or ["repair-demo-pictures", "--dry-run" or "--rollback"])
+{
+    if (app.Environment.IsProduction())
+    {
+        Console.WriteLine("Demo pictures are never changed in a production database.");
+        Environment.ExitCode = 1;
+        return;
+    }
+
+    using var scope = app.Services.CreateScope();
+    var repairer = scope.ServiceProvider.GetRequiredService<DemoPictureRepairer>();
+    var folder = Path.Combine(
+        app.Environment.ContentRootPath, app.Configuration["Demo:RepairFolder"] ?? "App_Data/demo-repair");
+    var (succeeded, message) = args is [_, "--rollback"]
+        ? await repairer.RollbackAsync(folder, CancellationToken.None)
+        : await repairer.RepairAsync(folder, dryRun: args.Length > 1, CancellationToken.None);
+    Console.WriteLine(message);
+    Environment.ExitCode = succeeded ? 0 : 1;
+    return;
+}
+
 // A mistyped command must not fall through to starting the web server.
+if (args is ["repair-demo-pictures", ..])
+{
+    Console.WriteLine("Use: repair-demo-pictures [--dry-run | --rollback]");
+    Environment.ExitCode = 1;
+    return;
+}
+
 if (args is ["expand-demo", ..])
 {
     Console.WriteLine("Use: expand-demo [--dry-run]");

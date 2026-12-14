@@ -2,12 +2,15 @@
 //   node tools/demo-catalog/build.mjs              manifest and every missing picture (safe to run again)
 //   node tools/demo-catalog/build.mjs --sheet      one small picture per product on contact sheets, to look at
 //   node tools/demo-catalog/build.mjs --manifest   the manifest and its figures only
+//   node tools/demo-catalog/build.mjs --repair     corrected pictures into App_Data/demo-repair, for
+//                                                  `repair-demo-pictures`; the earlier output is only read
 // Output: backend/src/ECommerce.Api/App_Data/demo-expansion/ (not in Git).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { Worker, isMainThread, parentPort } from 'node:worker_threads';
 import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
 import { fabric, glaze, matte, metal, move, png, render, rotY, wood } from './engine.mjs';
 import { SHAPES } from './shapes.mjs';
 import { brands, categories, colours, inColour, optionNames, sizeSets, views } from './vocabulary.mjs';
@@ -15,6 +18,7 @@ import products from './products/index.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, '../../backend/src/ECommerce.Api/App_Data/demo-expansion');
+const STAGE = path.join(HERE, '../../backend/src/ECommerce.Api/App_Data/demo-repair');
 
 const material = (code, product) => {
   const c = colours[code];
@@ -84,7 +88,9 @@ function concrete() {
       : [{ view: 'front', colour: p.colours[0], alt: named(p.name, views.front) }];
     for (const view of ['angle', 'top', 'detail']) {
       if (shots.length >= Math.max(4, p.colours.length + 1)) break;
-      shots.push({ view, colour: p.colours[0], alt: named(p.name, views[view]) });
+      // These views are drawn in the first colour, so they are shown with that colour only.
+      const value = colourChoices[0] ? `c-${p.colours[0]}` : undefined;
+      shots.push({ view, colour: p.colours[0], value, alt: named(p.name, views[view]) });
     }
     shots.forEach((s, i) => { s.file = `${code}-${i + 1}.png`; });
     return { product: p, code, variants, options, shots };
@@ -119,7 +125,7 @@ function manifest(made) {
 
 /* ---------- work spread over the processor, one picture per thread at a time ---------- */
 function inParallel(jobs, done) {
-  const threads = Math.max(1, Math.min(6, os.cpus().length - 2, jobs.length));
+  const threads = Math.max(1, Math.min(Number(process.env.RENDER_THREADS) || 6, os.cpus().length - 2, jobs.length));
   let next = 0, finished = 0;
   return Promise.all(Array.from({ length: threads }, () => new Promise((resolve, reject) => {
     const worker = new Worker(fileURLToPath(import.meta.url));
@@ -161,6 +167,59 @@ async function sheets(made) {
   }
 }
 
+/* ---------- corrections to pictures already built ---------- */
+// Reads a PNG written by engine.mjs: RGBA, every line with the "up" filter.
+function pixels(file) {
+  const data = fs.readFileSync(file);
+  const chunks = [];
+  let at = 8, width = 0, height = 0;
+  while (at < data.length) {
+    const length = data.readUInt32BE(at), type = data.toString('latin1', at + 4, at + 8), body = data.subarray(at + 8, at + 8 + length);
+    if (type === 'IHDR') [width, height] = [body.readUInt32BE(0), body.readUInt32BE(4)];
+    if (type === 'IDAT') chunks.push(body);
+    at += length + 12;
+  }
+  const raw = zlib.inflateSync(Buffer.concat(chunks)), line = width * 4, out = new Uint8Array(line * height);
+  for (let y = 0; y < height; y++) for (let x = 0; x < line; x++) {
+    out[y * line + x] = (raw[y * (line + 1) + 1 + x] + (y ? out[(y - 1) * line + x] : 0)) & 255;
+  }
+  return { width, height, out };
+}
+// The strongest opacity along the sides and the bottom: what a cut-off shadow leaves there.
+function edge({ width, height, out }) {
+  let most = 0;
+  for (let y = 0; y < height; y++) most = Math.max(most, out[y * width * 4 + 3], out[(y * width + width - 1) * 4 + 3]);
+  for (let x = 0; x < width; x++) most = Math.max(most, out[((height - 1) * width + x) * 4 + 3]);
+  return most;
+}
+const CUT = 10; // of 255: fainter than this cannot be seen on the backdrops
+
+async function repair(made) {
+  fs.mkdirSync(STAGE, { recursive: true });
+  const jobs = [], byFile = new Map();
+  for (const m of made) for (const s of m.shots) {
+    const old = path.join(OUT, s.file);
+    if (!fs.existsSync(old)) throw new Error(`Missing earlier picture ${s.file}: run without --repair first`);
+    const before = edge(pixels(old));
+    const item = { product: m.product.name.en, alt: s.alt.en, file: null, value: null, edgeBefore: before, edgeAfter: before };
+    if (s.value && s.view !== 'front') item.value = colours[s.colour].name.en;
+    byFile.set(s.file, item);
+    if (before > CUT) jobs.push({ product: m.product, colour: s.colour, view: s.view, size: 720, file: s.file });
+  }
+  console.log(`${byFile.size} pictures checked, ${jobs.length} with a cut-off shadow to render again`);
+  await inParallel(jobs, (job, image, finished) => {
+    const target = path.join(STAGE, job.file);
+    fs.writeFileSync(`${target}.part`, png(job.size, job.size, image));
+    fs.renameSync(`${target}.part`, target);
+    Object.assign(byFile.get(job.file), { file: job.file, edgeAfter: edge({ width: job.size, height: job.size, out: image }) });
+    if (finished % 25 === 0 || finished === jobs.length) console.log(`${finished}/${jobs.length}`);
+  });
+  const items = [...byFile.values()].filter(i => i.file || i.value);
+  fs.writeFileSync(path.join(STAGE, 'repair.json'), JSON.stringify(items, null, 1));
+  console.log(`new pictures ${items.filter(i => i.file).length}, colour links ${items.filter(i => i.value).length}, `
+    + `still cut ${items.filter(i => i.file && i.edgeAfter > CUT).length}`);
+}
+
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   const made = concrete();
@@ -173,6 +232,7 @@ async function main() {
     if (twice.length) throw new Error(`Repeated ${what}: ${twice.join('; ')}`);
   }
   if (process.argv.includes('--sheet')) return sheets(made);
+  if (process.argv.includes('--repair')) return repair(made);
   fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(data, null, 1));
   if (process.argv.includes('--manifest')) return;
 
