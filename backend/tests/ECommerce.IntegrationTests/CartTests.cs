@@ -82,6 +82,8 @@ public class CartTests(TestDatabase database)
             await app.AddAsync(customer, a.VariantId, 0),
             await app.SendAsync(HttpMethod.Post, "cart/merge", new { items = Array.Empty<object>() }, customer.AccessToken),
             await app.MergeAsync(customer, Guid.Empty, Line(a.VariantId, 1)),
+            await PreviewAsync(app, new object[] { null! }),
+            await app.MergeAsync(customer, Guid.NewGuid(), Line(a.VariantId, 1), null!),
         };
 
         Assert.All(refused, r => Assert.Equal((HttpStatusCode.BadRequest, "validation_failed"), (r.Status, r.Code)));

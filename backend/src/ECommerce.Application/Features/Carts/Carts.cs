@@ -13,6 +13,12 @@ public static class CartLimits
     public const int MaxQuantity = 999;
 }
 
+/// <summary>Every entry of the list is an object: `[null]` is not a line.</summary>
+public sealed class NoNullEntriesAttribute : ValidationAttribute
+{
+    public override bool IsValid(object? value) => value is not object?[] entries || entries.All(e => e is not null);
+}
+
 /// <summary>What the client may say about a line: which variant and how many. Never a price.</summary>
 public sealed class CartItemInput
 {
@@ -32,6 +38,7 @@ public sealed class CartQuantityInput
 public sealed class GuestCartRequest
 {
     [Required(ErrorMessage = "required"), MaxLength(CartLimits.MaxLines, ErrorMessage = "too_long")]
+    [NoNullEntries(ErrorMessage = "required")]
     public CartItemInput[]? Items { get; init; }
 }
 
@@ -41,6 +48,7 @@ public sealed class CartMergeRequest
     public Guid? MergeKey { get; init; }
 
     [Required(ErrorMessage = "required"), MaxLength(CartLimits.MaxLines, ErrorMessage = "too_long")]
+    [NoNullEntries(ErrorMessage = "required")]
     public CartItemInput[]? Items { get; init; }
 }
 
