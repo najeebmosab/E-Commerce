@@ -121,6 +121,17 @@ Approved by the owner on 2026-12-11 after reviewing the [project audit](docs/rep
 | DEC-070 | **Responsive picture sizes** (2026-12-14): the owner's instruction to resume Stage 04 asked for them, with existing dependencies and no schema change unless needed, and without replacing stored pictures without approval. Built as narrower copies (320, 480, 800) made from the stored 1600 px picture on request. Changes the "no thumbnails" choice of the Stage 04 plan. |
 | DEC-071 | **A request limit of its own for pictures** (2026-12-14, owner approved): `GET /media/*` is limited to 1,200 a minute per address and counted apart. No other limit changes. |
 | DEC-072 | **Picture corrections applied and Stage 04 closed** (2026-12-14): the owner approved applying the rehearsed repair to `ECommerce_Dev`, keeping the backup and the rollback, and closing Stage 04 if the required gates stayed green; they did ([closure](docs/reports/STAGE_04_CLOSURE_REPORT.md)). Stage 05 is prepared, not authorised for implementation. |
+| DEC-073 | **Stage 05 authorised** (2026-12-14): inventory management as [planned](docs/implementation/STAGE_05_PLAN.md). A stock adjustment takes a signed change, never a replacement total. No migration without approval. The stage is not closed without the owner's approval. |
+
+## Stage 05 Implementation Notes
+
+Routine choices, recorded for review. They are not owner decisions and can be changed.
+
+- The inventory contract gained two fields, `imageUrl` on a row and `counts` on the page, which the approved page design shows.
+- "Low stock" includes out of stock (BR-INV-06).
+- A reused `clientRequestId` returns the first movement (T7), also when the values differ; the dialog detects that and says so.
+- One adjustment changes at most 1,000,000 units.
+- The conditional stock update is inside the inventory service until Stage 07 needs `IStockWriter`.
 
 ## Stage 04 Implementation Notes
 

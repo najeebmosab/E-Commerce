@@ -4,9 +4,9 @@ Last updated: 2026-12-14
 
 ## State
 
-Phases 01 to 03 are **closed**. Phase 04: **Stages 01 to 04 are closed** (DEC-054 to DEC-072; [Stage 04 closure](../reports/STAGE_04_CLOSURE_REPORT.md)). Final code revision `c62a1de`. `ECommerce_Dev` holds 150 products, 32 categories, 15 brands, 480 variants, 579 pictures (corrected 2026-12-14) and one administrator. Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, not fixed), [performance findings](../reports/PERFORMANCE_FINDINGS.md) (LCP not met), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification).
+Phases 01 to 03 are **closed**. Phase 04: **Stages 01 to 04 are closed** (DEC-054 to DEC-072). **Stage 05 is implemented and verified at `f3143a8`, awaiting the owner's review; not closed** (DEC-073; [report](../reports/STAGE_05_IMPLEMENTATION_REPORT.md), [tests](../reports/STAGE_05_TEST_REPORT.md)). `ECommerce_Dev` holds 150 products, 32 categories, 15 brands, 480 variants, 579 pictures (corrected 2026-12-14) and one administrator; its stock reconciles with its history. Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, not fixed), [performance findings](../reports/PERFORMANCE_FINDINGS.md) (LCP not met), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification).
 
-**Next:** **Stage 05, step 1:** `GET /api/v1/admin/inventory` (adminListInventory): one row per variant, search by name or SKU, the filters all, low and out, paging and the low-stock threshold, with its tests ([plan](../implementation/STAGE_05_PLAN.md)). Do not implement Stage 05, push, publish or deploy without the owner's say-so.
+**Next:** the owner's review of Stage 05. Do not close it, start Stage 06, push, publish or deploy without the owner's say-so.
 
 Keep `backend/src/ECommerce.Api/App_Data/demo-repair/` (its journal undoes the picture corrections) and the earlier picture files in `App_Data/media/`: 107 of them are no longer referred to and are kept for that rollback.
 
@@ -64,6 +64,8 @@ Stock is deducted atomically at order placement → unpaid electronic orders exp
 - `screenshots-final-review.spec.ts` and `screenshots-stage-03.spec.ts` also overwrite earlier evidence; restore those folders after a run. `screenshots-stage-04` runs only with `SHOTS=1` and by itself.
 - A new catalog write that picks a slug or checks a shared name must take the catalog lock (`lockCatalog: true`).
 - A list request has at most 5 SQL commands (`QueryCountTests`).
+- Stock changes only by a relative, conditional update with its movement in the same transaction; never "set to".
+- A running API locks the Debug build; build and test with `-c Release` meanwhile, and ask before stopping a process you did not start.
 - A component name containing "gallery" fails the production check.
 - `dotnet publish -r <rid>` rewrites the lock files; restore them.
 - The API must be started from `backend/` with `dotnet run --project`, or from its project folder; elsewhere it finds neither its settings nor the pictures.

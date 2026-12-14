@@ -2,11 +2,11 @@
 
 ## Next
 
-**Stage 05, step 1:** `GET /api/v1/admin/inventory` (adminListInventory): one row per variant, search by name or SKU, the filters all, low and out, paging and the low-stock threshold, with its tests ([plan](docs/implementation/STAGE_05_PLAN.md)). **It starts only when the owner authorises Stage 05.**
+**Owner review of Stage 05** ([report](docs/reports/STAGE_05_IMPLEMENTATION_REPORT.md), [screenshots](docs/reports/stage-05/screenshots/)). The stage is closed only with the owner's approval. Stage 06 starts only when the owner authorises it.
 
 ## Owner
 
-1. Authorise Stage 05, and confirm that the adjust dialog takes a signed change ("+10"), not a new total ([plan](docs/implementation/STAGE_05_PLAN.md#questions-for-authorisation)).
+1. Review Stage 05 and decide whether to close it. Optional: should a reused `clientRequestId` with different values be refused ([observation](docs/reports/STAGE_05_SECURITY_REVIEW_REPORT.md#observations-no-change-made))?
 2. Decide on [PF-003](docs/reports/PERFORMANCE_FINDINGS.md) (largest paint) before public release.
 3. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.
 
@@ -17,6 +17,8 @@ Review [SE-001](docs/security/SECURITY_EXCEPTIONS.md) and the [performance findi
 ## Optional Engineering
 
 - Take the `Microsoft.Extensions.DependencyInjection.Abstractions` patch (10.0.16).
+- Stage 07: extract the conditional stock update behind `IStockWriter` when order placement needs it ([report](docs/reports/STAGE_05_IMPLEMENTATION_REPORT.md#choices-made-while-building)).
+- Measure the read latency of the inventory endpoints.
 - Stage 04 observations without a change: [security](docs/reports/STAGE_04_SECURITY_REPORT.md#observations-no-change-made), [review](docs/reports/STAGE_04_REVIEW_REPORT.md#accepted-limits).
 
 ## Before Deployment

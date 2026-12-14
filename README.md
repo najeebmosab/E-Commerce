@@ -2,7 +2,7 @@
 
 A compact full-stack e-commerce application: a customer storefront and an admin dashboard for a single store with one warehouse, backed by a shared REST API and database.
 
-> **Status: Stages 01 to 04 are closed. Not ready for public deployment.** Accounts work, and the catalog can be browsed and administered. There is no cart and there are no orders yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+> **Status: Stages 01 to 04 are closed; Stage 05 (inventory) awaits review. Not ready for public deployment.** Accounts work, the catalog can be browsed and administered, and stock can be adjusted with a history. There is no cart and there are no orders yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Technology
 
@@ -97,6 +97,7 @@ Password-reset e-mails are not sent anywhere: in development each one is written
 | End-to-end tests | in `e2e/`: `npx playwright test` (starts its own servers; stop yours first) |
 | Check the production build | build the frontend, then in `e2e/`: `npx playwright test --config playwright.production.config.ts` |
 | Catalog screenshots | in `e2e/`, by itself: `SHOTS=1 npx playwright test screenshots-stage-04` |
+| Inventory screenshots | in `e2e/`, by itself: `SHOTS=1 npx playwright test screenshots-stage-05` |
 | Speed measurement | `tools/performance/`, on a throwaway database |
 | Refresh screenshots | in `e2e/`: `npx playwright test screenshots-stage-03` |
 

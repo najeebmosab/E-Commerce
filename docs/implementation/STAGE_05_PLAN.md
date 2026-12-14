@@ -1,6 +1,6 @@
 # Stage 05 Plan: Inventory Management
 
-**Status: proposed, NOT AUTHORISED, not started.** No code, package or database change has been made. It plans the approved [roadmap](IMPLEMENTATION_ROADMAP.md#stage-05--inventory-and-stock-management) scope and adds nothing to it.
+**Status: authorised 2026-12-14 (DEC-073), implemented, awaiting owner review** ([report](../reports/STAGE_05_IMPLEMENTATION_REPORT.md)). It plans the approved [roadmap](IMPLEMENTATION_ROADMAP.md#stage-05--inventory-and-stock-management) scope and adds nothing to it. The text below is the plan as approved.
 
 **Goal:** an administrator sees the stock of every variant, corrects it with a reason, and can explain every quantity from its history.
 
