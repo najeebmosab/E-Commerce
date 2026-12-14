@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { pictureSet } from '../../../core/catalog/media';
 
 export type Backdrop = 'sun' | 'sky' | 'sage' | 'rose' | 'stone' | 'blue';
 
@@ -7,7 +8,12 @@ export type Backdrop = 'sun' | 'sky' | 'sage' | 'rose' | 'stone' | 'blue';
   selector: 'app-product-stage',
   template: `
     @if (image(); as source) {
+      <!-- The sizes come before the address, so that the browser chooses before it asks. -->
       <img
+        [attr.sizes]="set() ? sizes() : null"
+        [attr.srcset]="set()"
+        [attr.width]="width()"
+        [attr.height]="height()"
         [src]="source"
         [alt]="alt()"
         [attr.loading]="eager() ? 'eager' : 'lazy'"
@@ -72,4 +78,14 @@ export class ProductStage {
   readonly alt = input('');
   /** For a picture that is on screen as soon as the page is. */
   readonly eager = input(false);
+  /** The stored picture, when known. */
+  readonly width = input<number | null>(null);
+  readonly height = input<number | null>(null);
+  /** How wide the picture is drawn, as in the `sizes` attribute. */
+  readonly sizes = input('100vw');
+
+  protected readonly set = computed(() => {
+    const source = this.image();
+    return source ? pictureSet(source, this.width()) : null;
+  });
 }

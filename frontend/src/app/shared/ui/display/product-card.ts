@@ -14,7 +14,14 @@ import { StockIndicator } from './stock-indicator';
   imports: [RouterLink, TranslatePipe, ProductStage, Price, StockIndicator],
   template: `
     <div class="shot">
-      <app-product-stage [backdrop]="backdrop()" [image]="image()" [eager]="eager()" />
+      <app-product-stage
+        [backdrop]="backdrop()"
+        [image]="image()"
+        [width]="imageWidth()"
+        [height]="imageHeight()"
+        sizes="(min-width: 40em) 12rem, 40vw"
+        [eager]="eager()"
+      />
       <ng-content select="[cardAction]" />
     </div>
     <h3>
@@ -126,6 +133,8 @@ export class ProductCard {
   readonly eager = input(false);
   readonly brand = input<string | null>(null);
   readonly image = input<string | null>(null);
+  readonly imageWidth = input<number | null>(null);
+  readonly imageHeight = input<number | null>(null);
   readonly backdrop = input<Backdrop>('stone');
   readonly link = input<string | null>(null);
   readonly queryParams = input<Record<string, string> | null>(null);

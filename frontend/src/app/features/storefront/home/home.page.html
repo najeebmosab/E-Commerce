@@ -23,7 +23,11 @@
       @for (category of shown(); track category.id) {
         <li>
           <a routerLink="/products" [queryParams]="{ category: category.slug }">
-            <app-product-stage [backdrop]="backdrop(category.id)" [image]="category.imageUrl" />
+            <app-product-stage
+              [backdrop]="backdrop(category.id)"
+              [image]="category.imageUrl"
+              sizes="5.5rem"
+            />
             <span
               ><bdi>{{ category.name }}</bdi></span
             >

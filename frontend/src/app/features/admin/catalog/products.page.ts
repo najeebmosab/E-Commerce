@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { smallPicture } from '../../../core/catalog/media';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { DataCell, DataColumn, DataList } from '../../../shared/ui/display/data-list';
 import { FilterChips } from '../../../shared/ui/display/filter-chips';
@@ -45,6 +46,7 @@ export class ProductsPage {
   private readonly language = inject(LanguageService);
 
   protected readonly pageSize = PAGE_SIZE;
+  protected readonly small = smallPicture;
   protected readonly tones = TONES;
   protected readonly typed = signal('');
   private readonly q = signal('');

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { smallPicture } from '../../../core/catalog/media';
 import { localized } from '../../../core/catalog/catalog.models';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { ToastService } from '../../../core/notifications/toast.service';
@@ -35,7 +36,7 @@ const MAX_IMAGES = 8;
     <ul aria-labelledby="images-heading">
       @for (row of rows(); track row.image.id) {
         <li>
-          <img [src]="row.image.url" [alt]="row.alt" width="96" height="96" loading="lazy" />
+          <img [src]="small(row.image.url)" [alt]="row.alt" width="96" height="96" loading="lazy" />
           <div class="words">
             <span
               ><bdi>{{ row.alt }}</bdi></span
@@ -106,6 +107,7 @@ const MAX_IMAGES = 8;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductImages {
+  protected readonly small = smallPicture;
   readonly product = input.required<AdminProduct>();
   readonly changed = output<void>();
 

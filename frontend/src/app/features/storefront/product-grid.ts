@@ -19,6 +19,8 @@ import { backdropOf } from './backdrops';
             [from]="product.hasPriceRange"
             [quantity]="product.inStock ? null : 0"
             [image]="product.image?.url ?? null"
+            [imageWidth]="product.image?.width ?? null"
+            [imageHeight]="product.image?.height ?? null"
             [backdrop]="backdrop(product.id)"
             [link]="'/products/' + product.slug"
           />

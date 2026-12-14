@@ -85,7 +85,7 @@ Admin only. In order:
 3. Read dimensions before decoding; refuse above 25 megapixels (decompression bombs).
 4. Decode and **re-encode to WebP** with SkiaSharp. This discards metadata (including location) and anything appended to the file.
 5. Name = random GUID + `.webp`, written outside the web root. The client's file name is never used.
-6. Served by `/media/{storageKey}` after matching the key's exact format, with `Content-Type: image/webp` and `nosniff`.
+6. Served by `/media/{storageKey}` after matching the key's exact format, with `Content-Type: image/webp` and `nosniff`. A narrower copy is made only for the widths 320, 480 and 800 (`?w=`), from the stored picture, one at a time, once; any other width is refused, so requests cannot produce files without end (DEC-070).
 
 ## Payment security
 

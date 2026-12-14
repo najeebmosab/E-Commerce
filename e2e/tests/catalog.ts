@@ -90,7 +90,15 @@ export async function publish(
     brandId = null,
     price = 100,
     stock = 5,
-  }: { name: string; categoryId: number; brandId?: number | null; price?: number; stock?: number },
+    pictureSize = 600,
+  }: {
+    name: string;
+    categoryId: number;
+    brandId?: number | null;
+    price?: number;
+    stock?: number;
+    pictureSize?: number;
+  },
 ): Promise<Published> {
   const product = await post<{ id: number; slug: string; rowVersion: string }>(
     request,
@@ -109,7 +117,7 @@ export async function publish(
     headers,
     multipart: {
       altEn: `${name} on a table`,
-      file: { name: 'photo.png', mimeType: 'image/png', buffer: png(600, 600) },
+      file: { name: 'photo.png', mimeType: 'image/png', buffer: png(pictureSize, pictureSize) },
     },
     ignoreHTTPSErrors: true,
   });

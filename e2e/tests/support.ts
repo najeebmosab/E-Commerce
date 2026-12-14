@@ -10,16 +10,6 @@ export const THEMES = ['light', 'dark'] as const;
 /** An error status that a test expects, so it is not reported as a problem. */
 export type Allow = (status: number, path: string) => void;
 
-/**
- * One stored size per uploaded picture was approved (STAGE_04_PLAN.md: 1600 px, no thumbnails), so Angular
- * says that a large upload is bigger than the box it is shown in. That is PF-004. Only this message, and only
- * for uploaded pictures, is let through.
- */
-const knownOversize = (text: string) =>
-  text.includes('NG0913') &&
-  text.includes('/api/v1/media/') &&
-  text.includes('intrinsic file dimensions much larger');
-
 /** Every test fails on a script error, a console error or an unexpected failed request. */
 export const test = base.extend<{ problems: string[]; allow: Allow; allowed: [number, string][] }>({
   // A visitor without a session is told so when the application starts.
@@ -32,7 +22,7 @@ export const test = base.extend<{ problems: string[]; allow: Allow; allowed: [nu
         allowed.some(([code, path]) => status.includes(String(code)) && url.includes(path));
       page.on('pageerror', (error) => problems.push(`script error: ${error.message}`));
       page.on('console', (message) => {
-        if (expected(message.text(), message.location().url) || knownOversize(message.text())) {
+        if (expected(message.text(), message.location().url)) {
           return;
         }
         if (message.type() === 'error' || message.type() === 'warning') {

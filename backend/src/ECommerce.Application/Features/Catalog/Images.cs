@@ -10,6 +10,8 @@ public static class ImageLimits
     public const int MaxPixels = 25_000_000;
     public const int MaxPerProduct = 8;
     public const int StoredLongestSide = 1600;
+    /// <summary>The smaller widths a stored picture is also served in (<c>?w=</c>), and no others.</summary>
+    public static readonly IReadOnlyList<int> ServedWidths = [320, 480, 800];
     public const int AltLength = 200;
 }
 
@@ -45,8 +47,11 @@ public interface IMediaStorage
     /// <summary>Stores a processed image under a new name of the server's own making and returns it.</summary>
     Task<string> SaveAsync(byte[] webp, CancellationToken cancellationToken);
 
-    /// <summary>Null if the name is not one of ours or there is no such file.</summary>
-    Stream? Open(string key);
+    /// <summary>
+    /// Null if the name is not one of ours or there is no such file. With a width, one of
+    /// <see cref="ImageLimits.ServedWidths"/>, a copy of that width; a narrower picture is given as it is.
+    /// </summary>
+    Task<Stream?> OpenAsync(string key, int? width, CancellationToken cancellationToken);
 
     void Delete(string key);
 }

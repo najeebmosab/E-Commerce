@@ -42,9 +42,15 @@ public sealed class CatalogController(
 
     [HttpGet("media/{storageKey}", Name = "getImage")]
     [ProducesResponseType<FileStreamResult>(StatusCodes.Status200OK, "image/webp")]
-    public IActionResult Image(string storageKey)
+    public async Task<IActionResult> Image(string storageKey, [FromQuery] int? w, CancellationToken cancellationToken)
     {
-        if (media.Open(storageKey) is not { } stream)
+        // Only the listed widths, so that nobody can make the server produce copies without end.
+        if (w is { } width && !ImageLimits.ServedWidths.Contains(width))
+        {
+            return NotFound();
+        }
+
+        if (await media.OpenAsync(storageKey, w, cancellationToken) is not { } stream)
         {
             return NotFound();
         }

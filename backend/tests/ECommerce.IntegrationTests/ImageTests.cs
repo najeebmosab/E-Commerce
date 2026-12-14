@@ -140,6 +140,56 @@ public class ImageTests(TestDatabase database)
     }
 
     [Fact]
+    public async Task A_listed_narrower_width_is_served_and_nothing_else_is_produced()
+    {
+        await using var app = new AuthHarness(database);
+        var admin = await app.NewAdminAsync();
+        var product = await app.NewProductAsync(admin);
+        var image = Expect(HttpStatusCode.Created,
+            await UploadAsync(app, admin.AccessToken, product.Id(), Picture(900, 600)));
+        var url = image.GetProperty("url").GetString()!;
+        var copies = Path.Combine(app.Api.MediaFolder, "sizes");
+
+        async Task<(int Width, int Height)> SizeOf(string address)
+        {
+            var (content, response) = await DownloadAsync(app, address);
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Contains("immutable", response.Headers.CacheControl!.ToString());
+            using var codec = SKCodec.Create(SKData.CreateCopy(content));
+            return (codec.Info.Width, codec.Info.Height);
+        }
+
+        Assert.Equal((320, 213), await SizeOf(url + "?w=320"));
+        Assert.Equal((800, 533), await SizeOf(url + "?w=800"));
+        Assert.Equal((900, 600), await SizeOf(url));
+        Assert.Equal((320, 213), await SizeOf(url + "?w=320"));
+        Assert.Equal(2, Directory.GetFiles(copies).Length);
+
+        foreach (var width in new[] { "321", "0", "-320", "100000" })
+        {
+            var (_, refused) = await DownloadAsync(app, url + "?w=" + width);
+            Assert.Equal(HttpStatusCode.NotFound, refused.StatusCode);
+        }
+
+        var (_, notANumber) = await DownloadAsync(app, url + "?w=abc");
+        Assert.Equal(HttpStatusCode.BadRequest, notANumber.StatusCode);
+        Assert.Equal(2, Directory.GetFiles(copies).Length);
+
+        // A picture narrower than asked is given as it is.
+        var second = Expect(HttpStatusCode.Created,
+            await UploadAsync(app, admin.AccessToken, product.Id(), Picture(200, 200)));
+        Assert.Equal((200, 200), await SizeOf(second.GetProperty("url").GetString()! + "?w=320"));
+
+        // Deleting a picture takes its copies with it.
+        var deleted = await app.SendAsync(
+            HttpMethod.Delete, $"admin/products/{product.Id()}/images/{image.Id()}", bearer: admin.AccessToken);
+        Assert.Equal(HttpStatusCode.NoContent, deleted.Status);
+        Assert.Empty(Directory.GetFiles(copies));
+        var (_, gone) = await DownloadAsync(app, url + "?w=320");
+        Assert.Equal(HttpStatusCode.NotFound, gone.StatusCode);
+    }
+
+    [Fact]
     public async Task Anything_appended_to_a_picture_is_left_behind()
     {
         await using var app = new AuthHarness(database);

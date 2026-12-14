@@ -73,6 +73,24 @@ for (const language of LANGUAGES) {
   });
 }
 
+test('a large upload reaches a phone in the size its card needs', async ({ page, request }) => {
+  const token = await adminToken(request);
+  const { id: categoryId } = await post(request, token, 'admin/categories', {
+    name: { en: unique('Sizes') },
+  });
+  const word = unique('Poster').replace(/\s/g, '');
+  await publish(request, token, { name: word, categoryId, pictureSize: 2000 });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/products?q=${word}`);
+  await ready(page, 'ltr');
+  const card = page.locator('app-product-card img');
+  await expect.poll(() => card.evaluate((img: HTMLImageElement) => img.currentSrc)).toContain('?w=320');
+  await expect(card).toHaveAttribute('loading', 'eager');
+  // Angular reports an oversized picture after the page has settled; any such warning fails the test.
+  await page.waitForTimeout(3000);
+});
+
 test('the price and availability follow the chosen variant', async ({ page, request }) => {
   const token = await adminToken(request);
   const { id: categoryId } = await post(request, token, 'admin/categories', {
@@ -144,6 +162,12 @@ test('the price and availability follow the chosen variant', async ({ page, requ
   await page.getByRole('group', { name: 'Size' }).getByRole('radio', { name: 'Large' }).check();
   await expect(page.locator('.price strong')).toHaveText('₪180.00');
   await expect(page.getByText('Out of stock')).toBeVisible();
+
+  // An 800 px picture on a 390 px phone: the 480 px copy is enough, and it says how large it is.
+  const shown = page.locator('app-product-pictures img').first();
+  await expect.poll(() => shown.evaluate((img: HTMLImageElement) => img.currentSrc)).toContain('?w=480');
+  await expect(shown).toHaveAttribute('width', '800');
+  await expect(shown).toHaveAttribute('height', '800');
 
   await expect(page.getByText('1 of 2')).toBeVisible();
   await page.getByRole('button', { name: 'Show picture 2' }).click();

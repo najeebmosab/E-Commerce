@@ -216,7 +216,15 @@ test('pictures: bad files are refused, a real one is stored and the product is p
   await expect(dialog).toHaveCount(0);
   const picture = page.getByRole('img', { name: 'A blue vase' });
   await expect(picture).toBeVisible();
-  await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(1600);
+  // The administration shows a small copy; the stored picture keeps its 1600 px.
+  await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(320);
+  const stored = await picture.evaluate(async (img: HTMLImageElement) => {
+    const original = new Image();
+    original.src = img.src.split('?')[0];
+    await original.decode();
+    return original.naturalWidth;
+  });
+  expect(stored).toBe(1600);
 
   await page.locator('#product-status').selectOption('Published');
   await page.getByTestId('save-product').click();
@@ -266,6 +274,16 @@ test('the product list searches by name or SKU and filters by status', async ({
   await expect(rows).toHaveCount(1);
   await expect(rows.first()).toContainText(`${word} sold`);
   await expect(rows.first()).toContainText('7');
+  // S4-07: the edit button has a column of its own, beside the details and never on a line by itself.
+  const button = (await rows.first().getByRole('link', { name: /^Edit / }).boundingBox())!;
+  const details = await rows.first().evaluate((row) =>
+    [...row.querySelectorAll(':scope > div:not(.actions)')].map((cell) => {
+      const box = cell.getBoundingClientRect();
+      return { right: box.right, bottom: box.bottom };
+    }),
+  );
+  expect(Math.max(...details.map((cell) => cell.right))).toBeLessThanOrEqual(button.x + 1);
+  expect(button.y).toBeLessThan(Math.max(...details.map((cell) => cell.bottom)));
   expect(await violations(page)).toEqual([]);
   expect(await overflowing(page)).toEqual([]);
 

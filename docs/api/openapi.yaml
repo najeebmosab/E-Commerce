@@ -272,7 +272,7 @@ paths:
       x-business-rules: BR-CAT-05
       x-requirements:
       - FR-CAT-06
-      description: storageKey must match the server's name format; no path segments
+      description: storageKey must match the server's name format; no path segments. w serves a narrower copy, never a wider one; any other w is 404
       x-rate-limit: 300 / minute per IP
       parameters:
       - name: storageKey
@@ -280,6 +280,13 @@ paths:
         required: true
         schema:
           type: string
+      - name: w
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int64
+        description: 320, 480 or 800; left out for the stored picture
       responses:
         '200':
           description: Success

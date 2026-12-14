@@ -99,8 +99,9 @@ An uploaded image (WebP), long-lived cache.
 |---|---|
 | Authentication / role | None |
 | Ownership | - |
+| Query | `w` (320, 480 or 800; left out for the stored picture) |
 | Response | 200, `binary` |
-| Validation | storageKey must match the server's name format; no path segments |
+| Validation | storageKey must match the server's name format; no path segments. w serves a narrower copy, never a wider one; any other w is 404 |
 | Errors | 404 `not_found` |
 | Rate limit | 300 / minute per IP |
 | Rules / requirements | BR-CAT-05 / FR-CAT-06 |

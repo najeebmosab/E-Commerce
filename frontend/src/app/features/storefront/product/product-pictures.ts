@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ProductImage } from '../../../core/catalog/catalog.models';
+import { pictureSet } from '../../../core/catalog/media';
 import { Backdrop, ProductStage } from '../../../shared/ui/display/product-stage';
 
 /** The pictures of a product: swiped through on a phone, with a button for each. */
@@ -27,6 +28,8 @@ import { Backdrop, ProductStage } from '../../../shared/ui/display/product-stage
           <li>
             <app-product-stage [backdrop]="backdrop()">
               <img
+                sizes="(min-width: 80em) 44rem, (min-width: 64em) 52vw, 85vw"
+                [attr.srcset]="pictureSet(image.url, image.width)"
                 [src]="image.url"
                 [alt]="image.alt"
                 [width]="image.width"
@@ -131,6 +134,7 @@ import { Backdrop, ProductStage } from '../../../shared/ui/display/product-stage
 export class ProductPictures {
   readonly images = input.required<readonly ProductImage[]>();
   readonly backdrop = input<Backdrop>('stone');
+  protected readonly pictureSet = pictureSet;
 
   private readonly strip = viewChild.required<ElementRef<HTMLElement>>('strip');
   /** Starts again at the first picture when the pictures change. */
