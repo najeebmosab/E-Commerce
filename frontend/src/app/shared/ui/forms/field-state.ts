@@ -13,8 +13,9 @@ export function problemOf(control: AbstractControl): FieldProblem | null {
   if (!errors || !touched) {
     return null;
   }
-  if (errors['server']) {
-    return errors['server'] as FieldProblem;
+  // A problem that already names its message: from the server, or from a validator of its own.
+  if (errors['server'] || errors['problem']) {
+    return (errors['server'] ?? errors['problem']) as FieldProblem;
   }
   if (errors['required']) {
     return { code: 'required' };

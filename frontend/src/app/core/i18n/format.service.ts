@@ -26,4 +26,13 @@ export class FormatService {
       timeZone: 'Asia/Jerusalem',
     }).format(value);
   }
+
+  /** A moment, in the store's time zone. */
+  dateTime(value: Date): string {
+    return new Intl.DateTimeFormat(this.language.current().dateLocale, {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+      timeZone: 'Asia/Jerusalem',
+    }).format(value);
+  }
 }

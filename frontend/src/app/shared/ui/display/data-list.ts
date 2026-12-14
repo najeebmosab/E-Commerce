@@ -19,7 +19,7 @@ export interface DataColumn {
   /** Translation key of the column heading. */
   label: string;
   /** Where the cell goes on a phone card. */
-  area: 'media' | 'title' | 'value' | 'chip' | 'meta' | 'actions';
+  area: 'media' | 'title' | 'value' | 'chip' | 'meta' | 'actions' | 'toolbar';
 }
 
 /** The content of one column: `<ng-template appDataCell="price" let-row>`. */
@@ -52,7 +52,11 @@ export class DataCell {
               @for (column of columns(); track column.key) {
                 <th scope="col" [class]="column.area">
                   <span
-                    [class.visually-hidden]="column.area === 'media' || column.area === 'actions'"
+                    [class.visually-hidden]="
+                      column.area === 'media' ||
+                      column.area === 'actions' ||
+                      column.area === 'toolbar'
+                    "
                     >{{ column.label | translate }}</span
                   >
                 </th>

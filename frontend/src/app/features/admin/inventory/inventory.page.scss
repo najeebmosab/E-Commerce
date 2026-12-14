@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+app-search-box,
+app-filter-chips {
+  display: block;
+}
+img,
+.no-image {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--r-s);
+  object-fit: cover;
+}
+.no-image {
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.words {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+small {
+  color: var(--muted);
+  font-weight: var(--fw-regular);
+}

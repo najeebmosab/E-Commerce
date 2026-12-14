@@ -12,7 +12,8 @@
       "overview": "Overview",
       "more": "More",
       "categories": "Categories",
-      "products": "Products"
+      "products": "Products",
+      "inventory": "Inventory"
     },
     "viewStore": "View store",
     "save": "Save",
@@ -184,6 +185,39 @@
       "deleted": "Picture deleted",
       "deleteTitle": "Delete picture?",
       "deleteMessage": "“{{name}}” will be removed. This cannot be undone."
+    },
+    "inventory": {
+      "title": "Inventory",
+      "filter": "Filter by stock",
+      "all": "All",
+      "low": "Low stock",
+      "out": "Out of stock",
+      "available": "Available",
+      "empty": "No variants yet.",
+      "nothingLow": "Nothing is running low.",
+      "nothingOut": "Nothing is out of stock.",
+      "adjust": "Adjust",
+      "adjustNamed": "Adjust stock of {{name}}",
+      "adjustTitle": "Adjust stock",
+      "historyNamed": "Stock history of {{name}}",
+      "historyTitle": "Stock history",
+      "change": "Change by",
+      "changeHint": "Use a minus sign to remove stock, for example -2.",
+      "current": "Current quantity",
+      "after": "New quantity",
+      "note": "Reason",
+      "noteHint": "Required. It is kept in the history.",
+      "save": "Save adjustment",
+      "saved": "Stock updated",
+      "insufficient": "The stock changed in the meantime and this would take it below 0. The current quantity is shown now.",
+      "earlierSaved": "An earlier attempt had already been saved, so this change was not applied. Close and check the stock before adjusting again.",
+      "noHistory": "No changes recorded yet.",
+      "type": {
+        "Initial": "Opening stock",
+        "Adjustment": "Manual adjustment",
+        "OrderPlaced": "Order",
+        "OrderCancelled": "Cancelled order"
+      }
     }
   }
 }

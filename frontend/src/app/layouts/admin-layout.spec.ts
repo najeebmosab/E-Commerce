@@ -28,6 +28,7 @@ describe('administration layout', () => {
         '/admin',
         '/admin/products',
         '/admin/categories',
+        '/admin/inventory',
         '/profile',
         '#main',
       ]).toContain(href);
@@ -36,6 +37,7 @@ describe('administration layout', () => {
       '/admin',
       '/admin/products',
       '/admin/categories',
+      '/admin/inventory',
       '/',
     ]);
   });

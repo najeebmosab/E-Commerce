@@ -26,4 +26,9 @@ export const ADMIN_ROUTES: Routes = [
     title: 'admin.categories.title',
     loadComponent: () => import('./catalog/categories.page').then((m) => m.CategoriesPage),
   },
+  {
+    path: 'inventory',
+    title: 'admin.inventory.title',
+    loadComponent: () => import('./inventory/inventory.page').then((m) => m.InventoryPageView),
+  },
 ];

@@ -72,7 +72,9 @@
       "invalid_choice": "This choice is not allowed.",
       "out_of_range": "This number is out of range.",
       "sku_taken": "This SKU is already used.",
-      "too_many_images": "A product has at most 8 pictures."
+      "too_many_images": "A product has at most 8 pictures.",
+      "signed_number": "Enter a whole number other than 0, such as +10 or -3.",
+      "below_zero": "Stock cannot go below 0."
     },
     "preferences": "Preferences"
   }
