@@ -30,6 +30,7 @@ public static class ErrorCodes
     public const string InvalidTransition = "invalid_transition";
     public const string PublishRequirementsNotMet = "publish_requirements_not_met";
     public const string InvalidImage = "invalid_image";
+    public const string InsufficientStock = "insufficient_stock";
 
     /// <summary>Field-level codes allowed inside <c>errors</c>.</summary>
     public static readonly IReadOnlySet<string> Fields = new HashSet<string>

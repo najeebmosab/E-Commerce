@@ -6491,6 +6491,8 @@ components:
           type: boolean
         isActive:
           type: boolean
+        imageUrl:
+          type: string
       required:
       - variantId
       - productName
@@ -6498,6 +6500,22 @@ components:
       - quantity
       - isLowStock
       - isActive
+    InventoryCounts:
+      type: object
+      properties:
+        all:
+          type: integer
+          format: int64
+        low:
+          type: integer
+          format: int64
+        out:
+          type: integer
+          format: int64
+      required:
+      - all
+      - low
+      - out
     InventoryPage:
       type: object
       properties:
@@ -6520,6 +6538,8 @@ components:
         lowStockThreshold:
           type: integer
           format: int64
+        counts:
+          $ref: '#/components/schemas/InventoryCounts'
       required:
       - items
       - page
@@ -6527,6 +6547,7 @@ components:
       - totalItems
       - totalPages
       - lowStockThreshold
+      - counts
     AdjustmentRequest:
       type: object
       properties:

@@ -53,4 +53,32 @@ public class QueryCountTests(TestDatabase database)
 
         Assert.InRange(commands, 1, 5);
     }
+
+    [Theory]
+    [InlineData("admin/inventory?pageSize=100")]
+    [InlineData("admin/inventory?pageSize=100&filter=low&q=INV")]
+    [InlineData("admin/inventory/{0}/movements?pageSize=100")]
+    public async Task An_inventory_list_takes_at_most_five_commands(string address)
+    {
+        await using var app = new AuthHarness(database, new()
+        {
+            ["Logging:LogLevel:Microsoft.EntityFrameworkCore.Database.Command"] = "Information",
+        });
+        var admin = await app.NewAdminAsync();
+        var variants = new List<int>();
+        for (var i = 0; i < 3; i++)
+        {
+            variants.Add((await app.NewStockedAsync(admin, 2)).Id());
+            Expect(HttpStatusCode.Created, await app.AdjustAsync(admin, variants[0], 1));
+        }
+
+        var path = string.Format(System.Globalization.CultureInfo.InvariantCulture, address, variants[0]);
+        var before = app.Api.Logs.Count(line => line.Contains(Executed, StringComparison.Ordinal));
+        var page = Expect(HttpStatusCode.OK,
+            await app.SendAsync(HttpMethod.Get, path, bearer: admin.AccessToken, language: "ar"));
+        var commands = app.Api.Logs.Count(line => line.Contains(Executed, StringComparison.Ordinal)) - before;
+
+        Assert.True(page.Items().Count >= 3);
+        Assert.InRange(commands, 1, 5);
+    }
 }

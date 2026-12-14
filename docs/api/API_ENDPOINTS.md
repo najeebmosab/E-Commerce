@@ -840,7 +840,7 @@ Stock per variant.
 | Authentication / role | Bearer, Admin |
 | Ownership | - |
 | Query | `q` (name or SKU); `filter` (default all); `page` (1-based, default 1); `pageSize` (default 20; capped at 100 (48 on the storefront)) |
-| Response | 200, `InventoryPage`: `items`, `page`, `pageSize`, `totalItems`, `totalPages`, `lowStockThreshold` |
+| Response | 200, `InventoryPage`: `items`, `page`, `pageSize`, `totalItems`, `totalPages`, `lowStockThreshold`, `counts` |
 | Pagination | `page`, `pageSize` |
 | Rate limit | 300 / minute per IP |
 | Rules / requirements | BR-INV-01, BR-INV-06 / FR-INV-01, FR-INV-04 |

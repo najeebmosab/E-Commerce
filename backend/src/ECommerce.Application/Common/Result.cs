@@ -22,6 +22,7 @@ public enum AppError
     FileTooLarge,
     UnsupportedMediaType,
     InvalidImage,
+    InsufficientStock,
 }
 
 /// <param name="Field">The request field, in camelCase.</param>

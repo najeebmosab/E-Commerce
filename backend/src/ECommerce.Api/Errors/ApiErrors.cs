@@ -57,6 +57,7 @@ public static class ApiErrors
             AppError.FileTooLarge => (StatusCodes.Status413PayloadTooLarge, ErrorCodes.FileTooLarge),
             AppError.UnsupportedMediaType => (StatusCodes.Status415UnsupportedMediaType, ErrorCodes.UnsupportedMediaType),
             AppError.InvalidImage => (StatusCodes.Status422UnprocessableEntity, ErrorCodes.InvalidImage),
+            AppError.InsufficientStock => (StatusCodes.Status409Conflict, ErrorCodes.InsufficientStock),
             _ => throw new ArgumentOutOfRangeException(nameof(failure), failure.Error, "Unmapped error."),
         };
         var problem = new ProblemDetails { Status = status };

@@ -1,6 +1,8 @@
 using ECommerce.Application.Features.Catalog;
+using ECommerce.Application.Features.Inventory;
 using ECommerce.Infrastructure.Auditing;
 using ECommerce.Infrastructure.Catalog.Media;
+using ECommerce.Infrastructure.Inventory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -17,6 +19,7 @@ internal static class CatalogRegistration
         services.AddScoped<IVariantService, VariantService>();
         services.AddScoped<IImageService, ImageService>();
         services.AddScoped<IStorefrontService, StorefrontService>();
+        services.AddScoped<IInventoryService, InventoryService>();
         services.AddScoped<DemoCatalogSeeder>();
         services.AddScoped<DemoCatalogExpander>();
         services.AddScoped<DemoPictureRepairer>();
