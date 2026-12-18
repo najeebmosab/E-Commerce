@@ -10,7 +10,7 @@ import { Logo } from '../shared/ui/logo';
 import { HeaderNav } from '../shared/ui/navigation/header-nav';
 import { TabBar } from '../shared/ui/navigation/tab-bar';
 import { ThemeToggle } from '../shared/ui/theme-toggle';
-import { accountEntry, cartEntry, storeEntries } from './navigation';
+import { accountEntry, cartEntry, ordersEntry, storeEntries } from './navigation';
 import { SkipLink } from './skip-link';
 
 @Component({
@@ -37,9 +37,13 @@ export class StorefrontLayout {
   // FR-SET-01: how to reach the store, on every page.
   protected readonly store = rxResource({ stream: () => this.catalog.store() });
 
-  protected readonly headerItems = computed(() => storeEntries(this.auth.isAdmin()));
+  protected readonly headerItems = computed(() => [
+    ...storeEntries(this.auth.isAdmin()),
+    ...(this.cart.shopper() === 'customer' ? [ordersEntry()] : []),
+  ]);
   protected readonly tabItems = computed(() => [
     ...storeEntries(this.auth.isAdmin()),
+    ...(this.cart.shopper() === 'customer' ? [ordersEntry()] : []),
     ...(this.cart.shopper() === 'none' ? [] : [cartEntry(this.cart.count())]),
     accountEntry(this.auth.signedIn()),
   ]);

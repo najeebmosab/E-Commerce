@@ -31,6 +31,10 @@ export function cartEntry(count: number): NavItem {
   };
 }
 
+export function ordersEntry(): NavItem {
+  return { id: 'orders', label: 'storefront.nav.orders', icon: 'bi-receipt', link: '/orders' };
+}
+
 export function accountEntry(signedIn: boolean): NavItem {
   return {
     id: 'account',
@@ -45,4 +49,9 @@ export const ADMIN_ENTRIES: readonly NavItem[] = [
   { id: 'products', label: 'admin.nav.products', icon: 'bi-box-seam', link: '/admin/products' },
   { id: 'categories', label: 'admin.nav.categories', icon: 'bi-tags', link: '/admin/categories' },
   { id: 'inventory', label: 'admin.nav.inventory', icon: 'bi-boxes', link: '/admin/inventory' },
+  { id: 'orders', label: 'admin.nav.orders', icon: 'bi-receipt', link: '/admin/orders' },
+  { id: 'coupons', label: 'admin.nav.coupons', icon: 'bi-ticket-perforated', link: '/admin/coupons' },
 ];
+
+/** Administration sections that live in the More menu on a phone, where the tab bar has room for five. */
+export const MORE_ENTRIES: readonly string[] = ['categories', 'coupons'];

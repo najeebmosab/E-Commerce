@@ -32,7 +32,7 @@ interface Change {
   done?: () => void;
 }
 
-/** PG-S04: review and adjust the cart. Checkout arrives with its own page, so there is no button yet. */
+/** PG-S04: review and adjust the cart, then go to checkout. */
 @Component({
   selector: 'app-cart-page',
   imports: [

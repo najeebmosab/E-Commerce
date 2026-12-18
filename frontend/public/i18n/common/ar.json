@@ -75,8 +75,44 @@
       "too_many_images": "للمنتج 8 صور على الأكثر.",
       "signed_number": "أدخل عدداً صحيحاً غير الصفر، مثل ⁦+10⁩ أو ⁦-3⁩.",
       "below_zero": "لا يمكن أن يقل المخزون عن 0.",
-      "password_incorrect": "كلمة المرور الحالية غير صحيحة."
+      "password_incorrect": "كلمة المرور الحالية غير صحيحة.",
+      "code_taken": "هذا الرمز مستخدم بالفعل.",
+      "below_redeemed": "لا يمكن أن يقل الحد عن عدد مرات استخدام القسيمة حتى الآن."
     },
-    "preferences": "التفضيلات"
+    "preferences": "التفضيلات",
+    "order": {
+      "subtotal": "المجموع الفرعي",
+      "discount": "الخصم",
+      "delivery": "التوصيل",
+      "free": "مجاني",
+      "total": "الإجمالي",
+      "taxIncluded": "شامل ضريبة القيمة المضافة ({{rate}}%)",
+      "lineEach": "{{price}} للقطعة × {{count}}",
+      "status": {
+        "PendingPayment": "بانتظار الدفع",
+        "Confirmed": "مؤكد",
+        "Processing": "قيد التجهيز",
+        "Shipped": "تم الشحن",
+        "Delivered": "تم التسليم",
+        "DeliveryFailed": "تعذّر التسليم",
+        "Cancelled": "ملغى"
+      },
+      "payment": {
+        "Pending": "الدفع معلّق",
+        "Paid": "مدفوع",
+        "Voided": "لا مبلغ مستحق",
+        "RefundRequired": "يلزم استرداد",
+        "Refunded": "تم الاسترداد"
+      },
+      "method": {
+        "CashOnDelivery": "الدفع عند الاستلام",
+        "Electronic": "دفع إلكتروني (تجريبي)"
+      },
+      "attempt": {
+        "Initiated": "بدأت",
+        "Succeeded": "نجحت",
+        "Failed": "فشلت"
+      }
+    }
   }
 }

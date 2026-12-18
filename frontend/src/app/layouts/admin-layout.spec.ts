@@ -29,6 +29,8 @@ describe('administration layout', () => {
         '/admin/products',
         '/admin/categories',
         '/admin/inventory',
+        '/admin/orders',
+        '/admin/coupons',
         '/profile',
         '#main',
       ]).toContain(href);
@@ -38,6 +40,8 @@ describe('administration layout', () => {
       '/admin/products',
       '/admin/categories',
       '/admin/inventory',
+      '/admin/orders',
+      '/admin/coupons',
       '/',
     ]);
   });
@@ -49,7 +53,7 @@ describe('administration layout', () => {
     expect(page.querySelector('[data-testid=view-store]')?.getAttribute('href')).toBe('/');
   });
 
-  it('opens "More" with the account, the store, preferences and sign out', async () => {
+  it('opens "More" with the sections that do not fit the tab bar, the account, the store, preferences and sign out', async () => {
     const page = await render();
 
     page.querySelector<HTMLButtonElement>('app-tab-bar [data-nav=more]')!.click();
@@ -57,7 +61,7 @@ describe('administration layout', () => {
 
     const dialog = document.querySelector('[role=dialog]')!;
     expect(dialog.getAttribute('aria-labelledby')).toBe('admin-more-title');
-    expect(links(dialog)).toEqual(['/profile', '/']);
+    expect(links(dialog)).toEqual(['/admin/categories', '/admin/coupons', '/profile', '/']);
     expect(dialog.querySelector('app-sign-out-button')).not.toBeNull();
     expect(dialog.querySelector('[data-testid=more-preferences]')).not.toBeNull();
   });

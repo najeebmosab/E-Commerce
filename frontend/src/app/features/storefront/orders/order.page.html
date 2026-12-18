@@ -1,0 +1,134 @@
+<app-resource-state
+  skeleton="list"
+  [loading]="order.isLoading() && !current()"
+  [failed]="!!order.error() && !missing()"
+  (retry)="order.reload()"
+>
+  @if (missing()) {
+    <app-notice kind="warn" heading="storefront.orders.notFoundHeading" data-testid="order-missing">
+      {{ 'storefront.orders.notFoundText' | translate }}
+      <a noticeAction routerLink="/orders" class="btn btn-outline-secondary">{{
+        'storefront.orders.back' | translate
+      }}</a>
+    </app-notice>
+  } @else if (current(); as o) {
+    <a routerLink="/orders" class="text-link back">{{ 'storefront.orders.back' | translate }}</a>
+    <h1 class="page-title mb-2">
+      {{ 'storefront.orders.order' | translate }}
+      <bdi dir="ltr" data-testid="order-number">{{ o.orderNumber }}</bdi>
+    </h1>
+    <p class="chips">
+      <app-order-status [status]="o.status" [payment]="o.paymentStatus" />
+      <small>{{ format.dateTime(date(o.placedAt)) }}</small>
+    </p>
+
+    @if (placed() && o.status !== 'Cancelled') {
+      <app-notice kind="ok" heading="storefront.orders.placedHeading" data-testid="order-placed">
+        {{ 'storefront.orders.placedText' | translate }}
+      </app-notice>
+    }
+    @if (cancelFailed()) {
+      <app-notice kind="danger">{{ 'storefront.orders.cancelFailed' | translate }}</app-notice>
+    }
+    @if (o.canPay) {
+      <app-notice kind="warn" heading="storefront.orders.awaitingHeading">
+        {{ 'storefront.orders.awaitingText' | translate }}
+        <a noticeAction [routerLink]="['/pay', o.orderNumber]" class="btn btn-primary" data-testid="pay-now">{{
+          'storefront.orders.payNow' | translate
+        }}</a>
+      </app-notice>
+    }
+    @if (o.paymentStatus === 'RefundRequired') {
+      <app-notice kind="info">{{ 'storefront.orders.refundNote' | translate }}</app-notice>
+    }
+
+    <div class="layout">
+      <div class="parts">
+        <section class="panel tessel" aria-labelledby="lines-heading">
+          <h2 id="lines-heading">{{ 'storefront.orders.items' | translate: { count: o.lines.length } }}</h2>
+          <app-order-lines [lines]="o.lines" />
+        </section>
+
+        <section class="panel tessel" aria-labelledby="timeline-heading">
+          <h2 id="timeline-heading">{{ 'storefront.orders.timeline' | translate }}</h2>
+          <ol class="timeline">
+            @for (entry of o.timeline; track $index) {
+              <li>
+                <b>{{ 'common.order.status.' + entry.status | translate }}</b>
+                <small>{{ format.dateTime(date(entry.at)) }}</small>
+                @if (entry.reason) {
+                  <small
+                    ><bdi>{{ entry.reason }}</bdi></small
+                  >
+                }
+              </li>
+            }
+          </ol>
+        </section>
+      </div>
+
+      <aside class="parts">
+        <section class="panel tessel" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">{{ 'storefront.cart.summary' | translate }}</h2>
+          <app-order-totals
+            [subtotal]="o.subtotal"
+            [discount]="o.discount"
+            [couponCode]="o.couponCode"
+            [deliveryFee]="o.deliveryFee"
+            [total]="o.total"
+            [taxRate]="o.taxRate"
+            [taxAmount]="o.taxAmount"
+            [taxIncluded]="o.taxIncluded"
+          />
+          <p class="fine">{{ 'common.order.method.' + o.paymentMethod | translate }}</p>
+        </section>
+        <section class="panel tessel" aria-labelledby="address-heading">
+          <h2 id="address-heading">{{ 'storefront.checkout.address' | translate }}</h2>
+          <p>
+            <bdi>{{ o.address.recipientName }}</bdi
+            ><br />
+            <bdi>{{ o.address.street }}, {{ o.address.building }}</bdi
+            ><br />
+            <bdi>{{ o.address.city }}</bdi>
+            @if (o.address.postalCode) {
+              <bdi dir="ltr">{{ o.address.postalCode }}</bdi>
+            }
+            <br />
+            <bdi dir="ltr">{{ o.address.phone }}</bdi>
+          </p>
+        </section>
+        @if (o.attempts.length) {
+          <section class="panel tessel" aria-labelledby="attempts-heading">
+            <h2 id="attempts-heading">{{ 'storefront.orders.payments' | translate }}</h2>
+            <ul class="attempts">
+              @for (attempt of o.attempts; track attempt.number) {
+                <li data-testid="payment-attempt">
+                  {{ 'storefront.orders.attempt' | translate: { number: attempt.number } }} —
+                  {{ 'common.order.attempt.' + attempt.status | translate }}
+                </li>
+              }
+            </ul>
+          </section>
+        }
+        <div class="actions">
+          @if (o.hasInvoice) {
+            <a [routerLink]="['/orders', o.orderNumber, 'invoice']" class="btn btn-outline-secondary" data-testid="view-invoice">{{
+              'storefront.orders.invoice' | translate
+            }}</a>
+          }
+          @if (o.canCancel) {
+            <button
+              type="button"
+              class="btn btn-outline-danger"
+              data-testid="cancel-order"
+              [disabled]="cancelling()"
+              (click)="cancel(o)"
+            >
+              {{ 'storefront.orders.cancel' | translate }}
+            </button>
+          }
+        </div>
+      </aside>
+    </div>
+  }
+</app-resource-state>

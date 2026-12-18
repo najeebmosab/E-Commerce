@@ -70,3 +70,19 @@ h1[tabindex='-1']:focus-visible {
     animation: none !important;
   }
 }
+
+// The demonstration invoice is printed from the page: everything around it stays off the paper.
+@media print {
+  .header,
+  .footer,
+  app-tab-bar,
+  app-skip-link,
+  app-toast-outlet,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}

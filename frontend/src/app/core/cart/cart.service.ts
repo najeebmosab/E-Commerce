@@ -180,6 +180,11 @@ export class CartService {
     }
   }
 
+  /** An order took everything in the cart. */
+  cleared(): void {
+    this.customerCount.set(0);
+  }
+
   private counted(cart: Cart): void {
     this.customerCount.set(itemCount(cart.lines));
   }

@@ -1,0 +1,169 @@
+<app-resource-state
+  skeleton="list"
+  [loading]="resource.isLoading() && !detail()"
+  [failed]="!!resource.error() && !missing()"
+  (retry)="resource.reload()"
+>
+  @if (missing()) {
+    <app-notice kind="warn" data-testid="order-missing">
+      {{ 'storefront.orders.notFoundText' | translate }}
+      <a noticeAction routerLink="/admin/orders" class="btn btn-outline-secondary">{{
+        'admin.orders.back' | translate
+      }}</a>
+    </app-notice>
+  } @else if (detail(); as d) {
+    <a routerLink="/admin/orders" class="text-link back">{{ 'admin.orders.back' | translate }}</a>
+    <h1 class="page-title mb-2">
+      {{ 'storefront.orders.order' | translate }}
+      <bdi dir="ltr" data-testid="order-number">{{ d.order.orderNumber }}</bdi>
+    </h1>
+    <p class="chips">
+      <app-order-status [status]="d.order.status" [payment]="d.order.paymentStatus" />
+      <small>{{ format.dateTime(date(d.order.placedAt)) }}</small>
+    </p>
+
+    @if (failure(); as code) {
+      <app-notice kind="danger" data-testid="order-failure">{{
+        'admin.orders.failure.' + code | translate
+      }}</app-notice>
+    }
+
+    <div class="layout">
+      <div class="parts">
+        <section class="panel tessel" aria-labelledby="actions-heading">
+          <h2 id="actions-heading">{{ 'admin.orders.actions' | translate }}</h2>
+          @if (moves().length || canCancel()) {
+            <div class="actions">
+              @for (status of moves(); track status) {
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  [attr.data-move]="status"
+                  [disabled]="busy()"
+                  (click)="move(d, status)"
+                >
+                  {{ 'admin.orders.move.' + status | translate }}
+                </button>
+              }
+              @if (canCancel()) {
+                <button
+                  type="button"
+                  class="btn btn-outline-danger"
+                  data-testid="admin-cancel"
+                  [disabled]="busy()"
+                  (click)="cancel(d)"
+                >
+                  {{ 'admin.orders.cancel' | translate }}
+                </button>
+              }
+            </div>
+          } @else {
+            <p class="muted">{{ 'admin.orders.noActions' | translate }}</p>
+          }
+        </section>
+
+        <section class="panel tessel" aria-labelledby="payments-heading">
+          <h2 id="payments-heading">{{ 'admin.orders.payments' | translate }}</h2>
+          <p class="muted">
+            {{ 'common.order.method.' + d.order.paymentMethod | translate }} ·
+            {{ 'common.order.payment.' + d.order.paymentStatus | translate }}
+          </p>
+          @if (d.attempts.length) {
+            <ul class="attempts">
+              @for (attempt of d.attempts; track attempt.id) {
+                <li data-testid="admin-attempt">
+                  <span>
+                    #{{ attempt.id }} · {{ 'common.order.attempt.' + attempt.status | translate }} ·
+                    <app-price [amount]="attempt.amount" />
+                    @if (attempt.providerTransactionId) {
+                      <small
+                        ><bdi dir="ltr">{{ attempt.providerTransactionId }}</bdi></small
+                      >
+                    }
+                  </span>
+                  @if (attempt.needsRefund && !attempt.refunded) {
+                    <app-status-chip tone="danger" label="admin.orders.needsRefund" />
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary"
+                      data-testid="record-refund"
+                      [disabled]="busy()"
+                      (click)="refund(d, attempt)"
+                    >
+                      {{ 'admin.orders.refundConfirm' | translate }}
+                    </button>
+                  } @else if (attempt.refunded) {
+                    <app-status-chip tone="neutral" label="admin.orders.refunded" />
+                  }
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="muted">{{ 'admin.orders.noAttempts' | translate }}</p>
+          }
+        </section>
+
+        <section class="panel tessel" aria-labelledby="lines-heading">
+          <h2 id="lines-heading">{{ 'storefront.orders.items' | translate: { count: d.order.lines.length } }}</h2>
+          <app-order-lines [lines]="d.order.lines" />
+        </section>
+
+        <section class="panel tessel" aria-labelledby="history-heading">
+          <h2 id="history-heading">{{ 'admin.orders.history' | translate }}</h2>
+          <ol class="timeline">
+            @for (entry of d.history; track $index) {
+              <li>
+                <b>{{ 'common.order.status.' + entry.to | translate }}</b>
+                <small>
+                  {{ format.dateTime(date(entry.at)) }} ·
+                  {{ 'admin.orders.actor.' + entry.actor | translate }}
+                  @if (entry.actorName) {
+                    <bdi>{{ entry.actorName }}</bdi>
+                  }
+                </small>
+                @if (entry.reason) {
+                  <small
+                    ><bdi>{{ entry.reason }}</bdi></small
+                  >
+                }
+              </li>
+            }
+          </ol>
+        </section>
+      </div>
+
+      <aside class="parts">
+        <section class="panel tessel" aria-labelledby="customer-heading">
+          <h2 id="customer-heading">{{ 'admin.orders.customer' | translate }}</h2>
+          <p>
+            <bdi>{{ d.customerName }}</bdi
+            ><br />
+            <bdi dir="ltr">{{ d.customerEmail }}</bdi>
+          </p>
+          <p>
+            <bdi>{{ d.order.address.recipientName }}</bdi
+            ><br />
+            <bdi>{{ d.order.address.street }}, {{ d.order.address.building }}</bdi
+            ><br />
+            <bdi>{{ d.order.address.city }}</bdi
+            ><br />
+            <bdi dir="ltr">{{ d.order.address.phone }}</bdi>
+          </p>
+        </section>
+        <section class="panel tessel" aria-labelledby="totals-heading">
+          <h2 id="totals-heading">{{ 'storefront.cart.summary' | translate }}</h2>
+          <app-order-totals
+            [subtotal]="d.order.subtotal"
+            [discount]="d.order.discount"
+            [couponCode]="d.order.couponCode"
+            [deliveryFee]="d.order.deliveryFee"
+            [total]="d.order.total"
+            [taxRate]="d.order.taxRate"
+            [taxAmount]="d.order.taxAmount"
+            [taxIncluded]="d.order.taxIncluded"
+          />
+        </section>
+      </aside>
+    </div>
+  }
+</app-resource-state>

@@ -199,6 +199,15 @@
               <dd data-testid="total"><app-price [amount]="current.total" /></dd>
             </div>
           </dl>
+          @if (blocked()) {
+            <button type="button" class="btn btn-primary checkout" data-testid="checkout" disabled>
+              {{ 'storefront.cart.checkout' | translate }}
+            </button>
+          } @else {
+            <a routerLink="/checkout" class="btn btn-primary checkout" data-testid="checkout">{{
+              'storefront.cart.checkout' | translate
+            }}</a>
+          }
           @if (carts.shopper() === 'guest') {
             <p class="fine">
               {{ 'storefront.cart.guestNote' | translate }}

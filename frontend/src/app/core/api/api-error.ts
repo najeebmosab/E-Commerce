@@ -14,6 +14,8 @@ export class ApiError extends Error {
     readonly traceId: string | null,
     /** For validation_failed: the problems of each field. */
     readonly fields: Record<string, FieldError[]> = {},
+    /** The other members of the problem response, such as the reason a coupon was refused. */
+    readonly extras: Record<string, unknown> = {},
   ) {
     super(`API error ${status} (${code})`);
     this.name = 'ApiError';
@@ -34,6 +36,7 @@ export function toApiError(response: HttpErrorResponse): ApiError {
     typeof body?.code === 'string' ? body.code : 'unknown_error',
     typeof body?.traceId === 'string' ? body.traceId : null,
     body?.errors ?? {},
+    body ?? {},
   );
 }
 

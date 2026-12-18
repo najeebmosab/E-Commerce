@@ -31,4 +31,19 @@ export const ADMIN_ROUTES: Routes = [
     title: 'admin.inventory.title',
     loadComponent: () => import('./inventory/inventory.page').then((m) => m.InventoryPageView),
   },
+  {
+    path: 'orders',
+    title: 'admin.orders.title',
+    loadComponent: () => import('./orders/orders.page').then((m) => m.AdminOrdersPage),
+  },
+  {
+    path: 'orders/:orderNumber',
+    title: 'admin.orders.detailTitle',
+    loadComponent: () => import('./orders/order.page').then((m) => m.AdminOrderPage),
+  },
+  {
+    path: 'coupons',
+    title: 'admin.coupons.title',
+    loadComponent: () => import('./coupons/coupons.page').then((m) => m.CouponsPage),
+  },
 ];

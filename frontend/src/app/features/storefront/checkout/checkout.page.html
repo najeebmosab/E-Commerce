@@ -1,0 +1,208 @@
+<h1 class="page-title mb-3">{{ 'storefront.checkout.title' | translate }}</h1>
+
+<app-resource-state
+  skeleton="list"
+  [loading]="quoteState() === 'loading' && !quote()"
+  [failed]="quoteState() === 'failed' && !quote()"
+  (retry)="refresh()"
+>
+  @if (quote(); as current) {
+    @if (!current.lines.length) {
+      <app-empty-state
+        icon="bi-bag"
+        heading="storefront.cart.emptyHeading"
+        text="storefront.cart.emptyText"
+      >
+        <a routerLink="/products" class="btn btn-primary">{{
+          'storefront.cart.browse' | translate
+        }}</a>
+      </app-empty-state>
+    } @else {
+      @if (failure(); as code) {
+        <app-notice kind="danger" heading="storefront.checkout.failedHeading" data-testid="checkout-failure">
+          {{ 'storefront.checkout.failure.' + code | translate }}
+          @if (shortLines().length) {
+            <ul class="short">
+              @for (line of shortLines(); track line.variantId) {
+                <li>
+                  {{
+                    'storefront.checkout.shortLine'
+                      | translate: { requested: line.requested, available: line.available }
+                  }}
+                </li>
+              }
+            </ul>
+          }
+          @if (code === 'out_of_stock' || code === 'cart_empty') {
+            <a noticeAction routerLink="/cart" class="btn btn-outline-secondary">{{
+              'storefront.checkout.backToCart' | translate
+            }}</a>
+          }
+        </app-notice>
+      }
+      @if (changedTotal()) {
+        <app-notice kind="warn" heading="storefront.checkout.totalChangedHeading" data-testid="total-changed">
+          {{ 'storefront.checkout.totalChangedText' | translate }}
+        </app-notice>
+      }
+      @if (blocked()) {
+        <app-notice kind="danger">
+          {{ 'storefront.checkout.cartBlocked' | translate }}
+          <a noticeAction routerLink="/cart" class="btn btn-outline-secondary">{{
+            'storefront.checkout.backToCart' | translate
+          }}</a>
+        </app-notice>
+      }
+
+      <div class="layout">
+        <div class="steps">
+          <section class="panel tessel" aria-labelledby="address-heading">
+            <h2 id="address-heading">{{ 'storefront.checkout.address' | translate }}</h2>
+            <app-resource-state
+              skeleton="list"
+              emptyIcon="bi-geo-alt"
+              emptyHeading="storefront.checkout.noAddress"
+              emptyText="storefront.checkout.noAddressText"
+              [loading]="addresses.isLoading() && !addressList().length"
+              [failed]="!!addresses.error()"
+              [empty]="addresses.hasValue() && !addressList().length"
+              (retry)="addresses.reload()"
+            >
+              <button emptyAction type="button" class="btn btn-primary" data-testid="add-address" (click)="addAddress()">
+                {{ 'auth.address.add' | translate }}
+              </button>
+              <ul class="addresses" role="radiogroup" [attr.aria-label]="'storefront.checkout.address' | translate">
+                @for (address of addressList(); track address.id) {
+                  <li>
+                    <label>
+                      <input
+                        type="radio"
+                        name="address"
+                        data-testid="address-choice"
+                        [value]="address.id"
+                        [checked]="addressId() === address.id"
+                        (change)="addressId.set(address.id)"
+                      />
+                      <span class="face">
+                        <b
+                          ><bdi>{{ address.label }}</bdi></b
+                        >
+                        @if (address.isDefault) {
+                          <app-status-chip tone="brand" label="auth.address.default" />
+                        }
+                        <span
+                          ><bdi>{{ address.recipientName }}</bdi>, <bdi>{{ address.street }}
+                          {{ address.building }}</bdi>, <bdi>{{ address.city }}</bdi></span
+                        >
+                        <small
+                          ><bdi dir="ltr">{{ address.phone }}</bdi></small
+                        >
+                      </span>
+                    </label>
+                  </li>
+                }
+              </ul>
+              <button type="button" class="btn btn-link" (click)="addAddress()">
+                {{ 'auth.address.add' | translate }}
+              </button>
+            </app-resource-state>
+          </section>
+
+          <section class="panel tessel" aria-labelledby="coupon-heading">
+            <h2 id="coupon-heading">{{ 'storefront.checkout.coupon.heading' | translate }}</h2>
+            @if (appliedCode(); as code) {
+              <p class="applied" data-testid="coupon-applied">
+                <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+                {{ 'storefront.checkout.coupon.applied' | translate }}
+                <b
+                  ><bdi dir="ltr">{{ code }}</bdi></b
+                >
+                <button type="button" class="btn btn-link" data-testid="coupon-remove" (click)="removeCoupon()">
+                  {{ 'storefront.checkout.coupon.remove' | translate }}
+                </button>
+              </p>
+            } @else {
+              <form class="coupon" (submit)="$event.preventDefault(); applyCoupon()">
+                <label class="visually-hidden" for="coupon-code">{{
+                  'storefront.checkout.coupon.label' | translate
+                }}</label>
+                <input
+                  id="coupon-code"
+                  class="form-control"
+                  dir="ltr"
+                  maxlength="32"
+                  autocomplete="off"
+                  data-testid="coupon-input"
+                  [formControl]="couponInput"
+                  [attr.aria-invalid]="couponProblem() ? 'true' : null"
+                  [attr.aria-describedby]="couponProblem() ? 'coupon-problem' : null"
+                />
+                <button
+                  type="submit"
+                  class="btn btn-outline-secondary"
+                  data-testid="coupon-apply"
+                  [disabled]="couponPending()"
+                >
+                  {{ 'storefront.checkout.coupon.apply' | translate }}
+                </button>
+              </form>
+            }
+            @if (couponProblem(); as problem) {
+              <p id="coupon-problem" class="problem" role="alert" data-testid="coupon-problem">
+                <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                {{ problem | translate }}
+              </p>
+            }
+          </section>
+
+          <section class="panel tessel">
+            <app-radio-cards
+              name="payment-method"
+              label="storefront.checkout.method"
+              [control]="method"
+              [options]="methods"
+            />
+            @if (method.value === 'Electronic') {
+              <app-notice kind="info" data-testid="sandbox-note">
+                {{ 'storefront.checkout.sandboxNote' | translate }}
+              </app-notice>
+            }
+            @if (!current.paymentRequired) {
+              <app-notice kind="info" data-testid="zero-total-note">
+                {{ 'storefront.checkout.zeroTotal' | translate }}
+              </app-notice>
+            }
+          </section>
+        </div>
+
+        <aside class="panel tessel summary" aria-labelledby="order-heading">
+          <h2 id="order-heading">{{ 'storefront.checkout.review' | translate }}</h2>
+          <app-order-lines [lines]="reviewLines()" [pictures]="false" />
+          <app-order-totals
+            [subtotal]="current.subtotal"
+            [discount]="current.discount"
+            [couponCode]="current.couponCode"
+            [deliveryFee]="current.deliveryFee"
+            [total]="current.total"
+            [taxRate]="current.taxRate"
+            [taxAmount]="current.taxAmount"
+            [taxIncluded]="current.taxIncluded"
+          />
+          <button
+            type="button"
+            class="btn btn-primary place"
+            data-testid="place-order"
+            [disabled]="!canPlace() || placing()"
+            (click)="place()"
+          >
+            {{ (placing() ? 'storefront.checkout.placing' : 'storefront.checkout.place') | translate }}
+          </button>
+          @if (addressId() === null && addresses.hasValue()) {
+            <p class="fine">{{ 'storefront.checkout.needAddress' | translate }}</p>
+          }
+          <a routerLink="/cart" class="text-link">{{ 'storefront.checkout.backToCart' | translate }}</a>
+        </aside>
+      </div>
+    }
+  }
+</app-resource-state>

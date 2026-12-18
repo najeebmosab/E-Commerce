@@ -8,7 +8,8 @@
       "signIn": "Sign in",
       "products": "Products",
       "cart": "Cart",
-      "cartCount": "Cart, items: {{count}}"
+      "cartCount": "Cart, items: {{count}}",
+      "orders": "My orders"
     },
     "footer": "Tessel is a portfolio project. Nothing here is for sale.",
     "home": {
@@ -116,6 +117,143 @@
         "cart_item_unavailable": "This item can no longer be bought.",
         "rate_limited": "Too many changes at once. Wait a moment and try again.",
         "unknown": "The cart could not be changed. Try again."
+      },
+      "checkout": "Checkout"
+    },
+    "checkout": {
+      "title": "Checkout",
+      "address": "Delivery address",
+      "noAddress": "No delivery address yet",
+      "noAddressText": "Add an address so we know where to deliver.",
+      "method": "How would you like to pay?",
+      "cod": "Cash on delivery",
+      "codNote": "Pay the courier when the order arrives.",
+      "electronic": "Electronic payment (demo)",
+      "electronicNote": "A development simulator. No real card is used and no money moves.",
+      "sandboxNote": "You will be taken to a demonstration payment screen where you choose how the simulated payment ends.",
+      "zeroTotal": "Nothing is left to pay for this order. It is confirmed as soon as you place it.",
+      "review": "Your order",
+      "place": "Place order",
+      "placing": "Placing your order…",
+      "needAddress": "Choose or add a delivery address to continue.",
+      "backToCart": "Back to the cart",
+      "cartBlocked": "Some items in your cart cannot be ordered as they are. Fix the cart first.",
+      "failedHeading": "The order was not placed",
+      "shortLine": "You asked for {{requested}}, only {{available}} available.",
+      "totalChangedHeading": "The total changed",
+      "totalChangedText": "A price, delivery or discount changed while you were deciding. Check the new total, then place the order again.",
+      "failure": {
+        "cart_empty": "Your cart is empty.",
+        "out_of_stock": "Some items are no longer available in the quantity you asked for. Nothing was ordered.",
+        "total_changed": "The total shown is no longer correct. Nothing was ordered.",
+        "coupon_invalid": "The coupon cannot be used any more, so it was removed. Nothing was ordered.",
+        "validation_failed": "Check the delivery address and the payment method.",
+        "idempotency_key_reused": "Something changed in this order. Try again.",
+        "rate_limited": "Too many attempts. Wait a moment and try again.",
+        "network_error": "The server cannot be reached. Your order may not have been placed; check My orders before trying again.",
+        "forbidden": "Your account cannot place orders.",
+        "unknown": "Something went wrong. Check My orders before trying again."
+      },
+      "coupon": {
+        "heading": "Coupon",
+        "label": "Coupon code",
+        "apply": "Apply",
+        "applied": "Coupon applied:",
+        "remove": "Remove",
+        "not_found": "This coupon code does not exist.",
+        "inactive": "This coupon is not active.",
+        "not_started": "This coupon is not valid yet.",
+        "expired": "This coupon has expired.",
+        "below_minimum": "Your order is below the minimum for this coupon.",
+        "used_up": "This coupon has been used up.",
+        "rate_limited": "Too many attempts. Wait a moment.",
+        "failed": "The coupon could not be checked. Try again."
+      }
+    },
+    "orders": {
+      "title": "My orders",
+      "detailTitle": "Order",
+      "order": "Order",
+      "emptyHeading": "No orders yet",
+      "emptyText": "Orders you place will be listed here.",
+      "items": "{{count}} items",
+      "back": "All orders",
+      "backToOrder": "Back to the order",
+      "notFoundHeading": "Order not found",
+      "notFoundText": "There is no such order on your account.",
+      "placedHeading": "Thank you, your order was placed",
+      "placedText": "We will keep you posted here as it moves along.",
+      "awaitingHeading": "This order is waiting for payment",
+      "awaitingText": "It is held for you for a short time. If it is not paid, it is cancelled and the items go back on sale.",
+      "payNow": "Pay now",
+      "refundNote": "A payment was received that cannot be kept. It will be refunded.",
+      "timeline": "Progress",
+      "payments": "Payment attempts",
+      "attempt": "Attempt {{number}}",
+      "invoice": "View invoice",
+      "cancel": "Cancel order",
+      "cancelTitle": "Cancel this order?",
+      "cancelMessage": "Order {{number}} will be cancelled and its items go back on sale. This cannot be undone.",
+      "cancelConfirm": "Cancel order",
+      "cancelKeep": "Keep order",
+      "cancelled": "Order cancelled",
+      "cancelFailed": "The order could not be cancelled. It may already be on its way."
+    },
+    "invoice": {
+      "title": "Invoice",
+      "print": "Print",
+      "demo": "Demonstration invoice. It is not a tax document.",
+      "cancelled": "Cancelled on {{date}}",
+      "seller": "Seller",
+      "customer": "Customer"
+    },
+    "pay": {
+      "title": "Payment",
+      "demoHeading": "Development demonstration",
+      "demoText": "This is a payment simulator. No card is asked for, no money moves, and no real payment provider is involved.",
+      "amount": "Amount to pay",
+      "choose": "Choose how the simulated payment ends",
+      "leave": "Leave without paying",
+      "waiting": "Waiting for the payment result…",
+      "rateLimited": "Too many tries. Wait a moment.",
+      "simulateFailed": "The simulator did not accept that. Try again.",
+      "unavailableHeading": "This order cannot be paid",
+      "unavailableText": "It may already be paid, cancelled or expired.",
+      "viewOrder": "View the order",
+      "paidHeading": "Payment received",
+      "paidText": "Your order is confirmed.",
+      "failedHeading": "The payment failed",
+      "failedText": "Nothing was charged. You can try again.",
+      "tryAgain": "Try a new payment",
+      "later": "Pay later from My orders",
+      "timeoutHeading": "No answer yet",
+      "timeoutText": "The payment result has not arrived. The order stays unpaid for now; it is safe to wait or try again.",
+      "keepWaiting": "Keep waiting",
+      "scenario": {
+        "success": {
+          "title": "Payment succeeds",
+          "note": "The result arrives at once."
+        },
+        "failure": {
+          "title": "Payment fails",
+          "note": "The order stays unpaid and you can retry."
+        },
+        "delayed_success": {
+          "title": "Payment succeeds after a delay",
+          "note": "The result arrives some seconds later."
+        },
+        "duplicate_notification": {
+          "title": "Result is sent twice",
+          "note": "The same success arrives twice; it counts once."
+        },
+        "duplicate_charge": {
+          "title": "Charged twice",
+          "note": "A second charge arrives; it is flagged for refund."
+        },
+        "timeout": {
+          "title": "No answer (interrupted)",
+          "note": "The result never arrives."
+        }
       }
     }
   }

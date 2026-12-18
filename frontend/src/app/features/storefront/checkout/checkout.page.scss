@@ -1,0 +1,105 @@
+@use '../../../../styles/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+.steps {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+h2 {
+  font-size: var(--fs-l);
+}
+.short {
+  margin: var(--space-1) 0 0;
+  padding-inline-start: 1.25rem;
+}
+.addresses {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  label {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--r-m);
+    cursor: pointer;
+  }
+  label:has(input:checked) {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+  }
+  label:has(input:focus-visible) {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  input {
+    margin-block-start: 0.25rem;
+  }
+  .face {
+    display: grid;
+    gap: 0.125rem;
+    overflow-wrap: anywhere;
+  }
+  small {
+    color: var(--muted);
+  }
+}
+.coupon {
+  display: flex;
+  gap: var(--space-2);
+
+  input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+.applied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+.problem {
+  display: flex;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  color: var(--danger);
+}
+.summary {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  align-self: start;
+}
+.place {
+  inline-size: 100%;
+}
+.fine {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-s);
+}
+
+@include bp.from(bp.$desktop) {
+  .layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+  .summary {
+    position: sticky;
+    top: 6rem;
+  }
+}

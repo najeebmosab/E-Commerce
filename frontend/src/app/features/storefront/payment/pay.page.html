@@ -1,0 +1,99 @@
+<app-notice kind="warn" heading="storefront.pay.demoHeading" data-testid="sandbox-banner">
+  {{ 'storefront.pay.demoText' | translate }}
+</app-notice>
+
+@switch (phase()) {
+  @case ('loading') {
+    <app-resource-state skeleton="list" [loading]="true" [failed]="false" />
+  }
+  @case ('error') {
+    <app-resource-state skeleton="list" [loading]="false" [failed]="true" (retry)="begin()" />
+  }
+  @case ('unavailable') {
+    <app-result-screen kind="info" heading="storefront.pay.unavailableHeading" text="storefront.pay.unavailableText">
+      <a [routerLink]="['/orders', orderNumber()]" class="btn btn-primary">{{
+        'storefront.pay.viewOrder' | translate
+      }}</a>
+    </app-result-screen>
+  }
+  @case ('paid') {
+    <app-result-screen kind="ok" heading="storefront.pay.paidHeading" text="storefront.pay.paidText">
+      <a
+        [routerLink]="['/orders', orderNumber()]"
+        [queryParams]="{ placed: 1 }"
+        class="btn btn-primary"
+        data-testid="paid-view-order"
+        >{{ 'storefront.pay.viewOrder' | translate }}</a
+      >
+    </app-result-screen>
+  }
+  @case ('failed') {
+    <app-result-screen kind="danger" heading="storefront.pay.failedHeading" text="storefront.pay.failedText">
+      <button type="button" class="btn btn-primary" data-testid="try-again" (click)="tryAgain()">
+        {{ 'storefront.pay.tryAgain' | translate }}
+      </button>
+      <a [routerLink]="['/orders', orderNumber()]" class="btn btn-outline-secondary">{{
+        'storefront.pay.later' | translate
+      }}</a>
+    </app-result-screen>
+  }
+  @case ('timeout') {
+    <app-result-screen kind="warn" heading="storefront.pay.timeoutHeading" text="storefront.pay.timeoutText">
+      <button type="button" class="btn btn-primary" data-testid="keep-waiting" (click)="keepWaiting()">
+        {{ 'storefront.pay.keepWaiting' | translate }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary" data-testid="try-again" (click)="tryAgain()">
+        {{ 'storefront.pay.tryAgain' | translate }}
+      </button>
+      <a [routerLink]="['/orders', orderNumber()]" class="btn btn-link">{{
+        'storefront.pay.later' | translate
+      }}</a>
+    </app-result-screen>
+  }
+  @default {
+    <h1 class="page-title mb-3">{{ 'storefront.pay.title' | translate }}</h1>
+    @if (session(); as s) {
+      <section class="panel tessel box">
+        <p class="amount">
+          {{ 'storefront.pay.amount' | translate }}
+          <strong data-testid="pay-amount"><app-price [amount]="s.amount" /></strong>
+        </p>
+        <p class="ref">
+          {{ 'storefront.orders.order' | translate }}
+          <bdi dir="ltr">{{ orderNumber() }}</bdi>
+        </p>
+
+        @if (phase() === 'waiting') {
+          <div class="waiting" role="status" data-testid="pay-waiting">
+            <span class="spinner" aria-hidden="true"></span>
+            {{ 'storefront.pay.waiting' | translate }}
+          </div>
+        } @else {
+          <h2>{{ 'storefront.pay.choose' | translate }}</h2>
+          @if (problem(); as key) {
+            <app-notice kind="danger">{{ key | translate }}</app-notice>
+          }
+          <ul class="scenarios">
+            @for (scenario of scenarios; track scenario) {
+              <li>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  [attr.data-scenario]="scenario"
+                  [disabled]="busy()"
+                  (click)="choose(scenario)"
+                >
+                  <b>{{ 'storefront.pay.scenario.' + scenario + '.title' | translate }}</b>
+                  <small>{{ 'storefront.pay.scenario.' + scenario + '.note' | translate }}</small>
+                </button>
+              </li>
+            }
+          </ul>
+          <a [routerLink]="['/orders', orderNumber()]" class="btn btn-link" data-testid="leave-payment">{{
+            'storefront.pay.leave' | translate
+          }}</a>
+        }
+      </section>
+    }
+  }
+}

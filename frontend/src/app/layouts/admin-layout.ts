@@ -9,7 +9,7 @@ import { TabBar } from '../shared/ui/navigation/tab-bar';
 import { DialogService } from '../shared/ui/overlays/dialog.service';
 import { ThemeToggle } from '../shared/ui/theme-toggle';
 import { ADMIN_MORE_TITLE_ID, AdminMoreMenu } from './admin-more-menu';
-import { ADMIN_ENTRIES } from './navigation';
+import { ADMIN_ENTRIES, MORE_ENTRIES } from './navigation';
 import { SkipLink } from './skip-link';
 
 /**
@@ -37,8 +37,9 @@ export class AdminLayout {
   private readonly dialogs = inject(DialogService);
 
   protected readonly entries = ADMIN_ENTRIES;
+  // Five tabs fit a phone; the rest are in the More menu.
   protected readonly tabs: readonly NavItem[] = [
-    ...ADMIN_ENTRIES,
+    ...ADMIN_ENTRIES.filter((entry) => !MORE_ENTRIES.includes(entry.id)),
     { id: 'more', label: 'admin.nav.more', icon: 'bi-three-dots' },
   ];
 

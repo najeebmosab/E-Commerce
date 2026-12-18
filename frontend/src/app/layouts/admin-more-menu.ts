@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap/modal';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ADMIN_ENTRIES, MORE_ENTRIES } from './navigation';
 import { DialogService } from '../shared/ui/overlays/dialog.service';
 import { SheetFrame } from '../shared/ui/overlays/sheet-frame';
 import { SignOutButton } from '../shared/ui/sign-out-button';
@@ -15,6 +16,14 @@ export const ADMIN_MORE_TITLE_ID = 'admin-more-title';
   template: `
     <app-sheet-frame title="admin.nav.more" [titleId]="titleId" (closed)="modal.dismiss()">
       <ul>
+        @for (entry of more; track entry.id) {
+          <li>
+            <a [routerLink]="entry.link">
+              <i class="bi" [class]="entry.icon" aria-hidden="true"></i>
+              {{ entry.label | translate }}
+            </a>
+          </li>
+        }
         <li>
           <a routerLink="/profile">
             <i class="bi bi-person" aria-hidden="true"></i>
@@ -65,6 +74,7 @@ export const ADMIN_MORE_TITLE_ID = 'admin-more-title';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdminMoreMenu {
+  protected readonly more = ADMIN_ENTRIES.filter((entry) => MORE_ENTRIES.includes(entry.id));
   readonly titleId = ADMIN_MORE_TITLE_ID;
   protected readonly modal = inject(NgbActiveModal);
   private readonly dialogs = inject(DialogService);

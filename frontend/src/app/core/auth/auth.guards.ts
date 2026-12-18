@@ -25,3 +25,16 @@ export const adminGuard: CanMatchFn = (_route, segments) => {
   }
   return auth.isAdmin() || router.parseUrl('/unauthorized');
 };
+
+/**
+ * Checkout and orders belong to customers. A visitor signs in first and is then brought back; an
+ * administrator does not buy, and is told so.
+ */
+export const customerGuard: CanActivateFn = (_route, state) => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  if (!auth.signedIn()) {
+    return router.createUrlTree(['/sign-in'], { queryParams: { returnUrl: state.url } });
+  }
+  return auth.isAdmin() ? router.parseUrl('/unauthorized') : true;
+};

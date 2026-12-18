@@ -75,8 +75,44 @@
       "too_many_images": "A product has at most 8 pictures.",
       "signed_number": "Enter a whole number other than 0, such as +10 or -3.",
       "below_zero": "Stock cannot go below 0.",
-      "password_incorrect": "The current password is wrong."
+      "password_incorrect": "The current password is wrong.",
+      "code_taken": "This code is already used.",
+      "below_redeemed": "The limit cannot be lower than the number of times the coupon was already used."
     },
-    "preferences": "Preferences"
+    "preferences": "Preferences",
+    "order": {
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "delivery": "Delivery",
+      "free": "Free",
+      "total": "Total",
+      "taxIncluded": "Includes VAT ({{rate}}%)",
+      "lineEach": "{{price}} each × {{count}}",
+      "status": {
+        "PendingPayment": "Awaiting payment",
+        "Confirmed": "Confirmed",
+        "Processing": "Processing",
+        "Shipped": "Shipped",
+        "Delivered": "Delivered",
+        "DeliveryFailed": "Delivery failed",
+        "Cancelled": "Cancelled"
+      },
+      "payment": {
+        "Pending": "Payment pending",
+        "Paid": "Paid",
+        "Voided": "No payment due",
+        "RefundRequired": "Refund required",
+        "Refunded": "Refunded"
+      },
+      "method": {
+        "CashOnDelivery": "Cash on delivery",
+        "Electronic": "Electronic payment (demo sandbox)"
+      },
+      "attempt": {
+        "Initiated": "Started",
+        "Succeeded": "Succeeded",
+        "Failed": "Failed"
+      }
+    }
   }
 }

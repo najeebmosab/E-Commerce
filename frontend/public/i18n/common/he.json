@@ -75,8 +75,44 @@
       "too_many_images": "למוצר יש לכל היותר 8 תמונות.",
       "signed_number": "יש להזין מספר שלם שאינו 0, למשל ⁦+10⁩ או ⁦-3⁩.",
       "below_zero": "המלאי לא יכול לרדת מתחת ל־0.",
-      "password_incorrect": "הסיסמה הנוכחית שגויה."
+      "password_incorrect": "הסיסמה הנוכחית שגויה.",
+      "code_taken": "הקוד הזה כבר בשימוש.",
+      "below_redeemed": "המגבלה לא יכולה להיות נמוכה ממספר הפעמים שהקופון כבר נוצל."
     },
-    "preferences": "העדפות"
+    "preferences": "העדפות",
+    "order": {
+      "subtotal": "סכום ביניים",
+      "discount": "הנחה",
+      "delivery": "משלוח",
+      "free": "חינם",
+      "total": "סה״כ",
+      "taxIncluded": "כולל מע״מ ({{rate}}%)",
+      "lineEach": "{{price}} ליחידה × {{count}}",
+      "status": {
+        "PendingPayment": "ממתינה לתשלום",
+        "Confirmed": "אושרה",
+        "Processing": "בטיפול",
+        "Shipped": "נשלחה",
+        "Delivered": "נמסרה",
+        "DeliveryFailed": "המסירה נכשלה",
+        "Cancelled": "בוטלה"
+      },
+      "payment": {
+        "Pending": "התשלום ממתין",
+        "Paid": "שולם",
+        "Voided": "אין תשלום לגבייה",
+        "RefundRequired": "נדרש החזר",
+        "Refunded": "הוחזר"
+      },
+      "method": {
+        "CashOnDelivery": "תשלום במזומן במסירה",
+        "Electronic": "תשלום אלקטרוני (הדגמה)"
+      },
+      "attempt": {
+        "Initiated": "התחיל",
+        "Succeeded": "הצליח",
+        "Failed": "נכשל"
+      }
+    }
   }
 }
