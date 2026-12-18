@@ -176,7 +176,7 @@
       "order": "الطلب",
       "emptyHeading": "لا توجد طلبات بعد",
       "emptyText": "ستظهر هنا الطلبات التي ترسلها.",
-      "items": "{{count}} قطعة",
+      "items": "القطع ({{count}})",
       "back": "كل الطلبات",
       "backToOrder": "العودة إلى الطلب",
       "notFoundHeading": "الطلب غير موجود",

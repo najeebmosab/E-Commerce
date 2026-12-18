@@ -176,7 +176,7 @@
       "order": "Order",
       "emptyHeading": "No orders yet",
       "emptyText": "Orders you place will be listed here.",
-      "items": "{{count}} items",
+      "items": "Items ({{count}})",
       "back": "All orders",
       "backToOrder": "Back to the order",
       "notFoundHeading": "Order not found",

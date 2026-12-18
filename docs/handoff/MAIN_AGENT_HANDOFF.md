@@ -1,6 +1,6 @@
 # Main Agent Handoff
 
-Last updated: 2026-12-14
+Last updated: 2026-12-18
 
 ## State
 
@@ -8,9 +8,9 @@ Phases 01 to 03 are **closed**. Phase 04: **Stages 01 to 06 are closed** (DEC-05
 
 The owner reviewed the running application by hand and created a customer account (DEC-077). All project servers were stopped at the end of 2026-12-14.
 
-**Final tested revision:** `a0d0216` (814 passed, 0 failed, 0 skipped). Later commits change documents only.
+**Final tested revision of Stage 06:** `a0d0216` (814 passed). Stage 07 test results are in its [test report](../reports/STAGE_07_TEST_REPORT.md).
 
-**Next:** prepare and review Stage 07 (checkout, orders, coupons and payments): write `docs/implementation/STAGE_07_PLAN.md` for the owner. **Stage 07 is not started.** Do not build it, push, publish or deploy without the owner's say-so.
+**Stage 07 (checkout, orders, coupons and payments) is implemented and verified, awaiting the owner's review; not closed.** See [implementation](../reports/STAGE_07_IMPLEMENTATION_REPORT.md), [tests](../reports/STAGE_07_TEST_REPORT.md), [security](../reports/STAGE_07_SECURITY_REVIEW_REPORT.md), [defects](../reports/STAGE_07_DEFECTS.md). Final run: 399 backend, 227 frontend, 403 browser tests, 7 production-build checks. **Next:** the owner reviews Stage 07 and decides on closure. Do not start Stage 08, push, publish or deploy without the owner's say-so. The gateway secret lives only in the Api project's user secrets (never print or commit it); `ECommerce_Dev` is unchanged and has no Stage 07 migration.
 
 **Open, non-blocking, not to be worked on unasked:**
 

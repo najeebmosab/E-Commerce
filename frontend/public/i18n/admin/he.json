@@ -313,11 +313,11 @@
         "exhausted": "מוצה"
       },
       "editShort": "עריכה",
-      "editNamed": "עריכת קופון {{code}}",
+      "editNamed": "עריכה: קופון {{code}}",
       "deactivate": "השבתה",
-      "deactivateNamed": "השבתת קופון {{code}}",
+      "deactivateNamed": "השבתה: קופון {{code}}",
       "activate": "הפעלה",
-      "activateNamed": "הפעלת קופון {{code}}",
+      "activateNamed": "הפעלה: קופון {{code}}",
       "saved": "הקופון נשמר",
       "saveFailed": "אי אפשר היה לשנות את הקופון. הרשימה נטענה מחדש."
     }

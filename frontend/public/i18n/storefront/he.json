@@ -176,7 +176,7 @@
       "order": "הזמנה",
       "emptyHeading": "עדיין אין הזמנות",
       "emptyText": "הזמנות שתשלחו יופיעו כאן.",
-      "items": "{{count}} פריטים",
+      "items": "פריטים ({{count}})",
       "back": "כל ההזמנות",
       "backToOrder": "חזרה להזמנה",
       "notFoundHeading": "ההזמנה לא נמצאה",

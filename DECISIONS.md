@@ -227,3 +227,14 @@ PTD-01 to PTD-10 were decided on 2026-12-11 (DEC-042 to DEC-051). PTD-05 was rep
 | OQ-12 | DEC-037 |
 | OQ-13 | DEC-038 |
 | OQ-16 | DEC-039 |
+
+## Stage 07 (2026-12-18)
+
+| Id | Decision |
+|---|---|
+| DEC-078 | **Stage 07 authorised and built** (owner, 2026-12-18): checkout, orders, coupons and sandbox payments. Owner choices: (1) Admin Orders and Admin Coupons screens are in Stage 07; (2) local development e-mail as `.eml` files only; (3) the sandbox gateway signing secret is random, kept in .NET user secrets, and never printed or committed. |
+| DEC-079 | **Server is authoritative.** The client sends only an address, a method, a coupon code, an `Idempotency-Key` and the total it saw; the server prices everything, and a different total answers `409 total_changed` with the new quote. |
+| DEC-080 | **Lock order** user, cart, order, stock (ascending variant id), coupon; the order lock is always taken on the primary key (found by test, D7-01). |
+| DEC-081 | **Sandbox payments** go through a signed webhook (HMAC-SHA256, 300 s window, event and transaction uniqueness, amount and currency checked). A late or duplicate success never reopens or changes an order; it is flagged for refund and an administrator records a simulated refund once. The simulator exists only when `Payments:SimulatorEnabled` is true (development and tests). |
+| DEC-082 | **E-mail** is `.eml` files through the existing development sender, queued with the order change, once per order and event, never in Production; no SMTP or provider until the owner decides. |
+| DEC-083 | Smaller choices: coupon start and expiry are whole UTC days; on a phone Categories and Coupons sit in the More menu; `ApiError` carries the problem body; the conditional stock update is behind `IStockWriter` and coupon counting behind `ICouponWriter`. Stage 07 is **implemented and awaiting the owner's review; not closed**. |

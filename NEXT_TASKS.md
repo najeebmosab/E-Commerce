@@ -2,15 +2,14 @@
 
 ## Next
 
-**Prepare and review Stage 07: Checkout, Orders, Coupons and Payments.** The plan is written (`docs/implementation/STAGE_07_PLAN.md`, 2026-12-18) and waits for the owner's review and answers to D1 to D3. **Stage 07 is not started**, and nothing is built until the owner authorises it.
-
-Stage 06 is closed at `a0d0216` ([closure](docs/reports/STAGE_06_CLOSURE_REPORT.md)). The owner reviewed the running application and created a customer account (DEC-077).
+**Owner review of Stage 07 (checkout, orders, coupons and payments).** It is implemented and verified (see the [test report](docs/reports/STAGE_07_TEST_REPORT.md)) and **not closed**. Closing it, pushing and deploying wait for the owner. Stage 08 is not started.
 
 ## Owner
 
-1. Review the Stage 07 plan once it is prepared, and say whether implementation may begin.
-2. Decide on [PF-003](docs/reports/PERFORMANCE_FINDINGS.md) (largest paint) before public release.
-3. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.
+1. Review Stage 07: [implementation](docs/reports/STAGE_07_IMPLEMENTATION_REPORT.md), [security review](docs/reports/STAGE_07_SECURITY_REVIEW_REPORT.md), [defects](docs/reports/STAGE_07_DEFECTS.md), screenshots in `docs/reports/stage-07/screenshots/`; say whether to close it.
+2. To try it by hand: the gateway secret is already in the Api project's user secrets; the simulator is on in development; mail files go to `Email:Folder` (default `backend/src/ECommerce.Api/App_Data/mail`).
+3. Decide on [PF-003](docs/reports/PERFORMANCE_FINDINGS.md) (largest paint) before public release.
+4. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.
 
 ## At Every Stage Closure
 
@@ -20,8 +19,8 @@ Review [SE-001](docs/security/SECURITY_EXCEPTIONS.md) and the [performance findi
 
 - Take the `Microsoft.Extensions.DependencyInjection.Abstractions` patch (10.0.16).
 - Refuse `[null]` entries in the product options request ([observation](docs/reports/STAGE_06_SECURITY_REVIEW_REPORT.md#observations-not-changed)).
-- Stage 07: extract the conditional stock update behind `IStockWriter` when order placement needs it ([report](docs/reports/STAGE_05_IMPLEMENTATION_REPORT.md#choices-made-while-building)).
-- Measure the read latency of the inventory endpoints.
+- Measure the response times of the inventory and Stage 07 endpoints.
+- Coupon code guessing: a longer random code or an attempt counter ([SEC7-02](docs/reports/STAGE_07_SECURITY_REVIEW_REPORT.md)).
 - Stage 04 observations without a change: [security](docs/reports/STAGE_04_SECURITY_REPORT.md#observations-no-change-made), [review](docs/reports/STAGE_04_REVIEW_REPORT.md#accepted-limits).
 
 ## Before Deployment
@@ -31,11 +30,12 @@ Review [SE-001](docs/security/SECURITY_EXCEPTIONS.md) and the [performance findi
 - Sign-in, blocking time and largest paint measured on the deployment environment (PF-001, PF-002, PF-003).
 - Keep the uploaded pictures (`Storage:Folder`) with the database in backups; run the SkiaSharp Linux library on the real host before relying on it.
 - [Deferred verification](docs/testing/QUALITY_GATES.md#deferred-verification) items marked as blocking release.
-- Real e-mail delivery, forwarded-header configuration for rate limiting behind a proxy, dedicated SQL logins, serving the frontend build from the API.
+- Real e-mail delivery (Stage 07 writes files only and writes nothing in Production), forwarded-header configuration for rate limiting behind a proxy, dedicated SQL logins, serving the frontend build from the API.
+- A real payment provider and its own signing secret in the host's secret store (`Payments__GatewaySecret`, at least 32 characters); the sandbox simulator stays off outside development.
 - Publish `3rdpartylicenses.txt` with the site ([notices](THIRD_PARTY_NOTICES.md)).
 
 ## Later
 
-Phase 05 (independent testing and review), Phase 06 (GitHub and deployment). Before a public demo: confirm whether it offers a demo administrator ([policy](docs/database/SEED_DATA_PLAN.md#public-demo-reset-and-isolation-policy-for-a-later-phase)), and revisit Angular 21's support window.
+Stage 08 and 09, Phase 05 (independent testing and review), Phase 06 (GitHub and deployment). Before a public demo: confirm whether it offers a demo administrator ([policy](docs/database/SEED_DATA_PLAN.md#public-demo-reset-and-isolation-policy-for-a-later-phase)), and revisit Angular 21's support window.
 
 The legacy repository's privacy and exposed-credential cleanup remains a separate action under the owner's control.

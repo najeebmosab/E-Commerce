@@ -94,7 +94,8 @@ internal static class OrderEmailText
 
 /// <summary>
 /// Sends the pending order messages (D2): each is written to the local .eml folder by the development sender. A
-/// message is tried again later if writing fails, and given up after five tries. Safe to run from several instances.
+/// message is tried again later if writing fails, and given up after five tries. One instance is assumed: two running
+/// together could write the same message twice (harmless for files, to be revisited with a real mail provider).
 /// </summary>
 public sealed partial class OrderEmailService(
     IServiceScopeFactory scopes, TimeProvider clock, IConfiguration configuration, ILogger<OrderEmailService> logger)
