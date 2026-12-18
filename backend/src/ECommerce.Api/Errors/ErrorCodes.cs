@@ -34,6 +34,10 @@ public static class ErrorCodes
     public const string IdempotencyKeyReused = "idempotency_key_reused";
     public const string QuantityExceedsStock = "quantity_exceeds_stock";
     public const string CartItemUnavailable = "cart_item_unavailable";
+    public const string CartEmpty = "cart_empty";
+    public const string CouponInvalid = "coupon_invalid";
+    public const string DuplicateCode = "duplicate_code";
+    public const string UsageLimitBelowRedeemed = "usage_limit_below_redeemed";
 
     /// <summary>Field-level codes allowed inside <c>errors</c>.</summary>
     public static readonly IReadOnlySet<string> Fields = new HashSet<string>

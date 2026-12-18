@@ -61,10 +61,19 @@ public static class ApiErrors
             AppError.IdempotencyKeyReused => (StatusCodes.Status422UnprocessableEntity, ErrorCodes.IdempotencyKeyReused),
             AppError.QuantityExceedsStock => (StatusCodes.Status409Conflict, ErrorCodes.QuantityExceedsStock),
             AppError.CartItemUnavailable => (StatusCodes.Status409Conflict, ErrorCodes.CartItemUnavailable),
+            AppError.CartEmpty => (StatusCodes.Status409Conflict, ErrorCodes.CartEmpty),
+            AppError.CouponInvalid => (StatusCodes.Status422UnprocessableEntity, ErrorCodes.CouponInvalid),
+            AppError.DuplicateCode => (StatusCodes.Status409Conflict, ErrorCodes.DuplicateCode),
+            AppError.UsageLimitBelowRedeemed => (StatusCodes.Status422UnprocessableEntity, ErrorCodes.UsageLimitBelowRedeemed),
             _ => throw new ArgumentOutOfRangeException(nameof(failure), failure.Error, "Unmapped error."),
         };
         var problem = new ProblemDetails { Status = status };
         problem.Extensions["code"] = code;
+        foreach (var (name, value) in failure.Extras ?? new Dictionary<string, object>())
+        {
+            problem.Extensions[name] = value;
+        }
+
         if (failure.Fields is { } fields)
         {
             problem.Extensions["errors"] = fields.GroupBy(f => f.Field).ToDictionary(

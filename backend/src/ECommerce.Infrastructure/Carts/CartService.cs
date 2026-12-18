@@ -23,15 +23,8 @@ internal sealed class CartService(AppDbContext db, CartPricer pricer, ICurrentUs
             Combine(request.Items!).Select(line => new WantedLine(line.VariantId, line.Quantity, null)).ToList(),
             language, cancellationToken);
 
-    public async Task<Cart> GetAsync(string language, CancellationToken cancellationToken)
-    {
-        var wanted = await db.CartItems.AsNoTracking()
-            .Where(i => db.Carts.Any(c => c.Id == i.CartId && c.CustomerId == caller.UserId))
-            .OrderBy(i => i.AddedAtUtc).ThenBy(i => i.VariantId)
-            .Select(i => new WantedLine(i.VariantId, i.Quantity, i.UnitPriceSeen))
-            .ToListAsync(cancellationToken);
-        return await pricer.PriceAsync(wanted, language, cancellationToken);
-    }
+    public Task<Cart> GetAsync(string language, CancellationToken cancellationToken) =>
+        pricer.PriceCustomerCartAsync(caller.UserId, language, cancellationToken);
 
     public async Task<Result<Cart>> AddAsync(CartItemInput item, string language, CancellationToken cancellationToken)
     {

@@ -2,6 +2,7 @@ using ECommerce.Application.Features.Carts;
 using ECommerce.Application.Features.Catalog;
 using ECommerce.Domain.Catalog;
 using ECommerce.Domain.Common;
+using ECommerce.Domain.Orders;
 using ECommerce.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -96,6 +97,17 @@ internal sealed class CartPricer(AppDbContext db)
         });
     }
 
+    /// <summary>The customer's own cart, as it stands now.</summary>
+    public async Task<Cart> PriceCustomerCartAsync(Guid customerId, string language, CancellationToken cancellationToken)
+    {
+        var wanted = await db.CartItems.AsNoTracking()
+            .Where(i => db.Carts.Any(c => c.Id == i.CartId && c.CustomerId == customerId))
+            .OrderBy(i => i.AddedAtUtc).ThenBy(i => i.VariantId)
+            .Select(i => new WantedLine(i.VariantId, i.Quantity, i.UnitPriceSeen))
+            .ToListAsync(cancellationToken);
+        return await PriceAsync(wanted, language, cancellationToken);
+    }
+
     /// <summary>Lines in the order given. A variant that does not exist has no line.</summary>
     public async Task<Cart> PriceAsync(
         IReadOnlyList<WantedLine> wanted, string language, CancellationToken cancellationToken)
@@ -109,10 +121,9 @@ internal sealed class CartPricer(AppDbContext db)
         var store = await db.StoreSettings.AsNoTracking()
             .Select(s => new { s.DeliveryFee, s.FreeDeliveryThreshold })
             .SingleAsync(cancellationToken);
-        var free = store.FreeDeliveryThreshold is { } threshold && subtotal >= threshold;
-        // Nothing to deliver, nothing to charge.
-        var fee = subtotal == 0 || free ? 0 : store.DeliveryFee;
-        decimal? remaining = subtotal > 0 && !free && store.FreeDeliveryThreshold is { } target
+        // The same rule as an order (BR-CHK-03): there the discount comes off first.
+        var fee = OrderMoney.DeliveryFee(subtotal, 0, store.DeliveryFee, store.FreeDeliveryThreshold);
+        decimal? remaining = subtotal > 0 && store.FreeDeliveryThreshold is { } target && subtotal < target
             ? target - subtotal
             : null;
         var canCheckout = lines.Count > 0

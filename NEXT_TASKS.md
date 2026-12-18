@@ -2,7 +2,7 @@
 
 ## Next
 
-**Prepare and review Stage 07: Checkout, Orders, Coupons and Payments.** That means a plan (`docs/implementation/STAGE_07_PLAN.md`, not yet written) for the owner to review. **Stage 07 is not started**, and nothing is built until the owner authorises it.
+**Prepare and review Stage 07: Checkout, Orders, Coupons and Payments.** The plan is written (`docs/implementation/STAGE_07_PLAN.md`, 2026-12-18) and waits for the owner's review and answers to D1 to D3. **Stage 07 is not started**, and nothing is built until the owner authorises it.
 
 Stage 06 is closed at `a0d0216` ([closure](docs/reports/STAGE_06_CLOSURE_REPORT.md)). The owner reviewed the running application and created a customer account (DEC-077).
 

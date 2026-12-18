@@ -410,7 +410,7 @@ Server-calculated totals for my cart, with an optional coupon.
 | Authentication / role | Bearer, Customer |
 | Ownership | Self |
 | Request `QuoteRequest` | `couponCode`? |
-| Response | 200, `Quote`: `lines`, `subtotal`, `discount`, `couponCode`?, `deliveryFee`, `total`, `taxRate`, `taxIncluded`, `paymentRequired` |
+| Response | 200, `Quote`: `lines`, `subtotal`, `discount`, `couponCode`?, `deliveryFee`, `total`, `taxRate`, `taxAmount`, `taxIncluded`, `paymentRequired` |
 | Errors | 409 `cart_empty`, 409 `cart_item_unavailable`, 422 `coupon_invalid` |
 | Rate limit | 20 / minute per user |
 | Rules / requirements | BR-PRC-02, BR-PRC-04, BR-PRC-06, BR-CHK-03 / FR-CHK-04, FR-CHK-05, FR-CHK-03, FR-PRC-03, FR-PRC-04 |
@@ -1061,7 +1061,7 @@ Create a coupon.
 | Ownership | - |
 | Request `CouponInput` | `code`, `type`, `value`, `minSubtotal`?, `usageLimit`?, `startsAt`, `endsAt`, `isActive`, `rowVersion`? |
 | Response | 201, `Coupon`: `id`, `code`, `type`, `value`, `minSubtotal`?, `usageLimit`?, `redeemedCount`, `startsAt`, `endsAt`, `isActive`, `state`, `rowVersion` |
-| Validation | Percent 1-100 or fixed > 0; endsAt after startsAt |
+| Validation | Percent 1-100 or fixed > 0, at most two decimals; endsAt after startsAt; code letters, digits, `-` and `_`, up to 32. `state` is `active`, `scheduled`, `expired`, `inactive` or `exhausted`, derived on read |
 | Errors | 400 `validation_failed`, 409 `duplicate_code` |
 | Rate limit | 300 / minute per IP |
 | Rules / requirements | BR-PRC-03, BR-PRC-04 / FR-PRC-02, FR-PRC-03 |

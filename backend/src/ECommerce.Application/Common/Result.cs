@@ -26,6 +26,10 @@ public enum AppError
     IdempotencyKeyReused,
     QuantityExceedsStock,
     CartItemUnavailable,
+    CartEmpty,
+    CouponInvalid,
+    DuplicateCode,
+    UsageLimitBelowRedeemed,
 }
 
 /// <param name="Field">The request field, in camelCase.</param>
@@ -33,7 +37,9 @@ public enum AppError
 /// <param name="Min">The minimum length, for <c>too_short</c>.</param>
 public sealed record FieldProblem(string Field, string Code, int? Min = null);
 
-public sealed record Failure(AppError Error, IReadOnlyList<FieldProblem>? Fields = null);
+/// <param name="Extras">Extra members of the error response, such as the reason a coupon was refused.</param>
+public sealed record Failure(
+    AppError Error, IReadOnlyList<FieldProblem>? Fields = null, IReadOnlyDictionary<string, object>? Extras = null);
 
 public sealed class Result<T>
 {
