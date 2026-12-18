@@ -30,6 +30,9 @@ public enum AppError
     CouponInvalid,
     DuplicateCode,
     UsageLimitBelowRedeemed,
+    OutOfStock,
+    TotalChanged,
+    CouponUnavailable,
 }
 
 /// <param name="Field">The request field, in camelCase.</param>

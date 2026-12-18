@@ -28,10 +28,11 @@ internal sealed class AuthHarness : IAsyncDisposable
 {
     public const string Password = "correct horse battery staple";
 
-    public AuthHarness(TestDatabase database, Dictionary<string, string>? settings = null)
+    public AuthHarness(
+        TestDatabase database, Dictionary<string, string>? settings = null, Action<IServiceCollection>? configureServices = null)
     {
         Database = database;
-        Api = new ApiFactory(database.ConnectionString, settings: settings);
+        Api = new ApiFactory(database.ConnectionString, settings: settings, configureServices: configureServices);
         Client = Api.CreateClient(new WebApplicationFactoryClientOptions
         {
             BaseAddress = new Uri(ApiFactory.Origin),
@@ -49,7 +50,7 @@ internal sealed class AuthHarness : IAsyncDisposable
 
     public async Task<Reply> SendAsync(
         HttpMethod method, string path, object? body = null, string? bearer = null, string? cookie = null,
-        bool csrf = true, string? origin = null, string? language = null)
+        bool csrf = true, string? origin = null, string? language = null, Dictionary<string, string>? headers = null)
     {
         var request = new HttpRequestMessage(method, "/api/v1/" + path);
         if (body is not null)
@@ -80,6 +81,11 @@ internal sealed class AuthHarness : IAsyncDisposable
         if (origin is not null)
         {
             request.Headers.Add("Origin", origin);
+        }
+
+        foreach (var (name, value) in headers ?? [])
+        {
+            request.Headers.Add(name, value);
         }
 
         var response = await Client.SendAsync(request, Token);

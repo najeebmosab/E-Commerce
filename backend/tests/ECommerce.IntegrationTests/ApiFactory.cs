@@ -15,7 +15,8 @@ namespace ECommerce.IntegrationTests;
 internal sealed class ApiFactory(
     string connectionString,
     string environment = "Testing",
-    Dictionary<string, string>? settings = null) : WebApplicationFactory<Program>
+    Dictionary<string, string>? settings = null,
+    Action<IServiceCollection>? configureServices = null) : WebApplicationFactory<Program>
 {
     public const string Origin = "https://localhost";
 
@@ -37,7 +38,7 @@ internal sealed class ApiFactory(
     [
         RateLimitPolicies.Register, RateLimitPolicies.Login, RateLimitPolicies.Refresh,
         RateLimitPolicies.ForgotPassword, RateLimitPolicies.ResetPassword, RateLimitPolicies.ChangePassword,
-        RateLimitPolicies.Upload, RateLimitPolicies.CartPreview, RateLimitPolicies.Quote,
+        RateLimitPolicies.Upload, RateLimitPolicies.CartPreview, RateLimitPolicies.Quote, RateLimitPolicies.PlaceOrder,
     ];
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -72,6 +73,7 @@ internal sealed class ApiFactory(
             services.AddSingleton<TimeProvider>(Clock);
             services.AddSingleton<ILoggerProvider>(new CapturingLoggerProvider(Logs));
             services.AddControllers().AddApplicationPart(typeof(ProbeController).Assembly);
+            configureServices?.Invoke(services);
         });
     }
 

@@ -3,7 +3,6 @@ using ECommerce.Application.Common;
 using ECommerce.Application.Features.Carts;
 using ECommerce.Application.Features.Checkout;
 using ECommerce.Domain.Coupons;
-using ECommerce.Domain.Orders;
 using ECommerce.Infrastructure.Carts;
 using ECommerce.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -31,9 +30,8 @@ internal sealed class CheckoutService(AppDbContext db, CartPricer pricer, ICurre
             return AppError.CartItemUnavailable;
         }
 
-        var (discount, code) = (0m, (string?)null);
-        var wanted = request.CouponCode?.Trim();
         var coupon = (Coupon?)null;
+        var wanted = request.CouponCode?.Trim();
         if (!string.IsNullOrEmpty(wanted))
         {
             var found = await db.Coupons.AsNoTracking().SingleOrDefaultAsync(c => c.Code == wanted, cancellationToken);
@@ -42,24 +40,21 @@ internal sealed class CheckoutService(AppDbContext db, CartPricer pricer, ICurre
                 : CouponRules.Reject(found, cart.Subtotal, time.GetUtcNow().UtcDateTime);
             if (reason is not null)
             {
-                return new Failure(AppError.CouponInvalid, null, new Dictionary<string, object> { ["reason"] = reason });
+                return CouponInvalid(reason);
             }
 
             coupon = found;
         }
 
-        var store = await db.StoreSettings.AsNoTracking()
-            .Select(s => new { s.DeliveryFee, s.FreeDeliveryThreshold, s.TaxRate })
-            .SingleAsync(cancellationToken);
-        if (coupon is not null)
-        {
-            discount = OrderMoney.Discount(coupon.Type, coupon.Value, cart.Subtotal);
-            code = coupon.Code;
-        }
-
-        var amounts = OrderMoney.Calculate(cart.Subtotal, discount, store.DeliveryFee, store.FreeDeliveryThreshold, store.TaxRate);
-        return new Quote(
-            cart.Lines, amounts.Subtotal, amounts.Discount, code, amounts.DeliveryFee, amounts.Total,
-            amounts.TaxRate, amounts.TaxAmount, TaxIncluded: true, PaymentRequired: amounts.Total > 0);
+        var store = await StoreAsync(db, cancellationToken);
+        return QuoteBuilder.Build(cart, coupon, store);
     }
+
+    public static Failure CouponInvalid(string reason) =>
+        new(AppError.CouponInvalid, null, new Dictionary<string, object> { ["reason"] = reason });
+
+    public static Task<PricingSettings> StoreAsync(AppDbContext db, CancellationToken cancellationToken) =>
+        db.StoreSettings.AsNoTracking()
+            .Select(s => new PricingSettings(s.DeliveryFee, s.FreeDeliveryThreshold, s.TaxRate))
+            .SingleAsync(cancellationToken);
 }

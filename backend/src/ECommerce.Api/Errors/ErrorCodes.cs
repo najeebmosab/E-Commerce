@@ -38,6 +38,10 @@ public static class ErrorCodes
     public const string CouponInvalid = "coupon_invalid";
     public const string DuplicateCode = "duplicate_code";
     public const string UsageLimitBelowRedeemed = "usage_limit_below_redeemed";
+    public const string IdempotencyKeyRequired = "idempotency_key_required";
+    public const string OutOfStock = "out_of_stock";
+    public const string TotalChanged = "total_changed";
+    public const string CouponUnavailable = "coupon_unavailable";
 
     /// <summary>Field-level codes allowed inside <c>errors</c>.</summary>
     public static readonly IReadOnlySet<string> Fields = new HashSet<string>

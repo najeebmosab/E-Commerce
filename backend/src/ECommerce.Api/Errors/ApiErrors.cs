@@ -65,6 +65,9 @@ public static class ApiErrors
             AppError.CouponInvalid => (StatusCodes.Status422UnprocessableEntity, ErrorCodes.CouponInvalid),
             AppError.DuplicateCode => (StatusCodes.Status409Conflict, ErrorCodes.DuplicateCode),
             AppError.UsageLimitBelowRedeemed => (StatusCodes.Status422UnprocessableEntity, ErrorCodes.UsageLimitBelowRedeemed),
+            AppError.OutOfStock => (StatusCodes.Status409Conflict, ErrorCodes.OutOfStock),
+            AppError.TotalChanged => (StatusCodes.Status409Conflict, ErrorCodes.TotalChanged),
+            AppError.CouponUnavailable => (StatusCodes.Status409Conflict, ErrorCodes.CouponUnavailable),
             _ => throw new ArgumentOutOfRangeException(nameof(failure), failure.Error, "Unmapped error."),
         };
         var problem = new ProblemDetails { Status = status };

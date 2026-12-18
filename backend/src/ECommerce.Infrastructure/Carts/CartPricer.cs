@@ -14,7 +14,7 @@ internal sealed record WantedLine(int VariantId, int Quantity, decimal? Seen);
 /// <summary>What the database says about a variant now.</summary>
 internal sealed record Offer(
     int VariantId, decimal Price, bool OnSale, bool WasEverOnSale, int Stock, string Slug, string Name,
-    string? Options, ProductImageView? Image)
+    string? Options, ProductImageView? Image, string? ImageKey = null)
 {
     /// <summary>How many can be bought now.</summary>
     public int Available => OnSale ? Stock : 0;
@@ -93,7 +93,8 @@ internal sealed class CartPricer(AppDbContext db)
                     ? new ProductImageView(
                         image.Id, MediaUrl.For(image.StorageKey), image.Alt ?? name, image.Width, image.Height,
                         image.OptionValueId, image.IsPrimary)
-                    : null);
+                    : null,
+                known ? row.Image?.StorageKey : null);
         });
     }
 

@@ -11,7 +11,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ECommerce.Infrastructure.Inventory;
 
-public sealed class InventoryService(AppDbContext db, AuditTrail audit, ICurrentUser caller, TimeProvider time)
+public sealed class InventoryService(
+    AppDbContext db, AuditTrail audit, ICurrentUser caller, TimeProvider time, IStockWriter stock)
     : IInventoryService
 {
     private const string UniqueRequest = "UX_StockMovements_ClientRequestId";
@@ -161,12 +162,8 @@ public sealed class InventoryService(AppDbContext db, AuditTrail audit, ICurrent
                 // One conditional, relative update: it neither overwrites another change nor goes below
                 // zero, and it holds the row until the transaction ends.
                 var now = Now;
-                var after = await db.Database.SqlQuery<int>($"""
-                    UPDATE InventoryItems SET Quantity = Quantity + {change}, UpdatedAtUtc = {now}
-                    OUTPUT inserted.Quantity AS [Value]
-                    WHERE VariantId = {variantId} AND Quantity + {change} >= 0
-                    """).ToListAsync(cancellationToken);
-                if (after.Count == 0)
+                var after = await stock.ChangeAsync(variantId, change, now, cancellationToken);
+                if (after is null)
                 {
                     // The same request may have taken the last of the stock while this one waited.
                     if (await RepeatAsync(key, variantId, change, note, cancellationToken) is { } twin)
@@ -184,14 +181,14 @@ public sealed class InventoryService(AppDbContext db, AuditTrail audit, ICurrent
                     VariantId = variantId,
                     Type = StockMovementType.Adjustment,
                     QuantityChange = change,
-                    QuantityAfter = after[0],
+                    QuantityAfter = after.Value,
                     ActorUserId = caller.ActorId,
                     Note = note,
                     ClientRequestId = key,
                     CreatedAtUtc = now,
                 });
                 audit.Add("inventory.adjusted", "ProductVariant", variantId,
-                    new { quantityChange = change, quantityAfter = after[0], note });
+                    new { quantityChange = change, quantityAfter = after.Value, note });
                 await db.SaveChangesAsync(cancellationToken);
                 return (await FindAsync(key, cancellationToken))!;
             }, cancellationToken);

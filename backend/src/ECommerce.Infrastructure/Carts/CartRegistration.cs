@@ -5,6 +5,8 @@ using ECommerce.Application.Features.Customers;
 using ECommerce.Infrastructure.Checkout;
 using ECommerce.Infrastructure.Coupons;
 using ECommerce.Infrastructure.Customers;
+using ECommerce.Application.Features.Orders;
+using ECommerce.Infrastructure.Orders;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ECommerce.Infrastructure.Carts;
@@ -18,6 +20,7 @@ internal static class CartRegistration
         services.AddScoped<ICartService, CartService>();
         services.AddScoped<ICheckoutService, CheckoutService>();
         services.AddScoped<ICouponService, CouponService>();
+        services.AddScoped<IOrderService, OrderService>();
         return services;
     }
 }

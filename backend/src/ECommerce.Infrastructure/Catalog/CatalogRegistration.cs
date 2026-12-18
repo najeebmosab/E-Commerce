@@ -20,6 +20,8 @@ internal static class CatalogRegistration
         services.AddScoped<IImageService, ImageService>();
         services.AddScoped<IStorefrontService, StorefrontService>();
         services.AddScoped<IInventoryService, InventoryService>();
+        services.AddScoped<IStockWriter, StockWriter>();
+        services.AddScoped<ICouponWriter, CouponWriter>();
         services.AddScoped<DemoCatalogSeeder>();
         services.AddScoped<DemoCatalogExpander>();
         services.AddScoped<DemoPictureRepairer>();
