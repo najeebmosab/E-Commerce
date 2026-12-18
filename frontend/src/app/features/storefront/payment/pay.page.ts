@@ -147,7 +147,7 @@ export class PayPage {
             this.finish('timeout');
           }
         },
-        // A lost answer is not a lost payment: keep asking until the limit.
+        // A lost answer is not a lost payment: show the "keep waiting" choice instead of a failure.
         error: () => this.finish('timeout'),
       });
   }

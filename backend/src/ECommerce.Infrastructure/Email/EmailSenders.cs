@@ -12,7 +12,7 @@ public sealed class FileEmailSender(string folder, TimeProvider clock) : IEmailS
         Directory.CreateDirectory(folder);
         var now = clock.GetUtcNow();
         var subject = Convert.ToBase64String(Encoding.UTF8.GetBytes(message.Subject));
-        var content = $"From: no-reply@tessel.example\r\nTo: {message.To}\r\nSubject: =?utf-8?B?{subject}?=\r\n"
+        var content = $"From: no-reply@tessel.example\r\nTo: {message.To.ReplaceLineEndings("")}\r\nSubject: =?utf-8?B?{subject}?=\r\n"
             + $"Date: {now:R}\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\n"
             + $"Content-Transfer-Encoding: 8bit\r\n\r\n{message.Body}";
         var path = Path.Combine(folder, $"{now:yyyyMMdd-HHmmss-fff}-{Guid.NewGuid():N}.eml");

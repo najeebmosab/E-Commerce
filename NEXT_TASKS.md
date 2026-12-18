@@ -2,11 +2,11 @@
 
 ## Next
 
-**Owner review of Stage 07 (checkout, orders, coupons and payments).** It is implemented and verified (see the [test report](docs/reports/STAGE_07_TEST_REPORT.md)) and **not closed**. Closing it, pushing and deploying wait for the owner. Stage 08 is not started.
+**Prepare Stage 08 (administration, dashboard, notifications, settings): write the plan (scope, risks, open decisions) for the owner to approve. Do not implement before approval.** Stage 07 is closed ([closure](docs/reports/STAGE_07_CLOSURE_REPORT.md)). Pushing and deploying still wait for the owner.
 
 ## Owner
 
-1. Review Stage 07: [implementation](docs/reports/STAGE_07_IMPLEMENTATION_REPORT.md), [security review](docs/reports/STAGE_07_SECURITY_REVIEW_REPORT.md), [defects](docs/reports/STAGE_07_DEFECTS.md), screenshots in `docs/reports/stage-07/screenshots/`; say whether to close it.
+1. Approve the Stage 08 plan once it is written (Stage 07 is closed, [closure](docs/reports/STAGE_07_CLOSURE_REPORT.md)).
 2. To try it by hand: the gateway secret is already in the Api project's user secrets; the simulator is on in development; mail files go to `Email:Folder` (default `backend/src/ECommerce.Api/App_Data/mail`).
 3. Decide on [PF-003](docs/reports/PERFORMANCE_FINDINGS.md) (largest paint) before public release.
 4. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.

@@ -15,3 +15,5 @@ Defects found while building and verifying Stage 07. Each was found by a test, n
 | D7-09 | Rate-limit test written in step 7 | The first version of the place-order rate-limit test sent an empty body, which model validation refuses before the limiter runs. | The test sends a well-formed request. | Test fix |
 
 No defect remains open. Open items carried over unchanged: SE-001, PF-001 to PF-003, the single `mergeKey` limit, the deferred real-device, non-Chromium and screen-reader tests, native Arabic and Hebrew review, and the product-options `[null]` observation.
+
+Independent review (closure): R1 to R3 Low findings fixed, see the [closure report](STAGE_07_CLOSURE_REPORT.md).

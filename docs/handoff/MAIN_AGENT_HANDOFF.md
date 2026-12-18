@@ -10,7 +10,7 @@ The owner reviewed the running application by hand and created a customer accoun
 
 **Final tested revision of Stage 06:** `a0d0216` (814 passed). Stage 07 test results are in its [test report](../reports/STAGE_07_TEST_REPORT.md).
 
-**Stage 07 (checkout, orders, coupons and payments) is implemented and verified, awaiting the owner's review; not closed.** See [implementation](../reports/STAGE_07_IMPLEMENTATION_REPORT.md), [tests](../reports/STAGE_07_TEST_REPORT.md), [security](../reports/STAGE_07_SECURITY_REVIEW_REPORT.md), [defects](../reports/STAGE_07_DEFECTS.md). Final run: 399 backend, 227 frontend, 403 browser tests, 7 production-build checks. **Next:** the owner reviews Stage 07 and decides on closure. Do not start Stage 08, push, publish or deploy without the owner's say-so. The gateway secret lives only in the Api project's user secrets (never print or commit it); `ECommerce_Dev` is unchanged and has no Stage 07 migration.
+**Stage 07 (checkout, orders, coupons and payments) is CLOSED (DEC-084, [closure](../reports/STAGE_07_CLOSURE_REPORT.md)) after an independent code review.** See [implementation](../reports/STAGE_07_IMPLEMENTATION_REPORT.md), [tests](../reports/STAGE_07_TEST_REPORT.md), [security](../reports/STAGE_07_SECURITY_REVIEW_REPORT.md), [defects](../reports/STAGE_07_DEFECTS.md). Final run: 399 backend, 227 frontend, 403 browser tests, 7 production-build checks. **Next:** prepare the Stage 08 plan for owner approval. Do not start Stage 08, push, publish or deploy without the owner's say-so. The gateway secret lives only in the Api project's user secrets (never print or commit it); `ECommerce_Dev` is unchanged and has no Stage 07 migration.
 
 **Open, non-blocking, not to be worked on unasked:**
 

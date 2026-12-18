@@ -2,6 +2,7 @@ using System.Net;
 using ECommerce.Application.Features.Payments;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 
 namespace ECommerce.Infrastructure.Payments;
@@ -16,6 +17,9 @@ internal static class PaymentsRegistration
                 options => options.HasUsableSecret,
                 "Payments:GatewaySecret is missing or too short (at least 32 characters). Set it with 'dotnet user-secrets' "
                 + "in development, or the Payments__GatewaySecret environment variable. See README.md.")
+            .Validate<IHostEnvironment>(
+                (options, environment) => !(environment.IsProduction() && options.SimulatorEnabled),
+                "Payments:SimulatorEnabled must be false in Production: the sandbox gateway confirms orders without real payment.")
             .ValidateOnStart();
 
         services.AddScoped<IPaymentService, PaymentService>();
