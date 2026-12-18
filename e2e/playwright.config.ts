@@ -9,6 +9,8 @@ import { API_ORIGIN, WEB_ORIGIN, WEB_PORT } from './ports';
 process.env.E2E_ADMIN_EMAIL ??= 'e2e-admin@example.com';
 process.env.E2E_ADMIN_PASSWORD ??= randomBytes(18).toString('base64url');
 process.env.E2E_SIGNING_KEY ??= randomBytes(48).toString('base64');
+// The sandbox payment simulator signs its notifications with a key that exists only for this run.
+process.env.E2E_GATEWAY_SECRET ??= randomBytes(48).toString('base64url');
 export const MAIL_FOLDER = resolve(__dirname, '.mail');
 
 // The dev server's proxy, pointed at the API of this run.
@@ -46,6 +48,10 @@ export default defineConfig({
         Bootstrap__AdminEmail: process.env.E2E_ADMIN_EMAIL,
         Bootstrap__AdminPassword: process.env.E2E_ADMIN_PASSWORD,
         Email__Folder: MAIL_FOLDER,
+        Payments__GatewaySecret: process.env.E2E_GATEWAY_SECRET,
+        Payments__SimulatorEnabled: 'true',
+        Payments__PublicBaseUrl: API_ORIGIN,
+        Payments__SimulatedDelaySeconds: '2',
         E2E_API_URL: API_ORIGIN,
         Auth__PublicBaseUrl: WEB_ORIGIN,
         Cors__AllowedOrigins__0: WEB_ORIGIN,
@@ -59,6 +65,11 @@ export default defineConfig({
         RateLimiting__Policies__refresh: '100000',
         'RateLimiting__Policies__forgot-password': '10000',
         'RateLimiting__Policies__reset-password': '10000',
+        'RateLimiting__Policies__place-order': '10000',
+        'RateLimiting__Policies__payment-attempt': '10000',
+        'RateLimiting__Policies__payment-simulate': '10000',
+        'RateLimiting__Policies__payment-webhook': '10000',
+        RateLimiting__Policies__quote: '10000',
         MSBUILDDISABLENODEREUSE: '1',
       },
     },

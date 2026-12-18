@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap/modal';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Notice } from '../../../shared/ui/feedback/notice';
@@ -30,7 +30,7 @@ export interface ReasonOptions {
         @if (failure()) {
           <app-notice kind="danger">{{ failure()! | translate }}</app-notice>
         }
-        <form id="reason-form" (ngSubmit)="submit()" novalidate>
+        <form id="reason-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
           <app-form-field
             name="reason"
             [label]="o.label"
@@ -66,6 +66,7 @@ export class ReasonDialog {
     nonNullable: true,
     validators: [Validators.maxLength(500)],
   });
+  protected readonly form = new FormGroup({ reason: this.reason });
 
   start(options: ReasonOptions): void {
     this.options.set(options);

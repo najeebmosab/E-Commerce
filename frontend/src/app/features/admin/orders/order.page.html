@@ -34,7 +34,7 @@
           <h2 id="actions-heading">{{ 'admin.orders.actions' | translate }}</h2>
           @if (moves().length || canCancel()) {
             <div class="actions">
-              @for (status of moves(); track status) {
+              @for (status of moves(); track $index) {
                 <button
                   type="button"
                   class="btn btn-primary"

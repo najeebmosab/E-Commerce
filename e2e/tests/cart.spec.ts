@@ -23,7 +23,7 @@ test('a guest cart is priced by the server and survives a reload', async ({ page
   await expect(page.getByTestId('subtotal')).toHaveText('₪160.00');
   await page.reload();
   await expect(line(page, product).locator('output')).toHaveText('2');
-  await expect(page.getByRole('button', { name: /check ?out/i })).toHaveCount(0);
+  await expect(page.getByTestId('checkout')).toBeVisible();
 
   await line(page, product).getByTestId('remove-line').click();
   await expect(page.getByText('Your cart is empty')).toBeVisible();
