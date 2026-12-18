@@ -71,9 +71,10 @@
               <button emptyAction type="button" class="btn btn-primary" data-testid="add-address" (click)="addAddress()">
                 {{ 'auth.address.add' | translate }}
               </button>
-              <ul class="addresses" role="radiogroup" [attr.aria-label]="'storefront.checkout.address' | translate">
+              <fieldset class="addresses">
+                <legend class="visually-hidden">{{ 'storefront.checkout.address' | translate }}</legend>
                 @for (address of addressList(); track address.id) {
-                  <li>
+                  <div class="choice">
                     <label>
                       <input
                         type="radio"
@@ -99,9 +100,9 @@
                         >
                       </span>
                     </label>
-                  </li>
+                  </div>
                 }
-              </ul>
+              </fieldset>
               <button type="button" class="btn btn-link" (click)="addAddress()">
                 {{ 'auth.address.add' | translate }}
               </button>

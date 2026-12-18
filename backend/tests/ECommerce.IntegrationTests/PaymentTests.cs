@@ -379,10 +379,11 @@ public class PaymentNotificationSecurityTests(TestDatabase database)
         await using var _ = app;
         var json = JsonSerializer.Serialize(PaymentHarness.Notification(session, "ext_004", amount: total), new JsonSerializerOptions(JsonSerializerDefaults.Web));
         var now = app.Api.Clock.GetUtcNow().ToUnixTimeSeconds();
+        // The test clock keeps running while the requests are made, so the values keep well clear of the 300 s edge.
 
-        var old = await app.PostRawAsync(json, timestamp: now - 301);
-        var future = await app.PostRawAsync(json, timestamp: now + 301);
-        var edge = await app.PostRawAsync(json, timestamp: now - 299);
+        var old = await app.PostRawAsync(json, timestamp: now - 330);
+        var future = await app.PostRawAsync(json, timestamp: now + 330);
+        var edge = await app.PostRawAsync(json, timestamp: now - 270);
 
         Assert.Equal(HttpStatusCode.Unauthorized, old.Status);
         Assert.Equal(HttpStatusCode.Unauthorized, future.Status);
@@ -497,5 +498,38 @@ public class PaymentNotificationSecurityTests(TestDatabase database)
 
         Assert.DoesNotContain(replies, body => body.Contains(app.Api.GatewaySecret));
         Assert.DoesNotContain(app.Api.Logs, line => line.Contains(app.Api.GatewaySecret) || line.Contains("4111"));
+    }
+}
+
+/// <summary>The limits of the order and payment endpoints (the test hosts raise them unless a test lowers one).</summary>
+public class OrderAndPaymentRateLimitTests(TestDatabase database)
+{
+    [Theory]
+    [InlineData("place-order")]
+    [InlineData("payment-attempt")]
+    [InlineData("payment-simulate")]
+    [InlineData("payment-webhook")]
+    public async Task Each_order_and_payment_endpoint_is_rate_limited(string policy)
+    {
+        await using var app = new AuthHarness(database, new() { [$"RateLimiting:Policies:{policy}"] = "2" });
+        var customer = policy == "payment-webhook" ? null : await app.NewCustomerAsync();
+
+        Task<Reply> Call() => policy switch
+        {
+            // None of these calls does anything: they are refused for another reason, once the limit lets them through.
+            "place-order" => app.PlaceAsync(customer!, 1, 1m),
+            "payment-attempt" => app.StartPaymentAsync(customer!, "ORD-0"),
+            "payment-simulate" => app.SendAsync(HttpMethod.Post, "sim-gateway/sessions/SIM-0/complete", new { scenario = "success" }, customer!.AccessToken),
+            _ => app.SendAsync(HttpMethod.Post, "payments/notifications", new { }),
+        };
+
+        var first = await Call();
+        var second = await Call();
+        var third = await Call();
+
+        Assert.NotEqual(HttpStatusCode.TooManyRequests, first.Status);
+        Assert.NotEqual(HttpStatusCode.TooManyRequests, second.Status);
+        Assert.Equal(HttpStatusCode.TooManyRequests, third.Status);
+        Assert.Equal("rate_limited", third.Code);
     }
 }
