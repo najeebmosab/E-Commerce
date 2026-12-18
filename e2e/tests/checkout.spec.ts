@@ -1,3 +1,6 @@
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { MAIL_FOLDER } from '../playwright.config';
 import { expect } from '@playwright/test';
 import { API, adminToken, signInAsAdmin, unique } from './catalog';
 import { bearer, shopper, signInTo, stockOf } from './orders';
@@ -133,4 +136,33 @@ test('a coupon made in administration is applied at checkout, and shown in usage
     (item) => item.code === code,
   );
   expect(coupon?.redeemedCount).toBe(1);
+});
+
+test('placing an order writes a local .eml message with no payment data', async ({ page, request }) => {
+  const product = await onSale(request, { price: 100, stock: 5 });
+  const account = await shopper(request, product, 1);
+
+  await signInTo(page, account.email, '/checkout');
+  await page.getByTestId('place-order').click();
+  await expect(page).toHaveURL(/\/orders\/ORD-/);
+  const number = (await page.getByTestId('order-number').textContent())!.trim();
+
+  let message = '';
+  await expect
+    .poll(
+      () => {
+        for (const file of existsSync(MAIL_FOLDER) ? readdirSync(MAIL_FOLDER).filter((n) => n.endsWith('.eml')) : []) {
+          const text = readFileSync(join(MAIL_FOLDER, file), 'utf8');
+          if (text.includes(`To: ${account.email}\r\n`)) {
+            message = text;
+          }
+        }
+        return message;
+      },
+      { timeout: 60_000 },
+    )
+    .not.toBe('');
+  expect(message).toContain(`/orders/${number}`);
+  expect(message).toContain(product.name);
+  expect(message).not.toMatch(/signature|secret|token|sessionReference/i);
 });

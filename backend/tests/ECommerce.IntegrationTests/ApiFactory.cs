@@ -56,6 +56,8 @@ internal sealed class ApiFactory(
         builder.UseSetting("Storage:Folder", MediaFolder);
         // The sweep is run by the tests that need it, not by the clock.
         builder.UseSetting("Orders:ExpirySweepSeconds", "86400");
+        // Order e-mails are written by the tests themselves, one customer at a time (tests share a database).
+        builder.UseSetting("Email:OutboxSweepSeconds", "86400");
         // A throwaway secret for the sandbox gateway; the development one lives in user secrets and is never read here.
         builder.UseSetting("Payments:GatewaySecret", GatewaySecret);
         builder.UseSetting("Payments:SimulatorEnabled", "true");

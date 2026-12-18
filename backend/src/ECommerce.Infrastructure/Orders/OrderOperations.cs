@@ -1,11 +1,13 @@
 using System.Globalization;
 using ECommerce.Domain.Common;
 using ECommerce.Domain.Inventory;
+using ECommerce.Domain.Notifications;
 using ECommerce.Domain.Orders;
 using ECommerce.Infrastructure.Auditing;
 using ECommerce.Infrastructure.Inventory;
 using ECommerce.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Hosting;
 
 namespace ECommerce.Infrastructure.Orders;
 
@@ -21,7 +23,8 @@ internal readonly record struct Actor(ActorType Type, Guid? UserId)
 /// the payment notification, so that each of them ends an order in exactly the same way (T4, T5).
 /// Callers hold a transaction and the order's lock.
 /// </summary>
-internal sealed class OrderOperations(AppDbContext db, IStockWriter stock, AuditTrail audit, TimeProvider time)
+internal sealed class OrderOperations(
+    AppDbContext db, IStockWriter stock, AuditTrail audit, TimeProvider time, IHostEnvironment environment)
 {
     public DateTime Now => time.GetUtcNow().UtcDateTime;
 
@@ -87,6 +90,54 @@ internal sealed class OrderOperations(AppDbContext db, IStockWriter stock, Audit
         await db.Invoices.Where(i => i.OrderId == order.Id && i.CancelledAtUtc == null)
             .ExecuteUpdateAsync(set => set.SetProperty(i => i.CancelledAtUtc, now), cancellationToken);
         AddHistory(order, before, actor, reason, now);
+        await QueueEmailAsync(order, before, now, cancellationToken);
+    }
+
+    /// <summary>
+    /// Queues the e-mail for what just happened to the order, in the same transaction as the change: once per kind of
+    /// event (a unique index), and only where the store has the message switched on. Production has no delivery, so
+    /// nothing is queued there.
+    /// </summary>
+    public async Task QueueEmailAsync(Order order, OrderStatus? from, DateTime now, CancellationToken cancellationToken)
+    {
+        var type = order.Status switch
+        {
+            OrderStatus.Confirmed => EmailType.OrderConfirmed,
+            OrderStatus.Shipped => EmailType.OrderShipped,
+            OrderStatus.Delivered => EmailType.OrderDelivered,
+            OrderStatus.Cancelled => EmailType.OrderCancelled,
+            _ => (EmailType?)null,
+        };
+        if (type is null || from == order.Status || environment.IsProduction())
+        {
+            return;
+        }
+
+        var settings = await db.StoreSettings.AsNoTracking().Select(s => new
+        {
+            s.NotifyOrderConfirmed, s.NotifyOrderShipped, s.NotifyOrderDelivered, s.NotifyOrderCancelled,
+        }).SingleAsync(cancellationToken);
+        var wanted = type.Value switch
+        {
+            EmailType.OrderConfirmed => settings.NotifyOrderConfirmed,
+            EmailType.OrderShipped => settings.NotifyOrderShipped,
+            EmailType.OrderDelivered => settings.NotifyOrderDelivered,
+            _ => settings.NotifyOrderCancelled,
+        };
+        if (!wanted)
+        {
+            return;
+        }
+
+        db.EmailOutbox.Add(new EmailOutboxMessage
+        {
+            Type = type.Value,
+            OrderId = order.Id,
+            RecipientEmail = order.CustomerEmail,
+            LanguageCode = order.LanguageCode,
+            NextAttemptAtUtc = now,
+            CreatedAtUtc = now,
+        });
     }
 
     /// <summary>A shipment that did not arrive (T6): the money side is settled, the stock and the coupon are left as they are (DEC-039).</summary>

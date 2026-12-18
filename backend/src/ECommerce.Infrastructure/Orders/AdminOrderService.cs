@@ -108,6 +108,7 @@ internal sealed class AdminOrderService(
                 }
 
                 operations.AddHistory(order, before, actor, reason is { Length: > 0 } ? reason : null, now);
+                await operations.QueueEmailAsync(order, before, now, cancellationToken);
             }
 
             operations.Audit(actor, "order.status_changed", order, new { from = before.ToString(), to = target.ToString(), reason });

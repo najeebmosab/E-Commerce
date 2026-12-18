@@ -132,6 +132,7 @@ internal sealed class PaymentNotificationService(AppDbContext db, OrderOperation
                 order.PaidAtUtc = now;
                 order.PaymentExpiresAtUtc = null;
                 operations.AddHistory(order, before, actor, "Payment received", now);
+                await operations.QueueEmailAsync(order, before, now, cancellationToken);
                 await operations.IssueInvoiceAsync(order, now, cancellationToken);
                 operations.Audit(actor, "payment.applied", order, new { paymentAttemptId = subject.Id });
                 result = NotificationResult.Applied;

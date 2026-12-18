@@ -263,6 +263,7 @@ internal sealed class OrderService(
         if (status == OrderStatus.Confirmed)
         {
             await operations.IssueInvoiceAsync(order, now, cancellationToken);
+            await operations.QueueEmailAsync(order, null, now, cancellationToken);
         }
 
         // The cart is emptied in the same transaction (BR-CHK-05).

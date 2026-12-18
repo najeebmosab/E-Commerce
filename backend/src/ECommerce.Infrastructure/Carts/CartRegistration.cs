@@ -27,6 +27,8 @@ internal static class CartRegistration
         services.AddScoped<OrderExpirer>();
         services.AddSingleton<OrderExpiryService>();
         services.AddHostedService(provider => provider.GetRequiredService<OrderExpiryService>());
+        services.AddSingleton<OrderEmailService>();
+        services.AddHostedService(provider => provider.GetRequiredService<OrderEmailService>());
         return services;
     }
 }
