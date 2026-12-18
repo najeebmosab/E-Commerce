@@ -79,3 +79,5 @@ Run one heavy workload at a time, one browser worker.
 - Response times of the Stage 07 endpoints.
 - A real mail server or payment provider (there is none by design).
 - The 20x repetition was run on the backend concurrency tests; the browser tests were run once per batch above.
+
+Final revision of the code that was tested: `8655129` (the last commit only changed a code comment and documents after the runs above, apart from the files listed in the same commit: i18n wording, Hebrew coupon labels, the test database diagnostic and screenshots, all covered by the re-runs recorded here).
