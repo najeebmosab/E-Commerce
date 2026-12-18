@@ -29,7 +29,10 @@ public class CartTests(TestDatabase database)
     [Fact]
     public async Task A_guest_cart_is_priced_by_the_server_and_nothing_is_stored()
     {
-        await using var app = new AuthHarness(database);
+        // A database of its own: the check that no cart was created must not see carts that other tests make at the same time.
+        await using var own = new TestDatabase();
+        await own.InitializeAsync();
+        await using var app = new AuthHarness(own);
         var products = await SellableAsync(app, 5, 2, 0);
         var (a, b, soldOut) = (products[0], products[1], products[2]);
         await using var db = app.Db();

@@ -12,6 +12,18 @@ namespace ECommerce.Infrastructure.Auditing;
 /// </summary>
 public sealed class AuditTrail(AppDbContext db, ICurrentUser caller, TimeProvider time)
 {
+    /// <summary>For work that has no signed-in caller: the application acting by itself (expiry, a payment notification).</summary>
+    public void AddAsSystem(string action, string targetType, int targetId, object? details = null) =>
+        db.AuditLogEntries.Add(new AuditLogEntry
+        {
+            ActorType = ActorType.System,
+            Action = action,
+            TargetType = targetType,
+            TargetId = targetId.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            DetailsJson = details is null ? null : JsonSerializer.Serialize(details, JsonSerializerOptions.Web),
+            CreatedAtUtc = time.GetUtcNow().UtcDateTime,
+        });
+
     public void Add(string action, string targetType, int targetId, object? details = null) =>
         db.AuditLogEntries.Add(new AuditLogEntry
         {

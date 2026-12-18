@@ -23,3 +23,19 @@ public static class OrderLifecycle
         method == PaymentMethod.Electronic && status == OrderStatus.PendingPayment && payment == PaymentStatus.Pending
         && deadlineUtc is { } deadline && nowUtc < deadline;
 }
+
+/// <summary>What an administrator may set next (BR-ORD-02). Cancelling is a separate action with its own rules.</summary>
+public static class OrderTransitions
+{
+    public static IReadOnlyList<OrderStatus> Next(OrderStatus from) => from switch
+    {
+        OrderStatus.Confirmed => [OrderStatus.Processing],
+        OrderStatus.Processing => [OrderStatus.Shipped],
+        OrderStatus.Shipped => [OrderStatus.Delivered, OrderStatus.DeliveryFailed],
+        _ => [],
+    };
+
+    /// <summary>What every status an administrator may choose is called in the API, cancelling included.</summary>
+    public static IReadOnlyList<OrderStatus> Allowed(OrderStatus from) =>
+        OrderLifecycle.CanCancel(from) ? [.. Next(from), OrderStatus.Cancelled] : Next(from);
+}

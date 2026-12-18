@@ -2,6 +2,7 @@ using ECommerce.Api.Authentication;
 using ECommerce.Api.Errors;
 using ECommerce.Api.Middleware;
 using ECommerce.Application.Features.Orders;
+using ECommerce.Application.Features.Payments;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,7 +13,7 @@ namespace ECommerce.Api.Controllers;
 [Route("api/v1/orders")]
 [Authorize(Policy = Policies.Customer)]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public sealed class OrdersController(IOrderService orders) : ControllerBase
+public sealed class OrdersController(IOrderService orders, IPaymentService payments) : ControllerBase
 {
     private string Language => RequestLanguage.Of(Request);
 
@@ -50,6 +51,36 @@ public sealed class OrdersController(IOrderService orders) : ControllerBase
     [ProducesResponseType<OrderView>(StatusCodes.Status200OK)]
     public async Task<ActionResult<OrderView>> Get(string orderNumber, CancellationToken cancellationToken) =>
         this.Respond(await orders.GetAsync(orderNumber, Language, cancellationToken));
+
+    /// <summary>Cancel before shipment (T4). Cancelling a cancelled order returns it unchanged.</summary>
+    [HttpPost("{orderNumber}/cancel", Name = "cancelMyOrder")]
+    [ProducesResponseType<OrderView>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<OrderView>> Cancel(string orderNumber, CancellationToken cancellationToken) =>
+        this.Respond(await orders.CancelAsync(orderNumber, Language, cancellationToken));
+
+    /// <summary>Start a payment attempt and get a sandbox session (T2). The same key returns the same session.</summary>
+    [HttpPost("{orderNumber}/payment-attempts", Name = "startPayment")]
+    [EndpointRateLimit(RateLimitPolicies.PaymentAttempt)]
+    [ProducesResponseType<PaymentSession>(StatusCodes.Status201Created)]
+    public async Task<ActionResult<PaymentSession>> StartPayment(
+        string orderNumber, [FromHeader(Name = "Idempotency-Key")] string? idempotencyKey, CancellationToken cancellationToken)
+    {
+        if (!Guid.TryParse(idempotencyKey, out var key) || key == Guid.Empty)
+        {
+            return ApiErrors.Result(HttpContext, StatusCodes.Status400BadRequest, ErrorCodes.IdempotencyKeyRequired);
+        }
+
+        var started = await payments.StartAsync(orderNumber, key, cancellationToken);
+        if (started.Failure is { } failure)
+        {
+            return ApiErrors.Result(HttpContext, failure);
+        }
+
+        return new ObjectResult(started.Value!.Session)
+        {
+            StatusCode = started.Value.Replayed ? StatusCodes.Status200OK : StatusCodes.Status201Created,
+        };
+    }
 
     [HttpGet("{orderNumber}/invoice", Name = "getMyInvoice")]
     [ProducesResponseType<Invoice>(StatusCodes.Status200OK)]

@@ -33,6 +33,8 @@ public enum AppError
     OutOfStock,
     TotalChanged,
     CouponUnavailable,
+    RefundNotApplicable,
+    OrderNotPayable,
 }
 
 /// <param name="Field">The request field, in camelCase.</param>

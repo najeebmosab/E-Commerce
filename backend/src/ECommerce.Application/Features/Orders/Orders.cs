@@ -72,5 +72,9 @@ public interface IOrderService
 
     Task<OrderPage> ListAsync(OrderQuery query, string language, CancellationToken cancellationToken);
     Task<Result<OrderView>> GetAsync(string orderNumber, string language, CancellationToken cancellationToken);
+
+    /// <summary>T4. Cancelling a cancelled order returns it unchanged.</summary>
+    Task<Result<OrderView>> CancelAsync(string orderNumber, string language, CancellationToken cancellationToken);
+
     Task<Result<Invoice>> GetInvoiceAsync(string orderNumber, string language, CancellationToken cancellationToken);
 }

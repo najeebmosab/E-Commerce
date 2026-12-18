@@ -42,6 +42,9 @@ public static class ErrorCodes
     public const string OutOfStock = "out_of_stock";
     public const string TotalChanged = "total_changed";
     public const string CouponUnavailable = "coupon_unavailable";
+    public const string RefundNotApplicable = "refund_not_applicable";
+    public const string OrderNotPayable = "order_not_payable";
+    public const string InvalidSignature = "invalid_signature";
 
     /// <summary>Field-level codes allowed inside <c>errors</c>.</summary>
     public static readonly IReadOnlySet<string> Fields = new HashSet<string>

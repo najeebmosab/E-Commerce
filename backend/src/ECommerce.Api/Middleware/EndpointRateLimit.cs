@@ -21,6 +21,9 @@ public static class RateLimitPolicies
     public const string CartPreview = "cart-preview";
     public const string Quote = "quote";
     public const string PlaceOrder = "place-order";
+    public const string PaymentAttempt = "payment-attempt";
+    public const string PaymentSimulate = "payment-simulate";
+    public const string PaymentWebhook = "payment-webhook";
 
     internal static (int Permits, TimeSpan Window) Default(string policy) => policy switch
     {
@@ -32,6 +35,9 @@ public static class RateLimitPolicies
         CartPreview => (60, TimeSpan.FromMinutes(1)),
         Quote => (20, TimeSpan.FromMinutes(1)),
         PlaceOrder => (10, TimeSpan.FromMinutes(1)),
+        PaymentAttempt => (10, TimeSpan.FromMinutes(1)),
+        PaymentSimulate => (10, TimeSpan.FromMinutes(1)),
+        PaymentWebhook => (120, TimeSpan.FromMinutes(1)),
         _ => throw new ArgumentOutOfRangeException(nameof(policy), policy, "Unknown rate limit policy."),
     };
 }
@@ -84,7 +90,8 @@ public sealed class EndpointRateLimitAttribute(string policy) : Attribute, IAsyn
         {
             key += "|" + email.Trim().ToUpperInvariant();
         }
-        else if (Policy is RateLimitPolicies.ChangePassword or RateLimitPolicies.Upload or RateLimitPolicies.Quote or RateLimitPolicies.PlaceOrder)
+        else if (Policy is RateLimitPolicies.ChangePassword or RateLimitPolicies.Upload or RateLimitPolicies.Quote
+            or RateLimitPolicies.PlaceOrder or RateLimitPolicies.PaymentAttempt or RateLimitPolicies.PaymentSimulate)
         {
             key += "|" + http.User.FindFirst(ClaimNames.UserId)?.Value;
         }

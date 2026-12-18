@@ -68,6 +68,8 @@ public static class ApiErrors
             AppError.OutOfStock => (StatusCodes.Status409Conflict, ErrorCodes.OutOfStock),
             AppError.TotalChanged => (StatusCodes.Status409Conflict, ErrorCodes.TotalChanged),
             AppError.CouponUnavailable => (StatusCodes.Status409Conflict, ErrorCodes.CouponUnavailable),
+            AppError.RefundNotApplicable => (StatusCodes.Status409Conflict, ErrorCodes.RefundNotApplicable),
+            AppError.OrderNotPayable => (StatusCodes.Status409Conflict, ErrorCodes.OrderNotPayable),
             _ => throw new ArgumentOutOfRangeException(nameof(failure), failure.Error, "Unmapped error."),
         };
         var problem = new ProblemDetails { Status = status };

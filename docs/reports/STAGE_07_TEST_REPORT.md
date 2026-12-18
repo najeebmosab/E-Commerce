@@ -20,3 +20,21 @@ Schema question from the plan: `PaymentAttempts.ProviderTransactionId` has a uni
 | Whole backend solution | 349 passed, 0 failed |
 
 Concurrency tests ran once here; the 20x repetition is part of the final verification (step 7).
+
+## Step 3 backend: order lifecycle (2026-12-18)
+
+| Batch | Result |
+|---|---|
+| `OrderCancelTests` (4: customer cancel gives stock and coupon back once, allowed/refused states, ownership/Admin refusal, 20 rounds of customer x2 + admin + expiry sweep racing on one order), `AdminOrderTests` (8: full path with COD Paid on Delivered, every refused transition, stale rowVersion, two admins one winner, DeliveryFailed reason/voids/keeps stock and coupon, admin cancel, list filters/paging/authorization, admin invoice), `OrderExpiryTests` (3: 29/31 minute boundary, non-pending untouched, one failure does not stop others) | all green |
+
+Defect found and fixed by these tests: the order lock was taken through the `OrderNumber` index, so a writer that locked by id was not kept out (`concurrency_conflict` on a legitimate race). The lock is now always taken on the primary key.
+Test-isolation fixes (no assertion weakened): the expiry sweep can be limited to a harness's own customers because tests share one database; `CartTests.A_guest_cart...` uses its own database because it counts all carts.
+
+## Step 4 backend: sandbox electronic payment (2026-12-18)
+
+| Batch | Result |
+|---|---|
+| `PaymentStartTests` (3), `PaymentScenarioTests` (9: success, failure then retry, delayed success, timeout then expiry, duplicate notification, duplicate charge flagged for refund, success after cancellation -> RefundRequired -> admin records refund (repeat is a no-op), success after the window, ownership/disabled simulator), `PaymentNotificationSecurityTests` (10: external signed notification, wrong/missing/tampered signature, replay window +-301 s/299 s, captured replay, same transaction under new event, amount/currency mismatch, unknown session, failure after success, malformed/oversized/unknown-field bodies, secret never in responses or logs), `ConfigurationTests` secret validation | all green |
+| Whole backend: unit 42, integration 346 | 388 passed, 0 failed |
+
+The gateway secret is a random value stored in .NET user secrets for the Api project; tests use their own throwaway secret per host. It is not in any tracked file (checked with `git grep`).

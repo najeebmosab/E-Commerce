@@ -25,7 +25,8 @@ namespace ECommerce.Infrastructure.Orders;
 /// user, cart, order, stock (ascending variant), coupon, so that no two requests can wait on each other.
 /// </summary>
 internal sealed class OrderService(
-    AppDbContext db, CartPricer pricer, IStockWriter stock, ICouponWriter coupons, ICurrentUser caller, TimeProvider time)
+    AppDbContext db, CartPricer pricer, IStockWriter stock, ICouponWriter coupons, ICurrentUser caller, TimeProvider time,
+    OrderReader reader, OrderOperations operations)
     : IOrderService
 {
     private const string UniqueIdempotency = "UQ_Orders_Customer_IdempotencyKey";
@@ -261,14 +262,7 @@ internal sealed class OrderService(
         });
         if (status == OrderStatus.Confirmed)
         {
-            var invoiceNumber = (await db.Database.SqlQuery<int>($"SELECT NEXT VALUE FOR InvoiceNumberSequence AS [Value]")
-                .ToListAsync(cancellationToken))[0];
-            db.Invoices.Add(new DomainInvoice
-            {
-                OrderId = order.Id,
-                InvoiceNumber = $"INV-{invoiceNumber.ToString("D6", CultureInfo.InvariantCulture)}",
-                IssuedAtUtc = now,
-            });
+            await operations.IssueInvoiceAsync(order, now, cancellationToken);
         }
 
         // The cart is emptied in the same transaction (BR-CHK-05).
@@ -294,7 +288,7 @@ internal sealed class OrderService(
             .ToListAsync(cancellationToken);
         var items = rows.Select(r => new OrderSummary(
             r.OrderNumber, r.Status, r.PaymentStatus, r.PaymentMethod, r.PlacedAtUtc, r.GrandTotal, r.Count,
-            r.First is null ? "" : Pick(language, r.First.ProductNameEn, r.First.ProductNameAr, r.First.ProductNameHe)!,
+            r.First is null ? "" : OrderReader.Pick(language, r.First.ProductNameEn, r.First.ProductNameAr, r.First.ProductNameHe)!,
             r.First?.ImageStorageKey is { } key ? MediaUrl.For(key) : null)).ToList();
         return new OrderPage(items, query.Page, query.PageSize, total, (total + query.PageSize - 1) / query.PageSize);
     }
@@ -309,61 +303,40 @@ internal sealed class OrderService(
         return await DescribeAsync(orderNumber, language, cancellationToken);
     }
 
-    public async Task<Result<Application.Features.Orders.Invoice>> GetInvoiceAsync(
-        string orderNumber, string language, CancellationToken cancellationToken)
+    public async Task<Result<OrderView>> CancelAsync(string orderNumber, string language, CancellationToken cancellationToken)
     {
-        var found = await (
-            from o in db.Orders.AsNoTracking()
-            join i in db.Invoices.AsNoTracking() on o.Id equals i.OrderId
-            where o.OrderNumber == orderNumber && o.CustomerId == caller.UserId
-            select new
-            {
-                i.InvoiceNumber, i.IssuedAtUtc, i.CancelledAtUtc, o.SellerName, o.SellerEmail, o.SellerPhone,
-                o.SellerAddress, o.CustomerName, o.CustomerEmail,
-            }).SingleOrDefaultAsync(cancellationToken);
-        if (found is null)
+        var cancelled = await db.InTransactionAsync<Done>(async () =>
         {
-            return AppError.NotFound;
-        }
+            var order = await operations.LockAsync(orderNumber, cancellationToken);
+            if (order is null || order.CustomerId != caller.UserId)
+            {
+                return AppError.NotFound;
+            }
 
-        return new Application.Features.Orders.Invoice(
-            found.InvoiceNumber, found.IssuedAtUtc, found.CancelledAtUtc, found.SellerName, found.SellerEmail,
-            found.SellerPhone, found.SellerAddress, found.CustomerName, found.CustomerEmail,
-            await DescribeAsync(orderNumber, language, cancellationToken), IsDemonstration: true);
+            // A second cancel, even from a stale screen, changes nothing.
+            if (order.Status == OrderStatus.Cancelled)
+            {
+                return default(Done);
+            }
+
+            if (!OrderLifecycle.CanCancel(order.Status))
+            {
+                return AppError.InvalidTransition;
+            }
+
+            await operations.CancelAsync(order, new Actor(ActorType.Customer, caller.UserId), null, cancellationToken);
+            await db.SaveChangesAsync(cancellationToken);
+            return default(Done);
+        }, cancellationToken);
+        return cancelled.Failure is { } failure ? failure : await DescribeAsync(orderNumber, language, cancellationToken);
     }
 
-    /// <summary>The order as the customer sees it. The caller has already shown that it is theirs.</summary>
-    private async Task<OrderView> DescribeAsync(string orderNumber, string language, CancellationToken cancellationToken)
-    {
-        var order = await db.Orders.AsNoTracking().Include(o => o.Items.OrderBy(i => i.Id))
-            .SingleAsync(o => o.OrderNumber == orderNumber && o.CustomerId == caller.UserId, cancellationToken);
-        var timeline = await db.OrderStatusHistory.AsNoTracking().Where(h => h.OrderId == order.Id)
-            .OrderBy(h => h.CreatedAtUtc).ThenBy(h => h.Id)
-            .Select(h => new TimelineEntry(h.ToStatus.ToString(), h.PaymentStatusAfter.ToString(), h.CreatedAtUtc, h.Reason))
-            .ToListAsync(cancellationToken);
-        var attempts = (await db.PaymentAttempts.AsNoTracking().Where(a => a.OrderId == order.Id)
-            .OrderBy(a => a.Id).Select(a => new { a.Status, a.Amount, a.CreatedAtUtc, a.CompletedAtUtc })
-            .ToListAsync(cancellationToken))
-            .Select((a, index) => new PaymentAttemptView(index + 1, a.Status.ToString(), a.Amount, a.CreatedAtUtc, a.CompletedAtUtc))
-            .ToList();
-        var hasInvoice = await db.Invoices.AnyAsync(i => i.OrderId == order.Id, cancellationToken);
-        return new OrderView(
-            order.OrderNumber, order.Status, order.PaymentStatus, order.PaymentMethod, order.PlacedAtUtc,
-            order.PaymentExpiresAtUtc,
-            order.Items.Select(i => new OrderLine(
-                i.VariantId, i.Sku, Pick(language, i.ProductNameEn, i.ProductNameAr, i.ProductNameHe)!,
-                Pick(language, i.OptionsEn, i.OptionsAr, i.OptionsHe),
-                i.ImageStorageKey is { } key ? MediaUrl.For(key) : null, i.UnitPrice, i.Quantity, i.LineTotal)).ToList(),
-            order.Subtotal, order.DiscountAmount, order.CouponCode, order.DeliveryFee, order.GrandTotal, order.TaxRate,
-            order.TaxAmount, TaxIncluded: true,
-            new OrderAddress(
-                order.ShipRecipientName, order.ShipPhone, order.ShipCity, order.ShipStreet, order.ShipBuilding,
-                order.ShipPostalCode, order.ShipNotes),
-            attempts, timeline,
-            OrderLifecycle.CanCancel(order.Status),
-            OrderLifecycle.CanPay(order.Status, order.PaymentStatus, order.PaymentMethod, order.PaymentExpiresAtUtc, Now),
-            hasInvoice);
-    }
+    public async Task<Result<Application.Features.Orders.Invoice>> GetInvoiceAsync(
+        string orderNumber, string language, CancellationToken cancellationToken) =>
+        await reader.InvoiceAsync(orderNumber, language, caller.UserId, cancellationToken) is { } invoice ? invoice : AppError.NotFound;
+
+    private Task<OrderView> DescribeAsync(string orderNumber, string language, CancellationToken cancellationToken) =>
+        reader.DescribeAsync(orderNumber, language, caller.UserId, cancellationToken);
 
     private sealed record Snapshot(
         int ProductId, string Sku, string? NameEn, string? NameAr, string? NameHe, string? OptionsEn, string? OptionsAr,
@@ -409,9 +382,6 @@ internal sealed class OrderService(
             request.ExpectedTotal!.Value.ToString("0.00", CultureInfo.InvariantCulture));
         return SHA256.HashData(Encoding.UTF8.GetBytes(text));
     }
-
-    private static string? Pick(string language, string? en, string? ar, string? he) =>
-        (language == LanguageCodes.Arabic ? ar : language == LanguageCodes.Hebrew ? he : en) ?? en;
 
     private static string? Cut(string? text, int length) => text is null || text.Length <= length ? text : text[..length];
 

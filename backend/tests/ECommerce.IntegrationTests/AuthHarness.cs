@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
@@ -103,9 +104,13 @@ internal sealed class AuthHarness : IAsyncDisposable
 
     public Task<Reply> MeAsync(string accessToken) => SendAsync(HttpMethod.Get, "me", bearer: accessToken);
 
+    /// <summary>Every account this harness made, so that a test can act on its own orders only.</summary>
+    public ConcurrentBag<string> Emails { get; } = [];
+
     public async Task<Account> NewCustomerAsync()
     {
         var email = NewEmail();
+        Emails.Add(email);
         var reply = await RegisterAsync(email);
         Assert.Equal(HttpStatusCode.Created, reply.Status);
         return new Account(email, Password, reply.AccessToken, reply.RefreshToken);
@@ -115,6 +120,7 @@ internal sealed class AuthHarness : IAsyncDisposable
     public async Task<Account> NewAdminAsync()
     {
         var email = NewEmail();
+        Emails.Add(email);
         await WithUsersAsync(async users =>
         {
             var user = new ApplicationUser { UserName = email, Email = email, FullName = "Test Admin", CreatedAtUtc = DateTime.UtcNow };

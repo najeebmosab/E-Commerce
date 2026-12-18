@@ -1,3 +1,4 @@
+using ECommerce.Infrastructure.Payments;
 using System.Collections.Concurrent;
 using System.Security.Cryptography;
 using ECommerce.Api.Authentication;
@@ -30,6 +31,11 @@ internal sealed class ApiFactory(
 
     public string MediaFolder { get; } = Path.Combine(Path.GetTempPath(), "ecommerce-test-media", Guid.NewGuid().ToString("N"));
 
+    public string GatewaySecret { get; } = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
+
+    /// <summary>Every notification the simulated gateway sent, as it was signed.</summary>
+    public ConcurrentQueue<SentNotification> Sent { get; } = new();
+
     /// <summary>A throwaway key, new for every host.</summary>
     private readonly string _signingKey = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
 
@@ -39,6 +45,7 @@ internal sealed class ApiFactory(
         RateLimitPolicies.Register, RateLimitPolicies.Login, RateLimitPolicies.Refresh,
         RateLimitPolicies.ForgotPassword, RateLimitPolicies.ResetPassword, RateLimitPolicies.ChangePassword,
         RateLimitPolicies.Upload, RateLimitPolicies.CartPreview, RateLimitPolicies.Quote, RateLimitPolicies.PlaceOrder,
+        RateLimitPolicies.PaymentAttempt, RateLimitPolicies.PaymentSimulate, RateLimitPolicies.PaymentWebhook,
     ];
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -47,6 +54,12 @@ internal sealed class ApiFactory(
         builder.UseSetting("ConnectionStrings:Default", connectionString);
         builder.UseSetting("Email:Folder", MailFolder);
         builder.UseSetting("Storage:Folder", MediaFolder);
+        // The sweep is run by the tests that need it, not by the clock.
+        builder.UseSetting("Orders:ExpirySweepSeconds", "86400");
+        // A throwaway secret for the sandbox gateway; the development one lives in user secrets and is never read here.
+        builder.UseSetting("Payments:GatewaySecret", GatewaySecret);
+        builder.UseSetting("Payments:SimulatorEnabled", "true");
+        builder.UseSetting("Payments:SimulatedDelaySeconds", "0");
         foreach (var policy in LimitedPolicies)
         {
             builder.UseSetting($"RateLimiting:Policies:{policy}", "10000");
@@ -71,6 +84,7 @@ internal sealed class ApiFactory(
                 }
             });
             services.AddSingleton<TimeProvider>(Clock);
+            services.AddSingleton<INotificationSender>(new TestServerSender(CreateClient, Sent));
             services.AddSingleton<ILoggerProvider>(new CapturingLoggerProvider(Logs));
             services.AddControllers().AddApplicationPart(typeof(ProbeController).Assembly);
             configureServices?.Invoke(services);
@@ -93,6 +107,25 @@ internal sealed class ApiFactory(
 
     public HttpClient CreateHttpsClient() =>
         CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri(Origin) });
+}
+
+public sealed record SentNotification(string Json, long Timestamp, string Signature);
+
+/// <summary>Delivers the gateway's notification to the test host instead of a public address.</summary>
+internal sealed class TestServerSender(Func<HttpClient> client, ConcurrentQueue<SentNotification> sent) : INotificationSender
+{
+    public async Task SendAsync(string json, long timestamp, string signature, CancellationToken cancellationToken)
+    {
+        sent.Enqueue(new SentNotification(json, timestamp, signature));
+        using var request = new HttpRequestMessage(HttpMethod.Post, "/api/v1/payments/notifications")
+        {
+            Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json"),
+        };
+        request.Headers.Add(PaymentSignature.TimestampHeader, timestamp.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        request.Headers.Add(PaymentSignature.SignatureHeader, signature);
+        using var response = await client().SendAsync(request, cancellationToken);
+        response.EnsureSuccessStatusCode();
+    }
 }
 
 public sealed class TestClock : TimeProvider

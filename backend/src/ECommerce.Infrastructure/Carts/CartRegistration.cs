@@ -21,6 +21,12 @@ internal static class CartRegistration
         services.AddScoped<ICheckoutService, CheckoutService>();
         services.AddScoped<ICouponService, CouponService>();
         services.AddScoped<IOrderService, OrderService>();
+        services.AddScoped<IAdminOrderService, AdminOrderService>();
+        services.AddScoped<OrderOperations>();
+        services.AddScoped<OrderReader>();
+        services.AddScoped<OrderExpirer>();
+        services.AddSingleton<OrderExpiryService>();
+        services.AddHostedService(provider => provider.GetRequiredService<OrderExpiryService>());
         return services;
     }
 }
