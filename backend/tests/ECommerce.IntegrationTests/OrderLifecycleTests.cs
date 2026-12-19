@@ -351,6 +351,28 @@ public class AdminOrderTests(TestDatabase database)
         await app.AssertConsistentAsync([number], [coupon.Id()]);
     }
 
+    /// <summary>The money side of T6 for a paid order: it is not voided, a refund is owed and recorded once (found by coverage in Stage 09).</summary>
+    [Fact]
+    public async Task A_failed_delivery_of_a_paid_order_flags_the_charge_for_refund_which_is_recorded_once()
+    {
+        await using var app = new AuthHarness(database);
+        var admin = await app.NewAdminAsync();
+        var (_, number) = await app.PaidOnlineAsync(admin, price: 100m, quantity: 2);
+        await app.StatusSetAsync(admin, number, "Processing");
+        await app.StatusSetAsync(admin, number, "Shipped");
+
+        var failed = await app.StatusSetAsync(admin, number, "DeliveryFailed", "Nobody at the address");
+
+        Assert.Equal(("DeliveryFailed", "RefundRequired"), (failed.GetProperty("order").Status(), failed.GetProperty("order").Payment()));
+        var view = await app.AdminViewAsync(admin, number);
+        Assert.Single(view.GetProperty("attempts").EnumerateArray(), a => a.GetProperty("needsRefund").GetBoolean());
+
+        await app.RecordRefundAsync(admin, number);
+        var after = await app.AdminViewAsync(admin, number);
+        Assert.Single(after.GetProperty("attempts").EnumerateArray(), a => a.GetProperty("needsRefund").GetBoolean() && a.GetProperty("refunded").GetBoolean());
+        await app.AssertConsistentAsync([number], []);
+    }
+
     [Fact]
     public async Task An_administrator_cancels_an_unpaid_electronic_order_with_a_reason()
     {
