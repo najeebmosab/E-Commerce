@@ -171,7 +171,7 @@ test('the administration page has a translated title', async ({ page }) => {
   await page.goto('/sign-in?returnUrl=%2Fadmin');
   await signIn(page, ADMIN_EMAIL, ADMIN_PASSWORD);
   await expect(page).toHaveURL('/admin');
-  await expect(page).toHaveTitle(title('he', 'admin.pageTitle'));
+  await expect(page).toHaveTitle(title('he', 'admin.dashboard.title'));
   expect(await keys()).toEqual([]);
 });
 

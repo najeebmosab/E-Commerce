@@ -25,9 +25,15 @@
 
 .kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   margin-block-end: var(--space-4);
+}
+
+@media (min-width: 30em) {
+  .kpis {
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  }
 }
 
 .kpi {
@@ -45,6 +51,12 @@
 .kpi .value {
   font-size: 1.5rem;
   line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.kpi .value ::ng-deep .money {
+  /* A large total must wrap rather than push the page sideways with large text on a narrow screen. */
+  white-space: normal;
   overflow-wrap: anywhere;
 }
 
@@ -87,9 +99,15 @@ h2 {
 
 .period-totals {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
   margin: 0 0 var(--space-2);
+}
+
+@media (min-width: 40em) {
+  .period-totals {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .period-totals dt {
@@ -111,12 +129,13 @@ h2 {
 
 .two {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 
 @media (min-width: 64em) {
   .two {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -135,6 +154,7 @@ ol.plain {
 
 .plain li {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
   padding-block: 0.625rem;

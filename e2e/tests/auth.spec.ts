@@ -109,7 +109,7 @@ test('lets an administrator in through the same sign-in page', async ({ page }) 
   await signIn(page, ADMIN_EMAIL, ADMIN_PASSWORD);
 
   await expect(page).toHaveURL('/admin');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Administration');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Overview');
   await expect(page.getByTestId('admin-user')).toHaveText(ADMIN_EMAIL);
   await page.reload();
   await expect(page.getByTestId('admin-user')).toHaveText(ADMIN_EMAIL);
