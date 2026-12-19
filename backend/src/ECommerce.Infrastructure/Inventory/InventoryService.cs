@@ -19,8 +19,16 @@ public sealed class InventoryService(
 
     private DateTime Now => time.GetUtcNow().UtcDateTime;
 
-    public async Task<InventoryPage> SearchAsync(
-        InventoryQuery query, string language, CancellationToken cancellationToken)
+    public Task<InventoryPage> SearchAsync(InventoryQuery query, string language, CancellationToken cancellationToken) =>
+        SearchAsync(query, language, emptiestFirst: false, cancellationToken);
+
+    public async Task<IReadOnlyList<InventoryRow>> LowStockAsync(
+        int count, string language, CancellationToken cancellationToken) =>
+        (await SearchAsync(new InventoryQuery { Filter = InventoryQuery.Low, PageSize = count }, language,
+            emptiestFirst: true, cancellationToken)).Items;
+
+    private async Task<InventoryPage> SearchAsync(
+        InventoryQuery query, string language, bool emptiestFirst, CancellationToken cancellationToken)
     {
         var threshold = await db.StoreSettings.AsNoTracking()
             .Select(s => s.LowStockThreshold).SingleAsync(cancellationToken);
@@ -62,7 +70,8 @@ public sealed class InventoryService(
         const string english = LanguageCodes.English;
         // Everything a row shows comes from this one command: each name is a lookup of a single text.
         var rows = await found
-            .OrderBy(row => db.ProductTranslations
+            .OrderBy(row => emptiestFirst ? row.Quantity : 0)
+            .ThenBy(row => db.ProductTranslations
                     .Where(t => t.ProductId == row.Variant.ProductId && t.LanguageCode == language)
                     .Select(t => t.Name).FirstOrDefault()
                 ?? db.ProductTranslations

@@ -77,6 +77,8 @@ public sealed record MovementPage(IReadOnlyList<Movement> Items, int Page, int P
 public interface IInventoryService
 {
     Task<InventoryPage> SearchAsync(InventoryQuery query, string language, CancellationToken cancellationToken);
+    /// <summary>The variants at or below the threshold, the emptiest first: the dashboard's list, from the same query as the inventory page.</summary>
+    Task<IReadOnlyList<InventoryRow>> LowStockAsync(int count, string language, CancellationToken cancellationToken);
     Task<Result<Movement>> AdjustAsync(int variantId, AdjustmentRequest request, CancellationToken cancellationToken);
     Task<Result<MovementPage>> ListMovementsAsync(int variantId, MovementQuery query, CancellationToken cancellationToken);
 }

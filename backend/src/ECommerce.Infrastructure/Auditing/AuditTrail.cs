@@ -36,4 +36,18 @@ public sealed class AuditTrail(AppDbContext db, ICurrentUser caller, TimeProvide
             CorrelationId = caller.CorrelationId,
             CreatedAtUtc = time.GetUtcNow().UtcDateTime,
         });
+
+    /// <summary>For a target that is not a number, such as a customer (a GUID) or the single settings row.</summary>
+    public void Add(string action, string targetType, string targetId, object? details = null) =>
+        db.AuditLogEntries.Add(new AuditLogEntry
+        {
+            ActorType = caller.ActorId is null ? ActorType.System : ActorType.Admin,
+            ActorUserId = caller.ActorId,
+            Action = action,
+            TargetType = targetType,
+            TargetId = targetId,
+            DetailsJson = details is null ? null : JsonSerializer.Serialize(details, JsonSerializerOptions.Web),
+            CorrelationId = caller.CorrelationId,
+            CreatedAtUtc = time.GetUtcNow().UtcDateTime,
+        });
 }

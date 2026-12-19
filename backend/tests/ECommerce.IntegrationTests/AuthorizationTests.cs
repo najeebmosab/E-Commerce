@@ -111,6 +111,15 @@ public class AuthorizationTests(TestDatabase database)
             ["GET api/v1/admin/inventory"] = "Admin",
             ["POST api/v1/admin/inventory/{variantId:int}/adjustments"] = "Admin",
             ["GET api/v1/admin/inventory/{variantId:int}/movements"] = "Admin",
+            ["GET api/v1/admin/dashboard"] = "Admin",
+            ["GET api/v1/admin/dashboard/sales"] = "Admin",
+            ["GET api/v1/admin/customers"] = "Admin",
+            ["GET api/v1/admin/customers/{customerId:guid}"] = "Admin",
+            ["POST api/v1/admin/customers/{customerId:guid}/deactivate"] = "Admin",
+            ["POST api/v1/admin/customers/{customerId:guid}/reactivate"] = "Admin",
+            ["GET api/v1/admin/settings"] = "Admin",
+            ["PUT api/v1/admin/settings"] = "Admin",
+            ["GET api/v1/admin/activity-log"] = "Admin",
         };
 
         var actual = new SortedDictionary<string, string>(StringComparer.Ordinal);

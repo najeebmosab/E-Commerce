@@ -535,7 +535,7 @@ Gateway callback (T3). The only way a payment result enters the system.
 
 ### `GET /admin/dashboard` (getDashboard)
 
-Totals (gross collected revenue, recorded refunds, net revenue), orders with a refund owed (including duplicate charges), recent orders, low stock, best sellers.
+Totals for all time (gross collected revenue, recorded refunds, net revenue; decision D1), orders with a refund owed (including duplicate charges), the 10 latest orders, the 10 emptiest low-stock variants (the inventory page's own rule and query), the 5 best sellers (paid orders that are not cancelled, by units).
 
 | | |
 |---|---|
@@ -553,7 +553,7 @@ Daily collected revenue, refunds, net revenue and orders placed, in Asia/Jerusal
 |---|---|
 | Authentication / role | Bearer, Admin |
 | Ownership | - |
-| Query | `days` (default 7) |
+| Query | `days`: `7` (default) or `30`; any other value is 400. The last day is today in Asia/Jerusalem; days without activity are present with zeros. `date` is `yyyy-MM-dd` |
 | Response | 200, `SalesSeries`: `days`, `grossRevenue`, `refundedAmount`, `netRevenue`, `orderCount` |
 | Errors | 400 `validation_failed` |
 | Rate limit | 300 / minute per IP |
@@ -974,7 +974,7 @@ Customers with search.
 |---|---|
 | Authentication / role | Bearer, Admin |
 | Ownership | - |
-| Query | `q` (name or e-mail); `page` (1-based, default 1); `pageSize` (default 20; capped at 100 (48 on the storefront)) |
+| Query | `q` (name or e-mail); `status` (`active` or `inactive`, optional; decision D5); `page` (1-based, default 1); `pageSize` (default 20; 1 to 100, otherwise 400). Newest first; only customers (an administrator is never listed) |
 | Response | 200, `AdminCustomerPage`: `items`, `page`, `pageSize`, `totalItems`, `totalPages` |
 | Pagination | `page`, `pageSize` |
 | Rate limit | 300 / minute per IP |
@@ -982,7 +982,7 @@ Customers with search.
 
 ### `GET /admin/customers/{customerId}` (adminGetCustomer)
 
-One customer with recent orders. Never any credential.
+One customer with the latest 10 orders (the full list is `GET /admin/orders?customerId=`). `orderCount` counts every order of the customer, whatever its status. Never any credential, hash, token, stamp or lockout detail. Saved addresses are not part of it.
 
 | | |
 |---|---|
@@ -1118,7 +1118,7 @@ Read-only administrative activity.
 |---|---|
 | Authentication / role | Bearer, Admin |
 | Ownership | - |
-| Query | `page` (1-based, default 1); `pageSize` (default 20; capped at 100 (48 on the storefront)) |
+| Query | `page` (1-based, default 1); `pageSize` (default 20; 1 to 100, otherwise 400). Newest first, no filters (decision D3). Only actions of administrators and of the application itself; `details` is the stored JSON, `actorName` is null for the application; no correlation id |
 | Response | 200, `ActivityPage`: `items`, `page`, `pageSize`, `totalItems`, `totalPages` |
 | Pagination | `page`, `pageSize` |
 | Rate limit | 300 / minute per IP |

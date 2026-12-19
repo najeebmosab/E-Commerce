@@ -57,7 +57,9 @@ public class SecurityFoundationTests(TestDatabase database)
     [InlineData("Production", HttpStatusCode.NotFound)]
     public async Task Api_description_is_served_only_in_development(string environment, HttpStatusCode expected)
     {
-        await using var api = new ApiFactory(database.ConnectionString, environment);
+        // The sandbox gateway must be off in Production (the application refuses to start otherwise), so the test says so.
+        await using var api = new ApiFactory(database.ConnectionString, environment,
+            settings: new() { ["Payments:SimulatorEnabled"] = (environment != "Production").ToString().ToLowerInvariant() });
 
         var response = await api.CreateHttpsClient().GetAsync("/openapi/v1.json", Token);
 

@@ -1,3 +1,4 @@
+using ECommerce.Infrastructure.Administration;
 using ECommerce.Infrastructure.Payments;
 using ECommerce.Application.Abstractions;
 using ECommerce.Infrastructure.Carts;
@@ -44,6 +45,7 @@ public static class DependencyInjection
         services.AddCatalog();
         services.AddCustomerShopping();
         services.AddPayments(configuration);
+        services.AddAdministration();
         return services;
     }
 }

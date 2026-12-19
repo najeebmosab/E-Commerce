@@ -4102,6 +4102,15 @@ paths:
         schema:
           type: string
         description: name or e-mail
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - active
+          - inactive
+        description: only active or only deactivated customers
       - name: page
         in: query
         required: false
@@ -6837,6 +6846,8 @@ components:
           maxLength: 256
         phone:
           type: string
+        language:
+          type: string
         joinedAt:
           type: string
           format: date-time
@@ -6845,10 +6856,14 @@ components:
           format: int64
         isActive:
           type: boolean
+        deactivatedAt:
+          type: string
+          format: date-time
       required:
       - id
       - fullName
       - email
+      - language
       - joinedAt
       - orderCount
       - isActive
