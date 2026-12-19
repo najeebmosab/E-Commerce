@@ -1,6 +1,8 @@
 // Enlarged text, the smallest phone and keyboard focus beside the bars that stay on screen.
 import { Page, expect } from '@playwright/test';
 import { ADMIN_EMAIL, ADMIN_PASSWORD, register, signIn } from './accounts';
+import { placeOrder, shopper, simulate } from './orders';
+import { onSale } from './shop';
 import { LANGUAGES, expectStylesheet, preset, test } from './support';
 
 async function open(page: Page, path: string, direction: 'ltr' | 'rtl'): Promise<void> {
@@ -42,7 +44,11 @@ for (const language of LANGUAGES) {
     }
   });
 
-  test(`administration fits a 320px screen, also with text at 200% (${language.code})`, async ({ page }) => {
+  test(`administration fits a 320px screen, also with text at 200% (${language.code})`, async ({ page, request }) => {
+    // Sales with a four-digit total, so that the dashboard's totals are as wide as they get in use (found in Stage 09).
+    const product = await onSale(request, { price: 1450, stock: 5 });
+    const buyer = await shopper(request, product, 1);
+    await simulate(request, buyer.token, await placeOrder(request, buyer.token, 'Electronic'), 'success');
     await page.goto('/sign-in');
     await signIn(page, ADMIN_EMAIL, ADMIN_PASSWORD);
     await expect(page).toHaveURL('/admin');
