@@ -16,9 +16,10 @@ Status at the end of Stage 09 (2026-12-19). This is the honest list of what this
 
 | Item | Result | Decision |
 |---|---|---|
-| **PF-003** Largest Contentful Paint on product list and detail: target 2.5 s | About 4.0 to 4.5 s on a simulated mid-range phone. The page is rendered in the browser by Angular, so nothing is painted until it has started | Accepted as a portfolio limitation (owner, 2026-12-19). The fix would be server-side rendering or prerendering, a separate future improvement |
-| **PF-001** Sign-in, p95 with 10 at once: target 800 ms | Not consistently met; the cost is PBKDF2 with 210,000 iterations on four cores. The hashing cost was deliberately not reduced | To be measured on the deployment host; more CPU is the remedy |
-| **PF-005** Dashboard summary, p95 with 10 at once: target 500 ms | About 600 ms (Release); about 120 ms one request at a time | Accepted (DEC-090); no cache or index |
+| **PF-003** Largest Contentful Paint on product list and detail: target 2.5 s | About 4.3 s (detail) to 5.2 s (list) on a simulated mid-range phone (Stage 09 measurement; 4.0 to 4.5 s in Stage 04). The page is rendered in the browser by Angular, so nothing is painted until it has started | Accepted as a portfolio limitation (owner, 2026-12-19). The fix would be server-side rendering or prerendering, a separate future improvement |
+| **PF-002** Total Blocking Time: target 300 ms | Home page 510 ms and product list 375 ms in Stage 09 (within target in Stages 03 and 04); the other pages are within target. Same cause as PF-003: Angular start-up on a CPU slowed four times | Needs an owner decision (accept with PF-003, or investigate); measure on the deployment host |
+| **PF-001** Sign-in, p95 with 10 at once: target 800 ms | Met in the Stage 09 runs (653 to 758 ms) with a thin margin; failed in earlier stages (794 to 1020 ms). The cost is PBKDF2 with 210,000 iterations on four cores, deliberately not reduced | To be measured on the deployment host; more CPU is the remedy |
+| **PF-005** Dashboard summary, p95 with 10 at once: target 500 ms | 550 to 1,273 ms (Release, Stage 09); about 100 ms one request at a time | Accepted (DEC-090); no cache or index |
 
 ## Dependencies
 
