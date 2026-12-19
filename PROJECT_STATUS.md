@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-19
+Last updated: 2026-12-19 (Stage 09 implemented, awaiting owner review)
 
 **Current state:** Stages 01 to 07 are **closed** (DEC-059, DEC-063, DEC-072, DEC-074, DEC-076). Stage 05, inventory management, was closed at revision `8045459` ([closure](docs/reports/STAGE_05_CLOSURE_REPORT.md)). Stage 06, accounts and shopping cart, was closed at revision `a0d0216` ([closure](docs/reports/STAGE_06_CLOSURE_REPORT.md)). The owner then reviewed the running application by hand and created a customer account (DEC-077). Stage 07 (checkout, orders, coupons and payments) is **closed** (DEC-084, after an independent code review, [closure](docs/reports/STAGE_07_CLOSURE_REPORT.md)) ([implementation](docs/reports/STAGE_07_IMPLEMENTATION_REPORT.md), [tests](docs/reports/STAGE_07_TEST_REPORT.md), [security](docs/reports/STAGE_07_SECURITY_REVIEW_REPORT.md), [defects](docs/reports/STAGE_07_DEFECTS.md)). Nothing has been pushed or deployed.
 
@@ -18,7 +18,7 @@ Last updated: 2026-12-19
 | 04 / Stage 06 | Accounts and shopping cart | **Closed** 2026-12-14 ([closure](docs/reports/STAGE_06_CLOSURE_REPORT.md)) |
 | 04 / Stage 07 | Checkout, orders, coupons and payments | **Closed** 2026-12-18 ([closure](docs/reports/STAGE_07_CLOSURE_REPORT.md)) |
 | 04 / Stage 08 | Administration: dashboard, customers, settings, activity log | **CLOSED 2026-12-19 (DEC-090)** after an independent code review ([closure](docs/reports/STAGE_08_CLOSURE_REPORT.md)) ([implementation](docs/reports/STAGE_08_IMPLEMENTATION_REPORT.md), [tests](docs/reports/STAGE_08_TEST_REPORT.md), [security](docs/reports/STAGE_08_SECURITY_REVIEW_REPORT.md), [defects](docs/reports/STAGE_08_DEFECTS.md)) |
-| 04 / Stage 09 | Integration, hardening and implementation closure | **In progress** (plan approved 2026-12-19; [plan](docs/implementation/STAGE_09_PLAN.md)) |
+| 04 / Stage 09 | Integration, hardening, cleanup, documentation and portfolio readiness | **Implemented, awaiting owner review. Not closed.** ([plan](docs/implementation/STAGE_09_PLAN.md), [implementation](docs/reports/STAGE_09_IMPLEMENTATION_REPORT.md), [tests](docs/reports/STAGE_09_TEST_REPORT.md), [security](docs/reports/STAGE_09_SECURITY_REVIEW_REPORT.md), [performance](docs/reports/STAGE_09_PERFORMANCE_REPORT.md), [defects](docs/reports/STAGE_09_DEFECTS.md), [readiness](docs/reports/STAGE_09_PORTFOLIO_READINESS.md)) |
 | 05 | Testing & Review | Not started |
 | 06 | GitHub & Deployment | Not started |
 
@@ -26,6 +26,7 @@ Last updated: 2026-12-19
 
 - A running application with registration, sign-in, sessions, password recovery and Customer/Admin roles; a catalog: public browsing, search and product pages, administration of categories, brands, products, variants and pictures; and inventory: stock per variant, adjustments with a reason, movement history; a customer address book and profile editing; and a guest and customer shopping cart. Since Stage 07: checkout with server-priced quote and coupons, orders (cash on delivery and a clearly labelled sandbox electronic payment), customer order history and demo invoice, administration of orders and coupons, and local development e-mail as `.eml` files.
 - A design system: 36 shared components, a storefront shell, an administration shell, and a component gallery in development builds.
+- Stage 09 run (frozen application revision `a5e2883`, awaiting review): 463 backend, 247 frontend, Chromium full suite, Firefox smoke 59 of 60, WebKit partial, 7 production-build checks; reconciliation 33 rules over 70 test databases (the only violations are written by test set-up code) ([report](docs/reports/STAGE_09_TEST_REPORT.md)).
 - Stage 08 run (closed): 458 backend, 247 frontend, browser suite green after fixes (first complete run 393 passed, 6 failed and fixed, 13 opt-in skipped), 7 production-build checks, reconciliation 33 rules at 0 ([report](docs/reports/STAGE_08_TEST_REPORT.md)).
 - Stage 07 final run: 399 backend, 227 frontend, 403 browser tests (run in batches, one worker) and 7 production-build checks ([report](docs/reports/STAGE_07_TEST_REPORT.md)). Stage 06 closed at `a0d0216` with 269, 207, 331 and 7.
 - The `ECommerce_Dev` database with the full schema, a demo catalog of 150 products ([report](docs/reports/demo-catalog/REPORT.md)) one administrator and, since the owner's review, one customer with a cart.
@@ -45,4 +46,6 @@ Closed stages do **not** mean ready to publish.
 | One merge key is remembered per cart; a late retry can add items again (capped at stock) | [Stage 06 limit](docs/reports/STAGE_06_IMPLEMENTATION_REPORT.md#limits-to-know) |
 | Response times of the Stage 06 endpoints not measured | [Test report](docs/reports/STAGE_06_TEST_REPORT.md#not-verified) |
 | PF-005: dashboard summary p95 666 ms (Debug) and 600 ms (Release) with ten requests at once, 120 ms one at a time; target 500 ms | [Test report](docs/reports/STAGE_08_TEST_REPORT.md#performance) |
-| Administrator product options with `[null]` may fail; from reading the code, **unverified** | [Observation](docs/reports/STAGE_06_SECURITY_REVIEW_REPORT.md#observations-not-changed) |
+| ~~Administrator product options with `[null]`~~ | **Confirmed and fixed in Stage 09 (D9-01)** |
+| PF-002 unmet on the home page and product list (blocking time 510 and 375 ms); PF-003 LCP 4.3 to 5.2 s is an owner-accepted limitation; PF-001 met in Stage 09 runs with a thin margin | [Performance report](docs/reports/STAGE_09_PERFORMANCE_REPORT.md) |
+| Everything in the [portfolio readiness](docs/reports/STAGE_09_PORTFOLIO_READINESS.md) deployment table. **Public deployment is not ready** | [Readiness](docs/reports/STAGE_09_PORTFOLIO_READINESS.md) |

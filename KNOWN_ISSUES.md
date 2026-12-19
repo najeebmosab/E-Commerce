@@ -24,7 +24,7 @@ Status at the end of Stage 09 (2026-12-19). This is the honest list of what this
 
 | Item | Result |
 |---|---|
-| **SE-001** `tar` 7 in the Angular build tooling (`@angular/cli` → `pacote`/`node-gyp`) | High advisories, **development tooling only**. Not in the browser bundle or on the server; `npm audit --omit=dev` reports 0. No compatible Angular 21 fix exists; Angular 22 would not remove the `pacote` → `tar` 7 path either. Accepted for the portfolio (owner, 2026-12-19). **Reassess before any public deployment.** See [the register](docs/security/SECURITY_EXCEPTIONS.md) |
+| **SE-001** `tar` 7 in the Angular build tooling (`@angular/cli` → `pacote`/`node-gyp`) | High advisories, **development tooling only**. Not in the browser bundle or on the server; The only finding `npm audit --omit=dev` reports is a moderate `semver` ReDoS in the build-time compiler chain (`@angular/localize` → `@angular/compiler-cli`), also not in the bundle. No compatible Angular 21 fix exists; Angular 22 would not remove the `pacote` → `tar` 7 path either. Accepted for the portfolio (owner, 2026-12-19). **Reassess before any public deployment.** See [the register](docs/security/SECURITY_EXCEPTIONS.md) |
 | Angular 21 | Security support ends June 2027 |
 
 ## Behaviour limits

@@ -19,7 +19,7 @@ A known vulnerability that the owner has decided to live with for a limited time
 | What can happen | A crafted archive writes or links files outside its folder, forges entry names, or exhausts memory or the process |
 | What an attacker needs | To get a malicious archive unpacked by this copy of `tar`: a hostile or compromised package fetched by `ng add` or `ng update`, or hostile headers fetched by `node-gyp` |
 | Development and build exposure | The developer's machine, with the developer's rights, when those commands run. `ng serve`, `ng build` and `ng test` do not unpack archives. `npm ci` uses npm's own copy, which this entry does not cover |
-| Production exposure | None. `tar` is not in the browser bundle (checked) or in the .NET server; `npm audit --omit=dev` reports 0 |
+| Production exposure | None. `tar` is not in the browser bundle (checked) or in the .NET server. Stage 09 note: `npm audit --omit=dev` now reports 1 moderate finding (`semver` 7.7.4, GHSA-rfgr-cjwv-66j6, a ReDoS in range parsing) reached through `@angular/localize` → `@angular/compiler-cli`, a build-time compiler; it is not in the bundle (checked in `dist`). It is not a new `tar` finding and is handled under this entry |
 | Available fix | None compatible. Every `tar` 7 release is affected; fixes are in 8.x only. The newest `@angular/cli` 21 (21.2.33, installed), `pacote` 21 (21.5.3) and `node-gyp` 12 (12.4.0) still require `tar` 7. Forcing 8 through `overrides` is unsupported by those packages; `npm audit fix --force` would change Angular's major version |
 
 ### Compensating controls
@@ -53,6 +53,7 @@ These reduce the likelihood; they do not remove the vulnerability.
 | 2026-12-18 | **Stage 07 closed** (DEC-084) | **Still open; not fixed.** No review line was written at closure; added in Stage 09. Frontend dependencies were not changed by Stage 07 or 08 (no new package) |
 | 2026-12-19 | **Stage 08 closed** (DEC-090) | **Still open; not fixed.** No review line was written at closure; added in Stage 09. No new package in Stage 08 (no chart library) |
 | 2026-12-12 | Stage 04 verification | **Still open; not fixed.** `tar` 7.5.24. 18 audit findings (1 high, 17 moderate), unchanged by the added packages; `npm audit --omit=dev` 0; `e2e/` and .NET: 0 |
+| 2026-12-19 | **Stage 09 review** (owner decision: accepted for portfolio implementation closure; do not upgrade to Angular 22) | **Still open; not fixed.** `tar` 7.5.24 via `@angular/cli` 21.2.33 → `pacote` 21.5.1 and via `node-gyp` 12.4.0. Full audit: 19 findings (1 high, 18 moderate); the new one is `semver` 7.7.4 (moderate, build-time compiler chain; it is also the only finding `npm audit --omit=dev` reports). `e2e/` and .NET: 0. Same-major patches exist (Angular 21.2.28, CLI 21.2.34) but still depend on `pacote` 21.5.x / `tar` 7, so they change nothing here; not applied. Angular 22 would still reach `tar` 7 and needs Node 24.15 or newer; not taken. Next review: before any public deployment, and on 2027-03-19 otherwise |
 
 ### Advisories
 

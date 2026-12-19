@@ -4,11 +4,11 @@ Open items against the [targets](../testing/QUALITY_GATES.md#performance-targets
 
 | ID | Measure | Target | Latest | State |
 |---|---|---|---|---|
-| PF-001 | Sign-in, p95, 10 concurrent | ≤ 800 ms | 898, 1020, 794 ms (three runs) | **FAIL**: not consistently met |
-| PF-002 | Total Blocking Time, Lighthouse | ≤ 300 ms | Stage 03: home 7, sign-in 0 and 18, register 28 and 47 | Met on the development laptop; still to measure on the deployment environment |
+| PF-001 | Sign-in, p95, 10 concurrent | ≤ 800 ms | Stage 09 (Release): 749, 758, 653 ms; earlier stages 898, 1020, 794 ms | **Met in Stage 09 with a thin margin**; not consistently met in earlier stages; measure on the deployment CPU |
+| PF-002 | Total Blocking Time, Lighthouse | ≤ 300 ms | Stage 09: home 510, product list 375, product detail 246, sign-in 73, register 80 (medians) | **Unmet on home and product list** (Stage 03 and 04 were within target); needs an owner decision; measure on the deployment environment |
 | PF-004 | One picture size | No target of its own; affects LCP and data used | Narrower copies served since 2026-12-14 (DEC-070) | **Resolved** |
-| PF-005 | Dashboard summary, p95 | ≤ 500 ms (read API target) | Stage 08: 666 ms Debug and 600 ms Release with ten at once; 120 ms one at a time | **Open, accepted as non-blocking (DEC-090).** Recorded as "PF-004" in the Stage 08 documents until Stage 09 renamed it, because PF-004 was already the picture size |
-| PF-003 | Largest Contentful Paint | ≤ 2.5 s on product list and detail | Stage 04: list 4.39 to 4.49 s, detail 4.02 to 4.14 s | **FAIL**: owner decision needed before release |
+| PF-005 | Dashboard summary, p95 | ≤ 500 ms (read API target) | Stage 09 (Release, 20,000 orders): 735, 1273, 550 ms at ten at once; 108 to 178 ms one at a time. Stage 08: 666 ms Debug and 600 ms Release | **Open, accepted as non-blocking (DEC-090); unchanged in Stage 09.** Recorded as "PF-004" in the Stage 08 documents until Stage 09 renamed it, because PF-004 was already the picture size |
+| PF-003 | Largest Contentful Paint | ≤ 2.5 s on product list and detail | Stage 09: list 5.2 s, detail 4.3 s (Stage 04: 4.4 and 4.1 s) | **Unmet. Documented portfolio limitation (owner decision 2026-12-19, DEC-092).** The target is kept; no SSR or redesign; re-measure on the deployment environment |
 
 All measured on the development laptop (i5-8250U, 8 GB). None is a production figure. PF-001 and PF-002 **must be measured on the deployment environment before public release** (DEC-057, DEC-058).
 
@@ -149,3 +149,7 @@ Initial JavaScript is 102 KB compressed (target 300 KB). Shoppers download no ad
 The approved plan stores one size per upload, longest side 1600 px, with no thumbnails. Tiles and cards show it at about 90 to 200 px. The demo renders are small (18 KB on average, 33 KB at most), so the cost is not visible with them; photographs at 1600 px would be several times that (not measured). Angular's development warning NG0913 reports it; the browser tests let through that one message for uploaded pictures only.
 
 **Resolved 2026-12-14 (DEC-070):** the server makes copies of 320, 480 and 800 px on request and the pages offer them with `srcset`. A list page's pictures went from 417 to 171 KB on a 2x phone ([measurements](STAGE_04_CORRECTIONS_REPORT.md#measurements)). The NG0913 exception in the browser tests is removed.
+
+## Stage 09, 2026-12-19
+
+Full measurements, method and classification: [Stage 09 performance report](STAGE_09_PERFORMANCE_REPORT.md). Summary: PF-001 met (749, 758, 653 ms); PF-002 unmet on `/` (510 ms) and `/products` (375 ms), met on the other pages; PF-003 unmet (list 5.2 s, detail 4.3 s), accepted by the owner as a documented portfolio limitation with the 2.5 s target kept; PF-004 still resolved; PF-005 unchanged (550 to 1,273 ms at ten at once, about 100 ms alone). Nothing was changed in the application to improve these.

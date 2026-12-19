@@ -147,7 +147,7 @@ npm --prefix frontend start                        # http://localhost:4200
 | Frontend coverage | in `frontend/`: `npx ng test --coverage` |
 | Build frontend | `npm --prefix frontend run build` |
 | End-to-end (Chromium) | in `e2e/`: `npx playwright test --grep-invert screenshot` (starts its own servers; ports 7080 and 4200 must be free) |
-| Firefox / WebKit smoke | in `e2e/`: `npx playwright test --config playwright.browsers.config.ts` |
+| Firefox / WebKit smoke | in `e2e/`: `npx playwright test --config playwright.browsers.config.ts --project=firefox`, and the same with `--project=webkit` after setting `E2E_WEB_HTTPS=1` (WebKit refuses a `Secure` cookie over plain `http://localhost`, so its sessions need the dev server on HTTPS). Results and limits: [test report](docs/reports/STAGE_09_TEST_REPORT.md) |
 | Production build checks | build the frontend, then in `e2e/`: `npx playwright test --config playwright.production.config.ts` |
 | Reconciliation of orders, stock, payments | `tools/reconciliation/reconcile-orders.sql` (read-only) |
 | Speed measurement | `tools/performance/`, on a throwaway database |

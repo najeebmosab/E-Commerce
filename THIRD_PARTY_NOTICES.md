@@ -2,6 +2,8 @@
 
 Components written by others that this project uses, and what their licences require. Compiled from the lock files and installed packages on 2026-12-11 and updated on 2026-12-12 for Stage 04. Update it when dependencies change. This is an engineering record, not legal advice.
 
+The project's own code is under the MIT licence ([LICENSE](LICENSE)).
+
 Intended distribution: a portfolio **source repository** (no third-party packages committed, except the font files) and later a **hosted demonstration**. No installer, container image or binary release is planned.
 
 ## What to do when distributing
