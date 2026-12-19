@@ -164,9 +164,16 @@ test('the price and availability follow the chosen variant', async ({ page, requ
   await expect(page.locator('app-stock-indicator').getByText('Out of stock')).toBeVisible();
   await expect(page.getByTestId('add-to-cart')).toBeDisabled();
 
-  // An 800 px picture on a 390 px phone: the 480 px copy is enough, and it says how large it is.
+  // An 800 px picture on a 390 px phone: the picture takes 85 % of the width (331 px). At one device pixel per
+  // pixel the 480 px copy is enough, and it says how large it is; on a double-density screen (Safari's profile)
+  // 662 px are needed, so the browser rightly takes the whole 800 px picture.
   const shown = page.locator('app-product-pictures img').first();
-  await expect.poll(() => shown.evaluate((img: HTMLImageElement) => img.currentSrc)).toContain('?w=480');
+  const density = await page.evaluate(() => devicePixelRatio);
+  if (density * 331 <= 480) {
+    await expect.poll(() => shown.evaluate((img: HTMLImageElement) => img.currentSrc)).toContain('?w=480');
+  } else {
+    await expect.poll(() => shown.evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(/\/media\/[0-9a-f]+\.webp$/);
+  }
   await expect(shown).toHaveAttribute('width', '800');
   await expect(shown).toHaveAttribute('height', '800');
 

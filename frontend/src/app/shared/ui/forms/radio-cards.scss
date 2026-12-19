@@ -7,8 +7,11 @@ fieldset {
   padding: 0;
   border: 0;
 }
+// Safari lays a legend out at its widest line unless it may shrink (the checkout scrolled sideways at 320 px).
 legend {
   float: none;
+  width: auto;
+  max-width: 100%;
   margin-block-end: 0.625rem;
   font-family: var(--f-display);
   font-size: var(--fs-l);
