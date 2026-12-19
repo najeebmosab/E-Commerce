@@ -1,4 +1,4 @@
--- Stage 07 database reconciliation. Read-only: every query lists the rows that BREAK a rule, so a healthy
+-- Stage 07 and Stage 08 database reconciliation. Read-only: every query lists the rows that BREAK a rule, so a healthy
 -- database returns no rows at all. Run it against a disposable test database only, for example:
 --   sqlcmd -S localhost -E -C -d ECommerce_Test_E2E -i tools/reconciliation/reconcile-orders.sql
 -- The final query prints one line per rule with its number of violations; every count must be 0.
@@ -87,5 +87,39 @@ FROM (SELECT OrderId, Type FROM EmailOutbox GROUP BY OrderId, Type HAVING COUNT(
 -- R13 A pending-payment order is electronic and not yet paid.
 INSERT @r SELECT 'R13 PendingPayment is unpaid electronic', COUNT(*)
 FROM Orders WHERE Status = 'PendingPayment' AND (PaymentMethod <> 'Electronic' OR PaymentStatus <> 'Pending');
+
+-- R14 (Stage 08) Dashboard inputs. Revenue is counted by PaidAtUtc, so a Paid order must have one, and an
+-- order that was never paid must not; a refund is recorded after the charge it returns.
+INSERT @r SELECT 'R14 a Paid order has PaidAtUtc', COUNT(*) FROM Orders WHERE PaymentStatus = 'Paid' AND PaidAtUtc IS NULL;
+INSERT @r SELECT 'R14b an unpaid, pending or failed order has no PaidAtUtc', COUNT(*)
+FROM Orders WHERE PaidAtUtc IS NOT NULL AND PaymentStatus IN ('Pending','Failed');
+INSERT @r SELECT 'R14c no refund is recorded before its charge was paid', COUNT(*)
+FROM Refunds f JOIN PaymentAttempts a ON a.Id = f.PaymentAttemptId JOIN Orders o ON o.Id = a.OrderId
+WHERE a.IsApplied = 1 AND o.PaidAtUtc IS NOT NULL AND f.RecordedAtUtc < o.PaidAtUtc;
+
+-- R15 (Stage 08) A deactivated customer has a deactivation time, no open session, and an active one has no time.
+INSERT @r SELECT 'R15 IsActive agrees with DeactivatedAtUtc', COUNT(*)
+FROM AspNetUsers WHERE (IsActive = 1 AND DeactivatedAtUtc IS NOT NULL) OR (IsActive = 0 AND DeactivatedAtUtc IS NULL);
+INSERT @r SELECT 'R15b a deactivated user has no open session', COUNT(*)
+FROM AuthSessions s JOIN AspNetUsers u ON u.Id = s.UserId WHERE u.IsActive = 0 AND s.RevokedAtUtc IS NULL;
+INSERT @r SELECT 'R15c an Admin account is never deactivated', COUNT(*)
+FROM AspNetUsers u JOIN AspNetUserRoles ur ON ur.UserId = u.Id JOIN AspNetRoles r ON r.Id = ur.RoleId
+WHERE r.Name = 'Admin' AND u.IsActive = 0;
+
+-- R16 (Stage 08) There is exactly one settings row, in range; the activity log holds no secrets.
+INSERT @r SELECT 'R16 exactly one settings row', ABS((SELECT COUNT(*) FROM StoreSettings) - 1);
+INSERT @r SELECT 'R16b settings are in range', COUNT(*) FROM StoreSettings
+WHERE TaxRate NOT BETWEEN 0 AND 100 OR DeliveryFee < 0 OR LowStockThreshold < 0 OR FreeDeliveryThreshold < 0;
+INSERT @r SELECT 'R16c audit details hold no password, token or hash', COUNT(*)
+FROM AuditLogEntries WHERE DetailsJson LIKE '%password%' OR DetailsJson LIKE '%token%' OR DetailsJson LIKE '%hash%';
+
+-- For comparing with the dashboard (all-time figures): gross, refunded on counted charges, net.
+SELECT
+  (SELECT COALESCE(SUM(GrandTotal), 0) FROM Orders WHERE PaidAtUtc IS NOT NULL) AS Gross,
+  (SELECT COALESCE(SUM(f.Amount), 0) FROM Refunds f JOIN PaymentAttempts a ON a.Id = f.PaymentAttemptId WHERE a.IsApplied = 1) AS Refunded,
+  (SELECT COALESCE(SUM(GrandTotal), 0) FROM Orders WHERE PaidAtUtc IS NOT NULL)
+    - (SELECT COALESCE(SUM(f.Amount), 0) FROM Refunds f JOIN PaymentAttempts a ON a.Id = f.PaymentAttemptId WHERE a.IsApplied = 1) AS Net,
+  (SELECT COUNT(*) FROM Orders WHERE Status NOT IN ('Cancelled','PendingPayment')) AS CountedOrders,
+  (SELECT COUNT(*) FROM AspNetUserRoles ur JOIN AspNetRoles r ON r.Id = ur.RoleId WHERE r.Name = 'Customer') AS Customers;
 
 SELECT RuleName, Violations, CASE WHEN Violations = 0 THEN 'ok' ELSE 'BROKEN' END AS Result FROM @r;

@@ -134,6 +134,8 @@ export function barsFor(days: readonly SalesDay[]): { bars: Bar[]; zeroY: number
       width: 100%;
       height: auto;
       max-height: 16rem;
+      /* The geometry is computed left to right, and so are the two date labels' anchors. */
+      direction: ltr;
     }
     .axis {
       stroke: var(--line-strong);
