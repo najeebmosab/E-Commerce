@@ -1,6 +1,6 @@
 # Stage 09 Security Review Report
 
-Stage 09 is **implemented and awaiting owner review**; it is not closed. Reviewed on application revision `a5e2883` (R), 2026-12-19. No credential, token, signature or personal address appears in this report; test values were random and thrown away.
+Stage 09 is **implemented and awaiting owner review**; it is not closed. Reviewed on application revision `a5e2883` (R), 2026-12-19. The only later application change, `e4de718` (R2, one stylesheet rule on a legend), has no security effect; no security result was repeated. No credential, token, signature or personal address appears in this report; test values were random and thrown away.
 
 ## Classification used
 

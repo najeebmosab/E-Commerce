@@ -6,11 +6,12 @@ Stage 09 (integration, hardening, cleanup, documentation, portfolio readiness) i
 
 | | |
 |---|---|
-| Application code revision **R** | `a5e2883` (the last change to `backend/src` or `frontend/src`) |
-| Later commits | Tests, tools, configuration and documents only. `git diff --stat a5e2883 HEAD -- backend/src frontend/src` is empty |
+| Application code revision **R2 (final)** | `e4de718`: R plus one stylesheet rule (`radio-cards.scss`, see D9-04) found by the WebKit smoke run in the closure round |
+| Previous application revision R | `a5e2883`. Everything in the totals below ran on R unless a row says R2; the backend is identical in R and R2 (`git diff a5e2883 e4de718 -- backend` is empty) |
+| Later commits | Tests, tools, configuration and documents only. `git diff --stat e4de718 HEAD -- backend/src frontend/src` is empty |
 | Stage 08 closing revision | `d8a7b45` |
 
-Everything in this report ran on R, or on a later commit that did not touch application code. Two runs predate the last application change and were repeated where it mattered; they are marked.
+Everything in this report ran on R, on R2, or on a later commit that did not touch application code. Per the freeze rule, after R became R2 only the affected verification was repeated (frontend lint, unit tests and production build; the four Chromium spec files that cover checkout, the reflow checks, the storefront and accessibility; the WebKit and Firefox smoke tests that cover checkout). Each row says which revision it ran on.
 
 ## Totals
 
@@ -21,9 +22,9 @@ Everything in this report ran on R, or on a later commit that did not touch appl
 | Frontend lint | Passes |
 | Frontend production build | Succeeds; initial bundle 417.18 kB raw, **103.84 kB transferred** (target 300 kB) |
 | Production-build checks (`playwright.production.config.ts`) | **7 of 7 pass** (run twice, also after the stylesheet fix) |
-| Chromium end-to-end | **399 pass, 15 opt-in skipped, 1 test defect fixed** (table below) |
-| Firefox smoke (60 tests) | **59 of 60 pass**; one flaky test, see below |
-| WebKit smoke (60 tests) | Public pages pass; sessions and administration **not verifiable here**, see below |
+| Chromium end-to-end | Closure run on R: **400 pass, 15 opt-in skipped, 0 failed** (415 tests, 26.4 min). On R2 the 34 tests of the four affected spec files: **34 pass** (table below) |
+| Firefox smoke (60 tests) | **59 of 60 pass**; the one failure is an intermittent test (4 of 12 repeats failed) whose requests never reach the API; non-blocking, see below |
+| WebKit smoke (60 tests, HTTPS dev server) | R: 40 pass. **R2: 44 pass, 16 fail**, none of the 16 an application defect: 13 are lazy chunks failing to load on the self-signed HTTPS dev server, 3 are tests that need more than the 30 s budget (they pass with a longer one). See below |
 | Dependency audits | See the security review report |
 
 Stage 08 closed at 458 .NET tests; Stage 09 added five (one failed-delivery refund test, two write-endpoint fuzz tests, two runtime-privilege tests).
@@ -36,6 +37,8 @@ Stage 08 closed at 458 .NET tests; Stage 09 added five (one failed-delivery refu
 | After the fix: accessibility, responsive, shells, admin-stage08, reflow | 98 | 98 pass |
 | New markup-injection test (SEC-19) | 1 | Passes |
 | **Full run on the final application revision** (one worker, 27.5 min) | 415 (399 passed, 15 opt-in skipped, 1 failed) | **399 pass.** The one failure was my new markup test checking for the order e-mail once, while the e-mail is written by a background sender: a test defect (the existing checkout test polls for the same file). Changed to poll; the test then passes (1 of 1). The same test had passed when run alone earlier. The cause is inferred from the code and the pass on rerun, not from a trace of the failing run |
+| **Closure run on R** (one worker, 26.4 min, after the markup test was changed to poll) | 415 (400 passed, 15 opt-in skipped, **0 failed**) | **All green, no unexplained failure.** Run once; not repeated |
+| **After R2**: `checkout`, `orders-languages`, `storefront`, `accessibility` spec files (one worker, 5.4 min) | 34 | **34 pass** (includes the reflow, axe and language/theme checks of the checkout pages) |
 
 ## Tests added in Stage 09
 
@@ -74,12 +77,14 @@ Only the existing Playwright browsers were used; nothing was installed.
 | Browser | Result | Notes |
 |---|---|---|
 | Chromium | Full suite | See above |
-| Firefox | 59 of 60 | The 19 first failures were test wording: Firefox reports a cancelled request as `NS_BINDING_ABORTED` and WebKit as `Load request cancelled`; the harness filter accepted only Chromium's text. Fixed in `support.ts`. **One remaining flake:** `checkout.spec.ts` "electronic payment: a failure, a new attempt, then success" stayed on "Waiting for the payment result…" in 2 of 3 repeats on one run and passed 3 of 3 on another, with the payment notification answered immediately in the logs. Cause not established; it is a test of timing across the simulator, not a failure of a rule |
-| WebKit over `http://localhost` | About 30 session-dependent tests fail | WebKit refuses a `Secure` cookie set from plain `http://localhost`; Chromium and Firefox accept it. Shown with a standalone probe. This is an environment limit of the test setup, not an application defect: the real site is HTTPS |
-| WebKit over HTTPS (`E2E_WEB_HTTPS=1`, dev server `--ssl`) | 40 of 60 | Most remaining failures are lazy-loaded chunks failing with "Importing a module script failed" on the dev server's self-signed certificate (administration pages), and the 320 px checkout |
-| WebKit observation | `storefront.spec.ts:94` expects the product image `currentSrc` to contain `?w=480`; WebKit chose the base address without `?w=` | Different `srcset` selection; not investigated. The product-list test that expects `?w=320` passes |
+| Firefox | 59 of 60 | The 19 first failures were test wording: Firefox reports a cancelled request as `NS_BINDING_ABORTED` and WebKit as `Load request cancelled`; the harness filter accepted only Chromium's text. Fixed in `support.ts`. **The remaining failure (T9-01), investigated in the closure round:** `checkout.spec.ts` "electronic payment: a failure, a new attempt, then success" failed 4 of 12 repeats, then 0 of 8, then 4 of 14 (one worker, same machine): intermittent and reproducible. In every failing repeat the trace shows the page in "Waiting for the payment result…" and the ten order polls (one every 2 s, each cancelled by the next) **never getting an answer**; the API log of those repeats has **no line at all** for those `GET /orders/{number}` requests, while the sandbox `complete` call and the signed notification before them were answered in 30 to 90 ms, and in passing repeats the polls are logged at 30 to 50 ms. So the application answered everything that reached it: the stall is between Firefox and the development server's proxy (a request that is never forwarded). Chromium has not shown it in any of its runs, and no application rule failed. **Classified as a browser/environment flake in the test setup, not a product defect, non-blocking.** One observation about the product, not a defect of this round: the payment page's poll uses `switchMap`, so a reply slower than the 2 s interval is discarded and never shown; it did not matter against a healthy server and was not changed |
+| WebKit over `http://localhost` | About 30 session-dependent tests fail | WebKit refuses a `Secure` cookie set from plain `http://localhost`; Chromium and Firefox accept it. Shown with a standalone probe. This is an environment limit of the test setup, not an application defect: the real site is HTTPS. The `Secure` attribute was not weakened |
+| WebKit over HTTPS (`E2E_WEB_HTTPS=1`, dev server `--ssl`), R | 40 of 60 | 20 failures. **Looked at one by one in the closure round:** 7 of the 20 were not environment: 6 were the 320 px checkout (`legend ... 28..785 of 320`) and 1 was the picture-size check. They are the two findings below. The other 13 were "Importing a module script failed" |
+| WebKit finding 1: **application defect D9-04, fixed in R2** | At 320 px the checkout page scrolled sideways in WebKit only (document width 785 px) | The payment-method legend (`radio-cards.scss`) was laid out 757 px wide in WebKit, because the stylesheet kept the reset's `width: 100%` on a legend inside a grid fieldset. Found by measuring the live page; candidate rules were tried in the browser first. Fix: `width: auto; max-width: 100%` on that legend. After the fix the document is 320 px wide in WebKit; Chromium and Firefox pass |
+| WebKit finding 2: a **test assumption**, not a defect | `storefront.spec.ts:94` expected `?w=480` | Playwright's Safari profile has a device pixel ratio of 2: the 331 px picture slot needs 662 pixels, so the browser correctly takes the 800 px original (no `?w=`). The test now accepts the 480 px copy at one device pixel per pixel and the original at two. Passes in Chromium, Firefox and WebKit |
+| WebKit over HTTPS, R2 | **44 of 60** (16 fail) | **13** fail with "Importing a module script failed" on lazy-loaded chunks of the HTTPS development server (self-signed certificate); each of those tests passes when run alone (the registration test was run alone and passed), the count was 13 in two full runs, and the failing tests are the ones that open administration or sign-in pages late in a long run. The cause was **not fully isolated** (a certificate refusal is the likely one; it was not proven). **3** fail only on the 30 s test timeout (checkout, payment, orders and invoice in en dark, ar light, ar dark); with a 120 s limit they pass in 29.7 to 35.0 s. The same tests in Firefox take 24 to 33 s, so the 30 s budget is thin for the longest test; it was not changed |
 
-**Conclusion:** public pages work in all three engines. Session, checkout and administration flows are verified in Chromium and Firefox only. WebKit over a trusted HTTPS certificate, and a real Safari, remain open (DV-05, recorded in `KNOWN_ISSUES.md`).
+**Conclusion:** public pages work in all three engines. Session, checkout and administration flows are verified in Chromium and Firefox. WebKit: the one application defect it found (D9-04) is fixed; what remains failing there is the local test environment (the `Secure` cookie on plain `http://localhost`, the self-signed HTTPS development server, and a test time budget), not application behaviour that has been seen to be wrong. **Classification: environment limitation, non-blocking.** WebKit over a trusted HTTPS certificate and a real Safari remain open (DV-05, recorded in `KNOWN_ISSUES.md`); the stated limits are that the module-script failures were not traced to a certificate refusal and that no real Safari was used.
 
 ## Language, theme, direction, accessibility, responsive
 
@@ -122,6 +127,6 @@ The repository was cloned to a temporary folder and the README followed: `dotnet
 ## Known limitations of this verification
 
 - The full Chromium suite ran on one worker; the same-time load tests use ten simultaneous requests, not production traffic.
-- Firefox payment flake: not explained.
-- WebKit: partial (above).
+- Firefox payment flake (T9-01): reproduced and bounded (requests never reach the API; browser-to-dev-proxy), root cause inside Firefox or the proxy not isolated.
+- WebKit: partial (above); 13 module-script load failures in full runs not traced to a certificate refusal.
 - No real device, native-language review or screen reader.

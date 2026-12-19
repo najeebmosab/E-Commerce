@@ -14,7 +14,7 @@ Stage 09 is **implemented and awaiting owner review**; it is not closed. Measure
 | ID | Target | Stage 09 result | State |
 |---|---|---|---|
 | PF-001 sign-in p95, 10 concurrent | ≤ 800 ms | **749, 758, 653 ms** (Release, three runs); 180–206 ms one at a time | **Met in this run, with a thin margin.** Earlier stages measured 898, 1020, 794 ms. Not yet re-measured on the deployment CPU |
-| PF-002 Total Blocking Time | ≤ 300 ms | Home **510** (380–518), product list **375** (315–454), product detail 246 (236–288), sign-in 73, register 80 | **Unmet on the home page and the product list**; met on the others. This is **worse than Stage 04** (list 136–158 ms, detail 37–120 ms) |
+| PF-002 Total Blocking Time | ≤ 300 ms | Home **510** (380–518), product list **375** (315–454), product detail 246 (236–288), sign-in 73, register 80 | **Unmet on the home page and the product list**; met on the others. Stage 04 recorded 136–158 ms (list), but that build measures 292–446 ms on the same machine today; the real increase is about +110 ms. **Investigated; accepted portfolio limitation** (see "PF-002 regression investigation") |
 | PF-003 LCP, product list and detail | ≤ 2.5 s | List **5.2 s**, detail **4.3 s** (medians); home 5.2 s; sign-in 4.4 s; register 4.2 s | **Unmet. Documented portfolio limitation** (owner decision) |
 | PF-004 picture size | no own target | The list requests `?w=320` copies, the detail page `?w=800`; the browser test that checks the size passes | **Still resolved** |
 | PF-005 dashboard summary p95, 10 concurrent | ≤ 500 ms | Release **735, 1273, 550 ms**; Debug 713 and 624 ms; **one at a time 101–111 ms (p50) and 108–178 ms (p95)** | **Unmet at ten at once; met one at a time.** Open, accepted as non-blocking since Stage 08 (DEC-090) |
@@ -50,10 +50,33 @@ Machine speed index (Lighthouse's `benchmarkIndex`) was 1,403 to 1,512 on 14 of 
 
 **Compared with Stage 04, the list moved from about 4.4 s to 5.2 s LCP and from about 150 ms to 375 ms TBT.** The causes were not isolated in this stage: the application has since gained the cart, checkout, account and administration code (the initial bundle grew from 394 to 417 kB raw), the home page is now the real one rather than a temporary screen, and the largest element on these pages is now the first product picture rather than text. The comparison is between runs weeks apart on a noisy machine, so the size of the change is uncertain; its direction is consistent across all three runs of each page.
 
+### PF-002 regression investigation (closure verification round)
+
+Question: is the Stage 09 blocking time (list 375 ms, home 510 ms) a regression against Stage 04 (list 136–158 ms), and if so why? Done before accepting it; nothing was redesigned.
+
+**Method.** The Stage 04 build (`5236c28`, the revision whose measurements were recorded) was built in a temporary Git worktree and served beside the Stage 09 build (R, `a5e2883`), both by `tools/performance/serve.mjs` against the **same** Release API and the **same** throwaway database (`catalog-data.sql`, 500 products, 1,500 variants). Lighthouse 12.8.2, same mobile profile and simulated throttling, runs **alternated** between the two builds so that machine state affects both equally; three runs per page and build. The worktree, both servers and the database were removed afterwards.
+
+| Page | Build | TBT runs (ms) | Median | LCP runs (s) | Machine benchmark index |
+|---|---|---|---|---|---|
+| `/products` | Stage 04 build, measured today | 292, 446, 308 | **308** | 4.94, 4.95, 4.93 | 1,339–1,493 |
+| `/products` | Stage 09 (R) | 533, 421, 387 | **421** | 5.27, 5.20, 5.19 | 1,418–1,510 |
+| `/` | Stage 04 build, measured today | 352, 343, 419 | **352** | 4.62, 4.47, 4.67 | 1,339–1,390 |
+| `/` | Stage 09 (R) | 555, 500, 502 | **502** | 5.24, 5.06, 5.06 | 1,077–1,272 |
+
+Findings, one question at a time:
+
+1. **Did the method or the dataset change?** No: same script, same Lighthouse version and profile, same data volume. What changed is **the machine on the day**: the Stage 04 build that was recorded at 136–158 ms on the list measures 292–446 ms today. The original Stage 04 figures cannot be reproduced and should not be used as the baseline; the comparable baseline is **about 308 ms (list) and 352 ms (home)** today. So most of the apparent regression (136 → 375 ms) is a measurement baseline that drifted, not code.
+2. **Did the Stage 05–08 additions change the storefront?** A little. Against the same-day baseline the Stage 09 build is slower by **about +110 ms TBT on the list and +150 ms on the home page**, and 0.25 to 0.6 s on LCP, in all three alternated runs of each page (the ranges overlap on the list, 292–446 against 387–533, so the list difference is indicative, not precise; the home difference does not overlap). The initial bundle grew from 394 to 417 kB raw, the shared framework chunk's script time went from about 887 to 1,037 ms on the simulated CPU (+17 %), and its longest tasks from 239 and 192 ms to 411 and 279 ms. The page also loads more lazy chunks (41 requests against 32 in the list trace, including the cart, session and header code that now exist) and 22 product pictures against 20.
+3. **Third-party or development instrumentation?** None. Every request in both traces is to the local server; no analytics, no external fonts or scripts. The development server was not used (production builds).
+4. **Which long tasks?** In both builds the long tasks after first paint are all in the shared framework chunk (Angular start-up and first render) plus "Style & Layout" (about 590 ms in Stage 04, 764 ms in R). No single function dominates. An unthrottled trace of both builds showed no heavy task in R (post-paint main-thread tasks over 12.5 ms: two in R, four in Stage 04), so the throttled difference comes from many small increases in start-up work, not from one defect.
+5. **Reproducible?** Yes for the size of the difference between builds (three alternated runs per page, plus the three runs in the first table), and the Stage 09 figures were reproduced on three separate occasions (earlier runs 454/375/315 on the list, 518/380/510 on the home page).
+
+**Conclusion.** No regression with one identifiable cause, and no small, low-risk, evidence-based fix exists: the remaining increase is the cost of a larger client-rendered application (more routes, services and a richer header), the same cause as PF-003. Reducing it would mean deferring or splitting start-up work or rendering on the server, which the owner excluded for Stage 09 (no SSR, no new architecture, no caching, no broad refactoring). **PF-002 is therefore documented as an accepted portfolio limitation** on `/` and `/products`; it stays a before-public-deployment re-measurement item. The 300 ms target is kept in the record. No application code was changed in this round.
+
 ### Classification
 
 - **PF-003 (owner decision 2026-12-19):** the roughly 4 s LCP is accepted as a **documented portfolio limitation**. The 2.5 s target is **kept** in the historical record and the result is classified as an **unmet target**, not as met or waived. No server-side rendering, hydration or architecture change was introduced. The only option likely to reach 2.5 s is server-side rendering or prerendering; that is a later, separate owner decision.
-- **PF-002:** unmet on `/` and `/products`. It is the same cause as PF-003 (client-side start-up cost) and the same remedy would address it. **This is not covered by the owner's PF-003 decision and needs its own decision** (listed in the readiness report): accept as a limitation of the client-rendered design, or investigate the regression since Stage 04 before public deployment.
+- **PF-002 (investigated 2026-12-19, owner review round; see the next section):** unmet on `/` and `/products`. Same cause as PF-003 (client-side start-up cost). The regression against the Stage 04 figures is **mostly not reproducible**: the Stage 04 build, measured again today on the same machine, gives 292–446 ms on the list, not 136–158. A smaller real increase remains (about +110 ms on the list, +150 ms on the home page) and is spread over the shared framework chunk; no single task or function accounts for it and no small, safe fix was found. **Classified as an accepted portfolio limitation** (client-rendered design), with the re-measurement on the real host kept as a before-public-deployment item.
 - Neither blocks a portfolio implementation closure; both are **before-public-deployment** items to be re-measured on the real host.
 
 ## PF-004 Picture size

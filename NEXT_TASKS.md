@@ -7,7 +7,7 @@
 ## Owner
 
 1. Read the Stage 09 reports and decide whether to close the stage ([readiness](docs/reports/STAGE_09_PORTFOLIO_READINESS.md), "Owner decisions still open").
-2. PF-002 (blocking time on the home page and product list): accept with PF-003 as a client-rendering limitation, or investigate. PF-003 itself was decided on 2026-12-19 (documented limitation, target kept).
+2. PF-002 (blocking time on the home page and product list): investigated in the closure round and documented as an accepted portfolio limitation with PF-003 (the Stage 04 baseline does not reproduce; about +110 ms is real; no safe small fix). PF-003 was decided on 2026-12-19 (documented limitation, target kept). Both are re-measured on the real host before any public deployment.
 3. Before publishing the repository: the author name and e-mail in the 104 commits, repository settings, and the demo-administrator policy.
 4. Whether a public deployment is wanted; if so, the "Before Deployment" list below applies.
 5. Recommended (system-wide, so not done for you): update the .NET 10 SDK and runtime, and SQL Server 2022, to their latest patches.

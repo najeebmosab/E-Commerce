@@ -6,7 +6,7 @@ This was not a feature stage. No product feature was added.
 
 ## Method
 
-1. A small cleanup and fix round first, then one frozen application revision **R = `a5e2883`**. All later commits changed tests, tools, configuration or documents only (`git diff --stat a5e2883 HEAD -- backend/src frontend/src` is empty).
+1. A small cleanup and fix round first, then one frozen application revision **R = `a5e2883`**. In the closure verification round one more application change was needed (a WebKit-only 320 px checkout overflow, D9-04), giving the **final application revision R2 = `e4de718`** (one stylesheet rule); only the affected verification was repeated. All later commits changed tests, tools, configuration or documents only (`git diff --stat e4de718 HEAD -- backend/src frontend/src` is empty).
 2. Verification against R, in the order of the approved plan ([`STAGE_09_PLAN.md`](../implementation/STAGE_09_PLAN.md)), one heavy workload at a time on the 8 GB machine.
 
 ## Commits (local only, all with the standard attribution)
@@ -16,6 +16,7 @@ This was not a feature stage. No product feature was added.
 | `7577d19` | Cleanup round: stray files, `.mcp.json`, LICENSE, `[null]` fix, document reconciliation, plan |
 | `5f84888` | Tests: SEC-23, failed-delivery refund, fuzz, browsers configuration, README screenshots spec |
 | `a5e2883` | **R**: dashboard period totals reflow fix |
+| `e4de718` | **R2 (final)**: payment-method legend no longer widens the checkout in Safari at 320 px; picture-size test allows double-density screens |
 | `61e9393` | Markup-injection test, cross-browser cancelled-request wording, HTTPS mode for WebKit |
 | `72c331b` | Sign-in measurement script, dashboard concurrency option, reconciliation hook fix |
 | `2dd371b` | README, known issues, screenshots |
@@ -50,7 +51,7 @@ A write-endpoint fuzz over every write route; SEC-23 runtime-privilege tests; a 
 
 | Decision | How it was applied |
 |---|---|
-| Freeze rule | R = `a5e2883`; later commits are non-application |
+| Freeze rule | R = `a5e2883`, then R2 = `e4de718` (one stylesheet rule, affected verification repeated); later commits are non-application |
 | PF-003 | Accepted as a documented portfolio limitation; target kept; classified unmet; no SSR or redesign |
 | SE-001 | Accepted for portfolio closure; documented; **no Angular 22**; separate deployment requirement kept |
 | Angular patches | Evaluated; **not applied** (no benefit; the findings are unchanged by them) |

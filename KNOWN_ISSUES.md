@@ -9,7 +9,7 @@ Status at the end of Stage 09 (2026-12-19). This is the honest list of what this
 | Native-speaker review of the Arabic and Hebrew texts | Wording may be awkward or wrong; automated checks verify only that every key exists and the layout mirrors | DV-01 |
 | Screen-reader testing (NVDA, Narrator, VoiceOver) | Automated scans (axe) find only a part of accessibility problems. **The application is not claimed to meet WCAG 2.2 AA** | DV-02 |
 | Real phones and tablets | Touch, on-screen keyboard and safe-area behaviour were tested only with emulated viewports | DV-04 |
-| Safari and Firefox in full | Firefox and WebKit ran a smoke subset only; the full suite runs in Chromium | DV-05 |
+| Safari and Firefox in full | Firefox and WebKit ran a smoke subset only; the full suite runs in Chromium. Firefox 59 of 60 (one intermittent test whose requests never reach the API). WebKit 44 of 60 over an HTTPS development server: the rest is the local test environment (self-signed certificate, a test time budget, and a `Secure` cookie that WebKit refuses on plain `http://localhost`), not a seen application fault; its one real defect, a 320 px checkout overflow, is fixed | DV-05 |
 | Performance on a real host | All numbers were measured on one laptop (4 cores, 8 GB) | [performance report](docs/reports/STAGE_09_PERFORMANCE_REPORT.md) |
 
 ## Targets not met
@@ -17,7 +17,7 @@ Status at the end of Stage 09 (2026-12-19). This is the honest list of what this
 | Item | Result | Decision |
 |---|---|---|
 | **PF-003** Largest Contentful Paint on product list and detail: target 2.5 s | About 4.3 s (detail) to 5.2 s (list) on a simulated mid-range phone (Stage 09 measurement; 4.0 to 4.5 s in Stage 04). The page is rendered in the browser by Angular, so nothing is painted until it has started | Accepted as a portfolio limitation (owner, 2026-12-19). The fix would be server-side rendering or prerendering, a separate future improvement |
-| **PF-002** Total Blocking Time: target 300 ms | Home page 510 ms and product list 375 ms in Stage 09 (within target in Stages 03 and 04); the other pages are within target. Same cause as PF-003: Angular start-up on a CPU slowed four times | Needs an owner decision (accept with PF-003, or investigate); measure on the deployment host |
+| **PF-002** Total Blocking Time: target 300 ms | Home page 510 ms and product list 375 ms in Stage 09; the other pages are within target. Same cause as PF-003: Angular start-up on a CPU slowed four times. Investigated: the Stage 04 build measures 292 to 446 ms on the list on the same machine today (it was recorded at 136 to 158), so the real increase is about +110 ms, spread over a larger framework chunk | **Accepted portfolio limitation** (no safe small fix; no SSR); measure again on the deployment host |
 | **PF-001** Sign-in, p95 with 10 at once: target 800 ms | Met in the Stage 09 runs (653 to 758 ms) with a thin margin; failed in earlier stages (794 to 1020 ms). The cost is PBKDF2 with 210,000 iterations on four cores, deliberately not reduced | To be measured on the deployment host; more CPU is the remedy |
 | **PF-005** Dashboard summary, p95 with 10 at once: target 500 ms | 550 to 1,273 ms (Release, Stage 09); about 100 ms one request at a time | Accepted (DEC-090); no cache or index |
 
