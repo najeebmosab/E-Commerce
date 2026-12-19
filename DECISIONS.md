@@ -239,3 +239,14 @@ PTD-01 to PTD-10 were decided on 2026-12-11 (DEC-042 to DEC-051). PTD-05 was rep
 | DEC-082 | **E-mail** is `.eml` files through the existing development sender, queued with the order change, once per order and event, never in Production; no SMTP or provider until the owner decides. |
 | DEC-083 | Smaller choices: coupon start and expiry are whole UTC days; on a phone Categories and Coupons sit in the More menu; `ApiError` carries the problem body; the conditional stock update is behind `IStockWriter` and coupon counting behind `ICouponWriter`. Stage 07 is **implemented and awaiting the owner's review; not closed**. |
 | DEC-084 | **Stage 07 closed** after an independent read-only code review (no Blocking, High or Medium finding). Three Low findings fixed: the simulator cannot be enabled in Production (startup validation), `.eml` `To:` line breaks removed, a misleading pay-page comment corrected. Stage 08 is not started; nothing pushed or deployed. |
+
+## Stage 08 (2026-12-19)
+
+| Id | Decision |
+|---|---|
+| DEC-085 | **Stage 08 authorised and built** (owner, 2026-12-19) on the approved plan. Owner choices: D1 dashboard totals are all-time and the chart follows the 7 or 30 day choice; D2 daily order counts exclude Cancelled and PendingPayment; D3 the activity log is a plain paginated list of Admin and System actions; D4 notifications are only the four e-mail switches (no table, no migration); D5 customer detail has the order count and the latest ten orders; D6 five best sellers, ten low-stock rows, ten recent orders; D7 dashboard p95 under 500 ms; D8 Admin accounts cannot be deactivated through the customer routes. No new package, no migration. |
+| DEC-086 | **Reporting.** Revenue by `PaidAtUtc`, refunds by the day recorded and only for charges counted as revenue, net = gross − refunds (may be negative), zero-total orders add nothing. Reporting days are Asia/Jerusalem days converted to UTC half-open ranges before SQL runs. No caching. |
+| DEC-087 | **Customer deactivation** is one transaction under the user lock: `IsActive` false, time recorded, security stamp renewed, all sessions revoked (reason `Deactivated`); idempotent and audited with the customer id only. An Admin id answers 404. |
+| DEC-088 | **Settings** are replaced as a whole document with a `rowVersion`; changes affect new orders only; the audit entry lists the changed fields. The chart is drawn left to right in every language. |
+| DEC-089 | Stage 08 is **implemented and awaiting owner review**. PF-004 (dashboard summary p95 above 500 ms with ten simultaneous requests) is recorded, not fixed: both remedies (an index migration, a short cache) need the owner. |
+
