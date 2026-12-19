@@ -24,14 +24,16 @@ public sealed class OptionInput
     [Required(ErrorMessage = "required")]
     public LocalizedText? Name { get; init; }
 
-    [Required(ErrorMessage = "required"), MinLength(1, ErrorMessage = "required"), MaxLength(50, ErrorMessage = "too_long")]
+    [Required(ErrorMessage = "required"), MinLength(1, ErrorMessage = "required"), MaxLength(50, ErrorMessage = "too_long"),
+     ECommerce.Application.Features.Carts.NoNullEntries(ErrorMessage = "required")]
     public List<OptionValueInput>? Values { get; init; }
 }
 
 /// <summary>All options of a product, in their order. What is left out is removed.</summary>
 public sealed class OptionsInput
 {
-    [Required(ErrorMessage = "required"), MaxLength(2, ErrorMessage = "out_of_range")]
+    [Required(ErrorMessage = "required"), MaxLength(2, ErrorMessage = "out_of_range"),
+     ECommerce.Application.Features.Carts.NoNullEntries(ErrorMessage = "required")]
     public List<OptionInput>? Options { get; init; }
 
     [Required(ErrorMessage = "required")]

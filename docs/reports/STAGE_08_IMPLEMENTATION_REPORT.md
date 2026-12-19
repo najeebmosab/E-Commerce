@@ -41,4 +41,4 @@ Local revisions: `bc9fc8c` backend, `f659e7d` frontend, `85d3666` tests and tool
 - Dashboard totals are all-time (D1); only the chart follows the 7/30-day choice.
 - Notifications are the four e-mail switches only (D4); e-mail is still `.eml` files in development.
 - The sales view (chart or table) is forgotten when the period is changed (D8-07).
-- The dashboard summary is within target one request at a time, not with ten at once, see PF-004 in the [test report](STAGE_08_TEST_REPORT.md#performance).
+- The dashboard summary is within target one request at a time, not with ten at once, see PF-005 in the [test report](STAGE_08_TEST_REPORT.md#performance).

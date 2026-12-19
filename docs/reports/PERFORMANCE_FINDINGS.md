@@ -7,6 +7,7 @@ Open items against the [targets](../testing/QUALITY_GATES.md#performance-targets
 | PF-001 | Sign-in, p95, 10 concurrent | ≤ 800 ms | 898, 1020, 794 ms (three runs) | **FAIL**: not consistently met |
 | PF-002 | Total Blocking Time, Lighthouse | ≤ 300 ms | Stage 03: home 7, sign-in 0 and 18, register 28 and 47 | Met on the development laptop; still to measure on the deployment environment |
 | PF-004 | One picture size | No target of its own; affects LCP and data used | Narrower copies served since 2026-12-14 (DEC-070) | **Resolved** |
+| PF-005 | Dashboard summary, p95 | ≤ 500 ms (read API target) | Stage 08: 666 ms Debug and 600 ms Release with ten at once; 120 ms one at a time | **Open, accepted as non-blocking (DEC-090).** Recorded as "PF-004" in the Stage 08 documents until Stage 09 renamed it, because PF-004 was already the picture size |
 | PF-003 | Largest Contentful Paint | ≤ 2.5 s on product list and detail | Stage 04: list 4.39 to 4.49 s, detail 4.02 to 4.14 s | **FAIL**: owner decision needed before release |
 
 All measured on the development laptop (i5-8250U, 8 GB). None is a production figure. PF-001 and PF-002 **must be measured on the deployment environment before public release** (DEC-057, DEC-058).

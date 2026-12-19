@@ -1,6 +1,6 @@
 # Security Test Plan
 
-Automated unless marked manual. Integration tests run the real API against SQL Server. Implemented: SEC-01 to SEC-06, SEC-08 (registration and profile) and SEC-20; the rest belong to later stages.
+Automated unless marked manual. Integration tests run the real API against SQL Server. Inventory of the actual tests, checked in Stage 09: SEC-01 to SEC-16 and SEC-20 exist as automated tests (see the table in the [Stage 09 security report](../reports/STAGE_09_SECURITY_REVIEW_REPORT.md)); SEC-17, 18, 19 (headers part), 21, 22 and 23 are Stage 09 checks. A write-endpoint fuzz test (AC-NFR-05) was added in Stage 09.
 
 | ID | Test | Expected | Stage |
 |---|---|---|---|

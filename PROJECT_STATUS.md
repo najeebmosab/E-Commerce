@@ -18,7 +18,7 @@ Last updated: 2026-12-19
 | 04 / Stage 06 | Accounts and shopping cart | **Closed** 2026-12-14 ([closure](docs/reports/STAGE_06_CLOSURE_REPORT.md)) |
 | 04 / Stage 07 | Checkout, orders, coupons and payments | **Closed** 2026-12-18 ([closure](docs/reports/STAGE_07_CLOSURE_REPORT.md)) |
 | 04 / Stage 08 | Administration: dashboard, customers, settings, activity log | **CLOSED 2026-12-19 (DEC-090)** after an independent code review ([closure](docs/reports/STAGE_08_CLOSURE_REPORT.md)) ([implementation](docs/reports/STAGE_08_IMPLEMENTATION_REPORT.md), [tests](docs/reports/STAGE_08_TEST_REPORT.md), [security](docs/reports/STAGE_08_SECURITY_REVIEW_REPORT.md), [defects](docs/reports/STAGE_08_DEFECTS.md)) |
-| 04 / Stage 09 | Features | Not started |
+| 04 / Stage 09 | Integration, hardening and implementation closure | **In progress** (plan approved 2026-12-19; [plan](docs/implementation/STAGE_09_PLAN.md)) |
 | 05 | Testing & Review | Not started |
 | 06 | GitHub & Deployment | Not started |
 
@@ -44,5 +44,5 @@ Closed stages do **not** mean ready to publish.
 | Native language review, screen reader, coverage, real devices, other browsers | [Deferred verification](docs/testing/QUALITY_GATES.md#deferred-verification) |
 | One merge key is remembered per cart; a late retry can add items again (capped at stock) | [Stage 06 limit](docs/reports/STAGE_06_IMPLEMENTATION_REPORT.md#limits-to-know) |
 | Response times of the Stage 06 endpoints not measured | [Test report](docs/reports/STAGE_06_TEST_REPORT.md#not-verified) |
-| PF-004: dashboard summary p95 666 ms (Debug) and 600 ms (Release) with ten requests at once, 120 ms one at a time; target 500 ms | [Test report](docs/reports/STAGE_08_TEST_REPORT.md#performance) |
+| PF-005: dashboard summary p95 666 ms (Debug) and 600 ms (Release) with ten requests at once, 120 ms one at a time; target 500 ms | [Test report](docs/reports/STAGE_08_TEST_REPORT.md#performance) |
 | Administrator product options with `[null]` may fail; from reading the code, **unverified** | [Observation](docs/reports/STAGE_06_SECURITY_REVIEW_REPORT.md#observations-not-changed) |

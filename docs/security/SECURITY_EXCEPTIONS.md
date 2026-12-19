@@ -33,7 +33,7 @@ These reduce the likelihood; they do not remove the vulnerability.
 
 ### Review and expiry
 
-- Reviewed at **every implementation-stage closure** (next: Stage 04), whenever Angular dependencies change, and before any deployment.
+- Reviewed at **every implementation-stage closure**, whenever Angular dependencies change, and before any deployment.
 - **Expires before public deployment.** No public deployment while it is open, unless the owner approves a newly assessed release decision.
 - At each review: `npm audit` in `frontend/`, check for a compatible release, and add a line below.
 
@@ -49,6 +49,9 @@ These reduce the likelihood; they do not remove the vulnerability.
 | 2026-12-14 | Stage 05 verification | **Still open; not fixed.** 18 audit findings (1 high, 17 moderate); `npm audit --omit=dev`, `e2e/` and .NET: 0. No dependency changed |
 | 2026-12-14 | **Stage 05 closed** (DEC-074) | **Still open; not fixed.** `tar` 7.5.24, `@angular/cli` 21.2.33: no newer release. 18 audit findings (1 high, 17 moderate); `e2e/` and .NET: 0. Next review: Stage 06 |
 | 2026-12-14 | Stage 06 verification | **Still open; not fixed.** 18 audit findings (1 high, 17 moderate); `npm audit --omit=dev`, `e2e/` and .NET: 0. No dependency changed |
+| 2026-12-14 | **Stage 06 closed** (DEC-076) | **Still open; not fixed.** No review line was written at closure; recorded retrospectively in Stage 09 from the Stage 06 verification above (18 findings: 1 high, 17 moderate; `npm audit --omit=dev` 0) |
+| 2026-12-18 | **Stage 07 closed** (DEC-084) | **Still open; not fixed.** No review line was written at closure; added in Stage 09. Frontend dependencies were not changed by Stage 07 or 08 (no new package) |
+| 2026-12-19 | **Stage 08 closed** (DEC-090) | **Still open; not fixed.** No review line was written at closure; added in Stage 09. No new package in Stage 08 (no chart library) |
 | 2026-12-12 | Stage 04 verification | **Still open; not fixed.** `tar` 7.5.24. 18 audit findings (1 high, 17 moderate), unchanged by the added packages; `npm audit --omit=dev` 0; `e2e/` and .NET: 0 |
 
 ### Advisories

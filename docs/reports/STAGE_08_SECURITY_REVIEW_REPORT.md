@@ -27,6 +27,6 @@ None Blocking, High or Medium.
 
 - **SEC8-01 (Low, by design).** The customer list exposes e-mail and phone to every administrator. There are no finer permissions (out of scope by owner decision); administrator accounts are few and trusted.
 - **SEC8-02 (Low).** A deactivated customer's access token stays valid until it expires (a few minutes), as with any signed token; the refresh path and all later checks that read the user are refused at once. Unchanged from the Stage 02 design.
-- **SEC8-03 (Info).** Search by e-mail is a substring match and costs a scan at 2,000 customers (p95 107 ms). Acceptable; an index decision belongs with PF-004.
+- **SEC8-03 (Info).** Search by e-mail is a substring match and costs a scan at 2,000 customers (p95 107 ms). Acceptable; an index decision belongs with PF-005.
 
 Carried over unchanged: SE-001, PF-001 to PF-003, the single `mergeKey` limit, the deferred real-device, non-Chromium and screen-reader tests, native Arabic and Hebrew review, the admin product-options `[null]` observation, and the Stage 07 non-blocking observations (SEC7-01 and the following).

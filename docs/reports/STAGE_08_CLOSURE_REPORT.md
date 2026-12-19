@@ -1,6 +1,6 @@
 # Stage 08 Closure Report: Administration (dashboard, customers, settings, activity log)
 
-**Closed:** 2026-12-19, on the owner's instruction to close once an independent read-only review found no blocking defect (DEC-090). PF-004 was accepted by the owner as non-blocking (DEC-090).
+**Closed:** 2026-12-19, on the owner's instruction to close once an independent read-only review found no blocking defect (DEC-090). PF-005 was accepted by the owner as non-blocking (DEC-090).
 **Reviewed revision:** `ef8cfa8`. The one review fix is in the closing commit.
 
 ## Independent review
@@ -38,7 +38,7 @@ Focused regression: the dashboard, customer-administration, settings and activit
 
 ## Open, non-blocking
 
-PF-004 (dashboard summary p95 above 500 ms only under ten simultaneous requests; about 120 ms single request in Debug; to be re-measured in the deployment environment; no cache, no index, no migration); the chart table view returning to the chart when the period changes (D8-07); SE-001; PF-001 to PF-003; the single mergeKey limit; deferred real-device, non-Chromium and screen-reader testing; native Arabic and Hebrew review; the admin product-options `[null]` observation; the Stage 07 non-blocking security observations.
+PF-005 (dashboard summary p95 above 500 ms only under ten simultaneous requests; about 120 ms single request in Debug; to be re-measured in the deployment environment; no cache, no index, no migration); the chart table view returning to the chart when the period changes (D8-07); SE-001; PF-001 to PF-003; the single mergeKey limit; deferred real-device, non-Chromium and screen-reader testing; native Arabic and Hebrew review; the admin product-options `[null]` observation; the Stage 07 non-blocking security observations.
 
 ## State
 
