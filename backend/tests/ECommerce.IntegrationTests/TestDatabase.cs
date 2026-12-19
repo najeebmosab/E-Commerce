@@ -85,6 +85,15 @@ public sealed class TestDatabase : IAsyncLifetime
         command.CommandText = await File.ReadAllTextAsync(Path.Combine(directory!.FullName, "tools", "reconciliation", "reconcile-orders.sql"));
         command.CommandTimeout = 120;
         await using var reader = await command.ExecuteReaderAsync();
+        // The script ends with the rule table; since Stage 08 a table of all-time figures comes before it.
+        while (reader.FieldCount != 3 || reader.GetName(0) != "RuleName")
+        {
+            if (!await reader.NextResultAsync())
+            {
+                throw new InvalidOperationException("The reconciliation script returned no rule table.");
+            }
+        }
+
         while (await reader.ReadAsync())
         {
             lines.Add($"{reader.GetString(0)}\t{reader.GetInt32(1)}\t{reader.GetString(2)}");
@@ -103,7 +112,9 @@ public sealed class TestDatabase : IAsyncLifetime
             lines.Add(detail.GetString(0));
         }
 
-        await File.WriteAllLinesAsync(output, lines);
+        // One block per test database, appended: a test run uses a database per test class.
+        lines.Insert(0, "# " + new SqlConnectionStringBuilder(ConnectionString).InitialCatalog);
+        await File.AppendAllLinesAsync(output, lines);
     }
 
     private void Guard()

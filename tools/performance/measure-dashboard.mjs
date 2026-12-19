@@ -1,5 +1,5 @@
 // The two dashboard endpoints: 20 warm-up requests, then 200 with 10 at a time; p50 and p95 against 500 ms.
-// API_URL (default https://localhost:7081/api/v1), ADMIN_EMAIL and ADMIN_PASSWORD come from the environment.
+// CONCURRENCY (default 10) is how many requests run at once. API_URL (default https://localhost:7081/api/v1), ADMIN_EMAIL and ADMIN_PASSWORD come from the environment.
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'; // The local development certificate.
 const API = process.env.API_URL ?? 'https://localhost:7081/api/v1';
 const login = await fetch(`${API}/auth/login`, {
@@ -29,7 +29,7 @@ for (const [name, path] of cases) {
   for (let i = 0; i < 20; i++) await call();
   const times = [];
   let left = 200;
-  await Promise.all(Array.from({ length: 10 }, async () => {
+  await Promise.all(Array.from({ length: Number(process.env.CONCURRENCY ?? 10) }, async () => {
     while (left-- > 0) times.push(await call());
   }));
   times.sort((a, b) => a - b);
