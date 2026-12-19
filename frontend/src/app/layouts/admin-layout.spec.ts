@@ -31,6 +31,8 @@ describe('administration layout', () => {
         '/admin/inventory',
         '/admin/orders',
         '/admin/coupons',
+        '/admin/customers',
+        '/admin/settings',
         '/profile',
         '#main',
       ]).toContain(href);
@@ -42,6 +44,8 @@ describe('administration layout', () => {
       '/admin/inventory',
       '/admin/orders',
       '/admin/coupons',
+      '/admin/customers',
+      '/admin/settings',
       '/',
     ]);
   });
@@ -61,7 +65,14 @@ describe('administration layout', () => {
 
     const dialog = document.querySelector('[role=dialog]')!;
     expect(dialog.getAttribute('aria-labelledby')).toBe('admin-more-title');
-    expect(links(dialog)).toEqual(['/admin/categories', '/admin/coupons', '/profile', '/']);
+    expect(links(dialog)).toEqual([
+      '/admin/categories',
+      '/admin/coupons',
+      '/admin/customers',
+      '/admin/settings',
+      '/profile',
+      '/',
+    ]);
     expect(dialog.querySelector('app-sign-out-button')).not.toBeNull();
     expect(dialog.querySelector('[data-testid=more-preferences]')).not.toBeNull();
   });

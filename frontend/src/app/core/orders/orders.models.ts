@@ -217,6 +217,8 @@ export interface AdminOrderQuery {
   status: string;
   paymentStatus: string;
   needsRefund: boolean;
+  /** Only the orders of one customer (a link from the customer's page). */
+  customerId?: string;
   page: number;
   pageSize: number;
 }

@@ -1,0 +1,174 @@
+<div class="head">
+  <h1 #heading class="page-title" tabindex="-1">{{ 'admin.dashboard.title' | translate }}</h1>
+  <div class="who">
+    @if (auth.user(); as user) {
+      <span class="signed-in">
+        {{ 'admin.signedInAs' | translate }} <bdi data-testid="admin-user">{{ user.email }}</bdi>
+      </span>
+    }
+    <a class="btn btn-outline-secondary" routerLink="/" data-testid="back-to-store">{{ 'admin.backToStore' | translate }}</a>
+    <app-sign-out-button />
+  </div>
+</div>
+
+<app-resource-state
+  skeleton="dashboard"
+  [loading]="summary.status() === 'loading'"
+  [failed]="!!summary.error()"
+  (retry)="summary.reload()"
+>
+  @if (data(); as d) {
+    @if (d.ordersNeedingRefund > 0) {
+      <app-notice kind="warn" heading="admin.dashboard.refundTitle" data-testid="refund-alert">
+        {{ 'admin.dashboard.refundText' | translate: { count: d.ordersNeedingRefund } }}
+        <a noticeAction class="btn btn-outline-secondary" routerLink="/admin/orders" [queryParams]="{ needsRefund: 'true' }">
+          {{ 'admin.dashboard.refundAction' | translate }}
+        </a>
+      </app-notice>
+    }
+
+    <section class="kpis" [attr.aria-label]="'admin.dashboard.totalsLabel' | translate">
+      <div class="panel kpi headline" data-testid="kpi-net">
+        <span class="label">{{ 'admin.dashboard.net' | translate }}</span>
+        <b class="value"><app-price [amount]="d.netRevenue" /></b>
+        <small>{{ 'admin.dashboard.allTime' | translate }}</small>
+      </div>
+      <div class="panel kpi" data-testid="kpi-gross">
+        <span class="label">{{ 'admin.dashboard.gross' | translate }}</span>
+        <b class="value"><app-price [amount]="d.grossRevenue" /></b>
+        <small>{{ 'admin.dashboard.grossNote' | translate }}</small>
+      </div>
+      <div class="panel kpi" data-testid="kpi-refunded">
+        <span class="label">{{ 'admin.dashboard.refunded' | translate }}</span>
+        <b class="value"><app-price [amount]="d.refundedAmount" /></b>
+        <small>{{ 'admin.dashboard.refundedNote' | translate }}</small>
+      </div>
+      <div class="panel kpi" data-testid="kpi-orders">
+        <span class="label">{{ 'admin.dashboard.orders' | translate }}</span>
+        <b class="value">{{ format.number(d.totalOrders) }}</b>
+        <small>{{ 'admin.dashboard.ordersNote' | translate }}</small>
+      </div>
+      <div class="panel kpi" data-testid="kpi-customers">
+        <span class="label">{{ 'admin.dashboard.customers' | translate }}</span>
+        <b class="value">{{ format.number(d.totalCustomers) }}</b>
+        <a routerLink="/admin/customers">{{ 'admin.dashboard.customersLink' | translate }}</a>
+      </div>
+    </section>
+
+    <section class="panel chart-panel" aria-labelledby="sales-heading">
+      <div class="row-head">
+        <h2 id="sales-heading">{{ 'admin.dashboard.salesTitle' | translate }}</h2>
+        <app-filter-chips
+          label="admin.dashboard.period"
+          [choices]="periodChoices"
+          [selected]="'' + period()"
+          (selectedChange)="choose($event)"
+        />
+      </div>
+      @if (noSales()) {
+        <app-empty-state icon="bi-graph-up" heading="admin.dashboard.noSales" text="admin.dashboard.noSalesText" />
+      } @else if (sales.status() === 'loading' && !series()) {
+        <app-skeleton kind="list" />
+      } @else if (sales.error()) {
+        <app-error-state (retry)="sales.reload()" />
+      } @else if (series(); as s) {
+        <dl class="period-totals" data-testid="period-totals">
+          <div>
+            <dt>{{ 'admin.dashboard.net' | translate }}</dt>
+            <dd><app-price [amount]="s.netRevenue" /></dd>
+          </div>
+          <div>
+            <dt>{{ 'admin.dashboard.gross' | translate }}</dt>
+            <dd><app-price [amount]="s.grossRevenue" /></dd>
+          </div>
+          <div>
+            <dt>{{ 'admin.dashboard.refunded' | translate }}</dt>
+            <dd><app-price [amount]="s.refundedAmount" /></dd>
+          </div>
+          <div>
+            <dt>{{ 'admin.dashboard.orders' | translate }}</dt>
+            <dd>{{ format.number(s.orderCount) }}</dd>
+          </div>
+        </dl>
+        <p class="note">{{ 'admin.dashboard.chartNote' | translate }}</p>
+        <app-sales-chart [days]="s.days" />
+      }
+    </section>
+
+    <section class="panel" aria-labelledby="recent-heading">
+      <div class="row-head">
+        <h2 id="recent-heading">{{ 'admin.dashboard.recentTitle' | translate }}</h2>
+        <a routerLink="/admin/orders">{{ 'admin.dashboard.viewAll' | translate }}</a>
+      </div>
+      <app-data-list
+        label="admin.dashboard.recentTitle"
+        [columns]="orderColumns"
+        [rows]="d.recentOrders"
+        [trackBy]="orderId"
+        emptyHeading="admin.orders.empty"
+      >
+        <ng-template appDataCell="number" let-row>
+          <a [routerLink]="['/admin/orders', row.orderNumber]"><bdi dir="ltr">{{ row.orderNumber }}</bdi></a>
+        </ng-template>
+        <ng-template appDataCell="customer" let-row>
+          <bdi>{{ row.customerName }}</bdi>
+        </ng-template>
+        <ng-template appDataCell="total" let-row><app-price [amount]="row.total" /></ng-template>
+        <ng-template appDataCell="status" let-row>
+          <app-order-status [status]="row.status" [payment]="row.paymentStatus" />
+          @if (row.needsRefund) {
+            <app-status-chip tone="danger" label="admin.orders.needsRefund" />
+          }
+        </ng-template>
+        <ng-template appDataCell="placed" let-row>{{ format.dateTime(date(row.placedAt)) }}</ng-template>
+      </app-data-list>
+    </section>
+
+    <div class="two">
+      <section class="panel" aria-labelledby="low-heading">
+        <div class="row-head">
+          <h2 id="low-heading">{{ 'admin.dashboard.lowTitle' | translate }}</h2>
+          <a routerLink="/admin/inventory">{{ 'admin.dashboard.viewAll' | translate }}</a>
+        </div>
+        @if (d.lowStock.length === 0) {
+          <p class="empty" data-testid="low-stock-empty">{{ 'admin.dashboard.lowEmpty' | translate }}</p>
+        } @else {
+          <ul class="plain" data-testid="low-stock">
+            @for (row of d.lowStock; track row.variantId) {
+              <li>
+                <span class="words">
+                  <b><bdi>{{ row.productName }}</bdi></b>
+                  @if (row.options) {
+                    <small><bdi>{{ row.options }}</bdi></small>
+                  }
+                  <small><bdi dir="ltr">{{ row.sku }}</bdi></small>
+                </span>
+                <app-status-chip
+                  [tone]="row.quantity === 0 ? 'danger' : 'warn'"
+                  [label]="row.quantity === 0 ? 'admin.dashboard.outOfStock' : 'admin.dashboard.lowShort'"
+                />
+                <b class="qty">{{ format.number(row.quantity) }}</b>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+
+      <section class="panel" aria-labelledby="best-heading">
+        <h2 id="best-heading">{{ 'admin.dashboard.bestTitle' | translate }}</h2>
+        @if (d.bestSellers.length === 0) {
+          <p class="empty" data-testid="best-empty">{{ 'admin.dashboard.bestEmpty' | translate }}</p>
+        } @else {
+          <ol class="plain" data-testid="best-sellers">
+            @for (row of d.bestSellers; track row.productId) {
+              <li>
+                <span class="words"><b><bdi>{{ row.name }}</bdi></b></span>
+                <span class="qty">{{ 'admin.dashboard.units' | translate: { count: row.unitsSold } }}</span>
+              </li>
+            }
+          </ol>
+        }
+      </section>
+    </div>
+  }
+</app-resource-state>

@@ -6,6 +6,8 @@ import { authResult, testProviders } from '../testing/providers';
 import { routes } from './app.routes';
 import { Role } from './core/auth/auth.models';
 import { AuthService } from './core/auth/auth.service';
+import { DashboardApi } from './features/admin/overview/dashboard.api';
+import { of } from 'rxjs';
 
 describe('routes', () => {
   beforeEach(() => {
@@ -37,7 +39,7 @@ describe('routes', () => {
     const page = await visit('/admin');
 
     expect(url()).toBe('/sign-in?returnUrl=%2Fadmin');
-    expect(page.querySelector('app-admin-placeholder-page')).toBeNull();
+    expect(page.querySelector('app-admin-dashboard-page')).toBeNull();
   });
 
   it('refuses administration to a customer', async () => {
@@ -46,15 +48,23 @@ describe('routes', () => {
     const page = await visit('/admin');
 
     expect(url()).toBe('/unauthorized');
-    expect(page.querySelector('app-admin-placeholder-page')).toBeNull();
+    expect(page.querySelector('app-admin-dashboard-page')).toBeNull();
   });
 
   it('opens administration for an administrator', async () => {
+    // The dashboard asks the server for its figures; the answer is not what this test is about.
+    TestBed.overrideProvider(DashboardApi, {
+      useValue: {
+        summary: () =>
+          of({ grossRevenue: 0, refundedAmount: 0, netRevenue: 0, totalOrders: 0, totalCustomers: 0, ordersNeedingRefund: 0, recentOrders: [], lowStock: [], bestSellers: [] }),
+        sales: () => of({ days: [], grossRevenue: 0, refundedAmount: 0, netRevenue: 0, orderCount: 0 }),
+      },
+    });
     signIn('Admin');
 
     const page = await visit('/admin');
 
-    expect(page.querySelector('app-admin-placeholder-page')).not.toBeNull();
+    expect(page.querySelector('app-admin-dashboard-page')).not.toBeNull();
   });
 
   it('keeps the account page for signed-in users', async () => {

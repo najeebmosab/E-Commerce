@@ -51,7 +51,9 @@ export const ADMIN_ENTRIES: readonly NavItem[] = [
   { id: 'inventory', label: 'admin.nav.inventory', icon: 'bi-boxes', link: '/admin/inventory' },
   { id: 'orders', label: 'admin.nav.orders', icon: 'bi-receipt', link: '/admin/orders' },
   { id: 'coupons', label: 'admin.nav.coupons', icon: 'bi-ticket-perforated', link: '/admin/coupons' },
+  { id: 'customers', label: 'admin.nav.customers', icon: 'bi-people', link: '/admin/customers' },
+  { id: 'settings', label: 'admin.nav.settings', icon: 'bi-gear', link: '/admin/settings' },
 ];
 
 /** Administration sections that live in the More menu on a phone, where the tab bar has room for five. */
-export const MORE_ENTRIES: readonly string[] = ['categories', 'coupons'];
+export const MORE_ENTRIES: readonly string[] = ['categories', 'coupons', 'customers', 'settings'];

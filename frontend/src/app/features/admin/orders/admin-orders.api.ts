@@ -30,6 +30,9 @@ export class AdminOrdersApi {
     if (query.paymentStatus) {
       params['paymentStatus'] = query.paymentStatus;
     }
+    if (query.customerId) {
+      params['customerId'] = query.customerId;
+    }
     if (query.needsRefund) {
       params['needsRefund'] = true;
     }

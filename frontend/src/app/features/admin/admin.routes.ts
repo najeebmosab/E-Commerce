@@ -3,8 +3,8 @@ import { Routes } from '@angular/router';
 export const ADMIN_ROUTES: Routes = [
   {
     path: '',
-    title: 'admin.pageTitle',
-    loadComponent: () => import('./admin-placeholder.page').then((m) => m.AdminPlaceholderPage),
+    title: 'admin.dashboard.title',
+    loadComponent: () => import('./overview/dashboard.page').then((m) => m.AdminDashboardPage),
   },
   {
     path: 'products',
@@ -45,5 +45,20 @@ export const ADMIN_ROUTES: Routes = [
     path: 'coupons',
     title: 'admin.coupons.title',
     loadComponent: () => import('./coupons/coupons.page').then((m) => m.CouponsPage),
+  },
+  {
+    path: 'customers',
+    title: 'admin.customers.title',
+    loadComponent: () => import('./customers/customers.page').then((m) => m.AdminCustomersPage),
+  },
+  {
+    path: 'customers/:customerId',
+    title: 'admin.customers.detailTitle',
+    loadComponent: () => import('./customers/customer.page').then((m) => m.AdminCustomerPage),
+  },
+  {
+    path: 'settings',
+    title: 'admin.settings.title',
+    loadComponent: () => import('./settings/settings.page').then((m) => m.AdminSettingsPage),
   },
 ];

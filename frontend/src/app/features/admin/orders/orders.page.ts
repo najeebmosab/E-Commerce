@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FormatService } from '../../../core/i18n/format.service';
 import { AdminOrderSummary } from '../../../core/orders/orders.models';
@@ -11,6 +11,7 @@ import { Pagination } from '../../../shared/ui/display/pagination';
 import { Price } from '../../../shared/ui/display/price';
 import { SearchBox } from '../../../shared/ui/display/search-box';
 import { StatusChip } from '../../../shared/ui/display/status-chip';
+import { Notice } from '../../../shared/ui/feedback/notice';
 import { AdminOrdersApi } from './admin-orders.api';
 
 const PAGE_SIZE = 20;
@@ -30,9 +31,18 @@ const STATUSES = ['PendingPayment', 'Confirmed', 'Processing', 'Shipped', 'Deliv
     Pagination,
     Price,
     StatusChip,
+    Notice,
   ],
   template: `
     <h1 class="page-title mb-3">{{ 'admin.orders.title' | translate }}</h1>
+    @if (customerId()) {
+      <app-notice kind="info" data-testid="customer-filter">
+        {{ 'admin.orders.ofCustomer' | translate }}
+        <button noticeAction type="button" class="btn btn-outline-secondary" (click)="customerId.set(''); page.set(1)">
+          {{ 'admin.orders.clearCustomer' | translate }}
+        </button>
+      </app-notice>
+    }
     <app-search-box
       class="mb-3"
       label="admin.orders.search"
@@ -109,7 +119,10 @@ export class AdminOrdersPage {
   protected readonly typed = signal('');
   protected readonly q = signal('');
   protected readonly status = signal('');
-  protected readonly refund = signal(false);
+  private readonly query = inject(ActivatedRoute).snapshot.queryParamMap;
+  /** The address can arrive here from the dashboard (refunds owed) or from a customer's page (their orders). */
+  protected readonly refund = signal(this.query.get('needsRefund') === 'true');
+  protected readonly customerId = signal(this.query.get('customerId') ?? '');
   protected readonly page = signal(1);
 
   protected readonly orders = rxResource({
@@ -117,6 +130,7 @@ export class AdminOrdersPage {
       q: this.q(),
       status: this.status(),
       needsRefund: this.refund(),
+      customerId: this.customerId(),
       page: this.page(),
     }),
     stream: ({ params }) =>

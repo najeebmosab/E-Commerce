@@ -1,0 +1,81 @@
+<h1 #heading class="page-title mb-3" tabindex="-1">{{ 'admin.settings.title' | translate }}</h1>
+<app-tabs class="mb-3" label="admin.settings.sections" [tabs]="tabs" />
+
+@if (section() === 'activity') {
+  <app-activity-log />
+} @else {
+  <app-resource-state
+    skeleton="form"
+    [loading]="resource.status() === 'loading' && !loaded()"
+    [failed]="!!resource.error() && !loaded()"
+    (retry)="resource.reload()"
+  >
+    @if (conflict()) {
+      <app-notice kind="warn" data-testid="settings-conflict">
+        {{ 'admin.failure.concurrency_conflict_settings' | translate }}
+        <button noticeAction type="button" class="btn btn-outline-secondary" (click)="reload()">
+          {{ 'admin.settings.reload' | translate }}
+        </button>
+      </app-notice>
+    }
+    @if (failure(); as key) {
+      <app-notice kind="danger" data-testid="settings-failure">{{ key | translate }}</app-notice>
+    }
+    <form id="settings-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <section class="panel" aria-labelledby="store-heading">
+        <h2 id="store-heading">{{ 'admin.settings.store' | translate }}</h2>
+        <p class="note">{{ 'admin.settings.storeNote' | translate }}</p>
+        <app-form-field name="store-name" label="admin.settings.storeName" [control]="form.controls.storeName" />
+        <app-form-field name="contact-email" label="admin.settings.contactEmail" type="email" autocomplete="off" [control]="form.controls.contactEmail" />
+        <app-form-field name="contact-phone" label="admin.settings.contactPhone" type="tel" [control]="form.controls.contactPhone" />
+        <app-form-field name="store-address" label="admin.settings.address" type="textarea" [rows]="3" [control]="form.controls.address" />
+      </section>
+
+      <section class="panel" aria-labelledby="inventory-heading">
+        <h2 id="inventory-heading">{{ 'admin.settings.inventory' | translate }}</h2>
+        <app-form-field
+          name="low-stock"
+          label="admin.settings.lowStock"
+          type="number"
+          hint="admin.settings.lowStockHint"
+          [control]="form.controls.lowStockThreshold"
+        />
+      </section>
+
+      <section class="panel" aria-labelledby="shipping-heading">
+        <h2 id="shipping-heading">{{ 'admin.settings.shipping' | translate }}</h2>
+        <p class="note">{{ 'admin.settings.futureOnly' | translate }}</p>
+        <app-form-field name="delivery-fee" label="admin.settings.deliveryFee" type="number" [control]="form.controls.deliveryFee" />
+        <app-form-field
+          name="free-delivery"
+          label="admin.settings.freeDelivery"
+          type="number"
+          [optional]="true"
+          hint="admin.settings.freeDeliveryHint"
+          [control]="form.controls.freeDeliveryThreshold"
+        />
+      </section>
+
+      <section class="panel" aria-labelledby="tax-heading">
+        <h2 id="tax-heading">{{ 'admin.settings.tax' | translate }}</h2>
+        <p class="note">{{ 'admin.settings.futureOnly' | translate }}</p>
+        <app-form-field name="tax-rate" label="admin.settings.taxRate" type="number" hint="admin.settings.taxHint" [control]="form.controls.taxRate" />
+      </section>
+
+      <section class="panel" aria-labelledby="notify-heading">
+        <h2 id="notify-heading">{{ 'admin.settings.notifications' | translate }}</h2>
+        <p class="note">{{ 'admin.settings.notifyNote' | translate }}</p>
+        <app-toggle-switch name="notify-confirmed" label="admin.settings.notifyConfirmed" [control]="form.controls.notifyOrderConfirmed" />
+        <app-toggle-switch name="notify-shipped" label="admin.settings.notifyShipped" [control]="form.controls.notifyOrderShipped" />
+        <app-toggle-switch name="notify-delivered" label="admin.settings.notifyDelivered" [control]="form.controls.notifyOrderDelivered" />
+        <app-toggle-switch name="notify-cancelled" label="admin.settings.notifyCancelled" [control]="form.controls.notifyOrderCancelled" />
+      </section>
+
+      <p class="actions">
+        <button type="submit" class="btn btn-primary" data-testid="save-settings" [disabled]="pending()">
+          {{ 'admin.save' | translate }}
+        </button>
+      </p>
+    </form>
+  </app-resource-state>
+}
