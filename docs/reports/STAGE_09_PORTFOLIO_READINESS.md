@@ -11,7 +11,7 @@ Stage 09 is **implemented and awaiting owner review**; it is **not closed**. Thi
 
 ## 1. Implementation complete
 
-The nine stages are built, tested and reviewed. Every journey J1 to J10 has automated coverage; every security item SEC-01 to SEC-23 has an automated result or a recorded manual one; the 33 reconciliation rules hold for every row the application wrote; the full .NET (463), frontend (247) and Chromium suites pass on the frozen revision (the Chromium result is in the test report). The stage fixed two real defects it found.
+The nine stages are built, tested and reviewed. Every journey J1 to J10 has automated coverage; every security item SEC-01 to SEC-23 has an automated result or a recorded manual one; the 33 reconciliation rules hold for every row the application wrote; the full .NET (463), frontend (247) and Chromium (399 passed, 15 opt-in skipped) suites pass on the frozen revision. The stage fixed two real defects it found.
 
 **What "complete" does not mean here:**
 - Targets **not met**: PF-003 (LCP about 4.3 to 5.2 s against 2.5 s; owner-accepted limitation), PF-002 (blocking time on the home page and product list; needs a decision), PF-005 (dashboard summary at ten simultaneous requests; accepted since Stage 08).

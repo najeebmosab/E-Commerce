@@ -82,10 +82,22 @@ test('markup in names, addresses and notes is shown as text and never runs', asy
   }
 
   // The local e-mail is plain text, so the markup in it is only characters.
-  const mail = existsSync(MAIL_FOLDER)
-    ? readdirSync(MAIL_FOLDER).filter((file) => file.endsWith('.eml')).map((file) => readFileSync(join(MAIL_FOLDER, file), 'utf8'))
-    : [];
-  const ours = mail.find((text) => text.includes(`To: ${email}`));
-  expect(ours, 'the order e-mail exists').toBeDefined();
+  // The message is written by a background sender, so look until it is there.
+  let ours = '';
+  await expect
+    .poll(
+      () => {
+        const files = existsSync(MAIL_FOLDER) ? readdirSync(MAIL_FOLDER).filter((file) => file.endsWith('.eml')) : [];
+        for (const file of files) {
+          const text = readFileSync(join(MAIL_FOLDER, file), 'utf8');
+          if (text.includes(`To: ${email}`)) {
+            ours = text;
+          }
+        }
+        return ours;
+      },
+      { timeout: 60_000, message: 'the order e-mail exists' },
+    )
+    .not.toBe('');
   expect(ours).toContain('Content-Type: text/plain');
 });

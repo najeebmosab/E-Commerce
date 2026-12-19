@@ -21,7 +21,7 @@ Everything in this report ran on R, or on a later commit that did not touch appl
 | Frontend lint | Passes |
 | Frontend production build | Succeeds; initial bundle 417.18 kB raw, **103.84 kB transferred** (target 300 kB) |
 | Production-build checks (`playwright.production.config.ts`) | **7 of 7 pass** (run twice, also after the stylesheet fix) |
-| Chromium end-to-end | See the table below |
+| Chromium end-to-end | **399 pass, 15 opt-in skipped, 1 test defect fixed** (table below) |
 | Firefox smoke (60 tests) | **59 of 60 pass**; one flaky test, see below |
 | WebKit smoke (60 tests) | Public pages pass; sessions and administration **not verifiable here**, see below |
 | Dependency audits | See the security review report |
@@ -35,7 +35,7 @@ Stage 08 closed at 458 .NET tests; Stage 09 added five (one failed-delivery refu
 | Full run, app code before the stylesheet fix | 362 | 359 pass, **3 fail**: the administration reflow test in English, Arabic and Hebrew (defect D9-02, fixed) |
 | After the fix: accessibility, responsive, shells, admin-stage08, reflow | 98 | 98 pass |
 | New markup-injection test (SEC-19) | 1 | Passes |
-| **Full run on the final revision** | see the last section of this report | |
+| **Full run on the final application revision** (one worker, 27.5 min) | 415 (399 passed, 15 opt-in skipped, 1 failed) | **399 pass.** The one failure was my new markup test checking for the order e-mail once, while the e-mail is written by a background sender: a test defect (the existing checkout test polls for the same file). Changed to poll; the test then passes (1 of 1). The same test had passed when run alone earlier. The cause is inferred from the code and the pass on rerun, not from a trace of the failing run |
 
 ## Tests added in Stage 09
 
@@ -110,7 +110,7 @@ The 33 rules in `tools/reconciliation/reconcile-orders.sql` ran over **every tes
 |---|---|
 | 69 of 70 integration databases | **All 33 rules pass** |
 | 1 shared integration database (102 orders) | 11 violations in four rules: R2 (2 variants), R5 (3 coupons), R15 and R15b (3 customers each). **All are written by test set-up code, not by the application**: `CartHarness` sets stock directly (`SetProperty(i => i.Quantity, stock)`), `CheckoutHarness` sets a coupon counter directly (`RedeemedCount`), and three tests set `IsActive = false` directly in the database. The rules correctly flag rows a person did not create through the application. No application path violates a rule |
-| `ECommerce_Test_E2E` after the Chromium run | All 33 rules pass |
+| `ECommerce_Test_E2E` after the final Chromium run | All 33 rules pass (the suite starts that database fresh for each worker run, so it holds little: 1 order) |
 | Performance database (20,000 generated orders) | 28 of 33 pass. The five that fail (one movement per order line, stock restored on cancel, charges for paid electronic orders, order history, invoice per order) fail **by construction**: the bulk script writes orders without movements, history or invoices |
 
 The dashboard figures were compared with the same SQL on the performance database: gross 5,481,220.00, refunded 187,040.00, net 5,294,180.00, 17,882 counted orders, all equal to the API's summary (2,001 accounts, of which 2,000 customers). The reconciliation hook now reads the rule table (a result set was added in Stage 08) and appends one block per database; the hook silently failed before this change.
