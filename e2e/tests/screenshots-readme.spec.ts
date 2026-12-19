@@ -30,7 +30,7 @@ test('storefront and checkout', async ({ page, request }) => {
   await preset(page, 'en', 'light');
   await page.setViewportSize(DESKTOP);
   await page.goto('/products');
-  await expect(page.getByTestId('product-card').first()).toBeVisible();
+  await expect(page.locator('app-product-card').first()).toBeVisible();
   await shoot(page, 'storefront-products-en-light');
 
   await signInTo(page, account.email, '/checkout');
