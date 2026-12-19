@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { E2E_CONNECTION } from './database';
-import { API_ORIGIN, WEB_ORIGIN, WEB_PORT } from './ports';
+import { API_ORIGIN, WEB_HTTPS, WEB_ORIGIN, WEB_PORT } from './ports';
 
 // New credentials for every run; workers inherit them through the environment.
 process.env.E2E_ADMIN_EMAIL ??= 'e2e-admin@example.com';
@@ -31,6 +31,7 @@ export default defineConfig({
   outputDir: './test-results',
   use: {
     baseURL: WEB_ORIGIN,
+    ignoreHTTPSErrors: WEB_HTTPS,
     ...devices['Desktop Chrome'],
     colorScheme: 'light',
     trace: 'retain-on-failure',
@@ -74,8 +75,9 @@ export default defineConfig({
       },
     },
     {
-      command: `npm --prefix ../frontend start -- --port ${WEB_PORT} --proxy-config "${PROXY}"`,
+      command: `npm --prefix ../frontend start -- --port ${WEB_PORT}${WEB_HTTPS ? ' --ssl' : ''} --proxy-config "${PROXY}"`,
       url: WEB_ORIGIN,
+      ignoreHTTPSErrors: true,
       reuseExistingServer: false,
       timeout: 180_000,
     },

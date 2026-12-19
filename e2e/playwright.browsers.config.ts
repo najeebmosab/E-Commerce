@@ -5,6 +5,7 @@ import base from './playwright.config';
 // checkout with the sandbox payment, the account pages and the language switch.
 // Needs: npx playwright install firefox webkit
 // Run: npx playwright test --config playwright.browsers.config.ts
+// WebKit needs HTTPS for the refresh cookie: $env:E2E_WEB_HTTPS = '1' (the README gives both commands).
 // The full suite runs in Chromium only (see KNOWN_ISSUES.md).
 export default defineConfig({
   ...base,

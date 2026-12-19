@@ -30,8 +30,10 @@ export const test = base.extend<{ problems: string[]; allow: Allow; allowed: [nu
         }
       });
       page.on('requestfailed', (request) => {
-        // A stylesheet that is replaced while still loading is cancelled on purpose.
-        if (request.failure()?.errorText !== 'net::ERR_ABORTED') {
+        // A request that is replaced or abandoned while loading is cancelled on purpose (a page change, a new search).
+        // Each browser words it its own way: Chromium, Firefox and WebKit.
+        const cancelled = ['net::ERR_ABORTED', 'NS_BINDING_ABORTED', 'Load request cancelled'];
+        if (!cancelled.includes(request.failure()?.errorText ?? '')) {
           problems.push(`request failed: ${request.url()} ${request.failure()?.errorText}`);
         }
       });
