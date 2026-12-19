@@ -1,6 +1,6 @@
 # Implementation Roadmap (Phase 04)
 
-Nine stages, built in order. Each ends with the [common gate](../testing/QUALITY_GATES.md#gate-at-the-end-of-every-implementation-stage) and the owner's review before the next starts. Stages 01, 02 and 03 are closed ([status](../../PROJECT_STATUS.md)). No time estimates are given.
+Nine stages, built in order. Each ends with the [common gate](../testing/QUALITY_GATES.md#gate-at-the-end-of-every-implementation-stage) and the owner's review before the next starts. **All nine stages are closed; the roadmap is complete** (Stage 09 closed 2026-12-19, [closure](../reports/STAGE_09_CLOSURE_REPORT.md); [status](../../PROJECT_STATUS.md)). Stage status: 01 ✅, 02 ✅, 03 ✅, 04 ✅, 05 ✅, 06 ✅, 07 ✅, 08 ✅, 09 ✅. No time estimates are given.
 
 ```mermaid
 flowchart LR
@@ -137,3 +137,5 @@ Closes Phase 04. It is **not** the independent final review, which is Phase 05.
 | Tests | Everything; E2E-08, E2E-09 |
 | Security checks | SEC-17–19, SEC-21–23 |
 | Review gate | Owner approves closing Phase 04 |
+
+**Closed 2026-12-19** at final application revision `e4de718` ([closure](../reports/STAGE_09_CLOSURE_REPORT.md)).

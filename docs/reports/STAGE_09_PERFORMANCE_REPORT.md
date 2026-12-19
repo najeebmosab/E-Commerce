@@ -1,6 +1,6 @@
 # Stage 09 Performance Report
 
-Stage 09 is **implemented and awaiting owner review**; it is not closed. Measured on 2026-12-19 on application revision `a5e2883` (R), on the development laptop (i5-8250U, four threads, 8 GB) with other desktop programs open. **None of these is a production figure.** Targets are unchanged and are the ones in [`QUALITY_GATES.md`](../testing/QUALITY_GATES.md#performance-targets).
+Stage 09 is **CLOSED (2026-12-19, DEC-103)**; see the [closure report](STAGE_09_CLOSURE_REPORT.md). Measured on 2026-12-19 on application revision `a5e2883` (R), on the development laptop (i5-8250U, four threads, 8 GB) with other desktop programs open. **None of these is a production figure.** Targets are unchanged and are the ones in [`QUALITY_GATES.md`](../testing/QUALITY_GATES.md#performance-targets).
 
 ## Method
 

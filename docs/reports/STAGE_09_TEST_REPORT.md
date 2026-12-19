@@ -1,6 +1,6 @@
 # Stage 09 Test Report
 
-Stage 09 (integration, hardening, cleanup, documentation, portfolio readiness) is **implemented and awaiting owner review**. It is **not closed**. Figures below are from 2026-12-19 on the development laptop (i5-8250U, 8 GB, Windows 11), one heavy workload at a time.
+Stage 09 is **CLOSED (2026-12-19, DEC-103)**; see the [closure report](STAGE_09_CLOSURE_REPORT.md). Figures below are from 2026-12-19 on the development laptop (i5-8250U, 8 GB, Windows 11), one heavy workload at a time.
 
 ## The frozen revision
 

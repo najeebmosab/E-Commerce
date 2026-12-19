@@ -2,11 +2,11 @@
 
 ## Next
 
-**Owner review of Stage 09** ([implementation](docs/reports/STAGE_09_IMPLEMENTATION_REPORT.md), [tests](docs/reports/STAGE_09_TEST_REPORT.md), [security](docs/reports/STAGE_09_SECURITY_REVIEW_REPORT.md), [performance](docs/reports/STAGE_09_PERFORMANCE_REPORT.md), [defects](docs/reports/STAGE_09_DEFECTS.md), [readiness](docs/reports/STAGE_09_PORTFOLIO_READINESS.md)). Stage 09 is implemented and is **not closed** until the owner decides. Do not start Phase 05 or 06 unasked; do not push or deploy.
+**Final GitHub repository review before the first push.** All nine implementation stages are closed (Stage 09: [closure](docs/reports/STAGE_09_CLOSURE_REPORT.md), DEC-103). Review the repository as a stranger would (name, description, README, history, settings, [readiness](docs/reports/STAGE_09_PORTFOLIO_READINESS.md) publication-day checklist), then decide the first push. Nothing is pushed or deployed; do not push, deploy, start Phase 05 or 06, or rewrite history unasked.
 
 ## Owner
 
-1. Read the Stage 09 reports and decide whether to close the stage ([readiness](docs/reports/STAGE_09_PORTFOLIO_READINESS.md), "Owner decisions still open").
+1. Final GitHub repository review before the first push (name and description, then the settings of DEC-101 after the push). Stage 09 is closed; no closure decision remains.
 2. PF-002 (blocking time on the home page and product list): investigated in the closure round and documented as an accepted portfolio limitation with PF-003 (the Stage 04 baseline does not reproduce; about +110 ms is real; no safe small fix). PF-003 was decided on 2026-12-19 (documented limitation, target kept). Both are re-measured on the real host before any public deployment.
 3. Before publishing the repository: the author name and e-mail in the 104 commits, repository settings, and the demo-administrator policy.
 4. Whether a public deployment is wanted; if so, the "Before Deployment" list below applies.

@@ -1,12 +1,12 @@
 # Stage 09 Portfolio Readiness
 
-Stage 09 is **implemented and awaiting owner review**; it is **not closed**. This document gives four separate verdicts. They are separate on purpose: a project can be finished as engineering work and still be unfit to put on the public internet.
+Stage 09 is **CLOSED (2026-12-19, DEC-103)**; see the [closure report](STAGE_09_CLOSURE_REPORT.md). This document gives four separate verdicts. They are separate on purpose: a project can be finished as engineering work and still be unfit to put on the public internet.
 
 | Decision | Verdict |
 |---|---|
 | 1. Implementation complete | **Complete, with documented unmet targets and deferred checks** |
 | 2. Portfolio ready | **Yes** (to be shown, read and run locally) |
-| 3. Public GitHub ready | **Yes, after three owner decisions** (below) |
+| 3. Public GitHub ready | **Yes** (the three owner decisions were taken; below) |
 | 4. Public deployment ready | **No.** Not claimed anywhere in the repository |
 
 ## 1. Implementation complete

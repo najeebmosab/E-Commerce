@@ -1,6 +1,6 @@
 # Stage 09 Defects and Findings
 
-Stage 09 is **implemented and awaiting owner review**; it is not closed. Final application revision `e4de718` (R2); the earlier revision R is `a5e2883`.
+Stage 09 is **CLOSED (2026-12-19, DEC-103)**; see the [closure report](STAGE_09_CLOSURE_REPORT.md). Final application revision `e4de718` (R2); the earlier revision R is `a5e2883`.
 
 ## Defects found in the product and fixed
 

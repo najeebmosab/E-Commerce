@@ -1,6 +1,6 @@
 # Stage 09 Implementation Report
 
-Stage 09, **Integration, Hardening, Cleanup, Documentation and Portfolio Readiness**, is **implemented and awaiting owner review**. It is **not closed**: closing it needs the owner's decision after reading these reports. Nothing was pushed or deployed, no history was rewritten, no migration was created, and `ECommerce_Dev` was neither reset nor reseeded.
+Stage 09, **Integration, Hardening, Cleanup, Documentation and Portfolio Readiness**, was implemented and is now **CLOSED (2026-12-19, DEC-103)**; see the [closure report](STAGE_09_CLOSURE_REPORT.md). Nothing was pushed or deployed, no history was rewritten, no migration was created, and `ECommerce_Dev` was neither reset nor reseeded.
 
 This was not a feature stage. No product feature was added.
 
