@@ -17,7 +17,7 @@ Last updated: 2026-12-19
 | 04 / Stage 05 | Inventory management | **Closed** 2026-12-14 ([closure](docs/reports/STAGE_05_CLOSURE_REPORT.md)) |
 | 04 / Stage 06 | Accounts and shopping cart | **Closed** 2026-12-14 ([closure](docs/reports/STAGE_06_CLOSURE_REPORT.md)) |
 | 04 / Stage 07 | Checkout, orders, coupons and payments | **Closed** 2026-12-18 ([closure](docs/reports/STAGE_07_CLOSURE_REPORT.md)) |
-| 04 / Stage 08 | Administration: dashboard, customers, settings, activity log | **Implemented and verified 2026-12-19, awaiting owner review; not closed** ([implementation](docs/reports/STAGE_08_IMPLEMENTATION_REPORT.md), [tests](docs/reports/STAGE_08_TEST_REPORT.md), [security](docs/reports/STAGE_08_SECURITY_REVIEW_REPORT.md), [defects](docs/reports/STAGE_08_DEFECTS.md)) |
+| 04 / Stage 08 | Administration: dashboard, customers, settings, activity log | **CLOSED 2026-12-19 (DEC-090)** after an independent code review ([closure](docs/reports/STAGE_08_CLOSURE_REPORT.md)) ([implementation](docs/reports/STAGE_08_IMPLEMENTATION_REPORT.md), [tests](docs/reports/STAGE_08_TEST_REPORT.md), [security](docs/reports/STAGE_08_SECURITY_REVIEW_REPORT.md), [defects](docs/reports/STAGE_08_DEFECTS.md)) |
 | 04 / Stage 09 | Features | Not started |
 | 05 | Testing & Review | Not started |
 | 06 | GitHub & Deployment | Not started |
@@ -26,7 +26,7 @@ Last updated: 2026-12-19
 
 - A running application with registration, sign-in, sessions, password recovery and Customer/Admin roles; a catalog: public browsing, search and product pages, administration of categories, brands, products, variants and pictures; and inventory: stock per variant, adjustments with a reason, movement history; a customer address book and profile editing; and a guest and customer shopping cart. Since Stage 07: checkout with server-priced quote and coupons, orders (cash on delivery and a clearly labelled sandbox electronic payment), customer order history and demo invoice, administration of orders and coupons, and local development e-mail as `.eml` files.
 - A design system: 36 shared components, a storefront shell, an administration shell, and a component gallery in development builds.
-- Stage 08 run (not yet closed): 458 backend, 247 frontend, browser suite green after fixes (first complete run 393 passed, 6 failed and fixed, 13 opt-in skipped), 7 production-build checks, reconciliation 33 rules at 0 ([report](docs/reports/STAGE_08_TEST_REPORT.md)).
+- Stage 08 run (closed): 458 backend, 247 frontend, browser suite green after fixes (first complete run 393 passed, 6 failed and fixed, 13 opt-in skipped), 7 production-build checks, reconciliation 33 rules at 0 ([report](docs/reports/STAGE_08_TEST_REPORT.md)).
 - Stage 07 final run: 399 backend, 227 frontend, 403 browser tests (run in batches, one worker) and 7 production-build checks ([report](docs/reports/STAGE_07_TEST_REPORT.md)). Stage 06 closed at `a0d0216` with 269, 207, 331 and 7.
 - The `ECommerce_Dev` database with the full schema, a demo catalog of 150 products ([report](docs/reports/demo-catalog/REPORT.md)) one administrator and, since the owner's review, one customer with a cart.
 - A local Git repository on `main`. No remote.

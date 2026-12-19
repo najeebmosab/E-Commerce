@@ -250,3 +250,4 @@ PTD-01 to PTD-10 were decided on 2026-12-11 (DEC-042 to DEC-051). PTD-05 was rep
 | DEC-088 | **Settings** are replaced as a whole document with a `rowVersion`; changes affect new orders only; the audit entry lists the changed fields. The chart is drawn left to right in every language. |
 | DEC-089 | Stage 08 is **implemented and awaiting owner review**. PF-004 (dashboard summary p95 above 500 ms with ten simultaneous requests) is recorded, not fixed: both remedies (an index migration, a short cache) need the owner. |
 
+| DEC-090 | **Stage 08 closed** after an independent read-only code review (no Blocking, High or Medium finding). One Low finding fixed (the activity log now disposes each parsed `JsonDocument`). The owner accepted PF-004 as non-blocking: no cache, no index, no migration; re-measure in the deployment environment. Stage 09 not started; nothing pushed or deployed. |

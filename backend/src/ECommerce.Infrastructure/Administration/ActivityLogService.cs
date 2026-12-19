@@ -47,7 +47,8 @@ internal sealed class ActivityLogService(AppDbContext db) : IActivityLogService
 
         try
         {
-            return JsonDocument.Parse(json).RootElement.Clone();
+            using var document = JsonDocument.Parse(json);
+            return document.RootElement.Clone();
         }
         catch (JsonException)
         {
