@@ -1,0 +1,140 @@
+{
+ "at": "2026-12-20T10:24:07.075Z",
+ "base": "http://localhost:5090/",
+ "mix": "diverse",
+ "cores": 8,
+ "results": [
+  {
+   "vus": 10,
+   "seconds": 20,
+   "requests": 6568,
+   "ok": 6568,
+   "rps": 328,
+   "okRps": 328,
+   "errorRate": 0,
+   "status": {
+    "200": 6568
+   },
+   "p50": 31.6,
+   "p95": 71.2,
+   "p99": 89.6,
+   "max": 549.9,
+   "apiCpuPct": 37.2,
+   "apiRssMb": 277,
+   "genCpuPct": 2.8,
+   "genLagP99ms": 22.3,
+   "minFreeMb": 2056,
+   "mbps": 1.3,
+   "scenarios": {
+    "store": {
+     "n": 1330,
+     "p50": 1.2,
+     "p95": 2.9
+    },
+    "product list (unique key)": {
+     "n": 2618,
+     "p50": 53.8,
+     "p95": 79
+    },
+    "search (unique key)": {
+     "n": 1306,
+     "p50": 36.2,
+     "p95": 58.2
+    },
+    "product detail": {
+     "n": 1314,
+     "p50": 1.3,
+     "p95": 4
+    }
+   }
+  },
+  {
+   "vus": 50,
+   "seconds": 20,
+   "requests": 8447,
+   "ok": 8447,
+   "rps": 419,
+   "okRps": 419,
+   "errorRate": 0,
+   "status": {
+    "200": 8447
+   },
+   "p50": 136.1,
+   "p95": 267.2,
+   "p99": 409.9,
+   "max": 1425.6,
+   "apiCpuPct": 27.5,
+   "apiRssMb": 339,
+   "genCpuPct": 3.3,
+   "genLagP99ms": 21.6,
+   "minFreeMb": 1967,
+   "mbps": 1.7,
+   "scenarios": {
+    "store": {
+     "n": 1666,
+     "p50": 1,
+     "p95": 2.7
+    },
+    "search (unique key)": {
+     "n": 1656,
+     "p50": 171,
+     "p95": 247.3
+    },
+    "product detail": {
+     "n": 1689,
+     "p50": 1,
+     "p95": 26.2
+    },
+    "product list (unique key)": {
+     "n": 3436,
+     "p50": 202.3,
+     "p95": 306.5
+    }
+   }
+  },
+  {
+   "vus": 100,
+   "seconds": 20,
+   "requests": 7338,
+   "ok": 7338,
+   "rps": 363,
+   "okRps": 363,
+   "errorRate": 0,
+   "status": {
+    "200": 7338
+   },
+   "p50": 318.7,
+   "p95": 766.2,
+   "p99": 1120.1,
+   "max": 1994.9,
+   "apiCpuPct": 24,
+   "apiRssMb": 393,
+   "genCpuPct": 3.2,
+   "genLagP99ms": 22,
+   "minFreeMb": 1959,
+   "mbps": 1.5,
+   "scenarios": {
+    "store": {
+     "n": 1446,
+     "p50": 1,
+     "p95": 3.6
+    },
+    "search (unique key)": {
+     "n": 1462,
+     "p50": 365.7,
+     "p95": 762.3
+    },
+    "product list (unique key)": {
+     "n": 2965,
+     "p50": 423.8,
+     "p95": 932.6
+    },
+    "product detail": {
+     "n": 1465,
+     "p50": 1,
+     "p95": 377.7
+    }
+   }
+  }
+ ]
+}

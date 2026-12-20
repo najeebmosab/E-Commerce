@@ -1,0 +1,25 @@
+{
+ "at": "2026-12-20T10:21:35.877Z",
+ "variant": 2,
+ "couponCreated": 201,
+ "coupon": {
+  "code": "PERFMXVP4V0L",
+  "limit": 10,
+  "customers": 60,
+  "outcomes": {
+   "201": 10,
+   "409:coupon_unavailable": 41,
+   "422:coupon_invalid": 9
+  }
+ },
+ "cancel": {
+  "placed": 60,
+  "outcomes": {
+   "200": 180
+  }
+ },
+ "orderNumbers": {
+  "coupon": "PERFMXVP4V0L",
+  "cancelPrefix": "cancel-mxvp4v0l"
+ }
+}

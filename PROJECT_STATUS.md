@@ -22,6 +22,10 @@ Last updated: 2026-12-19 (Stage 09 closed; the implementation roadmap is complet
 | 05 | Testing & Review | Not started |
 | 06 | GitHub & Deployment | Not started |
 
+## Performance Audit (2026-12-20)
+
+Local, unpushed. On a 4-core laptop shared with SQL Server and the load generator: public catalog about 300-400 req/s uncached (was 260-310), thousands per second from the new 10 s cache; no overselling, exactly-once coupon use and cancellation under races; reconciliation 33/33. Backend tests 427 integration + 42 unit pass. Partial: see the not-done list in [PERFORMANCE_AUDIT.md](docs/performance/PERFORMANCE_AUDIT.md). Not a production figure.
+
 ## What Exists
 
 - A running application with registration, sign-in, sessions, password recovery and Customer/Admin roles; a catalog: public browsing, search and product pages, administration of categories, brands, products, variants and pictures; and inventory: stock per variant, adjustments with a reason, movement history; a customer address book and profile editing; and a guest and customer shopping cart. Since Stage 07: checkout with server-priced quote and coupons, orders (cash on delivery and a clearly labelled sandbox electronic payment), customer order history and demo invoice, administration of orders and coupons, and local development e-mail as `.eml` files.

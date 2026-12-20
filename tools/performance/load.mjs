@@ -17,13 +17,16 @@ const MIX = arg('mix', 'read');
 const OUT = arg('out', '');
 const MIN_FREE_MB = Number(arg('minfree', 250));
 const TIMEOUT_MS = 10000;
-const agent = new http.Agent({ keepAlive: true, maxSockets: 2000 });
+// --sources N: N distinct loopback source addresses (127.0.0.2 ...), each its own rate-limit partition.
+const SOURCES = Number(arg('sources', 1));
+const agents = Array.from({ length: SOURCES }, (_, i) =>
+  new http.Agent({ keepAlive: true, maxSockets: 2000, ...(SOURCES > 1 ? { localAddress: '127.0.0.' + (2 + i) } : {}) }));
 
-function call(path, { method = 'GET', headers = {}, body } = {}) {
+function call(path, src = 0, { method = 'GET', headers = {}, body } = {}) {
   return new Promise((resolve) => {
     const start = performance.now();
     const data = body ? JSON.stringify(body) : null;
-    const req = http.request({ agent, host: BASE.hostname, port: BASE.port, path, method,
+    const req = http.request({ agent: agents[src % agents.length], host: BASE.hostname, port: BASE.port, path, method,
       headers: { ...(data ? { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(data) } : {}), ...headers }, timeout: TIMEOUT_MS }, (res) => {
       let n = 0; res.on('data', (c) => { n += c.length; });
       res.on('end', () => resolve({ status: res.statusCode, ms: performance.now() - start, bytes: n }));
@@ -50,6 +53,13 @@ const SCEN = {
     [10, 'search', () => `/api/v1/products?q=Product%20${1 + Math.floor(Math.random() * 500)}`],
     [20, 'product detail', () => `/api/v1/products/${pick(slugs)}`],
   ],
+  // Worst case for a cache: almost every request has a key never seen before (random price ranges, search text, page sizes).
+  diverse: [
+    [20, 'store', () => '/api/v1/store'],
+    [40, 'product list (unique key)', () => `/api/v1/products?pageSize=${12 + Math.floor(Math.random() * 60)}&page=${1 + Math.floor(Math.random() * 8)}&minPrice=${Math.floor(Math.random() * 100)}&maxPrice=${150 + Math.floor(Math.random() * 400)}`],
+    [20, 'search (unique key)', () => `/api/v1/products?q=Product%20${Math.floor(Math.random() * 500)}&pageSize=${12 + Math.floor(Math.random() * 60)}`],
+    [20, 'product detail', () => `/api/v1/products/${pick(slugs)}`],
+  ],
 };
 const table = SCEN[MIX]; const total = table.reduce((s, r) => s + r[0], 0);
 const chooseScenario = () => { let r = Math.random() * total; for (const s of table) { if ((r -= s[0]) < 0) return s; } return table[0]; };
@@ -68,10 +78,10 @@ for (const vus of STEPS) {
   const times = []; const status = {}; const perScen = {}; let bytes = 0;
   const t0 = performance.now(); const end = t0 + SECONDS * 1000;
   const guard = setInterval(() => { minFree = Math.min(minFree, os.freemem() / 1048576); }, 500);
-  await Promise.all(Array.from({ length: vus }, async () => {
+  await Promise.all(Array.from({ length: vus }, async (_, vu) => {
     while (performance.now() < end) {
       const [, name, mk] = chooseScenario();
-      const r = await call(mk());
+      const r = await call(mk(), vu);
       status[r.status] = (status[r.status] || 0) + 1;
       if (r.status === 200) { times.push(r.ms); bytes += r.bytes; (perScen[name] ||= []).push(r.ms); }
     }

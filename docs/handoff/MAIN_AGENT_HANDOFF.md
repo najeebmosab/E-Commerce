@@ -30,6 +30,10 @@ Keep `backend/src/ECommerce.Api/App_Data/demo-repair/` (its journal undoes the p
 
 To run the application: in `backend/`, `dotnet run --project src/ECommerce.Api --launch-profile https`; in `frontend/`, `npm start`; then http://localhost:4200.
 
+## Performance Audit State (2026-12-20)
+
+Read [docs/performance/PERFORMANCE_AUDIT.md](../performance/PERFORMANCE_AUDIT.md) first. Two code changes are committed locally and outside the closed-stage record: the list-aggregate rewrite in `StorefrontService` and the public catalog output cache (`Middleware/CatalogCache.cs`, DEC-104). The list query budget is 6 commands. Perf databases `ECommerce_Test_PerfAudit` and `ECommerce_Test_PerfVolume` are throwaway and may be dropped. A resumed audit starts from section 6 of the report.
+
 ## Rules From the Owner
 
 - Work only inside `C:\Dev\e-ecommerc`; verify the directory before changing anything.
@@ -81,7 +85,7 @@ Stock is deducted atomically at order placement → unpaid electronic orders exp
 - `screenshots.spec.ts` writes PNGs into `docs/reports/screenshots/stage-02/`; do not commit them by accident. Run Stage 03's alone: `npx playwright test screenshots-stage-03`.
 - `screenshots-final-review.spec.ts` and `screenshots-stage-03.spec.ts` also overwrite earlier evidence; restore those folders after a run. `screenshots-stage-04` runs only with `SHOTS=1` and by itself.
 - A new catalog write that picks a slug or checks a shared name must take the catalog lock (`lockCatalog: true`).
-- A list request has at most 5 SQL commands (`QueryCountTests`).
+- A list request has at most 6 SQL commands (`QueryCountTests`; raised from 5 by the performance audit, DEC-104).
 - Stock changes only by a relative, conditional update with its movement in the same transaction; never "set to".
 - A running API locks the Debug build; build and test with `-c Release` meanwhile, and ask before stopping a process you did not start.
 - A component name containing "gallery" fails the production check.

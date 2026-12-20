@@ -1,0 +1,31 @@
+{
+ "at": "2026-12-20T09:41:42.364Z",
+ "base": "http://localhost:5090/",
+ "mix": "read",
+ "cores": 8,
+ "results": [
+  {
+   "vus": 100,
+   "seconds": 20,
+   "requests": 63957,
+   "ok": 0,
+   "rps": 3193,
+   "okRps": 0,
+   "errorRate": 100,
+   "status": {
+    "error": 63957
+   },
+   "p50": null,
+   "p95": null,
+   "p99": null,
+   "max": null,
+   "apiCpuPct": 0.1,
+   "apiRssMb": 151,
+   "genCpuPct": 36.2,
+   "genLagP99ms": 12.6,
+   "minFreeMb": 2012,
+   "mbps": 0,
+   "scenarios": {}
+  }
+ ]
+}

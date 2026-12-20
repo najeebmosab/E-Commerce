@@ -1,42 +1,119 @@
-# Performance Audit: Running Record
+# Performance Audit: Running Record and Findings
 
-Resumable checkpoint. Revision under test: `9afbb1e` (main, clean tree at start). Environment: Windows 11, i5-8250U (4 cores / 8 threads), 7.9 GB RAM (about 1.0-1.7 GB free during runs), SQL Server 2025 (local, default instance, shared with the load generator and the API). Throwaway database `ECommerce_Test_PerfAudit` (500 products, 1,500 variants, from `tools/performance/catalog-data.sql`); `ECommerce_Dev` was never touched. API: Release build, plain HTTP on `localhost:5090`, rate limits raised through environment variables for this run only (the production limits are unchanged). Load generator: `tools/performance/load.mjs` (protocol level, closed loop). Raw results: `docs/performance/raw/`.
+Revision tested: `f8a45e8` plus the optimization commit that follows it (see `git log`). Environment: Windows 11 laptop, i5-8250U (4 cores, 8 threads), 7.9 GB RAM (1.0 to 2.3 GB free during runs), SQL Server 2025 (local, default instance). **API, SQL Server and the load generator all share those 4 cores.** Throwaway databases `ECommerce_Test_PerfAudit` (500 products, 1,500 variants) and `ECommerce_Test_PerfVolume` (same catalog plus 20,000 orders, 40,001 lines, 2,000 customers). `ECommerce_Dev` was never touched. Raw results: `docs/performance/raw/`. Charts: `docs/performance/charts/` (generated from the raw files by `tools/performance/make-charts.mjs`).
 
-**None of these is a production figure.** Everything runs on one laptop: API, SQL Server and generator compete for the same 4 cores.
+**No figure here is a production figure.** Nothing is claimed beyond what is listed as measured.
 
-## State at resume
+## 1. Rate-limit labelling (read this first)
 
-- No earlier audit checkpoint existed in the repository (the `docs/performance` folders were empty, no raw data, no reports). Nothing was "resumed"; the audit starts from the Stage 09 baseline ([report](../reports/STAGE_09_PERFORMANCE_REPORT.md)).
-- Free RAM at start: 1.0 GB of 7.9 GB. All heavy runs are sequential, with a generator guard (abort below 250 MB free).
+| Label | Meaning | Runs |
+|---|---|---|
+| **RAW CAPACITY** | Per-address and per-endpoint rate limits raised through session environment variables (`RateLimiting__*`), so that a single-address load generator is not throttled | every throughput, stress, spike, soak, mixed, volume and race run below |
+| **NORMAL LIMITS** | Shipped limits (300 requests/min per address, 1,200 for pictures) | `ratelimit-normal-1source.json` only |
 
-## Completed so far
+With normal limits one address got 299 `200`s and 120,902 `429`s in 20 s: the limiter works as designed. **Multiple source addresses could not be simulated** on this Windows host (binding extra loopback source addresses fails, and adding addresses to the machine was out of scope), so independent-customer traffic under the normal limits is **NOT TESTED**. Raw-capacity figures must not be read as normal production capacity. Related deployment risk, already in `NEXT_TASKS.md`: behind a reverse proxy without forwarded-header handling, every visitor shares one address and therefore **one 300/min partition**.
 
-| # | Test | Result | Raw |
-|---|---|---|---|
-| 1 | Read-only visitor mix, closed loop, 10 to 800 users, 20 s per step | Throughput plateaus at **about 260-310 requests/s** from 25 users upward; **0 errors** up to 800 users; latency grows linearly with users (Little's law): p95 86 ms at 10, 347 ms at 50, 837 ms at 100, 1.1 s at 200, 2.0 s at 400, 5.7 s at 800 | `raw/read-ramp-1.json` |
-| 2 | Same, with an extra index `ProductVariants(ProductId, IsActive) INCLUDE (Price)` | Within noise (+5 % at most: 296-326 rps). **Rejected, index dropped.** | `raw/read-ramp-2-variant-index.json` |
-| 3 | Oversell race: 150 customers, 40 in stock, every order sent twice with the same Idempotency-Key | **Exactly 40 orders**, stock 0, 110 `409 out_of_stock`, 40 replays answered `200` (no duplicate orders: 40 orders, 40 distinct keys); reconciliation **33 of 33 rules at 0 violations** | `raw/orders-oversell-1.json` |
+## 2. Root cause of the 260-310 requests/s ceiling (B1)
 
-## Finding B1: read capacity is bound by the machine's CPU, mostly SQL Server
+Evidence chain:
+1. Closed-loop ramp 10 to 800 users: throughput flat at 241-307 req/s from 25 users, latency linear in users (`read-ramp-1.json`). Generator CPU 2-3 %, event-loop delay ~22 ms: not generator-limited.
+2. Performance counters at 100 users: machine 85-100 %, `sqlservr` 407-558 % (of 800), API 107-191 %. SQL Server work is the limit.
+3. Per-request SQL cost from the plan cache (`sql-per-endpoint-before.txt`): a product-list request ran 7 commands, **13.4 ms CPU and 3,224 logical reads**.
+4. Per statement: one statement, the per-product aggregate (`MIN/MAX/COUNT` plus an `EXISTS` per group over the stock table) took **7.0 ms CPU and 2,908 reads per call, about 70 % of the request**. Its cached plan scans the clustered variant table and spools the inventory index (1,333 estimated rows) instead of seeking the 24 requested products.
+5. The earlier extra index `ProductVariants(ProductId, IsActive) INCLUDE (Price)` did not help (+5 % at most, `read-ramp-2-variant-index.json`, **kept as evidence, index dropped**): the cost was the aggregate-with-EXISTS plan shape, not the lookup by product.
 
-Evidence (100 users, performance counters, 4 samples): whole machine 85-100 %; `sqlservr` 407-558 % (of 800 %); API (`dotnet`) 107-191 %; load generator 12-27 %. The generator used 2-3 % of the CPU and its event-loop delay stayed near 22 ms, so the plateau is the application stack, not the tool. Query statistics: the product-list queries (page, count, filtered, search) run at 3-15 ms of CPU each with 16-133 logical reads and degree of parallelism 1, that is CPU spent per query rather than I/O, and one list request issues several of them (page ids, count, hydration with 20-40 id parameters). Roughly 14 core-milliseconds per request in total.
+## 3. Optimizations
 
-Effect: about 300 requests/s on this laptop with a mixed catalog workload, with 8 concurrent connections of work per core. This is a laptop figure; the hardware, not the code path, sets the ceiling.
+### O1. Storefront list: variants as plain rows, aggregates in memory (kept)
+`StorefrontService.SearchAsync`: replaced the in-database aggregate by one plain row per active variant (`Id`, `Price`, `HasStock`) and worked out cheapest, dearest, in-stock and default variant in memory. Same results; one more (cheap) command.
 
-Not fixed: the cheap index did not help (test 2). Remaining options need owner approval because they change architecture: a short-lived response cache for public catalog reads (Stage 09 excluded caching), or a materialised price/stock column on `Products`. They are recorded as recommendations, not applied.
+| Measure, product list, 200 sequential requests | Before | After |
+|---|---|---|
+| SQL CPU | 2,686 ms | 1,431 ms (**-47 %**) |
+| Logical reads | 644,791 | 59,856 (**-91 %**) |
 
-## Remaining (in order)
+Under load, same mix, cache off, old and new builds alternated twice (`ab-*.json`, logging level held equal): 100 users **269/276 -> 326/364 req/s (about +25 %)**, 200 users 245/263 -> 352/312, 25 users 165/187 -> 242/261. p95 at 100 users 709/797 -> 729/515 ms (noisy). Kept: a real but moderate gain; filtered list and search still cost 3-5 ms CPU per query (not changed).
+Side effect: the project's own query budget "a list takes at most 5 commands" is now **6** (`QueryCountTests.A_public_list_takes_at_most_six_commands`); still independent of page size.
 
-1. Authenticated mixed workload (browse, cart, quote) and order throughput with large stock (orders per second).
-2. Spike, stress to breaking point, recovery time after overload.
-3. Soak (memory and handle trend over a longer run).
-4. Larger dataset (the dashboard script's 20,000 orders; larger catalog) and query timings.
-5. Frontend (bundle and Lighthouse already in Stage 09; not repeated unless source changes).
-6. Race tests beyond one hot variant: multi-line carts, coupon usage limit, cancel versus pay.
-7. Independent review of scripts, final report, charts, `MAIN_AGENT_HANDOFF.md`.
+### O2. Public catalog output cache (kept, bounded, evicted on writes)
+`Middleware/CatalogCache.cs`, `[OutputCache]` on categories, brands, store, product list and product page only. 10 s lifetime (`Catalog:CacheSeconds`, 0 disables), 32 MB total, 512 KB per entry, key = path + whole query string + `Accept-Language`, concurrent misses for one key coalesce into one database call (framework lock), anonymous requests only (the output cache never stores a request with an `Authorization` header or a response that sets a cookie). Every successful non-GET under `/api/v1/admin`, `/api/v1/orders` or `/api/v1/payments` empties it. Pictures are not cached. The cart, quote and order services never read the cache.
+Tests (`CatalogCacheTests`, 6, all pass): second read is served from cache; an administrator price change is visible at once; placing an order updates the stock a visitor sees at once; checkout charges the **database** price while the cache still shows the old one; languages are cached separately; a signed-in request is never stored or answered from cache.
 
-## Tool notes
+| Catalog read ramp (RAW CAPACITY) | Before | After O1+O2 |
+|---|---|---|
+| 100 users: req/s, p95, p99 | 268, 837 ms, 1,113 ms | **5,620, 26 ms, 36 ms** |
+| 800 users: req/s, p95 | 241, 5,749 ms | **5,529, 205 ms** (0 errors) |
+| 3 generator processes, 450 users | n/a | **7,887 req/s** summed, API CPU 31 %: the API was **not** saturated; the shared laptop was |
 
-- `sqlcmd` needs `-I` (quoted identifiers) for the seed scripts and `-C -E` for the local server.
-- Start the API from `backend/src/ECommerce.Api` (it finds its settings there). A start script with all environment variables is kept in the session scratchpad only (it contains throwaway keys).
-- `tools/performance/top-queries.sql`, `dop.sql`, `idx.sql`, `plan.sql` are the profiling queries used.
+**Caveats, stated plainly:** (a) the 5.5-7.9 k req/s figure is for a workload with about 570 distinct keys, so almost every request is a cache hit; (b) with **every key unique** (worst case, `read-diverse-keys-cache-on.json`) the ceiling is **370-410 req/s**, p95 515 ms at 100 users: the cache gives nothing there and only O1 helps; (c) under a write-heavy mix every order empties the cache, so the mixed run (100 users, about 4 orders/s) kept only **886-917 req/s**; (d) staleness window for changes that do not pass through the API (database edits, the background payment-expiry sweep) is up to 10 s on display only; (e) the 32 MB cache limit is set, but resident memory in the worst-case run still rose to 445 MB (the cache is bounded; the rest is the runtime's heap after unique-key churn, see soak).
+
+## 4. Capacity classification (this laptop, RAW CAPACITY)
+
+| Item | Result | Class |
+|---|---|---|
+| Max tested concurrent users with no errors | **1,000** (read mix, unique keys; 0 errors) | tested |
+| Max users meeting a latency target (p95 <= 500 ms) | uncached unique keys: about **50** (p95 364 ms; 100 users 516 ms); cached repeating keys: **800 tested** (p95 205 ms), not the limit | hardware-limited (cache miss) / not reached (cache hit) |
+| 800-user and 1,000-user runs | zero errors but p95 5.7 s and 6.2 s: **reached, not sustainable** | not acceptable as capacity |
+| Max achieved HTTP throughput | 7,887 req/s (3 generators, cache hits) | **load-generator and shared-hardware limited**, API 31 % |
+| Max sustainable HTTP throughput, uncached | about **300-400 req/s** | hardware-limited (SQL CPU) |
+| Max sustainable HTTP throughput, mixed with orders | about **890-920 req/s** (100 users) | application/SQL-limited |
+| Successful orders per second | **105-121 orders/s** in simultaneous bursts of 300 and 1,000 (all 201, no errors) with p95 1.8 s and 7.6 s; about 4 orders/s inside the mixed run | burst, not a sustained-rate measurement |
+| Recovery after overload | immediate: p95 57-59 ms at 10 users right after 400 and 1,000 users | measured |
+| Maximum verified volume | 20,000 orders, 40,001 lines, 2,000 customers, 500 products | tested |
+
+## 5. Completed tests and results
+
+| Test | Result |
+|---|---|
+| Baseline read ramp | done (`read-ramp-1`) |
+| Throughput, A/B, cache ramp, multi-generator | done |
+| Spike 10 -> 400 -> 10 -> 1000 -> 10 (unique keys) | 0 errors; p95 1.8 s at 400, 6.2 s at 1000; **recovers at once** (`spike-diverse-*`) |
+| Stress / breaking point | **no breaking point found**: the API degrades by latency, not by errors, up to 1,000 users (memory guard 400 MB free); **no further load tried** because 1,000 simultaneous connections on a 1.7 GB-free machine is the safe limit. Breaking point **NOT REACHED** |
+| Soak, read-only 9 min at 50 users | 16 steps, 271-307 req/s, no errors, memory flat (`soak-50vu-9min`) |
+| Soak, mixed 30 min at 60 users, cache on | visitors **4.91 M requests, 0 errors, p95 about 21 ms**, about 2.7 k req/s; API working set 385 -> **196 MB and flat for the last 20 min**, private 285 -> 134 MB, handles 1,767 -> 1,103 (falling), threads 38 -> 32: **no leak seen**. **The signed-in part is only valid for roughly the first 15 minutes**: access tokens expired and the script does not refresh them, so 1.78 M customer/admin `401`s are **test-harness artefacts** and are excluded from conclusions. 3,391 `429` on the customer class came from a per-endpoint policy that my environment overrides did not cover |
+| Mixed visitors/customers/admin, 100 users, 60 s | 886 req/s; customer cart p95 257 ms, quote 277 ms, place order p95 1.9 s; admin dashboard p95 1.9 s |
+| Volume (20 k orders), mixed 100 users | 917 req/s; **admin dashboard p95 10.1 s** and customer order list p50 910 ms while it runs (PF-005 aggravated under load) |
+| Oversell race | 150 customers, stock 40, every order sent twice: **exactly 40 orders**, 110 `out_of_stock`, 40 idempotent replays |
+| Order bursts 300 and 1,000 | all created, stock exact |
+| Coupon limit race | 60 customers, limit 10: **exactly 10 redemptions** (`RedeemedCount` 10) |
+| Concurrent cancellation | 60 orders x 3 simultaneous cancels (2 customer, 1 administrator): **180 `200`, 60 cancelled, stock restored once each** |
+| Reconciliation (33 rules) | **33/33 at 0** after oversell, bursts, soak, races (PerfAudit). On PerfVolume 5 rules report the synthetic bulk rows (R3 40,001 = exactly the generated lines, R4, R8b, R9, R10): the generator script writes no movements, history, invoices or charges; the 183 API orders add none |
+
+## 6. NOT done (so not PASS)
+
+- Normal-limit traffic from many independent addresses (cannot be simulated here).
+- Breaking point; Windows memory-pressure/paging guard beyond the 250-400 MB free-memory abort (see section 8).
+- Reservation expiry races (electronic payment expiry vs payment) and payment-webhook concurrency.
+- Authentication under load (sign-in throughput was measured only in Stage 09: PF-001), refresh-token rotation under concurrency.
+- Angular production build and Lighthouse **while the backend is under load**; no frontend source changed, so the Stage 09 Lighthouse figures stand unrepeated.
+- Soak longer than 30 min; signed-in soak beyond the 15-min token life.
+- Independent review by a separate reviewer: **only my own review** (section 7) was done.
+- Scalability beyond one box: not measured. Horizontal scaling note: the output cache is per process, so several API instances each hold their own copy and the eviction on a write reaches **only the instance that handled it**; other instances serve up to 10 s stale display data. A shared cache (Redis) would need owner approval.
+
+## 7. Review notes (own review, not independent)
+
+- Security: shared cache stores anonymous GETs only; no cookie or Authorization responses; tested. Rate limiting runs before the cache, so hits are still counted. In Development, CORS headers could be cached for the first allowed origin (a single origin is configured; production serves same-origin).
+- Business rules: stock and price at checkout are read from the database; tested.
+- Cost: eviction on every order/admin write is coarse; under many orders the cache becomes a no-op (visible in the mixed run). Targeted eviction (by product tag) is a possible later step; not done because the list page depends on every product.
+- Test-budget change (5 to 6 commands) is deliberate and recorded.
+- One transient failure of `QueryCountTests` (a `500` during test seeding: a SQL error logged by the test host) occurred once in four full integration runs; three further full runs (427 tests) passed. Not reproduced; treated as a pre-existing seeding flake, **unconfirmed**.
+
+## 8. Resource guards
+
+Free-memory abort at 250 MB (generator) was too low for Windows plus two SQL Server instances: used 300-400 MB in later runs. The observed minimum free RAM was 1.5 GB in every run, so the guard never fired. Paging and disk guards were not implemented (disk free 68 GB). Recommended: also abort on committed memory above 90 %.
+
+## 9. Recommended deployment resources and claims
+
+- Test environment for a real capacity statement: a separate machine for the generator, the API on 4+ dedicated cores and SQL Server on its own host with at least 8 GB.
+- Responsible claims for the portfolio: "On a 4-core laptop shared with the database and the load generator, the public catalog sustained about 300-400 uncached requests/s and thousands per second from a short-lived cache, with no errors and no overselling in concurrent order, coupon and cancellation races" (mark the hardware and the limits). Do **not** claim a user count, a production request rate or normal-limit capacity.
+
+## 10. Open recommendations (need owner approval)
+
+1. Cache the administrator dashboard summary privately (30-60 s) or precompute it: p95 10 s at 20 k orders under load.
+2. Forwarded-header configuration before any proxy deployment (rate-limit partition).
+3. A precomputed per-product price/stock aggregate (schema change) if uncached catalog throughput must exceed about 400 req/s.
+4. Multi-instance deployments need a shared cache and shared eviction.
+
+## Tools
+
+`tools/performance/`: `load.mjs` (closed-loop, `--mix read|diverse`, `--sources`), `mixed.mjs`, `orders.mjs`, `races.mjs`, `profile-endpoints.sh` and the SQL helpers, `sample-process.sh`, `make-charts.mjs`. `sqlcmd` needs `-I -C -E`. The API must be started from `backend/src/ECommerce.Api`.

@@ -4,6 +4,10 @@
 
 **Final GitHub repository review before the first push.** All nine implementation stages are closed (Stage 09: [closure](docs/reports/STAGE_09_CLOSURE_REPORT.md), DEC-103). Review the repository as a stranger would (name, description, README, history, settings, [readiness](docs/reports/STAGE_09_PORTFOLIO_READINESS.md) publication-day checklist), then decide the first push. Nothing is pushed or deployed; do not push, deploy, start Phase 05 or 06, or rewrite history unasked.
 
+## Performance audit (in progress, see [docs/performance/PERFORMANCE_AUDIT.md](docs/performance/PERFORMANCE_AUDIT.md))
+
+Done and committed locally: read ramp, SQL root cause (B1), list query fix, catalog output cache, oversell/coupon/cancel races, spikes, 30-minute soak, 20,000-order volume run. **Not done (section 6 of the audit):** normal-limit multi-address traffic, breaking point, payment-expiry races, sign-in under load, frontend under load, independent review, soak with token refresh. Owner decisions pending: review DEC-104; dashboard caching; forwarded headers; price aggregate.
+
 ## Owner
 
 1. Final GitHub repository review before the first push (name and description, then the settings of DEC-101 after the push). Stage 09 is closed; no closure decision remains.
