@@ -43,3 +43,7 @@ Review [SE-001](docs/security/SECURITY_EXCEPTIONS.md) and the [performance findi
 Phase 05 (independent testing and review), Phase 06 (GitHub and deployment). Server-side rendering for LCP, if the owner wants it. Before a public demo: confirm whether it offers a demo administrator ([policy](docs/database/SEED_DATA_PLAN.md#public-demo-reset-and-isolation-policy-for-a-later-phase)), and revisit Angular 21's support window.
 
 The legacy repository's privacy and exposed-credential cleanup remains a separate action under the owner's control.
+
+## Performance audit round 3: still owed
+
+60- and 120-minute soaks on the fixed build, 100k-order dataset, 5-15 minute open loop at 100/s and 60/s hot, final load/spike/recovery set, charts, second independent review of the Round 3 changes (outbox claim, order-list memory-grant fix, exception handler, frontend), Firefox/WebKit/admin browser suites. See section 14 of the performance audit.

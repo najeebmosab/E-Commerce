@@ -261,7 +261,7 @@ public class DashboardTests : IAsyncLifetime
 
         // More data, the same commands: no query per row.
         Assert.Equal((summary, series), (summaryLater, seriesLater));
-        // 12 = the caller's session check and eleven reads; 4 = the session check and three reads.
-        Assert.Equal((12, 4), (summary, series));
+        // 13 = the caller's session check and twelve reads (the order list is read in two steps since the memory-grant fix); 4 = the session check and three reads.
+        Assert.Equal((13, 4), (summary, series));
     }
 }

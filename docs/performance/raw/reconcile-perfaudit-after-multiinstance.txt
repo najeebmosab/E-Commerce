@@ -1,0 +1,38 @@
+Gross Refunded Net CountedOrders Customers
+----- -------- --- ------------- ---------
+.00 .00 .00 24639 2714
+RuleName Violations Result
+-------- ---------- ------
+R1 no negative stock 0 ok
+R2 stock equals the latest movement 0 ok
+R3 one OrderPlaced movement per order line 0 ok
+R4 stock restored exactly once for cancelled orders only 0 ok
+R4b cancelled orders carry StockRestoredAtUtc 0 ok
+R5 coupon RedeemedCount equals live redemptions 0 ok
+R5b coupon never over its usage limit 0 ok
+R5c redemption released only for a cancelled order 0 ok
+R6 total = subtotal - discount + delivery 0 ok
+R6b subtotal = sum of lines 0 ok
+R7 Paid has PaidAtUtc 0 ok
+R7b cash on delivery is Paid only when Delivered 0 ok
+R8 at most one applied charge per order 0 ok
+R8b Paid electronic orders have one applied charge of the order total 0 ok
+R8c a transaction id is used by one attempt only 0 ok
+R8d a notification event is stored once 0 ok
+R9 every order has history 0 ok
+R9b last history row equals the order state 0 ok
+R10 one invoice per confirmed order 0 ok
+R10b cancelled order has no live invoice 0 ok
+R11 refund only for a flagged charge 0 ok
+R11b one refund per charge 0 ok
+R12 one e-mail per order event 0 ok
+R13 PendingPayment is unpaid electronic 0 ok
+R14 a Paid order has PaidAtUtc 0 ok
+R14b an unpaid, pending or failed order has no PaidAtUtc 0 ok
+R14c no refund is recorded before its charge was paid 0 ok
+R15 IsActive agrees with DeactivatedAtUtc 0 ok
+R15b a deactivated user has no open session 0 ok
+R15c an Admin account is never deactivated 0 ok
+R16 exactly one settings row 0 ok
+R16b settings are in range 0 ok
+R16c audit details hold no password, token or hash 0 ok

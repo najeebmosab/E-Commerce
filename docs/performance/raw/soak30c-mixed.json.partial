@@ -1,0 +1,580 @@
+{
+ "at": "2026-12-20T15:21:58.514Z",
+ "elapsedS": 1800,
+ "operations": {
+  "visitor": {
+   "list": {
+    "200": 362586,
+    "500": 4,
+    "timeout": 4
+   },
+   "store": {
+    "200": 103855
+   },
+   "search": {
+    "200": 155535,
+    "500": 1,
+    "timeout": 21
+   },
+   "detail": {
+    "200": 310428,
+    "500": 9,
+    "timeout": 5
+   },
+   "categories": {
+    "200": 104056
+   }
+  },
+  "customer": {
+   "me": {
+    "200": 19596
+   },
+   "add to cart": {
+    "200": 19590,
+    "timeout": 3
+   },
+   "cart": {
+    "200": 19590,
+    "timeout": 1
+   },
+   "quote": {
+    "200": 19590
+   },
+   "my orders": {
+    "200": 19564,
+    "timeout": 17
+   },
+   "place order": {
+    "201": 4887,
+    "timeout": 1
+   }
+  },
+  "admin": {
+   "dashboard": {
+    "200": 3981
+   },
+   "product list": {
+    "200": 3981
+   },
+   "orders list": {
+    "200": 3972,
+    "timeout": 6
+   }
+  }
+ },
+ "incidents": [
+  {
+   "s": 20,
+   "cls": "customer",
+   "name": "place order",
+   "status": "timeout",
+   "ms": 15008
+  },
+  {
+   "s": 487,
+   "cls": "admin",
+   "name": "orders list",
+   "status": "timeout",
+   "ms": 15008
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15010
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15001
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15015
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": 500,
+   "ms": 14826
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15000
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15001
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15000
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15001
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15004
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15000
+  },
+  {
+   "s": 488,
+   "cls": "admin",
+   "name": "orders list",
+   "status": "timeout",
+   "ms": 15000
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15001
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15002
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15000
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15000
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15001
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15000
+  },
+  {
+   "s": 488,
+   "cls": "customer",
+   "name": "my orders",
+   "status": "timeout",
+   "ms": 15002
+  },
+  {
+   "s": 488,
+   "cls": "customer",
+   "name": "my orders",
+   "status": "timeout",
+   "ms": 15001
+  },
+  {
+   "s": 488,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": "timeout",
+   "ms": 15000
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15001
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15000
+  },
+  {
+   "s": 488,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": "timeout",
+   "ms": 15001
+  },
+  {
+   "s": 488,
+   "cls": "customer",
+   "name": "my orders",
+   "status": "timeout",
+   "ms": 15006
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15001
+  },
+  {
+   "s": 488,
+   "cls": "customer",
+   "name": "my orders",
+   "status": "timeout",
+   "ms": 15001
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "detail",
+   "status": "timeout",
+   "ms": 15005
+  },
+  {
+   "s": 488,
+   "cls": "customer",
+   "name": "my orders",
+   "status": "timeout",
+   "ms": 15003
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "detail",
+   "status": "timeout",
+   "ms": 15001
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "detail",
+   "status": 500,
+   "ms": 14794
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "detail",
+   "status": 500,
+   "ms": 14996
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "detail",
+   "status": 500,
+   "ms": 14987
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "detail",
+   "status": "timeout",
+   "ms": 15004
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "list",
+   "status": "timeout",
+   "ms": 15002
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "detail",
+   "status": "timeout",
+   "ms": 15006
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "list",
+   "status": "timeout",
+   "ms": 15003
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "detail",
+   "status": 500,
+   "ms": 14959
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "detail",
+   "status": 500,
+   "ms": 14973
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "detail",
+   "status": 500,
+   "ms": 14786
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "detail",
+   "status": 500,
+   "ms": 14867
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "detail",
+   "status": 500,
+   "ms": 14895
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "list",
+   "status": "timeout",
+   "ms": 15000
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "detail",
+   "status": 500,
+   "ms": 14887
+  },
+  {
+   "s": 488,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": "timeout",
+   "ms": 15009
+  },
+  {
+   "s": 488,
+   "cls": "customer",
+   "name": "cart",
+   "status": "timeout",
+   "ms": 15001
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "list",
+   "status": 500,
+   "ms": 14675
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "list",
+   "status": 500,
+   "ms": 14775
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "list",
+   "status": 500,
+   "ms": 14868
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "list",
+   "status": 500,
+   "ms": 14940
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15008
+  },
+  {
+   "s": 488,
+   "cls": "admin",
+   "name": "orders list",
+   "status": "timeout",
+   "ms": 15009
+  },
+  {
+   "s": 488,
+   "cls": "customer",
+   "name": "my orders",
+   "status": "timeout",
+   "ms": 15002
+  },
+  {
+   "s": 488,
+   "cls": "customer",
+   "name": "my orders",
+   "status": "timeout",
+   "ms": 15009
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "list",
+   "status": "timeout",
+   "ms": 15003
+  },
+  {
+   "s": 488,
+   "cls": "visitor",
+   "name": "detail",
+   "status": "timeout",
+   "ms": 15006
+  },
+  {
+   "s": 488,
+   "cls": "customer",
+   "name": "my orders",
+   "status": "timeout",
+   "ms": 15006
+  },
+  {
+   "s": 488,
+   "cls": "customer",
+   "name": "my orders",
+   "status": "timeout",
+   "ms": 15000
+  },
+  {
+   "s": 488,
+   "cls": "customer",
+   "name": "my orders",
+   "status": "timeout",
+   "ms": 15023
+  },
+  {
+   "s": 488,
+   "cls": "customer",
+   "name": "my orders",
+   "status": "timeout",
+   "ms": 15023
+  },
+  {
+   "s": 619,
+   "cls": "admin",
+   "name": "orders list",
+   "status": "timeout",
+   "ms": 15004
+  },
+  {
+   "s": 1214,
+   "cls": "admin",
+   "name": "orders list",
+   "status": "timeout",
+   "ms": 15001
+  },
+  {
+   "s": 1215,
+   "cls": "customer",
+   "name": "my orders",
+   "status": "timeout",
+   "ms": 15000
+  },
+  {
+   "s": 1215,
+   "cls": "customer",
+   "name": "my orders",
+   "status": "timeout",
+   "ms": 15000
+  },
+  {
+   "s": 1680,
+   "cls": "admin",
+   "name": "orders list",
+   "status": "timeout",
+   "ms": 15004
+  },
+  {
+   "s": 1680,
+   "cls": "customer",
+   "name": "my orders",
+   "status": "timeout",
+   "ms": 15003
+  },
+  {
+   "s": 1680,
+   "cls": "customer",
+   "name": "my orders",
+   "status": "timeout",
+   "ms": 15010
+  },
+  {
+   "s": 1680,
+   "cls": "customer",
+   "name": "my orders",
+   "status": "timeout",
+   "ms": 15005
+  },
+  {
+   "s": 1680,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15001
+  },
+  {
+   "s": 1681,
+   "cls": "customer",
+   "name": "my orders",
+   "status": "timeout",
+   "ms": 15000
+  },
+  {
+   "s": 1681,
+   "cls": "visitor",
+   "name": "search",
+   "status": "timeout",
+   "ms": 15002
+  }
+ ],
+ "restocks": 116,
+ "probeOver1s": 29,
+ "probeN": 2501,
+ "life": {
+  "refreshes": 48,
+  "refreshFailures": 0,
+  "retriedAfter401": 0,
+  "stillUnauthorized": 0
+ }
+}

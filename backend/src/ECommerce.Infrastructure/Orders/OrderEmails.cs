@@ -102,6 +102,7 @@ public sealed partial class OrderEmailService(
     : BackgroundService
 {
     public const string IntervalKey = "Email:OutboxSweepSeconds";
+    private static readonly TimeSpan ClaimLease = TimeSpan.FromMinutes(2);
     private const int BatchSize = 20;
     private const int MaxAttempts = 5;
 
@@ -143,6 +144,18 @@ public sealed partial class OrderEmailService(
         var written = 0;
         foreach (var message in due)
         {
+            // Another instance may be sweeping the same outbox: take the message first, with a short lease on its next
+            // attempt time (no new column). The instance whose update changes a row writes it; the others skip it. If this
+            // instance stops before it finishes, the message is tried again when the lease ends.
+            var dueAt = message.NextAttemptAtUtc;
+            var taken = await db.EmailOutbox
+                .Where(m => m.Id == message.Id && m.Status == EmailStatus.Pending && m.NextAttemptAtUtc == dueAt)
+                .ExecuteUpdateAsync(set => set.SetProperty(m => m.NextAttemptAtUtc, now + ClaimLease), cancellationToken);
+            if (taken == 0)
+            {
+                continue;
+            }
+
             try
             {
                 var order = await db.Orders.AsNoTracking().Include(o => o.Items)

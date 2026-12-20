@@ -188,3 +188,186 @@ PF-001 conclusion: a sign-in costs ≈0.2 core-seconds (password hashing is deli
 **Volume data:** `volume-consistency.sql` completes the synthetic orders (history, invoices, applied charges, stock-movement chains; stock raised only where a chain would dip below zero). PerfVolume (20,183 orders) now reconciles **33/33** (`raw/reconcile-perfvolume-after-consistency.txt`). Only 20k orders verified; the 100k/500k levels were not attempted.
 
 **Also changed:** `StorefrontService.SearchAsync` no longer throws if a product loses its last active variant between its two queries (O1 review finding).
+
+---
+
+## 14. Round 3 (2026-12-20): review, concurrency, frontend, multi-instance
+
+Source revision of the items below: local `main`, commits after `be6b43f` (see `git log`). Nothing pushed. Measurements are from the same shared 4-core laptop as before. Items are marked with the verdict vocabulary of the assignment.
+
+### 14.1 Resource guards and target checks (PASS)
+
+New `tools/performance/guard.mjs`, used by every load, race, auth, dashboard, open-loop and multi-instance tool:
+
+- `requireLocalTarget`: only `localhost` or `127.0.0.1`.
+- `verifyTestDatabase`: needs `--db` or `PERF_DB` naming an `ECommerce_Test_*` database; the number of published products the API reports must equal the number in that database and must differ from `ECommerce_Dev`. **Limit (stated by the independent reviewer, accepted):** two test databases with the same catalog cannot be told apart by this check, and it is a heuristic, not a handshake. Verified: `PERF_DB=ECommerce_Dev` is refused.
+- `ResourceGuard`: samples free RAM, committed memory %, paging file %, free disk every 5 s; aborts the run when free RAM is under the limit, committed memory reaches 90 %, the paging file 85 % or free disk is under 5 GB. The summary is stored in each result file (`resources`). On this machine the maxima seen were committed 47–52 %, paging under 1 %.
+- `sample-system.mjs`: API working set, private bytes, handles, threads, CPU seconds, SQL Server memory, committed %, paging %, free RAM, free disk, database size, open sessions every 20 s (used by the soaks). GC counts are not collected (no `dotnet-counters`).
+
+### 14.2 Independent review of Rounds 1 and 2 (separate reviewer agent, read-only)
+
+No critical or high findings. Findings and what was done:
+
+| # | Finding | Action |
+|---|---|---|
+| M1 | The cache version was bumped only after the write's pipeline unwound, so a client reading the instant it got the write's response could still hit the old key | **Fixed.** The version is also bumped in `OnStarting` (before the first byte) as well as after |
+| M2 | The eviction path list missed `POST /api/v1/sim-gateway/...` (a payment completion that can restore stock) | **Fixed** (`IsCatalogWrite`) |
+| M3 | The dashboard cache has no write-driven invalidation | **Accepted by the owner** (30 s); documented in DEC-105 |
+| L1 | Unbounded cache key space (query string and raw `Accept-Language`) | Accepted: bounded by `SizeLimit` and the rate limiter; not changed |
+| L2 | Dashboard load uses the first caller's cancellation token | Accepted: a cancelled load is not cached and the next caller loads |
+| L3 | Dashboard `Value` and `ExpiresAt` read separately | **Fixed**: one immutable entry |
+| L4 | `KnownNetworks` accepted `/0` and threw unhelpful errors | **Fixed**: a prefix under 1 or a bad CIDR stops start-up with a clear message |
+| L5 | Only two tools checked the database | **Fixed** (see 14.1) |
+| L7 | The open-loop generator silently re-signs-in on a 401 | Noted; the pool is closed-loop, so `generatorDropped` measures pool exhaustion, not application refusal |
+
+Verified by the reviewer by reading: **the dashboard summary does not depend on the caller.** There is one `Admin` role, no per-administrator scope; the summary is built from the language only; `ICurrentUser` appears only on write paths; every administrator receives the same body, so one cache entry per language is correct. Not verified by the reviewer: nothing was run.
+
+### 14.3 Deterministic cache-race regression test (PASS, discriminating)
+
+`CatalogCacheRaceTests`: a global action filter parks a product read after it has read the old price, a price change is made through the administration, the read is released (it stores its old answer), and the next reader must see the new price. **Against the corrected build it passes. With the version removed from the cache key it fails** (`Expected: 25, Actual: 10.00`), which is the discrimination the live race test lacked.
+
+### 14.4 Payment, expiry, cancellation and notification concurrency (PASS, in-process against SQL Server)
+
+`PaymentConcurrencyTests` (6) and `SessionConcurrencyTests` (2), all passing; each racing test ends with the 33-rule reconciliation helper (`AssertConsistentAsync`):
+
+- payment, customer cancel and the expiry sweep at once, 16 rounds (half inside the window, half just past it);
+- 8 sweep workers at once over 12 expired orders: each ended once (12 audit entries), coupon use returned;
+- the same notification (same event id) 12 times at once: applied once, one invoice; one transaction under 12 different event ids: charged once, nothing flagged for refund;
+- payment-session retries: one key gives one session; fresh keys never break the order;
+- 14 buyers over two variants with a coupon limited to 5 and mixed COD/electronic payment: no negative stock, redemptions equal the orders that carry the coupon, never above 5;
+- logout with 40 requests and refreshes in flight: no server error, session closed, every rotated cookie refused afterwards; deactivation while requests are in flight.
+
+Existing sequential tests already cover duplicate and replayed webhooks, signatures, timestamps, late payment after cancellation and after expiry. **Not applicable:** a real provider (the sandbox is the only one), role changes during a session (the product has a single fixed role per account; deactivation is the only permission change and ends sessions at the next request, tested).
+
+These run in-process with a real SQL Server rather than as a load test; they establish correctness, not throughput.
+
+### 14.5 Multi-instance assessment (PASS for correctness, with the stated staleness)
+
+Two API processes (`localhost:5090` and `:5091`) on one database with one signing key; `tools/performance/multi-instance.mjs`; raw: `raw/multi-instance.json`.
+
+| Check | Result |
+|---|---|
+| Access token issued by A used on B | 200 |
+| Refresh cookie issued by A refreshed on B, then the old cookie on A | 200, then **409** (superseded, no revocation); the new cookie from B works on A |
+| Oversell: stock 25, 60 buyers split across both instances | **exactly 25 orders**, 35 `out_of_stock`, stock 0 |
+| Coupon limited to 10, 40 buyers split across both instances | **exactly 10 orders**, 30 `coupon_unavailable`, 10 redeemed in the database |
+| Price changed on A: when does B show it? | A at once; **B after 9.8 s** (the 10 s cache lifetime) |
+| Reconciliation afterwards | 33/33 (`raw/reconcile-perfaudit-after-multiinstance.txt`) |
+
+Business correctness holds because stock, coupons and orders are decided by the database, not by process memory. Process-local state: the public catalog cache (a change on one instance reaches the others only when the 10 s lifetime ends), the dashboard cache (30 s), the rate limiters (each instance counts its own clients, so the effective limit is multiplied by the number of instances). Background workers (expiry sweep, e-mail outbox) run in every instance; the 8-way concurrent sweep test shows that this is safe for expiry. **Not tested:** the e-mail outbox with two workers on a shared outbox, a real load balancer, rate limiting behind a proxy with several real client addresses (ENVIRONMENT_LIMITED).
+
+### 14.6 Angular production-build performance (PF-002, PF-003) (PARTIAL)
+
+Method: production build (`ng build`), served with gzip by `tools/performance/serve.mjs` (now also able to forward to the plain-http perf API), Lighthouse 12.8.2 through the new `tools/performance/lh.mjs`, Playwright's Chromium, cold cache, 3 runs per page, medians. Two profiles: **mobile** (Lighthouse mobile: simulated slow 4G, 4x CPU slowdown; the profile of the original PF-002 and PF-003 targets) and **desktop** (Lighthouse desktop preset: 40 ms, 10 Mbps, no CPU slowdown). Backend idle, 500-product perf catalog. Raw: `raw/lh-before-products-mobile.json`, `raw/lh-after2-*.json`.
+
+**Findings and changes**
+
+| Finding | Evidence | Change |
+|---|---|---|
+| **Layout shift on the product list at desktop width: CLS 0.698** (not seen before: the Stage 09 runs were mobile) | Lighthouse `layout-shifts`: `.results` moved 0.697. On desktop the page is a two-column grid; the filter column was created only after the categories and brands arrived, so the results jumped from column 1 to column 2 | `.results { grid-column: 2 }` on desktop, so the column is reserved. **CLS 0.698 to 0.001** (3 runs). RTL is unaffected (logical grid) |
+| Every first visit asked the server to restore a session (`POST /auth/refresh`) before the first render, also for visitors who never signed in | Waterfall: refresh at 240-294 ms before the first route chunk request; it also counts against the 30-per-minute refresh limit of the visitor's address | A browser that never signed in here (no `session-hint` in local storage; the hint holds no credential) skips the request: `AuthService.restore()`. A browser with the hint, or with blocked storage, asks as before. Unit tests added. **Cannot be shown to move LCP in the simulation** (3.86 s before, 3.9 s after on the list); TBT median 504 to 288 ms on the list (runs 501/362/512 now; 614/504/341 before), which is inside this machine's run-to-run noise (about +-100 ms) and is **not claimed as an improvement** |
+| Initial JavaScript is almost entirely the framework | Bundle analysis of the 12 initial files, 302 kB raw / 104 kB gzip: Angular core 131, router 77, common 26, rxjs 23, platform-browser 13, ngx-translate 12; the application's own initial code is about 17 kB | No change possible without removing framework features |
+
+**Results after the changes** (medians of 3 runs; targets: LCP <= 2.5 s, CLS <= 0.1, TBT <= 200 ms)
+
+| Page | Profile | LCP | FCP | TBT | CLS | Score | Verdict |
+|---|---|---|---|---|---|---|---|
+| `/` | desktop | 1.11 s | 0.81 s | 20 ms | 0.041 | 97 | **PASS** |
+| `/products` | desktop | 1.05 s | 0.83 s | 17 ms | 0.001 | 98 | **PASS** |
+| `/products/product-250` | desktop | 1.10 s | 0.86 s | 0 ms | 0.057 | 97 | **PASS** |
+| `/sign-in` | desktop | 0.92 s | 0.80 s | 0 ms | 0.020 | 98 | **PASS** |
+| `/` | mobile (4x CPU, slow 4G) | 4.70 s | 3.05 s | 340 ms | 0.020 | 69 | **FAIL** LCP and TBT |
+| `/products` | mobile | 4.28 s | 3.23 s | 288 ms | 0.000 | 73 | **FAIL** LCP and TBT |
+| `/products/product-250` | mobile | 4.32 s | 3.78 s | 226 ms | 0.062 | 72 | **FAIL** LCP, TBT near |
+| `/sign-in` | mobile | 4.18 s | 3.56 s | 87 ms | 0.000 | 78 | LCP **FAIL**, TBT pass |
+
+The mobile LCP element on the list is the page heading (text), not a picture: FCP is 2.9-3.8 s because the first paint waits for the framework to start (script evaluation of the 86 kB shared chunk is about 1 s under the 4x slowdown), then the lazy route chunk, the translation files, and the first render. No picture, font or API call is on that path. Only server-side rendering or pre-rendering would move it materially; that is a larger change that the owner has kept optional, so **PF-003 remains an owner-accepted documented limitation (target kept) and PF-002 remains unmet on mobile emulation for the home page and the list**. Not measured here: the administration routes (they need a signed-in session; Lighthouse's cold run cannot sign in), browser memory, controlled interaction latency, a backend under load, real devices. **NOT_TESTED** for those.
+
+### 14.7 Defects found in Round 3 (all fixed, each with a test)
+
+| ID | Defect | How found | Fix | Test |
+|---|---|---|---|---|
+| R3-01 | **Duplicate order e-mails with several instances (or several sweeps).** The outbox sweep read the pending rows and wrote them without claiming them. With 8 sweeps at once every message was written **8 times** | Multi-instance review of the background workers, then a failing test | Each message is taken first with a conditional update that moves its next-attempt time two minutes ahead (no new column, no schema change); only the sweep whose update changed a row writes it; a sweep that stops is retried when the lease ends | `OutboxConcurrencyTests` fails before (Expected 1, Actual 8) and passes after; the existing `OrderEmailTests` still pass |
+| R3-02 | **A client that gave up produced a logged "Unhandled exception" and a 500.** A request cancelled by the client (closed page, timeout) ended in the global handler as an error: 76 error log entries and 42 visitor 500s in the first 30-minute run, all `OperationCanceledException` or the SQL "severe error" that a cancelled command raises, all on requests the load tool had abandoned | The soak's 500s, traced to the log | When the request was aborted the handler logs at debug, answers 499 (never read) and no longer counts a server error | `GlobalExceptionHandlerTests` (a real failure is still a logged 500) |
+| R3-03 | **The product list column jumped sideways at desktop width** (CLS 0.698) | Lighthouse desktop run | See 14.6 | Lighthouse before and after |
+| R3-04 | **Test isolation:** `A_quote_changes_nothing` compared the count of all orders in a database that other tests write to at the same time: the "transient failure" of the earlier rounds. It passed alone 3 of 3 and failed once in a full run (59 against 60) | Re-run of the failing test alone and reading its assertion | Counts only the customer's own orders | The class and the new concurrency classes pass in the full run |
+
+The remaining reasons of the first run's 500s are not hidden: they were **requests that the generator abandoned after 15 s**, which means the server was slow to answer at those moments (92 visitor, 107 customer and 22 administrator time-outs among 3 million requests, concentrated in a few minutes). The second 30-minute run (14.9) carries a probe, the generator's own event-loop delay and time stamps for every incident to say whether they are server stalls or generator stalls.
+
+### 14.8 Security and dependency review (PARTIAL)
+
+| Check | Result |
+|---|---|
+| .NET packages (`dotnet list package --vulnerable --include-transitive`, six projects) | **None vulnerable** |
+| `e2e` npm packages (`npm audit`, with and without dev) | **0 vulnerabilities** |
+| `frontend` npm packages, production only | 1 moderate: `semver` 7.7.4 (GHSA-rfgr-cjwv-66j6, ReDoS in range parsing) reached through `@angular/localize` -> `@angular/compiler-cli`, build tooling, **not in the browser bundle**. `npm update semver` does not move it (the fix needs the parent packages to change); not forced |
+| `frontend`, all | 19 (18 moderate, 1 high). The high one is SE-001 (`tar` 7.5.24 through `@angular/cli`, development only). Newest `tar` is 8.1.10; every 7.x is affected and `@angular/cli` 21, `pacote` 21 and `node-gyp` 12 still require 7. **SE-001 stays open** (owner exception DEC-055; a deployment blocker until resolved or re-assessed). `npm audit fix` would only add platform packages |
+| Cache isolation | Reviewed independently: the public catalog cache never stores a request with an Authorization header or a response that sets a cookie (tested); the dashboard cache is keyed by language only and its content does not depend on the caller (single `Admin` role, no per-administrator scope) |
+| Forwarded headers | Nothing trusted by default, one hop, `/0` networks refused, bad values stop start-up; live check in section 12 |
+| Rate limiting | Per-address partitions; with several instances each instance counts on its own, so the effective limit is multiplied by the number of instances. Behind a proxy without the trusted-proxy setting, every visitor shares one partition (the setting is documented) |
+| Account lock-out | By design 5 failed sign-ins lock the targeted account for 15 minutes; this lets anyone who knows an address lock that customer out (a denial of service on one account) in exchange for blocking password guessing. Verified under load (section 12): the target locks, other accounts do not. Left as is; password-hashing strength unchanged (PF-001) |
+| Sensitive logging | `The_secret_never_appears_in_logs_or_responses`, audit details hold no password, token or hash (reconciliation rule R16c) |
+| Sandbox payments and development endpoints | The sandbox is off outside development (existing tests); the load tools refuse non-local targets and non-test databases |
+| Not reviewed | A full external penetration test; production host configuration (none exists); TLS and HSTS on a real host; secrets management on a host |
+
+### 14.9 Mixed soak, 30 minutes (PARTIAL: 30 min done; 60 and 120 min NOT RUN)
+
+Three attempts, all kept:
+
+| Run | Result |
+|---|---|
+| `soak30` | Completed, **invalid for checkout**: the ordered variant ran out of stock after a few minutes (my set-up error), so about 85,000 cart and quote calls answered 409 `out_of_stock`. Its read and administrator parts are valid; it also exposed the stalls below |
+| `soak30b` | **Stopped by the harness at about 25 minutes** because the machine was critically short of memory (other programs were open); no result file; resource CSV only. Not counted |
+| `soak30c` (valid) | 1,811 s, 60 virtual users (42 visitors, 15 customers, 3 administrators), seed 32, relaxed rate limits (`RateLimiting:Policies:*` = 100,000,000), 20,183+ orders in the database, **636 requests/s**, API CPU 18 % of the machine, free RAM minimum 907 MB, committed memory maximum 53.5 %, paging maximum 1.3 %. A restock task added stock every 15 s (117 restocks) so checkout stayed valid |
+
+`soak30c` outcomes: visitors 1,036,546 requests: 1,036,502 x 200, **14 x 500, 30 time-outs**; customers 102,871: 97,959 x 200, **4,890 orders created (201)**, 22 time-outs, no 4xx and **no 429**; administrators 11,943: 11,937 x 200, 6 time-outs. Token lifecycle: 48 refreshes, 0 failures, 0 retried 401s, 0 still-unauthorised: authentication stayed valid for 30 minutes (three token lifetimes). Per-endpoint p50/p95/p99 (ms): list 6/234/420, detail 7/232/385, search 134/362/632, store 3/14/27, add to cart 149/365/566, quote 73/161/249, **place order 410/1,067/1,568**, **my orders 515/1,694/8,220**, dashboard 17/68/1,985, admin products 176/527/877, **admin orders 705/1,998/9,521**.
+
+Resource trends (5-minute averages, `raw/soak30c-resources.csv`): API working set 272, 281, 282, 280, 271, 274, 275 MB; private bytes 154 to 175 MB; handles 1,202 rising to 1,360 then 1,319; threads 30-36; SQL Server working set 285 to 320 MB; database size constant at 272 MB (no file growth during the run); SQL sessions 57-62 (pool, no leak). **No memory, handle or thread leak is visible in 30 minutes; the working set is flat after warm-up.** GC counts were not collected.
+
+**Not clean: server-wide stalls.** A probe asking for an uncached catalog page twice a second saw 29 requests over 5 s and a worst case of 14.6 s, clustered at second 488 (and at second 20). The generator's own event-loop delay maximum was 81 ms, so these are **server stalls, not generator stalls**. API CPU dropped during the stall, so the server was waiting, not computing. Cause found in SQL Server: `RESOURCE_SEMAPHORE` (memory-grant) waits totalling 95,494 s over 242,607 tasks, maximum single wait 262 s. The query with the largest grant was the **administrator order list: up to 387 MB per execution** (average 331 MB, 3,665 executions), followed by the customer order list (about 31 MB, 14,522 executions). Both sorted wide finished rows. A few concurrent executions use all the memory SQL Server will grant on this machine and every other query that needs memory waits behind them; the waiting requests were the 15-second time-outs and 500s (`TaskCanceledException` once the generator gave up).
+
+**Fix (R3-05, no schema change):** both lists now choose the page on the narrow key (ids sorted by placed time) and then read those rows. Memory grants: administrator list **387 MB to about 51 MB** at the maximum, order detail reads about 26 MB. Measured again in a 180-second run of the same workload (`raw/ordersfix-mixed180.json`): **0 x 500 and 0 time-outs, probe maximum 4.3 s (1 probe over 1 s)**; admin orders list p95/p99 1,157/2,071 ms (was 1,998/9,521), my orders p99 2,358 ms (was 8,220). This is an improvement, **not a pass**: three minutes cannot prove that the stalls are gone (they occurred about once per 8 to 30 minutes), the remaining grants are still tens of MB, and the order lists still miss the 500 ms read target under this saturating load (60 virtual users on the shared laptop). The dashboard command count rose from 12 to 13 (documented in the test). A 60-minute and a 120-minute soak after the fix were **not run** (time); the 30-minute run above was on the build before the fix and is kept as evidence of the defect, not as a pass.
+
+### 14.10 Sustained order throughput, 5 minutes (PASS at 80 orders/s, distributed)
+
+`orders-openloop`, COD, 250 customers, 150 variants, fixed arrival schedule, relaxed limits, after the grant fix: 80 orders/s offered for 300 s: **24,001 offered, 24,001 created, 0 dropped arrivals, 0 business rejections, 0 unexpected errors**, maximum 32 in flight; checkout flow p50/p95/p99 **34/64/149 ms**; place-order p50/p95/p99 19/36/75 ms; free RAM 2,072 MB. Reconciliation after the run: **33/33** (`raw/reconcile-perfaudit-after-5min-openloop.txt`). This extends the 30-second figure for 80/s to 5 minutes; the 100/s and 150/s levels and the hot-variant 60/s level were **not** repeated for 5 to 15 minutes (NOT RUN), so the Round 2 capacity figures (about 100/s distributed, about 60/s hot, saturation near 130-145/s) remain 30-second figures.
+
+### 14.11 Not done in Round 3 (explicit)
+
+| Item | State |
+|---|---|
+| 60-minute and 120-minute soak | **NOT_RUN** (time and machine memory pressure; the 30-minute run found a defect that was then fixed, so a clean long run on the fixed build is still owed) |
+| 100,000-order and 500,000-order datasets | **NOT_RUN** (the scaled generator `dashboard-data` with 5x counts was prepared but not executed; 20,183 orders remain the largest verified set) |
+| 5-15 minute open-loop at 100/s distributed and 60/s hot | **NOT_RUN** |
+| Final load, stress, spike and recovery set on the final revision | **NOT_RUN**; Round 1 and 2 measurements stand as historical, on earlier revisions |
+| Browser memory, interaction latency, administration routes, backend under load for the Angular measurements | **NOT_TESTED** |
+| Normal (default) rate-limit workload on the final build | **NOT_RUN** (Round 2 verified the policies and the trusted-proxy behaviour) |
+| Full browser suite on all projects | A Chromium subset ran (see below); Firefox, WebKit, the screenshots and the remaining admin suites were not re-run |
+| Second independent review of the Round 3 changes (outbox claim, order-list rewrite, exception handler, frontend changes) | **NOT DONE**: only the Round 1-2 review was independent; Round 3 changes have had self-review only |
+
+### 14.12 Readiness verdicts after Round 3
+
+| Area | Verdict | Basis |
+|---|---|---|
+| Functional completeness | PASS | 483 backend tests, 249 frontend tests, lint clean, production build; Chromium subset below |
+| Performance | PARTIAL | Reads and checkout meet targets at moderate load (Round 2); mobile LCP/TBT unmet (accepted limitation); order lists under saturating load unmet (p95 1.2 s); stalls found and reduced, not proven gone |
+| Security | PARTIAL | No vulnerable .NET packages; SE-001 (dev tooling `tar`) open by owner exception; `semver` moderate in build tooling; no external pen test |
+| Data integrity | PASS | 33/33 rules after every workload (soak, multi-instance, 5-minute open loop); exact oversell and coupon limits across two instances; concurrency tests |
+| Scalability | PARTIAL | Two-instance correctness verified; caches and rate limits are per process (staleness up to 10 s and 30 s); e-mail outbox fixed (R3-01); no load balancer or distributed cache tested |
+| GitHub publication | NOT DECIDED by this audit | Unchanged from Stage 09 (owner's repository review pending); nothing pushed |
+| Public deployment | **NOT READY** | SE-001, mobile LCP/TBT, real-host measurements, secrets and mail delivery still open |
+
+### 14.13 Final regression on the working tree (not yet committed at the time of writing; base `4eb9071` plus the changes listed)
+
+| Suite | Result |
+|---|---|
+| Backend unit | 44 passed |
+| Backend integration | 439 passed after updating the dashboard command budget (12 to 13; the first full run failed exactly that one assertion, deterministic, caused by the order-list change) |
+| Frontend unit (Vitest) | 249 passed (40 files) |
+| Frontend lint | clean |
+| Frontend production build | succeeds (initial 417 kB raw, 104 kB gzip) |
+| Browser, Chromium subset (auth, auth layout, storefront, responsive, accessibility, catalog journey and languages, cart, checkout, account, reflow) | **180 passed, 0 failed** (9.6 min, one worker); includes the RTL and accessibility suites. Firefox, WebKit and the administration suites were not re-run |
+| Reconciliation | 33/33 after the multi-instance run and after the 5-minute open loop |
+| Dependency audits | .NET: none vulnerable; e2e: 0; frontend: SE-001 and one moderate `semver` (section 14.8) |
+
+Charts: the Round 2 and Round 3 charts were **not regenerated** in this round (`tools/performance/make-charts.mjs` was not re-run); the raw data they need are in `raw/`.

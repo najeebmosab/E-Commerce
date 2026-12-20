@@ -277,16 +277,19 @@ internal sealed class OrderService(
     {
         var mine = db.Orders.AsNoTracking().Where(o => o.CustomerId == caller.UserId);
         var total = await mine.CountAsync(cancellationToken);
-        var rows = await mine.OrderByDescending(o => o.PlacedAtUtc).ThenByDescending(o => o.Id)
-            .Skip((query.Page - 1) * query.PageSize).Take(query.PageSize)
+        // Page on the narrow key first, then read the page's rows (see AdminOrderService.ListAsync for why).
+        var ids = await mine.OrderByDescending(o => o.PlacedAtUtc).ThenByDescending(o => o.Id)
+            .Skip((query.Page - 1) * query.PageSize).Take(query.PageSize).Select(o => o.Id).ToListAsync(cancellationToken);
+        var found = await db.Orders.AsNoTracking().Where(o => ids.Contains(o.Id))
             .Select(o => new
             {
-                o.OrderNumber, o.Status, o.PaymentStatus, o.PaymentMethod, o.PlacedAtUtc, o.GrandTotal,
+                o.Id, o.OrderNumber, o.Status, o.PaymentStatus, o.PaymentMethod, o.PlacedAtUtc, o.GrandTotal,
                 Count = o.Items.Sum(i => i.Quantity),
                 First = o.Items.OrderBy(i => i.Id).Select(i => new { i.ProductNameEn, i.ProductNameAr, i.ProductNameHe, i.ImageStorageKey })
                     .FirstOrDefault(),
             })
             .ToListAsync(cancellationToken);
+        var rows = ids.Join(found, id => id, r => r.Id, (_, r) => r).ToList();
         var items = rows.Select(r => new OrderSummary(
             r.OrderNumber, r.Status, r.PaymentStatus, r.PaymentMethod, r.PlacedAtUtc, r.GrandTotal, r.Count,
             r.First is null ? "" : OrderReader.Pick(language, r.First.ProductNameEn, r.First.ProductNameAr, r.First.ProductNameHe)!,

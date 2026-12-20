@@ -46,13 +46,18 @@ internal sealed class AdminOrderService(
         }
 
         var total = await found.CountAsync(cancellationToken);
-        var items = await found.OrderByDescending(o => o.PlacedAtUtc).ThenByDescending(o => o.Id)
-            .Skip((query.Page - 1) * query.PageSize).Take(query.PageSize)
-            .Select(o => new AdminOrderSummary(
+        // The page is chosen on the narrow key first (a sort of ids), then its rows are read. Sorting the finished rows made
+        // the server ask for a memory grant of up to 387 MB per request (performance audit round 3), and a few of them
+        // at once stalled every other query waiting for memory.
+        var ids = await found.OrderByDescending(o => o.PlacedAtUtc).ThenByDescending(o => o.Id)
+            .Skip((query.Page - 1) * query.PageSize).Take(query.PageSize).Select(o => o.Id).ToListAsync(cancellationToken);
+        var rows = await db.Orders.AsNoTracking().Where(o => ids.Contains(o.Id))
+            .Select(o => new { o.Id, Summary = new AdminOrderSummary(
                 o.OrderNumber, o.CustomerName, o.CustomerEmail, o.Status, o.PaymentStatus, o.PaymentMethod, o.PlacedAtUtc,
                 o.GrandTotal,
-                db.PaymentAttempts.Any(a => a.OrderId == o.Id && a.NeedsRefund && !db.Refunds.Any(r => r.PaymentAttemptId == a.Id))))
+                db.PaymentAttempts.Any(a => a.OrderId == o.Id && a.NeedsRefund && !db.Refunds.Any(r => r.PaymentAttemptId == a.Id))) })
             .ToListAsync(cancellationToken);
+        var items = ids.Join(rows, id => id, r => r.Id, (_, r) => r.Summary).ToList();
         return new AdminOrderPage(items, query.Page, query.PageSize, total, (total + query.PageSize - 1) / query.PageSize);
     }
 
