@@ -1,0 +1,73 @@
+{
+  "run": "8ksmab",
+  "clients": 150,
+  "shoppers": 30,
+  "config": "shipped rate limits (nothing overridden); trusted proxy = loopback",
+  "phases": {
+    "P1_independent_clients": {
+      "clients": 150,
+      "perClientPerMinute": 240,
+      "requests": 36000,
+      "rps": 600,
+      "status": {
+        "200": 36000
+      },
+      "p50": 28,
+      "p95": 62,
+      "p99": 133
+    },
+    "P2_offender_20rps_for_20s": {
+      "requests": 400,
+      "status": {
+        "200": 300,
+        "429": 100
+      },
+      "retryAfterSeen": true
+    },
+    "P2_bystander_at_same_time": {
+      "requests": 40,
+      "status": {
+        "200": 40
+      },
+      "p50": 3,
+      "p95": 73,
+      "p99": 90
+    },
+    "P3_offender_after_window": {
+      "status": {
+        "200": 5
+      }
+    },
+    "P4_login_limit": {
+      "sameEmailAttempts": {
+        "401": 5,
+        "429": 3
+      },
+      "sameAddressOtherEmail": 200,
+      "otherAddress": 200
+    },
+    "P5_normal_shopping": {
+      "shoppers": 30,
+      "completedFlows": 30,
+      "setupFailures": [],
+      "ordersCreated": 30,
+      "requestStatus": {
+        "200": 150,
+        "201": 90
+      },
+      "flowMs": {
+        "p50": 10218,
+        "p95": 11926,
+        "p99": 12249
+      }
+    },
+    "P6_forged_headers_untrusted_api": {
+      "requests": 400,
+      "status": {
+        "200": 300,
+        "429": 100
+      },
+      "note": "distinct forged X-Forwarded-For on every request; the API has no trusted proxy"
+    }
+  }
+}

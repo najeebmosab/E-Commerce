@@ -1,0 +1,85 @@
+{
+ "url": "http://localhost:4300/",
+ "formFactor": "mobile",
+ "runs": 5,
+ "tag": "r5-csr-home",
+ "at": "2026-12-20T20:23:38.992Z",
+ "median": {
+  "lcp": 4537.67,
+  "fcp": 3720.753,
+  "tbt": 397.5,
+  "cls": 0,
+  "ttfb": 3.317,
+  "si": 3720.753,
+  "score": 0.66,
+  "bytes": 528840,
+  "requests": 58
+ },
+ "rows": [
+  {
+   "lcp": 4668.494499999999,
+   "fcp": 3808.2325,
+   "tbt": 446.68450000000144,
+   "cls": 0.01928462953003851,
+   "ttfb": 4.0520000000000005,
+   "si": 3808.2325,
+   "score": 0.63,
+   "bytes": 529293,
+   "requests": 61,
+   "lcpElement": "<img _ngcontent-ng-c3268662759=\"\" src=\"images/auth-hero.webp\" width=\"900\" height=\"660\" fetchpriority=\"high\" alt=\"A dome ",
+   "bench": 1101.5
+  },
+  {
+   "lcp": 4537.67,
+   "fcp": 3720.7525,
+   "tbt": 397.4999999999984,
+   "cls": 0,
+   "ttfb": 3.059,
+   "si": 3720.7525,
+   "score": 0.66,
+   "bytes": 528840,
+   "requests": 58,
+   "lcpElement": "<img _ngcontent-ng-c3268662759=\"\" src=\"images/auth-hero.webp\" width=\"900\" height=\"660\" fetchpriority=\"high\" alt=\"A dome ",
+   "bench": 1297.5
+  },
+  {
+   "lcp": 4582.215000000001,
+   "fcp": 3749.66125,
+   "tbt": 445.0000000000018,
+   "cls": 0,
+   "ttfb": 3.6630000000000003,
+   "si": 3749.66125,
+   "score": 0.64,
+   "bytes": 528840,
+   "requests": 58,
+   "lcpElement": "<img _ngcontent-ng-c3268662759=\"\" src=\"images/auth-hero.webp\" width=\"900\" height=\"660\" fetchpriority=\"high\" alt=\"A dome ",
+   "bench": 1309
+  },
+  {
+   "lcp": 4459.540000000001,
+   "fcp": 3709.9049999999997,
+   "tbt": 232.5,
+   "cls": 0.01981297554456012,
+   "ttfb": 2.797999999999999,
+   "si": 3709.9049999999997,
+   "score": 0.72,
+   "bytes": 529293,
+   "requests": 61,
+   "lcpElement": "<img _ngcontent-ng-c3268662759=\"\" src=\"images/auth-hero.webp\" width=\"900\" height=\"660\" fetchpriority=\"high\" alt=\"A dome ",
+   "bench": 1287
+  },
+  {
+   "lcp": 4511.345,
+   "fcp": 3704.758750000001,
+   "tbt": 359,
+   "cls": 0,
+   "ttfb": 3.3169999999999993,
+   "si": 3704.758750000001,
+   "score": 0.67,
+   "bytes": 528810,
+   "requests": 58,
+   "lcpElement": "<img _ngcontent-ng-c3268662759=\"\" src=\"images/auth-hero.webp\" width=\"900\" height=\"660\" fetchpriority=\"high\" alt=\"A dome ",
+   "bench": 1300.5
+  }
+ ]
+}

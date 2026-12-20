@@ -1,0 +1,59 @@
+{
+ "url": "http://localhost:4300/",
+ "formFactor": "desktop",
+ "runs": 3,
+ "tag": "r5-csr-home-d",
+ "at": "2026-12-20T20:26:43.397Z",
+ "median": {
+  "lcp": 1299,
+  "fcp": 986.5,
+  "tbt": 15,
+  "cls": 0.041,
+  "ttfb": 2.931,
+  "si": 986.5,
+  "score": 0.95,
+  "bytes": 528840,
+  "requests": 58
+ },
+ "rows": [
+  {
+   "lcp": 1011.35175,
+   "fcp": 814.19875,
+   "tbt": 19.500000000000114,
+   "cls": 0.04144379170356323,
+   "ttfb": 2.930999999999999,
+   "si": 814.19875,
+   "score": 0.98,
+   "bytes": 528840,
+   "requests": 58,
+   "lcpElement": "<img _ngcontent-ng-c3268662759=\"\" src=\"images/auth-hero.webp\" width=\"900\" height=\"660\" fetchpriority=\"high\" alt=\"A dome ",
+   "bench": 1281.5
+  },
+  {
+   "lcp": 1303,
+   "fcp": 1001,
+   "tbt": 15,
+   "cls": 0.04144379170356323,
+   "ttfb": 3.4770000000000003,
+   "si": 1001,
+   "score": 0.95,
+   "bytes": 528840,
+   "requests": 58,
+   "lcpElement": "<img _ngcontent-ng-c3268662759=\"\" src=\"images/auth-hero.webp\" width=\"900\" height=\"660\" fetchpriority=\"high\" alt=\"A dome ",
+   "bench": 1307
+  },
+  {
+   "lcp": 1299,
+   "fcp": 986.5,
+   "tbt": 12,
+   "cls": 0.04144379170356323,
+   "ttfb": 2.4189999999999987,
+   "si": 986.5,
+   "score": 0.95,
+   "bytes": 529293,
+   "requests": 61,
+   "lcpElement": "<img _ngcontent-ng-c3268662759=\"\" src=\"images/auth-hero.webp\" width=\"900\" height=\"660\" fetchpriority=\"high\" alt=\"A dome ",
+   "bench": 1151.5
+  }
+ ]
+}

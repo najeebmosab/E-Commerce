@@ -1,0 +1,42 @@
+{
+ "at": "2026-12-20T21:29:47.637Z",
+ "database": "ECommerce_Test_PerfAudit",
+ "instances": [
+  "localhost:5090",
+  "localhost:5091"
+ ],
+ "session": {
+  "tokenFromAUsedOnB": 200,
+  "cookieFromARefreshedOnB": 200,
+  "oldCookieThenRefreshedOnA": 409,
+  "newCookieFromBUsedOnA": 200
+ },
+ "stockSet": 25,
+ "oversell": {
+  "stock": 25,
+  "buyers": 60,
+  "outcomes": {
+   "201": 25,
+   "409:out_of_stock": 35
+  },
+  "created": 25,
+  "stockAfter": 0
+ },
+ "coupon": {
+  "limit": 10,
+  "buyers": 40,
+  "outcomes": {
+   "201": 10,
+   "409:coupon_unavailable": 30
+  },
+  "redeemedInDb": 10
+ },
+ "cache": {
+  "priceUpdate": 200,
+  "oldPrice": 280,
+  "newPrice": 281.5,
+  "instanceThatWroteShowsNewAtOnce": true,
+  "otherInstanceShowsNewAfterMs": 9669,
+  "note": "bounded by Catalog:CacheSeconds (10 s default); invalidation does not cross processes"
+ }
+}

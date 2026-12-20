@@ -98,7 +98,7 @@ for (const rate of RATES) {
     freeMb: Math.round(os.freemem() / 1048576) };
   lvl.stable = unexpected / Math.max(1, st.offered) < 0.001 && st.generatorDropped === 0 && lvl.placeOrderMs.p95 <= 1000 && st.created >= 0.98 * st.offered;
   levels.push(lvl); console.log(JSON.stringify({ rate, ...lvl }));
-  if (!lvl.stable && (unexpected > 0 || st.created < 0.9 * st.offered)) { console.log('level not stable; stopping the ramp'); break; }
+  if (!lvl.stable && (unexpected > 0 || st.created < 0.9 * st.offered) && !process.argv.includes('--continue')) { console.log('level not stable; stopping the ramp'); break; }
   await sleep(5000);
 }
 guard.stop();

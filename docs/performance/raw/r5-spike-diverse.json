@@ -1,0 +1,228 @@
+{
+ "at": "2026-12-20T21:39:07.973Z",
+ "base": "http://localhost:5090/",
+ "mix": "diverse",
+ "cores": 8,
+ "results": [
+  {
+   "vus": 10,
+   "seconds": 20,
+   "requests": 7632,
+   "ok": 7632,
+   "rps": 381,
+   "okRps": 381,
+   "errorRate": 0,
+   "status": {
+    "200": 7632
+   },
+   "p50": 26.9,
+   "p95": 62.5,
+   "p99": 79.6,
+   "max": 520.6,
+   "apiCpuPct": 24.6,
+   "apiRssMb": 339,
+   "genCpuPct": 3.1,
+   "genLagP99ms": 21.8,
+   "minFreeMb": 2240,
+   "mbps": 1.6,
+   "scenarios": {
+    "product detail": {
+     "n": 1484,
+     "p50": 0.9,
+     "p95": 2.6
+    },
+    "store": {
+     "n": 1536,
+     "p50": 0.9,
+     "p95": 2
+    },
+    "search (unique key)": {
+     "n": 1532,
+     "p50": 30,
+     "p95": 51.1
+    },
+    "product list (unique key)": {
+     "n": 3080,
+     "p50": 46.4,
+     "p95": 70.4
+    }
+   }
+  },
+  {
+   "vus": 400,
+   "seconds": 21,
+   "requests": 7628,
+   "ok": 7628,
+   "rps": 359,
+   "okRps": 359,
+   "errorRate": 0,
+   "status": {
+    "200": 7628
+   },
+   "p50": 1556.5,
+   "p95": 1978.1,
+   "p99": 2698.4,
+   "max": 3325.2,
+   "apiCpuPct": 27,
+   "apiRssMb": 542,
+   "genCpuPct": 3.5,
+   "genLagP99ms": 25,
+   "minFreeMb": 2018,
+   "mbps": 1.5,
+   "scenarios": {
+    "store": {
+     "n": 1517,
+     "p50": 1.3,
+     "p95": 415.2
+    },
+    "product detail": {
+     "n": 1561,
+     "p50": 1.4,
+     "p95": 2286
+    },
+    "search (unique key)": {
+     "n": 1468,
+     "p50": 1660.1,
+     "p95": 1851.7
+    },
+    "product list (unique key)": {
+     "n": 3082,
+     "p50": 1736.2,
+     "p95": 2270.8
+    }
+   }
+  },
+  {
+   "vus": 10,
+   "seconds": 20,
+   "requests": 7611,
+   "ok": 7611,
+   "rps": 380,
+   "okRps": 380,
+   "errorRate": 0,
+   "status": {
+    "200": 7611
+   },
+   "p50": 28,
+   "p95": 61.9,
+   "p99": 75.1,
+   "max": 182.2,
+   "apiCpuPct": 23.9,
+   "apiRssMb": 390,
+   "genCpuPct": 2.9,
+   "genLagP99ms": 21.4,
+   "minFreeMb": 2077,
+   "mbps": 1.6,
+   "scenarios": {
+    "store": {
+     "n": 1544,
+     "p50": 0.8,
+     "p95": 1.8
+    },
+    "product detail": {
+     "n": 1520,
+     "p50": 0.8,
+     "p95": 2.7
+    },
+    "search (unique key)": {
+     "n": 1539,
+     "p50": 31.6,
+     "p95": 51.2
+    },
+    "product list (unique key)": {
+     "n": 3008,
+     "p50": 48.8,
+     "p95": 68.5
+    }
+   }
+  },
+  {
+   "vus": 1000,
+   "seconds": 23,
+   "requests": 8655,
+   "ok": 8655,
+   "rps": 383,
+   "okRps": 383,
+   "errorRate": 0,
+   "status": {
+    "200": 8655
+   },
+   "p50": 3512.2,
+   "p95": 4389.6,
+   "p99": 4784.4,
+   "max": 5831.2,
+   "apiCpuPct": 28.9,
+   "apiRssMb": 650,
+   "genCpuPct": 3.8,
+   "genLagP99ms": 34.6,
+   "minFreeMb": 2054,
+   "mbps": 1.6,
+   "scenarios": {
+    "store": {
+     "n": 1740,
+     "p50": 1.5,
+     "p95": 1593.6
+    },
+    "product list (unique key)": {
+     "n": 3497,
+     "p50": 4007.2,
+     "p95": 4453.7
+    },
+    "search (unique key)": {
+     "n": 1704,
+     "p50": 3922.2,
+     "p95": 4358.5
+    },
+    "product detail": {
+     "n": 1714,
+     "p50": 3.6,
+     "p95": 3614.1
+    }
+   }
+  },
+  {
+   "vus": 10,
+   "seconds": 20,
+   "requests": 8086,
+   "ok": 8086,
+   "rps": 404,
+   "okRps": 404,
+   "errorRate": 0,
+   "status": {
+    "200": 8086
+   },
+   "p50": 25.4,
+   "p95": 60.5,
+   "p99": 72.2,
+   "max": 118,
+   "apiCpuPct": 25.3,
+   "apiRssMb": 397,
+   "genCpuPct": 2.9,
+   "genLagP99ms": 21.4,
+   "minFreeMb": 2081,
+   "mbps": 1.6,
+   "scenarios": {
+    "product detail": {
+     "n": 1606,
+     "p50": 0.8,
+     "p95": 2.5
+    },
+    "store": {
+     "n": 1670,
+     "p50": 0.8,
+     "p95": 1.8
+    },
+    "search (unique key)": {
+     "n": 1647,
+     "p50": 29.5,
+     "p95": 49.8
+    },
+    "product list (unique key)": {
+     "n": 3163,
+     "p50": 45.1,
+     "p95": 67.8
+    }
+   }
+  }
+ ]
+}

@@ -40,4 +40,4 @@ createServer((incoming, response) => {
   const body = readFileSync(file);
   response.writeHead(200, { 'Content-Type': type, ...(zip ? { 'Content-Encoding': 'gzip' } : {}) });
   response.end(zip ? gzipSync(body) : body);
-}).listen(4300, '127.0.0.1');
+}).listen(Number(process.env.PORT ?? 4300), '127.0.0.1');
