@@ -38,7 +38,7 @@ const variantIds = [];
 for (let page = 1; variantIds.length < NVAR; page++) {
   const r = await call('GET', `admin/inventory?pageSize=100&page=${page}`, null, adminToken);
   const items = r.json?.items ?? []; if (!items.length) break;
-  for (const it of items) if (variantIds.length < NVAR) variantIds.push(it.id);
+  for (const it of items) if (variantIds.length < NVAR) variantIds.push(it.variantId);
 }
 const hot = variantIds.slice(0, 3);
 for (const id of (MODE === 'hot' ? hot : variantIds)) {

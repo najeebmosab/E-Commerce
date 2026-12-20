@@ -163,3 +163,28 @@ Cache disabled but with the tested query shape unchanged: 1 admin p95 183 ms (no
 | Refresh chain (8 workers rotating their own cookies) | 658/s, p50 11 ms, p95 19 ms, 9,869×200 |
 
 PF-001 conclusion: a sign-in costs ≈0.2 core-seconds (password hashing is deliberate; 4 shared cores give ~18 sign-ins/s). Not changed, and it must not be: the hashing strength is a security requirement. Sign-in is therefore the cheapest CPU-exhaustion target on the site; the 300/min and per-endpoint `Login` limiter is its protection (use normal limits in production). Informational: lockout means an attacker can lock a known account (standard trade-off). Not tested: permission change during an active session, concurrent token expiry in a browser.
+
+---
+
+## 13. Round 2 — sustained order throughput (open loop), endurance with token refresh, consistent volume data, cache race
+
+**Environment/limits:** same laptop, `ECommerce_Test_PerfAudit`, RAW (all per-endpoint limits relaxed — the correct kebab-case names such as `place-order`; the earlier `PlaceOrder` spelling never applied). Tool `orders-openloop.mjs`: orders *arrive* at a fixed rate; each = add to cart + quote + place order, Cash on Delivery, unique idempotency keys, 30 s per level. Raw: `raw/orders-openloop-*.json`.
+
+| Mode | Offered/s | Created/s | Place-order p95 | Flow p95 | Dropped by generator | Unexpected errors | Stable |
+|---|---|---|---|---|---|---|---|
+| spread over 150 variants | 1–60 | = offered | 21–31 ms | 37–79 ms | 0 | 0 | yes |
+| spread | 100 | 99.8 | 124 ms | 274 ms | 0 | 0 | yes (p99 flow 668 ms) |
+| spread | 150 | 143 | 952 ms | 1,979 ms | 94 (pool of 250 exhausted) | 0 | no |
+| spread | 200 | 129 | 1,308 ms | 2,748 ms | 2,007 | 0 | no (saturated) |
+| 3 hot variants | 20, 60 | = offered | 21–26 ms | 38–45 ms | 0 | 0 | yes |
+| 3 hot variants | 100 | 85 | 2,708 ms | 4,002 ms | 345 | 0 | no |
+
+**Classification:** maximum *sustained* (30 s per level) order rate meeting the checkout p95 ≤ 1 s target: **≈100/s spread, ≈60/s on hot variants** (hot rows serialise on the same stock rows); saturation near 130–145/s. The earlier 105–121/s was a burst figure and stays one. 30-second levels are not an endurance proof; hardware is shared with the generator; Cash on Delivery only (no payment gateway path). No business rejections or 5xx at any level. Reconciliation after all open-loop runs: see `raw/reconcile-perfaudit-after-openloop.txt`.
+
+**Endurance with token refresh (`mixed.mjs` fixed: refresh before expiry, one refresh at a time per session, one retry after 401, seeded RNG):** 13 min, 30 VUs, access tokens live 10 min: 8 sessions → 8 refreshes, 0 failures, 0 retries after 401. 1.29 M visitor requests 100 % 200; admin 32,760 × 200 (dashboard p95 18.6 ms with the cache); 910 orders placed; customers 4,643 × 429 from a per-endpoint limit (by design, reported apart). This validates the harness' authentication lifecycle only; the 30/60/120-minute runs were **not** repeated.
+
+**Cache invalidation race:** the public catalog cache key now carries a write-version read at request start (a read that began before a write can only store under the old key). `races-cache.mjs` (150 admin price changes, 16 background readers, 8 fresh reads after each): 0 stale reads — but the control build (tag eviction only) also showed 0, so this test did **not** discriminate; the guarantee rests on the key design. Maximum staleness otherwise = TTL (10 s) for writes the API does not see (background expiry sweep).
+
+**Volume data:** `volume-consistency.sql` completes the synthetic orders (history, invoices, applied charges, stock-movement chains; stock raised only where a chain would dip below zero). PerfVolume (20,183 orders) now reconciles **33/33** (`raw/reconcile-perfvolume-after-consistency.txt`). Only 20k orders verified; the 100k/500k levels were not attempted.
+
+**Also changed:** `StorefrontService.SearchAsync` no longer throws if a product loses its last active variant between its two queries (O1 review finding).

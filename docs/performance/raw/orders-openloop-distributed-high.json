@@ -1,0 +1,74 @@
+{
+ "at": "2026-12-20T12:03:13.881Z",
+ "mode": "distributed",
+ "seconds": 30,
+ "pool": 250,
+ "levels": [
+  {
+   "offeredPerSec": 100.03,
+   "createdPerSec": 99.83,
+   "offered": 3001,
+   "created": 3001,
+   "generatorDropped": 0,
+   "business": {},
+   "unexpected": {},
+   "maxInflight": 59,
+   "checkoutFlowMs": {
+    "p50": 38,
+    "p95": 274,
+    "p99": 668
+   },
+   "placeOrderMs": {
+    "p50": 21,
+    "p95": 124,
+    "p99": 367
+   },
+   "freeMb": 1870,
+   "stable": true
+  },
+  {
+   "offeredPerSec": 150.03,
+   "createdPerSec": 142.99,
+   "offered": 4501,
+   "created": 4407,
+   "generatorDropped": 94,
+   "business": {},
+   "unexpected": {},
+   "maxInflight": 250,
+   "checkoutFlowMs": {
+    "p50": 181,
+    "p95": 1979,
+    "p99": 2319
+   },
+   "placeOrderMs": {
+    "p50": 97,
+    "p95": 952,
+    "p99": 1312
+   },
+   "freeMb": 1900,
+   "stable": false
+  },
+  {
+   "offeredPerSec": 200.07,
+   "createdPerSec": 129.28,
+   "offered": 6002,
+   "created": 3995,
+   "generatorDropped": 2007,
+   "business": {},
+   "unexpected": {},
+   "maxInflight": 250,
+   "checkoutFlowMs": {
+    "p50": 1743,
+    "p95": 2748,
+    "p99": 3229
+   },
+   "placeOrderMs": {
+    "p50": 815,
+    "p95": 1308,
+    "p99": 1803
+   },
+   "freeMb": 1851,
+   "stable": false
+  }
+ ]
+}

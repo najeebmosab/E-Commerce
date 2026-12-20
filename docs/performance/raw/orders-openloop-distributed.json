@@ -1,0 +1,140 @@
+{
+ "at": "2026-12-20T12:00:43.687Z",
+ "mode": "distributed",
+ "seconds": 30,
+ "pool": 150,
+ "levels": [
+  {
+   "offeredPerSec": 1.03,
+   "createdPerSec": 1.03,
+   "offered": 31,
+   "created": 31,
+   "generatorDropped": 0,
+   "business": {},
+   "unexpected": {},
+   "maxInflight": 1,
+   "checkoutFlowMs": {
+    "p50": 40,
+    "p95": 79,
+    "p99": 972
+   },
+   "placeOrderMs": {
+    "p50": 18,
+    "p95": 29,
+    "p99": 658
+   },
+   "freeMb": 1808,
+   "stable": true
+  },
+  {
+   "offeredPerSec": 5.03,
+   "createdPerSec": 5.02,
+   "offered": 151,
+   "created": 151,
+   "generatorDropped": 0,
+   "business": {},
+   "unexpected": {},
+   "maxInflight": 1,
+   "checkoutFlowMs": {
+    "p50": 44,
+    "p95": 73,
+    "p99": 85
+   },
+   "placeOrderMs": {
+    "p50": 19,
+    "p95": 29,
+    "p99": 36
+   },
+   "freeMb": 1965,
+   "stable": true
+  },
+  {
+   "offeredPerSec": 10.03,
+   "createdPerSec": 9.99,
+   "offered": 301,
+   "created": 301,
+   "generatorDropped": 0,
+   "business": {},
+   "unexpected": {},
+   "maxInflight": 2,
+   "checkoutFlowMs": {
+    "p50": 44,
+    "p95": 77,
+    "p99": 86
+   },
+   "placeOrderMs": {
+    "p50": 21,
+    "p95": 33,
+    "p99": 42
+   },
+   "freeMb": 2024,
+   "stable": true
+  },
+  {
+   "offeredPerSec": 20.03,
+   "createdPerSec": 19.99,
+   "offered": 601,
+   "created": 601,
+   "generatorDropped": 0,
+   "business": {},
+   "unexpected": {},
+   "maxInflight": 3,
+   "checkoutFlowMs": {
+    "p50": 32,
+    "p95": 48,
+    "p99": 82
+   },
+   "placeOrderMs": {
+    "p50": 17,
+    "p95": 26,
+    "p99": 39
+   },
+   "freeMb": 2011,
+   "stable": true
+  },
+  {
+   "offeredPerSec": 40.03,
+   "createdPerSec": 39.94,
+   "offered": 1201,
+   "created": 1201,
+   "generatorDropped": 0,
+   "business": {},
+   "unexpected": {},
+   "maxInflight": 5,
+   "checkoutFlowMs": {
+    "p50": 27,
+    "p95": 37,
+    "p99": 49
+   },
+   "placeOrderMs": {
+    "p50": 15,
+    "p95": 21,
+    "p99": 25
+   },
+   "freeMb": 1947,
+   "stable": true
+  },
+  {
+   "offeredPerSec": 60.07,
+   "createdPerSec": 59.91,
+   "offered": 1802,
+   "created": 1802,
+   "generatorDropped": 0,
+   "business": {},
+   "unexpected": {},
+   "maxInflight": 6,
+   "checkoutFlowMs": {
+    "p50": 30,
+    "p95": 55,
+    "p99": 77
+   },
+   "placeOrderMs": {
+    "p50": 17,
+    "p95": 31,
+    "p99": 43
+   },
+   "freeMb": 1992,
+   "stable": true
+  }
+ ]
+}
