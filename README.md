@@ -93,6 +93,7 @@ Before the first `database update`, check that no other project already uses a d
 | `Auth:SigningKey` | Always | Base64 key, at least 32 bytes; the API will not start without it |
 | `Payments:GatewaySecret` | Always | At least 32 characters; the API will not start without it |
 | `Bootstrap:AdminEmail`, `Bootstrap:AdminPassword` | Only for `seed-admin` | See below; remove the password afterwards |
+| `ForwardedHeaders:KnownProxies`, `ForwardedHeaders:KnownNetworks` | Behind a reverse proxy | Comma separated proxy addresses / CIDR ranges whose `X-Forwarded-For` and `X-Forwarded-Proto` are trusted (one hop). Unset = headers ignored and every visitor of the proxy shares one rate-limit partition. |
 | `Payments:SimulatorEnabled` | Development only | On in `appsettings.Development.json`; **the API refuses to start with it on in Production** |
 | `Email:Folder`, `Storage:Folder` | Optional | Where `.eml` files and uploaded pictures go (defaults under `App_Data/`) |
 | `Cors:AllowedOrigins`, `Auth:PublicBaseUrl`, `Payments:PublicBaseUrl` | Per environment | Set for development in `appsettings.Development.json` |

@@ -32,6 +32,7 @@ builder.Logging.AddJsonConsole(console =>
 
 builder.Services.AddApplication().AddInfrastructure(builder.Configuration);
 builder.Services.AddApiErrors();
+builder.Services.AddTrustedForwardedHeaders(builder.Configuration);
 builder.Services.AddApiAuthentication(builder.Configuration);
 builder.Services.AddSingleton<EndpointRateLimiters>();
 builder.Services.AddControllers().AddJsonOptions(json =>
@@ -163,6 +164,7 @@ if (args is ["expand-demo", ..])
     return;
 }
 
+app.UseTrustedForwardedHeaders();
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseMiddleware<RequestLoggingMiddleware>();
 app.UseMiddleware<SecurityHeadersMiddleware>();

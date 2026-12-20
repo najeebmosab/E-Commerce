@@ -1,0 +1,13 @@
+Live check, real Kestrel on 127.0.0.1:5090 (not TestServer), RateLimiting:PermitsPerMinute=5, GET /api/v1/store x8 with
+a different X-Forwarded-For per request (203.0.113.1..8). Revision: working tree after 52b52cc. 2026-12-20.
+
+B  ForwardedHeaders:KnownProxies=127.0.0.1      : 200 200 200 200 200 200 200 200   (8 clients, 8 partitions)
+   forged chain "198.51.100.N, 203.0.113.250"   : 200 200 200 200 200 429 429       (ForwardLimit=1: only the hop the proxy appended counts)
+C  KnownProxies=10.9.9.9 (caller not trusted)   : 200 200 200 200 200 429 429 429   (header ignored, one shared partition)
+   forged chain                                 : 200 200 200 200 200 429 429
+D  KnownNetworks=127.0.0.0/8                    : 200 200 200 200 200 200 200 200
+   forged chain                                 : 200 200 200 200 200 429 429
+A  no configuration (default)                    : 200 200 200 200 200 429 429 429   (earlier run; header ignored)
+
+Note: this proves the header handling and partitioning with simulated proxy headers from one machine; it is NOT a distributed
+load test. A first attempt with KnownProxies=127.0.0.1 while the client used "localhost" (::1) correctly did not match.
