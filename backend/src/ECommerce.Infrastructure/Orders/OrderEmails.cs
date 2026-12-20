@@ -94,15 +94,18 @@ internal static class OrderEmailText
 
 /// <summary>
 /// Sends the pending order messages (D2): each is written to the local .eml folder by the development sender. A
-/// message is tried again later if writing fails, and given up after five tries. One instance is assumed: two running
-/// together could write the same message twice (harmless for files, to be revisited with a real mail provider).
+/// message is tried again later if writing fails, and given up after five tries (a take counts as a try). Delivery is
+/// AT LEAST ONCE, not exactly once: a message is taken with a lease so two instances do not write it at the same time,
+/// but it can still be written twice if the process stops after sending and before recording it, if a send outlives the
+/// lease, or if recording fails. Exactly-once delivery would need a provider-side idempotency key (the message Id) and
+/// a recipient that deduplicates; the development sender writes a file, where a duplicate is a second file.
 /// </summary>
 public sealed partial class OrderEmailService(
     IServiceScopeFactory scopes, TimeProvider clock, IConfiguration configuration, ILogger<OrderEmailService> logger)
     : BackgroundService
 {
     public const string IntervalKey = "Email:OutboxSweepSeconds";
-    private static readonly TimeSpan ClaimLease = TimeSpan.FromMinutes(2);
+    private static readonly TimeSpan ClaimLease = TimeSpan.FromMinutes(5);
     private const int BatchSize = 20;
     private const int MaxAttempts = 5;
 
@@ -144,42 +147,58 @@ public sealed partial class OrderEmailService(
         var written = 0;
         foreach (var message in due)
         {
-            // Another instance may be sweeping the same outbox: take the message first, with a short lease on its next
-            // attempt time (no new column). The instance whose update changes a row writes it; the others skip it. If this
-            // instance stops before it finishes, the message is tried again when the lease ends.
+            // Another instance may be sweeping the same outbox: take the message first, with a lease on its next attempt time
+            // (no new column). The lease starts when the message is taken, not when the sweep began, and the take counts as
+            // an attempt, so a message that crashes the process or never returns still reaches Failed. The instance whose
+            // update changes a row writes the message; the others skip it.
             var dueAt = message.NextAttemptAtUtc;
+            var leaseEnds = clock.GetUtcNow().UtcDateTime + ClaimLease;
             var taken = await db.EmailOutbox
                 .Where(m => m.Id == message.Id && m.Status == EmailStatus.Pending && m.NextAttemptAtUtc == dueAt)
-                .ExecuteUpdateAsync(set => set.SetProperty(m => m.NextAttemptAtUtc, now + ClaimLease), cancellationToken);
+                .ExecuteUpdateAsync(set => set.SetProperty(m => m.NextAttemptAtUtc, leaseEnds)
+                    .SetProperty(m => m.AttemptCount, m => m.AttemptCount + 1), cancellationToken);
             if (taken == 0)
             {
                 continue;
             }
 
+            var attempts = message.AttemptCount + 1;
+            string? error = null;
             try
             {
                 var order = await db.Orders.AsNoTracking().Include(o => o.Items)
                     .SingleAsync(o => o.Id == message.OrderId, cancellationToken);
                 await sender.SendAsync(OrderEmailText.Compose(order, message.Type, baseUrl), cancellationToken);
-                message.Status = EmailStatus.Sent;
-                message.SentAtUtc = now;
-                message.LastError = null;
-                written++;
             }
-            catch (Exception exception) when (exception is not OperationCanceledException)
+            catch (Exception exception) when (!cancellationToken.IsCancellationRequested)
             {
-                message.AttemptCount++;
-                message.LastError = exception.GetType().Name;
-                message.NextAttemptAtUtc = now + TimeSpan.FromMinutes(Math.Pow(3, message.AttemptCount));
-                if (message.AttemptCount >= MaxAttempts)
-                {
-                    message.Status = EmailStatus.Failed;
-                }
-
+                // Includes a provider timeout (TaskCanceledException while the application is not stopping).
+                error = exception.GetType().Name;
                 LogMessageFailed(message.Id, exception);
             }
 
-            await db.SaveChangesAsync(cancellationToken);
+            // The result is written only while this instance still holds the lease: a slow send that outlived it must not
+            // overwrite what the instance that took over has recorded.
+            var finished = clock.GetUtcNow().UtcDateTime;
+            var retryAt = finished + TimeSpan.FromMinutes(Math.Pow(3, attempts));
+            var final = attempts >= MaxAttempts ? EmailStatus.Failed : EmailStatus.Pending;
+            var recorded = await db.EmailOutbox
+                .Where(m => m.Id == message.Id && m.Status == EmailStatus.Pending && m.NextAttemptAtUtc == leaseEnds)
+                .ExecuteUpdateAsync(set =>
+                {
+                    if (error is null)
+                    {
+                        set.SetProperty(m => m.Status, EmailStatus.Sent).SetProperty(m => m.SentAtUtc, finished).SetProperty(m => m.LastError, (string?)null);
+                    }
+                    else
+                    {
+                        set.SetProperty(m => m.Status, final).SetProperty(m => m.LastError, error).SetProperty(m => m.NextAttemptAtUtc, retryAt);
+                    }
+                }, cancellationToken);
+            if (recorded > 0 && error is null)
+            {
+                written++;
+            }
         }
 
         return written;

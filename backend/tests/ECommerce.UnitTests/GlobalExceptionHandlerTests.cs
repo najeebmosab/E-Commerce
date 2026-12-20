@@ -67,4 +67,18 @@ public class GlobalExceptionHandlerTests
         Assert.Equal(StatusCodes.Status500InternalServerError, context.Response.StatusCode);
         Assert.Contains(LogLevel.Error, log.Levels);
     }
+
+    [Fact]
+    public async Task A_real_fault_that_follows_a_disconnect_is_still_a_logged_500()
+    {
+        using var cancelled = new CancellationTokenSource();
+        var context = new DefaultHttpContext { RequestAborted = cancelled.Token };
+        await cancelled.CancelAsync();
+        var log = new Capture();
+
+        await new GlobalExceptionHandler(new Problems(), log).TryHandleAsync(context, new InvalidOperationException("bug"), CancellationToken.None);
+
+        Assert.Equal(StatusCodes.Status500InternalServerError, context.Response.StatusCode);
+        Assert.Contains(LogLevel.Error, log.Levels);
+    }
 }

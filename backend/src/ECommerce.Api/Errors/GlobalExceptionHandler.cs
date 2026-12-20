@@ -11,7 +11,7 @@ public sealed partial class GlobalExceptionHandler(IProblemDetailsService proble
     {
         // The client went away (closed the page, gave up waiting): nobody reads an answer, and a cancelled command is not a
         // server fault. It is not logged as an error and not counted as a 500.
-        if (httpContext.RequestAborted.IsCancellationRequested)
+        if (httpContext.RequestAborted.IsCancellationRequested && exception is OperationCanceledException && !httpContext.Response.HasStarted)
         {
             LogAborted();
             httpContext.Response.StatusCode = ClientClosedRequest;
