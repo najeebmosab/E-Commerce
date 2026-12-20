@@ -40,11 +40,12 @@ internal sealed class OrderConfiguration : IEntityTypeConfiguration<Order>
         order.HasIndex(x => x.OrderNumber).IsUnique().HasDatabaseName("UQ_Orders_OrderNumber");
         // One order per checkout attempt (BR-CHK-05).
         order.HasIndex(x => new { x.CustomerId, x.IdempotencyKey }).IsUnique().HasDatabaseName("UQ_Orders_Customer_IdempotencyKey");
-        order.HasIndex(x => new { x.CustomerId, x.PlacedAtUtc }, "IX_Orders_CustomerId_PlacedAt").IsDescending(false, true);
-        order.HasIndex(x => x.PlacedAtUtc, "IX_Orders_PlacedAt").IsDescending();
-        order.HasIndex(x => new { x.Status, x.PlacedAtUtc }, "IX_Orders_Status_PlacedAt").IsDescending(false, true);
+        // Order lists sort by (PlacedAtUtc DESC, Id DESC); the index carries the same tie-breaker so a page is read straight off it (round 4).
+        order.HasIndex(x => new { x.CustomerId, x.PlacedAtUtc, x.Id }, "IX_Orders_CustomerId_PlacedAt").IsDescending(false, true, true);
+        order.HasIndex(x => new { x.PlacedAtUtc, x.Id }, "IX_Orders_PlacedAt").IsDescending(true, true);
+        order.HasIndex(x => new { x.Status, x.PlacedAtUtc, x.Id }, "IX_Orders_Status_PlacedAt").IsDescending(false, true, true);
         order.HasIndex(x => x.PaymentExpiresAtUtc, "IX_Orders_PendingExpiry").HasFilter("Status = 'PendingPayment'");
-        order.HasIndex(x => new { x.PaymentStatus, x.PlacedAtUtc }, "IX_Orders_PaymentStatus_PlacedAt").IsDescending(false, true);
+        order.HasIndex(x => new { x.PaymentStatus, x.PlacedAtUtc, x.Id }, "IX_Orders_PaymentStatus_PlacedAt").IsDescending(false, true, true);
         // Revenue is reported by collection time (DEC-049).
         order.HasIndex(x => x.PaidAtUtc, "IX_Orders_Collected")
             .IncludeProperties(x => new { x.GrandTotal, x.PaymentMethod }).HasFilter("PaidAtUtc IS NOT NULL");

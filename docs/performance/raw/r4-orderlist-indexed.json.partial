@@ -1,0 +1,64 @@
+{
+ "at": "2026-12-20T17:27:10.436Z",
+ "elapsedS": 180,
+ "operations": {
+  "visitor": {
+   "list": {
+    "200": 25634
+   },
+   "search": {
+    "200": 11211
+   },
+   "categories": {
+    "200": 7326
+   },
+   "store": {
+    "200": 7309
+   },
+   "detail": {
+    "200": 22222
+   }
+  },
+  "customer": {
+   "me": {
+    "200": 1847
+   },
+   "add to cart": {
+    "200": 1847
+   },
+   "cart": {
+    "200": 1847
+   },
+   "quote": {
+    "200": 1847
+   },
+   "my orders": {
+    "200": 1847
+   },
+   "place order": {
+    "201": 461
+   }
+  },
+  "admin": {
+   "dashboard": {
+    "200": 928
+   },
+   "product list": {
+    "200": 928
+   },
+   "orders list": {
+    "200": 928
+   }
+  }
+ },
+ "incidents": [],
+ "restocks": 11,
+ "probeOver1s": 5,
+ "probeN": 236,
+ "life": {
+  "refreshes": 0,
+  "refreshFailures": 0,
+  "retriedAfter401": 0,
+  "stillUnauthorized": 0
+ }
+}

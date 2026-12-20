@@ -285,15 +285,20 @@ internal sealed class OrderService(
             {
                 o.Id, o.OrderNumber, o.Status, o.PaymentStatus, o.PaymentMethod, o.PlacedAtUtc, o.GrandTotal,
                 Count = o.Items.Sum(i => i.Quantity),
-                First = o.Items.OrderBy(i => i.Id).Select(i => new { i.ProductNameEn, i.ProductNameAr, i.ProductNameHe, i.ImageStorageKey })
-                    .FirstOrDefault(),
             })
             .ToListAsync(cancellationToken);
+        // The first line of each order is read in its own narrow query. As a "first row per order" window inside the
+        // page query it made the server number every line of every order and ask for ~30 MB of memory per request
+        // (performance audit round 4), which queued all other queries behind it.
+        var lines = await db.OrderItems.AsNoTracking().Where(i => ids.Contains(i.OrderId))
+            .Select(i => new { i.OrderId, i.Id, i.ProductNameEn, i.ProductNameAr, i.ProductNameHe, i.ImageStorageKey })
+            .ToListAsync(cancellationToken);
+        var firstLine = lines.GroupBy(i => i.OrderId).ToDictionary(g => g.Key, g => g.MinBy(i => i.Id)!);
         var rows = ids.Join(found, id => id, r => r.Id, (_, r) => r).ToList();
         var items = rows.Select(r => new OrderSummary(
             r.OrderNumber, r.Status, r.PaymentStatus, r.PaymentMethod, r.PlacedAtUtc, r.GrandTotal, r.Count,
-            r.First is null ? "" : OrderReader.Pick(language, r.First.ProductNameEn, r.First.ProductNameAr, r.First.ProductNameHe)!,
-            r.First?.ImageStorageKey is { } key ? MediaUrl.For(key) : null)).ToList();
+            firstLine.GetValueOrDefault(r.Id) is not { } f ? "" : OrderReader.Pick(language, f.ProductNameEn, f.ProductNameAr, f.ProductNameHe)!,
+            firstLine.GetValueOrDefault(r.Id)?.ImageStorageKey is { } key ? MediaUrl.For(key) : null)).ToList();
         return new OrderPage(items, query.Page, query.PageSize, total, (total + query.PageSize - 1) / query.PageSize);
     }
 

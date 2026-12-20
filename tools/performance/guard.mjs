@@ -22,21 +22,39 @@ function sql(db, query) {
     { encoding: 'utf8' }).trim();
 }
 
+// Identity proof (fail closed). The product-count heuristic is gone. Instead:
+//  1. the database named by --db / PERF_DB must match ECommerce_Test_* and carry the extended property
+//     PerfTestDatabase=1 (set by tools/performance/mark-test-db.sql on throwaway databases only);
+//  2. the API process that owns the target port must hold SQL connections, and EVERY database those
+//     connections use (read from sys.dm_exec_sessions by the API's own process id) must be that marked database.
+// No endpoint of the API is involved, so nothing about identity is exposed by the application.
+function listeningPid(port) {
+  const out = execFileSync('netstat', ['-ano', '-p', 'tcp'], { encoding: 'utf8' });
+  for (const l of out.split(/\r?\n/)) {
+    const m = l.trim().split(/\s+/);
+    if (m[3] === 'LISTENING' && /[:\]]\d+$/.test(m[1]) && m[1].endsWith(':' + port)) return Number(m[4]);
+  }
+  return null;
+}
+
 export async function verifyTestDatabase(base, db = process.env.PERF_DB) {
   if (!db || !/^ECommerce_Test_[A-Za-z0-9_]+$/.test(db)) {
     console.error(`refusing: --db / PERF_DB must name an ECommerce_Test_* database (got "${db ?? ''}")`); process.exit(2);
   }
+  const u = new URL(base);
+  const mark = sql('master', `SELECT CAST(value AS varchar(10)) FROM [${db}].sys.extended_properties WHERE class=0 AND name='PerfTestDatabase';`);
+  if (mark !== '1') { console.error(`refusing: ${db} is not marked as a throwaway test database (extended property PerfTestDatabase=1 missing)`); process.exit(2); }
   const b = base.replace(/\/api\/v1\/?$/, '').replace(/\/$/, '');
-  const r = await fetch(`${b}/api/v1/products?pageSize=1`, { headers: { 'Accept-Language': 'en' } });
-  const body = await r.json();
-  const apiTotal = body.totalItems;
-  const dbTotal = Number(sql(db, "SELECT COUNT(*) FROM Products WHERE Status='Published';").split(/\s+/)[0]);
-  let devTotal = -1;
-  try { devTotal = Number(sql('ECommerce_Dev', "SELECT COUNT(*) FROM Products WHERE Status='Published';").split(/\s+/)[0]); } catch { /* no dev db */ }
-  if (apiTotal === undefined || Number.isNaN(dbTotal)) { console.error('refusing: cannot compare API and database'); process.exit(2); }
-  if (apiTotal !== dbTotal) { console.error(`refusing: API reports ${apiTotal} products, ${db} has ${dbTotal}`); process.exit(2); }
-  if (apiTotal === devTotal) { console.error('refusing: API product count equals ECommerce_Dev (cannot prove it is the test database)'); process.exit(2); }
-  return { db, products: dbTotal };
+  const r = await fetch(`${b}/api/v1/products?pageSize=1`, { headers: { 'Accept-Language': 'en' } });  // makes the API open a connection
+  if (!r.ok) { console.error('refusing: API did not answer the identity probe'); process.exit(2); }
+  const pid = listeningPid(u.port || (u.protocol === 'https:' ? 443 : 80));
+  if (!pid) { console.error('refusing: cannot find the process listening on the target port'); process.exit(2); }
+  const dbs = sql('master', `SELECT DISTINCT DB_NAME(database_id) FROM sys.dm_exec_sessions WHERE host_process_id=${pid} AND is_user_process=1;`)
+    .split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+  if (dbs.length === 0) { console.error('refusing: the API process holds no SQL connection, so its database cannot be verified'); process.exit(2); }
+  const bad = dbs.filter((d) => d !== db);
+  if (bad.length) { console.error(`refusing: API process ${pid} uses database(s) ${dbs.join(', ')}, expected only ${db}`); process.exit(2); }
+  return { db, pid, products: Number(sql(db, "SELECT COUNT(*) FROM Products WHERE Status='Published';").split(/\s+/)[0]) };
 }
 
 function counters() {

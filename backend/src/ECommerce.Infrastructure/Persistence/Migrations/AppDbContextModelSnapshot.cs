@@ -1235,23 +1235,23 @@ namespace ECommerce.Infrastructure.Persistence.Migrations
 
                     SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex(new[] { "PaidAtUtc" }, "IX_Orders_Collected"), new[] { "GrandTotal", "PaymentMethod" });
 
-                    b.HasIndex(new[] { "CustomerId", "PlacedAtUtc" }, "IX_Orders_CustomerId_PlacedAt")
-                        .IsDescending(false, true);
+                    b.HasIndex(new[] { "CustomerId", "PlacedAtUtc", "Id" }, "IX_Orders_CustomerId_PlacedAt")
+                        .IsDescending(false, true, true);
 
                     b.HasIndex(new[] { "Status" }, "IX_Orders_PaidStatus")
                         .HasFilter("PaymentStatus = 'Paid'");
 
-                    b.HasIndex(new[] { "PaymentStatus", "PlacedAtUtc" }, "IX_Orders_PaymentStatus_PlacedAt")
-                        .IsDescending(false, true);
+                    b.HasIndex(new[] { "PaymentStatus", "PlacedAtUtc", "Id" }, "IX_Orders_PaymentStatus_PlacedAt")
+                        .IsDescending(false, true, true);
 
                     b.HasIndex(new[] { "PaymentExpiresAtUtc" }, "IX_Orders_PendingExpiry")
                         .HasFilter("Status = 'PendingPayment'");
 
-                    b.HasIndex(new[] { "PlacedAtUtc" }, "IX_Orders_PlacedAt")
+                    b.HasIndex(new[] { "PlacedAtUtc", "Id" }, "IX_Orders_PlacedAt")
                         .IsDescending();
 
-                    b.HasIndex(new[] { "Status", "PlacedAtUtc" }, "IX_Orders_Status_PlacedAt")
-                        .IsDescending(false, true);
+                    b.HasIndex(new[] { "Status", "PlacedAtUtc", "Id" }, "IX_Orders_Status_PlacedAt")
+                        .IsDescending(false, true, true);
 
                     b.ToTable("Orders", null, t =>
                         {

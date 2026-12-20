@@ -1,0 +1,1123 @@
+{
+ "db": "ECommerce_Test_PerfAudit",
+ "seconds": 150,
+ "samplesWithWaits": 17,
+ "byWait": {
+  "LCK_M_U": 18,
+  "-": 22,
+  "RESOURCE_SEMAPHORE": 84
+ },
+ "samples": [
+  {
+   "t": 9,
+   "pendingGrants": 0,
+   "pendingMb": 0,
+   "waiting": [
+    {
+     "wait": "LCK_M_U",
+     "ms": 861,
+     "blocker": 109,
+     "reqMb": 0,
+     "grantMb": 0,
+     "sql": "(@p0 int,@p1 datetime2(7),@p2 int,@p3 int)UPDATE InventoryItems SET Quantity = Quantity + "
+    },
+    {
+     "wait": "LCK_M_U",
+     "ms": 860,
+     "blocker": 109,
+     "reqMb": 0,
+     "grantMb": 0,
+     "sql": "(@p0 int,@p1 datetime2(7),@p2 int,@p3 int)UPDATE InventoryItems SET Quantity = Quantity + "
+    },
+    {
+     "wait": "LCK_M_U",
+     "ms": 861,
+     "blocker": 75,
+     "reqMb": 0,
+     "grantMb": 0,
+     "sql": "(@p0 int,@p1 datetime2(7),@p2 int,@p3 int)UPDATE InventoryItems SET Quantity = Quantity + "
+    }
+   ]
+  },
+  {
+   "t": 12,
+   "pendingGrants": 1,
+   "pendingMb": 1,
+   "waiting": [
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    }
+   ]
+  },
+  {
+   "t": 15,
+   "pendingGrants": 0,
+   "pendingMb": 0,
+   "waiting": [
+    {
+     "wait": "LCK_M_U",
+     "ms": 467,
+     "blocker": 79,
+     "reqMb": 0,
+     "grantMb": 0,
+     "sql": "(@p0 int,@p1 datetime2(7),@p2 int,@p3 int)UPDATE InventoryItems SET Quantity = Quantity + "
+    },
+    {
+     "wait": "LCK_M_U",
+     "ms": 427,
+     "blocker": 72,
+     "reqMb": 0,
+     "grantMb": 0,
+     "sql": "(@p0 int,@p1 datetime2(7),@p2 int,@p3 int)UPDATE InventoryItems SET Quantity = Quantity + "
+    },
+    {
+     "wait": "LCK_M_U",
+     "ms": 329,
+     "blocker": 72,
+     "reqMb": 0,
+     "grantMb": 0,
+     "sql": "(@p0 int,@p1 datetime2(7),@p2 int,@p3 int)UPDATE InventoryItems SET Quantity = Quantity + "
+    },
+    {
+     "wait": "LCK_M_U",
+     "ms": 323,
+     "blocker": 72,
+     "reqMb": 0,
+     "grantMb": 0,
+     "sql": "(@p0 int,@p1 datetime2(7),@p2 int,@p3 int)UPDATE InventoryItems SET Quantity = Quantity + "
+    },
+    {
+     "wait": "LCK_M_U",
+     "ms": 368,
+     "blocker": 72,
+     "reqMb": 0,
+     "grantMb": 0,
+     "sql": "(@p0 int,@p1 datetime2(7),@p2 int,@p3 int)UPDATE InventoryItems SET Quantity = Quantity + "
+    }
+   ]
+  },
+  {
+   "t": 16,
+   "pendingGrants": 0,
+   "pendingMb": 0,
+   "waiting": [
+    {
+     "wait": "LCK_M_U",
+     "ms": 408,
+     "blocker": 116,
+     "reqMb": 0,
+     "grantMb": 0,
+     "sql": "(@p0 int,@p1 datetime2(7),@p2 int,@p3 int)UPDATE InventoryItems SET Quantity = Quantity + "
+    },
+    {
+     "wait": "LCK_M_U",
+     "ms": 955,
+     "blocker": 95,
+     "reqMb": 0,
+     "grantMb": 0,
+     "sql": "(@p0 int,@p1 datetime2(7),@p2 int,@p3 int)UPDATE InventoryItems SET Quantity = Quantity + "
+    }
+   ]
+  },
+  {
+   "t": 18,
+   "pendingGrants": 0,
+   "pendingMb": 0,
+   "waiting": [
+    {
+     "wait": "LCK_M_U",
+     "ms": 366,
+     "blocker": 89,
+     "reqMb": 0,
+     "grantMb": 0,
+     "sql": "(@p0 int,@p1 datetime2(7),@p2 int,@p3 int)UPDATE InventoryItems SET Quantity = Quantity + "
+    },
+    {
+     "wait": "LCK_M_U",
+     "ms": 393,
+     "blocker": 89,
+     "reqMb": 0,
+     "grantMb": 0,
+     "sql": "(@p0 int,@p1 datetime2(7),@p2 int,@p3 int)UPDATE InventoryItems SET Quantity = Quantity + "
+    },
+    {
+     "wait": "LCK_M_U",
+     "ms": 429,
+     "blocker": 59,
+     "reqMb": 0,
+     "grantMb": 0,
+     "sql": "(@p0 int,@p1 datetime2(7),@p2 int,@p3 int)UPDATE InventoryItems SET Quantity = Quantity + "
+    }
+   ]
+  },
+  {
+   "t": 20,
+   "pendingGrants": 0,
+   "pendingMb": 0,
+   "waiting": [
+    {
+     "wait": "LCK_M_U",
+     "ms": 394,
+     "blocker": 75,
+     "reqMb": 0,
+     "grantMb": 0,
+     "sql": "(@p0 int,@p1 datetime2(7),@p2 int,@p3 int)UPDATE InventoryItems SET Quantity = Quantity + "
+    }
+   ]
+  },
+  {
+   "t": 23,
+   "pendingGrants": 0,
+   "pendingMb": 0,
+   "waiting": [
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "SELECT COUNT(*)  FROM [Products] AS [p]  WHERE [p].[Status] = 'Published' AND EXISTS (    "
+    }
+   ]
+  },
+  {
+   "t": 24,
+   "pendingGrants": 3,
+   "pendingMb": 4,
+   "waiting": [
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids61 int,@ids62 int,@ids63 int,@ids64 int,@ids65 int,@ids66 int,@ids67 int,@ids68 int,@"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 1,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int)SELECT [p].[Id], [p].[Slug], (      SELECT TOP(1) [b].[Name]      FROM [Brands]"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@text_contains nvarchar(150))SELECT COUNT(*)  FROM [Products] AS [p]  WHERE [p].[Status] "
+    }
+   ]
+  },
+  {
+   "t": 25,
+   "pendingGrants": 12,
+   "pendingMb": 14,
+   "waiting": [
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 3,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int)SELECT [p].[Id], [p].[Slug], (      SELECT TOP(1) [b].[Name]      FROM [Brands]"
+    },
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@product_Id int)SELECT [p].[Id], [p].[OptionId], [p].[ProductId], [p].[SortOrder], [p].[S"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@customerId uniqueidentifier)SELECT [c].[VariantId], [c].[Quantity], [c].[UnitPriceSeen] "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 6,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    },
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 6,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@language char(2),@variantIds1 int)SELECT [p].[Id], [p].[Price], [p].[IsActive], [p0].[St"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 7,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    },
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "SELECT COUNT(*)  FROM [Products] AS [p]  WHERE [p].[Status] = 'Published' AND EXISTS (    "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 7,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids61 int,@ids62 int,@ids63 int,@ids64 int,@ids65 int,@ids66 int,@ids67 int,@ids68 int,@"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 6,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 3,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids61 int,@ids62 int,@ids63 int,@ids64 int,@ids65 int,@ids66 int,@ids67 int,@ids68 int,@"
+    },
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@language char(2),@variantIds1 int)SELECT [p].[Id], [p].[Price], [p].[IsActive], [p0].[St"
+    },
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@text_contains nvarchar(150))SELECT COUNT(*)  FROM [Products] AS [p]  WHERE [p].[Status] "
+    }
+   ]
+  },
+  {
+   "t": 42,
+   "pendingGrants": 0,
+   "pendingMb": 0,
+   "waiting": [
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "SELECT COUNT(*)  FROM [Products] AS [p]  WHERE [p].[Status] = 'Published' AND EXISTS (    "
+    }
+   ]
+  },
+  {
+   "t": 47,
+   "pendingGrants": 1,
+   "pendingMb": 1,
+   "waiting": [
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int)SELECT [p].[Id], [p].[Slug], (      SELECT TOP(1) [b].[Name]      FROM [Brands]"
+    }
+   ]
+  },
+  {
+   "t": 60,
+   "pendingGrants": 0,
+   "pendingMb": 0,
+   "waiting": [
+    {
+     "wait": "LCK_M_U",
+     "ms": 457,
+     "blocker": 62,
+     "reqMb": 0,
+     "grantMb": 0,
+     "sql": "(@p0 int,@p1 datetime2(7),@p2 int,@p3 int)UPDATE InventoryItems SET Quantity = Quantity + "
+    }
+   ]
+  },
+  {
+   "t": 84,
+   "pendingGrants": 1,
+   "pendingMb": 1,
+   "waiting": [
+    {
+     "wait": "LCK_M_U",
+     "ms": 574,
+     "blocker": 79,
+     "reqMb": 0,
+     "grantMb": 0,
+     "sql": "(@p0 int,@p1 datetime2(7),@p2 int,@p3 int)UPDATE InventoryItems SET Quantity = Quantity + "
+    },
+    {
+     "wait": "LCK_M_U",
+     "ms": 373,
+     "blocker": 103,
+     "reqMb": 0,
+     "grantMb": 0,
+     "sql": "(@p0 int,@p1 datetime2(7),@p2 int,@p3 int)UPDATE InventoryItems SET Quantity = Quantity + "
+    },
+    {
+     "wait": "LCK_M_U",
+     "ms": 531,
+     "blocker": 103,
+     "reqMb": 0,
+     "grantMb": 0,
+     "sql": "(@p0 int,@p1 datetime2(7),@p2 int,@p3 int)UPDATE InventoryItems SET Quantity = Quantity + "
+    }
+   ]
+  },
+  {
+   "t": 87,
+   "pendingGrants": 25,
+   "pendingMb": 29,
+   "waiting": [
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 9,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 15,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids4 int)SELECT [p12].[LanguageCode], [p12].[AltText], [p].[Id], [p15].[Id]  FROM [Produ"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 9,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@p int,@p1 int)SELECT [p].[Id]  FROM [Products] AS [p]  WHERE [p].[Status] = 'Published' "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 16,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids4 int)SELECT [p12].[LanguageCode], [p12].[AltText], [p].[Id], [p15].[Id]  FROM [Produ"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 9,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "SELECT [c].[Id], [c].[CreatedAtUtc], [c].[Level], [c].[ParentId], [c].[ParentLevel], [c].["
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 5,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@p int,@p1 int)SELECT [p2].[LanguageCode], [p2].[Name], [p8].[Id]  FROM (      SELECT [p]"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 16,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    },
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@text_contains nvarchar(150))SELECT COUNT(*)  FROM [Products] AS [p]  WHERE [p].[Status] "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 5,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids61 int,@ids62 int,@ids63 int,@ids64 int,@ids65 int,@ids66 int,@ids67 int,@ids68 int,@"
+    },
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@customerId uniqueidentifier)SELECT [c].[VariantId], [c].[Quantity], [c].[UnitPriceSeen] "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 2,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids91 int,@ids92 int,@ids93 int,@ids94 int,@ids95 int,@ids96 int,@ids97 int,@ids98 int,@"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 18,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 6,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "SELECT COUNT(*)  FROM [Products] AS [p]  WHERE [p].[Status] = 'Published' AND EXISTS (    "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 8,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@text_contains nvarchar(150))SELECT COUNT(*)  FROM [Products] AS [p]  WHERE [p].[Status] "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 13,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@language char(2),@variantIds1 int)SELECT [p].[Id], [p].[Price], [p].[IsActive], [p0].[St"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 4,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "SELECT COUNT(*)  FROM [Products] AS [p]  WHERE [p].[Status] = 'Published' AND EXISTS (    "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 4,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@p int,@p1 int)SELECT [p].[Id]  FROM [Products] AS [p]  WHERE [p].[Status] = 'Published' "
+    },
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int)SELECT [p].[Id], [p].[Slug], (      SELECT TOP(1) [b].[Name]      FROM [Brands]"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 6,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@text_contains nvarchar(150),@p int,@p2 int)SELECT [p].[Id]  FROM [Products] AS [p]  WHER"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 7,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids91 int,@ids92 int,@ids93 int,@ids94 int,@ids95 int,@ids96 int,@ids97 int,@ids98 int,@"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 6,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@product_Id int)SELECT [p].[Id], [p].[OptionId], [p].[ProductId], [p].[SortOrder], [p].[S"
+    }
+   ]
+  },
+  {
+   "t": 88,
+   "pendingGrants": 16,
+   "pendingMb": 18,
+   "waiting": [
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 16,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@text_contains nvarchar(150),@p int,@p2 int)SELECT [p].[Id]  FROM [Products] AS [p]  WHER"
+    },
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@p int,@p1 int)SELECT [p].[Id]  FROM [Products] AS [p]  WHERE [p].[Status] = 'Published' "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 20,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids61 int,@ids62 int,@ids63 int,@ids64 int,@ids65 int,@ids66 int,@ids67 int,@ids68 int,@"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 18,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@product_Id int)SELECT [p].[Id], [p].[OptionId], [p].[ProductId], [p].[SortOrder], [p].[S"
+    },
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids4 int)SELECT [p12].[LanguageCode], [p12].[AltText], [p].[Id], [p15].[Id]  FROM [Produ"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 4,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 13,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@p int,@p1 int)SELECT [c0].[LanguageCode], [c0].[Name], [p9].[Id]  FROM (      SELECT [p]"
+    },
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids4 int)SELECT [p12].[LanguageCode], [p12].[AltText], [p].[Id], [p15].[Id]  FROM [Produ"
+    },
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@customerId uniqueidentifier)SELECT [c].[VariantId], [c].[Quantity]  FROM [CartItems] AS "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 4,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    },
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@customerId uniqueidentifier)SELECT [c].[VariantId], [c].[Quantity], [c].[UnitPriceSeen] "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 4,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@text_contains nvarchar(150))SELECT COUNT(*)  FROM [Products] AS [p]  WHERE [p].[Status] "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 5,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@text_contains nvarchar(150),@p int,@p2 int)SELECT [p].[Id]  FROM [Products] AS [p]  WHER"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 17,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "SELECT [p].[CategoryId] AS [Key], COUNT(*) AS [Count]  FROM [Products] AS [p]  WHERE [p].["
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 9,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids91 int,@ids92 int,@ids93 int,@ids94 int,@ids95 int,@ids96 int,@ids97 int,@ids98 int,@"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 17,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@text_contains nvarchar(150),@p int,@p2 int)SELECT [p].[Id]  FROM [Products] AS [p]  WHER"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 3,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 16,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@text_contains nvarchar(150),@p int,@p2 int)SELECT [p].[Id]  FROM [Products] AS [p]  WHER"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 17,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@p int,@p1 int)SELECT [p].[Id]  FROM [Products] AS [p]  WHERE [p].[Status] = 'Published' "
+    },
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 11,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "SELECT COUNT(*)  FROM [Products] AS [p]  WHERE [p].[Status] = 'Published' AND EXISTS (    "
+    }
+   ]
+  },
+  {
+   "t": 89,
+   "pendingGrants": 28,
+   "pendingMb": 29,
+   "waiting": [
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 7,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@p int,@p1 int)SELECT [p].[Id]  FROM [Products] AS [p]  WHERE [p].[Status] = 'Published' "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 18,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 9,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@language char(2),@variantIds1 int)SELECT [p].[Id], [p].[Price], [p].[IsActive], [p0].[St"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 21,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@language char(2),@variantIds1 int)SELECT [p].[Id], [p].[Price], [p].[IsActive], [p0].[St"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 2,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@product_Id int)SELECT [p].[Id], [p].[OptionId], [p].[ProductId], [p].[SortOrder], [p].[S"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 12,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "SELECT COUNT(*)  FROM [Products] AS [p]  WHERE [p].[Status] = 'Published' AND EXISTS (    "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 12,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@p int,@p1 int)SELECT [p].[Id]  FROM [Products] AS [p]  WHERE [p].[Status] = 'Published' "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 5,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "SELECT COUNT(*)  FROM [Products] AS [p]  WHERE [p].[Status] = 'Published' AND EXISTS (    "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 3,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@language char(2),@variantIds1 int)SELECT [p].[Id], [p].[Price], [p].[IsActive], [p0].[St"
+    },
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@orderNumber varchar(20),@ownerId uniqueidentifier)SELECT [o1].[Id], [o1].[CouponCode], ["
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 10,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 15,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@language char(2),@variantIds1 int)SELECT [p].[Id], [p].[Price], [p].[IsActive], [p0].[St"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 9,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 13,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids61 int,@ids62 int,@ids63 int,@ids64 int,@ids65 int,@ids66 int,@ids67 int,@ids68 int,@"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 14,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 1,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 19,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids61 int,@ids62 int,@ids63 int,@ids64 int,@ids65 int,@ids66 int,@ids67 int,@ids68 int,@"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 17,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "SELECT COUNT(*)  FROM [Products] AS [p]  WHERE [p].[Status] = 'Published' AND EXISTS (    "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 10,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids4 int)SELECT [p12].[LanguageCode], [p12].[AltText], [p].[Id], [p15].[Id]  FROM [Produ"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 10,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids4 int)SELECT [p12].[LanguageCode], [p12].[AltText], [p].[Id], [p15].[Id]  FROM [Produ"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 17,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@language char(2),@variantIds1 int)SELECT [p].[Id], [p].[Price], [p].[IsActive], [p0].[St"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 1,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int)SELECT [p].[Id], [p].[Slug], (      SELECT TOP(1) [b].[Name]      FROM [Brands]"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 11,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@text_contains nvarchar(150),@p int,@p2 int)SELECT [p].[Id]  FROM [Products] AS [p]  WHER"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 8,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int)SELECT [p].[Id], [p].[Slug], (      SELECT TOP(1) [b].[Name]      FROM [Brands]"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 13,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@text_contains nvarchar(150),@p int,@p2 int)SELECT [p].[Id]  FROM [Products] AS [p]  WHER"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@customerId uniqueidentifier)SELECT [c].[VariantId], [c].[Quantity], [c].[UnitPriceSeen] "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 10,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@p int,@p1 int)SELECT [p].[Id]  FROM [Products] AS [p]  WHERE [p].[Status] = 'Published' "
+    },
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@customerId uniqueidentifier)SELECT [c].[VariantId], [c].[Quantity], [c].[UnitPriceSeen] "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 12,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int)SELECT [p].[Id], [p].[Slug], (      SELECT TOP(1) [b].[Name]      FROM [Brands]"
+    }
+   ]
+  },
+  {
+   "t": 90,
+   "pendingGrants": 14,
+   "pendingMb": 18,
+   "waiting": [
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 1,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@language char(2),@variantIds1 int)SELECT [p].[Id], [p].[Price], [p].[IsActive], [p0].[St"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 11,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int)SELECT [p].[Id], [p].[Slug], (      SELECT TOP(1) [b].[Name]      FROM [Brands]"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 9,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids91 int,@ids92 int,@ids93 int,@ids94 int,@ids95 int,@ids96 int,@ids97 int,@ids98 int,@"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 10,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@customerId uniqueidentifier)SELECT [c].[VariantId], [c].[Quantity], [c].[UnitPriceSeen] "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 1,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids1 int,@ids2 int,@ids3 int,@ids4 int,@ids5 int,@ids6 int,@ids7 int,@ids8 int,@ids9 int"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 15,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@text_contains nvarchar(150),@p int,@p2 int)SELECT [p].[Id]  FROM [Products] AS [p]  WHER"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 1,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "SELECT COUNT(*)  FROM [Products] AS [p]  WHERE [p].[Status] = 'Published' AND EXISTS (    "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 16,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@language char(2),@variantIds1 int)SELECT [p].[Id], [p].[Price], [p].[IsActive], [p0].[St"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 13,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids61 int,@ids62 int,@ids63 int,@ids64 int,@ids65 int,@ids66 int,@ids67 int,@ids68 int,@"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 9,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@text_contains nvarchar(150))SELECT COUNT(*)  FROM [Products] AS [p]  WHERE [p].[Status] "
+    },
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@text_contains nvarchar(150))SELECT COUNT(*)  FROM [Products] AS [p]  WHERE [p].[Status] "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 16,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@ids61 int,@ids62 int,@ids63 int,@ids64 int,@ids65 int,@ids66 int,@ids67 int,@ids68 int,@"
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 4,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@text_contains nvarchar(150))SELECT COUNT(*)  FROM [Products] AS [p]  WHERE [p].[Status] "
+    },
+    {
+     "wait": "RESOURCE_SEMAPHORE",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@orderNumber varchar(20),@ownerId uniqueidentifier)SELECT [o1].[Id], [o1].[CouponCode], ["
+    }
+   ]
+  }
+ ]
+}
