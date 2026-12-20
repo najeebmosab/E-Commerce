@@ -4,9 +4,9 @@
 
 **Final GitHub repository review before the first push.** All nine implementation stages are closed (Stage 09: [closure](docs/reports/STAGE_09_CLOSURE_REPORT.md), DEC-103). Review the repository as a stranger would (name, description, README, history, settings, [readiness](docs/reports/STAGE_09_PORTFOLIO_READINESS.md) publication-day checklist), then decide the first push. Nothing is pushed or deployed; do not push, deploy, start Phase 05 or 06, or rewrite history unasked.
 
-## Performance audit (in progress, see [docs/performance/PERFORMANCE_AUDIT.md](docs/performance/PERFORMANCE_AUDIT.md))
+## Performance audit (round 3 in progress, see [docs/performance/PERFORMANCE_AUDIT.md](docs/performance/PERFORMANCE_AUDIT.md))
 
-Done and committed locally: read ramp, SQL root cause (B1), list query fix, catalog output cache, oversell/coupon/cancel races, spikes, 30-minute soak, 20,000-order volume run. **Not done (section 6 of the audit):** normal-limit multi-address traffic, breaking point, payment-expiry races, sign-in under load, frontend under load, independent review, soak with token refresh. Owner decisions pending: review DEC-104; dashboard caching; forwarded headers; price aggregate.
+Done and committed locally (f8a45e8 to be6b43f): read ramp, SQL root cause, list query fix (O1), catalog cache with versioned key (O2), dashboard 30 s private cache, forwarded headers, auth under load, token-refresh harness, open-loop order throughput (30 s levels), 33/33 consistent volume dataset (20k orders), oversell/coupon/cancel races. Owner decisions of round 3: dashboard cache and O1/O2 approved subject to independent review; no new infrastructure or schema. **Remaining (round 3 order):** resource guards, independent reviewer, deterministic cache-race test, payment/reservation concurrency, Angular PF-002/PF-003, 30/60/120 min soaks, longer open-loop levels, remaining auth tests, 100k-order volume, multi-instance assessment, security (SE-001), final load, final regression, final report and charts. See the round-3 progress table at the end of the audit report.
 
 ## Owner
 

@@ -122,3 +122,7 @@ Historical concepts are in `docs/design/concepts/` (preview on port 4317). Do no
 - When a proposal is approved: add a `DEC-*` entry, then update the affected documents.
 - UI text is never hard-coded: add keys to all three files under `frontend/public/i18n/<feature>/`.
 - Colours come from the design tokens, never raw values in components.
+
+## Performance Audit Round 3 (2026-12-20)
+
+Checkpoint `be6b43f` (local, nothing pushed). Round 2 added: dashboard 30 s cache (DEC-105), versioned catalog cache key, trusted forwarded headers, auth/open-loop/dashboard/cache-race tools, token-refreshing mixed workload, consistent 20k-order volume dataset (33/33). Round 3 mandate: resource guards, independent review, payment concurrency, Angular PF-002/PF-003, long soaks, longer open-loop, 100k volume, multi-instance, security, final regression and report. Progress is recorded in the last section of `docs/performance/PERFORMANCE_AUDIT.md`. Perf databases are throwaway; scripts live in `tools/performance/`. Never push or deploy.
