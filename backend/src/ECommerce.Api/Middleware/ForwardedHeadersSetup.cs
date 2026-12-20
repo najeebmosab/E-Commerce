@@ -39,7 +39,14 @@ public static class ForwardedHeadersSetup
             foreach (var network in networks)
             {
                 var parts = network.Split('/');
-                options.KnownIPNetworks.Add(new System.Net.IPNetwork(IPAddress.Parse(parts[0]), int.Parse(parts[1])));
+                if (parts.Length != 2 || !IPAddress.TryParse(parts[0], out var address) || !int.TryParse(parts[1], out var prefix)
+                    || prefix < 1 || prefix > (address.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork ? 32 : 128))
+                {
+                    throw new InvalidOperationException(
+                        $"ForwardedHeaders:KnownNetworks entry '{network}' is not a valid CIDR with a prefix of at least 1 (a /0 network would trust every caller).");
+                }
+
+                options.KnownIPNetworks.Add(new System.Net.IPNetwork(address, prefix));
             }
         });
         services.AddSingleton<ForwardedHeadersMarker>();

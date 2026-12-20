@@ -6,9 +6,12 @@
 //  5. refresh chain throughput (each worker rotates its own cookie)
 //  6. access token of a signed-out session / tampered token -> 401
 import { writeFileSync } from 'node:fs';
+import { requireLocalTarget, verifyTestDatabase } from './guard.mjs';
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const base = arg('base', 'http://localhost:5090/api/v1');
 if (!/^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(base)) { console.error('refusing non-local target'); process.exit(2); }
+requireLocalTarget(base);
+await verifyTestDatabase(base, arg('db', process.env.PERF_DB));
 const users = +arg('users', 20), conc = +arg('conc', 8), seconds = +arg('seconds', 15), out = arg('out', '');
 const pct = (a, p) => a.length ? a.slice().sort((x, y) => x - y)[Math.min(a.length - 1, Math.floor(a.length * p))] : 0;
 const H = { 'Content-Type': 'application/json', 'X-CSRF': '1' };

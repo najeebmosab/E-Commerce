@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { requireLocalTarget, verifyTestDatabase, ResourceGuard } from './guard.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const BASE = new URL(arg('base', 'http://localhost:5090'));
@@ -13,7 +14,8 @@ const VUS = Number(arg('vus', 100)); const SECONDS = Number(arg('seconds', 60));
 const SHARE = { visitor: Number(arg('visitors', 70)), customer: Number(arg('customers', 25)), admin: Number(arg('admins', 5)) };
 const PID = Number(arg('pid', 0)); const OUT = arg('out', ''); const MIN_FREE_MB = Number(arg('minfree', 300));
 const ADMIN = { email: process.env.PERF_ADMIN_EMAIL || 'perf-admin@example.test', password: process.env.PERF_ADMIN_PASSWORD };
-if (!/^(localhost|127\.0\.0\.1)$/.test(BASE.hostname)) { console.error('refusing non-local target'); process.exit(2); }
+requireLocalTarget(BASE.href);
+const DBCHK = await verifyTestDatabase(BASE.href, arg('db', process.env.PERF_DB)); console.log('target database verified:', DBCHK.db, DBCHK.products, 'products');
 // Deterministic workload: --seed N makes the random choices repeatable (mulberry32); default is a fixed seed too.
 let seed = Number(arg('seed', 12345)) >>> 0;
 Math.random = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -73,8 +75,9 @@ const slugs = first.json.items.map((x) => x.slug);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const stats = { visitor: {}, customer: {}, admin: {} }; const st = { visitor: {}, customer: {}, admin: {} };
 const rec = (cls, name, r) => { st[cls][r.status] = (st[cls][r.status] || 0) + 1; if (r.status === 200 || r.status === 201) (stats[cls][name] ||= []).push(r.ms); };
-let placed = 0; const end = performance.now() + SECONDS * 1000;
-let minFree = Infinity; const guard = setInterval(() => { minFree = Math.min(minFree, os.freemem() / 1048576); }, 500);
+let placed = 0; let end = performance.now() + SECONDS * 1000;
+let minFree = Infinity; const mf = setInterval(() => { minFree = Math.min(minFree, os.freemem() / 1048576); }, 500);
+const guard = new ResourceGuard({ minFreeMb: MIN_FREE_MB, onAbort: () => { end = 0; } }).start();
 const cpu = () => { try { return Number(execFileSync('powershell', ['-NoProfile', '-Command', `(Get-Process -Id ${PID}).CPU`]).toString().trim().replace(',', '.')); } catch { return null; } };
 const c0 = PID ? cpu() : null; const t0 = performance.now();
 const visitor = async () => { while (performance.now() < end) {
@@ -96,10 +99,10 @@ const admin = async () => { while (performance.now() < end) {
   rec('admin', 'product list', await adminSession.call('GET', 'admin/products?pageSize=20', null));
   rec('admin', 'orders list', await adminSession.call('GET', 'admin/orders?pageSize=20', null)); } };
 await Promise.all([...Array.from({ length: nV }, visitor), ...customers.map(customer), ...Array.from({ length: nA }, admin)]);
-clearInterval(guard);
+clearInterval(mf); guard.stop();
 const wall = (performance.now() - t0) / 1000; const c1 = PID ? cpu() : null;
 const pc = (a, p) => { a.sort((x, y) => x - y); return Math.round(a[Math.min(a.length - 1, Math.floor(a.length * p))] * 10) / 10; };
-const out = { at: new Date().toISOString(), vus: VUS, seconds: Math.round(wall), customersReady: customers.length, ordersPlaced: placed, minFreeMb: Math.round(minFree),
+const out = { at: new Date().toISOString(), vus: VUS, seconds: Math.round(wall), customersReady: customers.length, ordersPlaced: placed, minFreeMb: Math.round(minFree), resources: guard.summary(), database: DBCHK,
   apiCpuPct: c0 != null && c1 != null ? Math.round((c1 - c0) / wall / os.cpus().length * 1000) / 10 : null, classes: {} };
 let total = 0;
 for (const cls of Object.keys(st)) {

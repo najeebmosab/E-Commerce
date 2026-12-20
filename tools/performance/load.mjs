@@ -7,9 +7,12 @@ import os from 'node:os';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { monitorEventLoopDelay } from 'node:perf_hooks';
+import { requireLocalTarget, verifyTestDatabase } from './guard.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const BASE = new URL(arg('base', 'http://localhost:5090'));
+requireLocalTarget(BASE.href);
+await verifyTestDatabase(BASE.href, arg('db', process.env.PERF_DB));
 const PID = Number(arg('pid', 0));
 const STEPS = arg('steps', '10,25,50').split(',').map(Number);
 const SECONDS = Number(arg('seconds', 20));

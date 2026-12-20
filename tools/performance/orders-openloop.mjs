@@ -9,10 +9,13 @@ import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import crypto from 'node:crypto';
+import { requireLocalTarget, verifyTestDatabase, ResourceGuard } from './guard.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const BASE = new URL(arg('base', 'http://localhost:5090'));
-if (!/^(localhost|127\.0\.0\.1)$/.test(BASE.hostname)) { console.error('refusing non-local target'); process.exit(2); }
+requireLocalTarget(BASE.href);
+const DBCHK = await verifyTestDatabase(BASE.href, arg('db', process.env.PERF_DB)); console.log('target database verified:', DBCHK.db, DBCHK.products, 'products');
+let ABORTED = null; const guard = new ResourceGuard({ minFreeMb: Number(arg('minfree', 600)), onAbort: (w) => { ABORTED = w; } }).start();
 const RATES = arg('rates', '1,5,10').split(',').map(Number), SECONDS = Number(arg('seconds', 30));
 const POOL = Number(arg('pool', 120)), NVAR = Number(arg('variants', 150)), MODE = arg('mode', 'distributed'), OUT = arg('out', '');
 const MIN_FREE_MB = Number(arg('minfree', 600));
@@ -58,7 +61,7 @@ console.log(`pool: ${pool.length}/${POOL} customers`);
 const cpuNow = () => os.loadavg?.()[0];
 const levels = [];
 for (const rate of RATES) {
-  if (os.freemem() / 1048576 < MIN_FREE_MB) { console.log('abort: free memory below guard'); break; }
+  if (ABORTED) { console.log('abort: resource guard', ABORTED); break; }
   const st = { rate, offered: 0, generatorDropped: 0, created: 0, business: {}, unexpected: {}, flow: [], place: [] };
   const t0 = performance.now(), end = t0 + SECONDS * 1000; let inflight = 0, maxInflight = 0, i = 0;
   const flow = async (c) => {
@@ -78,7 +81,7 @@ for (const rate of RATES) {
     } finally { c.busy = false; inflight--; }
   };
   // Arrival schedule: the k-th order arrives at t0 + k/rate, independent of completions.
-  for (let k = 0; performance.now() < end; k++) {
+  for (let k = 0; performance.now() < end && !ABORTED; k++) {
     const due = t0 + (k * 1000) / rate; const wait = due - performance.now(); if (wait > 0) await sleep(wait);
     st.offered++;
     const c = pool.find((x) => !x.busy);
@@ -98,5 +101,6 @@ for (const rate of RATES) {
   if (!lvl.stable && (unexpected > 0 || st.created < 0.9 * st.offered)) { console.log('level not stable; stopping the ramp'); break; }
   await sleep(5000);
 }
-const out = { at: new Date().toISOString(), mode: MODE, seconds: SECONDS, pool: pool.length, levels };
+guard.stop();
+const out = { at: new Date().toISOString(), resources: guard.summary(), database: DBCHK, mode: MODE, seconds: SECONDS, pool: pool.length, levels };
 if (OUT) fs.writeFileSync(OUT, JSON.stringify(out, null, 1));

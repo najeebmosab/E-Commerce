@@ -6,9 +6,12 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import { requireLocalTarget, verifyTestDatabase } from './guard.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const BASE = new URL(arg('base', 'http://localhost:5090'));
+requireLocalTarget(BASE.href);
+await verifyTestDatabase(BASE.href, arg('db', process.env.PERF_DB));
 const VARIANT = Number(arg('variant'));
 const N = Number(arg('customers', 100));
 const QTY = Number(arg('qty', 1));

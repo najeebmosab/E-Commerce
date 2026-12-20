@@ -12,11 +12,13 @@ namespace ECommerce.Infrastructure.Administration;
 /// </summary>
 internal sealed class DashboardSummaryCache(TimeProvider time, int seconds)
 {
+    private sealed record Entry(DashboardSummary Value, DateTimeOffset ExpiresAt);
+
     private sealed class Slot
     {
         public readonly SemaphoreSlim Gate = new(1, 1);
-        public DashboardSummary? Value;
-        public DateTimeOffset ExpiresAt;
+        /// <summary>One immutable reference, so a reader never sees a value with another entry's expiry.</summary>
+        public Entry? Current;
     }
 
     private readonly Dictionary<string, Slot> slots = [];
@@ -60,8 +62,7 @@ internal sealed class DashboardSummaryCache(TimeProvider time, int seconds)
             }
 
             var summary = await load();
-            slot.Value = summary;
-            slot.ExpiresAt = time.GetUtcNow().AddSeconds(seconds);
+            Volatile.Write(ref slot.Current, new Entry(summary, time.GetUtcNow().AddSeconds(seconds)));
             return summary;
         }
         finally
@@ -72,7 +73,7 @@ internal sealed class DashboardSummaryCache(TimeProvider time, int seconds)
 
     private DashboardSummary? Fresh(Slot slot)
     {
-        var value = Volatile.Read(ref slot.Value);
-        return value is not null && time.GetUtcNow() < slot.ExpiresAt ? value : null;
+        var entry = Volatile.Read(ref slot.Current);
+        return entry is not null && time.GetUtcNow() < entry.ExpiresAt ? entry.Value : null;
     }
 }

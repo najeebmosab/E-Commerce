@@ -54,26 +54,42 @@ public static class CatalogCache
         return services;
     }
 
-    /// <summary>Empties the catalog cache after any successful write that can change what the storefront shows.</summary>
+    private static bool IsCatalogWrite(HttpRequest request) =>
+        !(HttpMethods.IsGet(request.Method) || HttpMethods.IsHead(request.Method) || HttpMethods.IsOptions(request.Method))
+        && (request.Path.StartsWithSegments("/api/v1/admin") || request.Path.StartsWithSegments("/api/v1/orders")
+            || request.Path.StartsWithSegments("/api/v1/payments") || request.Path.StartsWithSegments("/api/v1/sim-gateway"));
+
+    /// <summary>
+    /// Empties the catalog cache after any successful write that can change what the storefront shows. The key version is
+    /// bumped twice: when the response starts (before the first byte can reach the client, so a client that reads right after
+    /// the write's response cannot hit the old key) and again after the pipeline unwinds; the memory is released at the end.
+    /// </summary>
     public static IApplicationBuilder UseCatalogCacheEviction(this IApplicationBuilder app) =>
         app.Use(async (context, next) =>
         {
+            if (!IsCatalogWrite(context.Request))
+            {
+                await next();
+                return;
+            }
+
+            var version = context.RequestServices.GetRequiredService<Version>();
+            context.Response.OnStarting(() =>
+            {
+                if (context.Response.StatusCode < 400)
+                {
+                    version.Bump();
+                }
+
+                return Task.CompletedTask;
+            });
             await next();
-            var request = context.Request;
-            if (HttpMethods.IsGet(request.Method) || HttpMethods.IsHead(request.Method) || HttpMethods.IsOptions(request.Method)
-                || context.Response.StatusCode >= 400)
+            if (context.Response.StatusCode >= 400)
             {
                 return;
             }
 
-            var path = request.Path;
-            if (path.StartsWithSegments("/api/v1/admin") || path.StartsWithSegments("/api/v1/orders")
-                || path.StartsWithSegments("/api/v1/payments"))
-            {
-                // First the key version (closes the in-flight race), then the memory is released.
-                context.RequestServices.GetRequiredService<Version>().Bump();
-                await context.RequestServices.GetRequiredService<IOutputCacheStore>()
-                    .EvictByTagAsync(Tag, context.RequestAborted);
-            }
+            version.Bump();
+            await context.RequestServices.GetRequiredService<IOutputCacheStore>().EvictByTagAsync(Tag, context.RequestAborted);
         });
 }
