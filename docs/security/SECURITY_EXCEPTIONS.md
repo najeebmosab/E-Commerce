@@ -4,13 +4,13 @@ A known vulnerability that the owner has decided to live with for a limited time
 
 | ID | Subject | Severity | State | Expires |
 |---|---|---|---|---|
-| SE-001 | `tar` advisories in development tooling | High | Open, approved (DEC-055) | Before any public deployment |
+| SE-001 | `tar` advisories in development tooling | High | **Resolved 2026-12-21** by compatible `overrides` (Round 5, section 16.6); keep until the Angular tooling ships fixed versions | Before any public deployment: re-run `npm audit` |
 
 ## SE-001 `tar` in the Angular CLI
 
 | | |
 |---|---|
-| Status | **Open. The vulnerability is not fixed** |
+| Status | **Resolved in Round 5 (2026-12-21): `npm audit` reports 0 findings after `overrides` for `tar`, `semver`, `css-what`, `minimatch`, `glob` (`docs/performance/raw/r5-npm-audit-*.json`). Tooling-only; overrides use major versions the tool authors did not release together, so keep an eye on the next Angular update** |
 | Approved | 2026-12-11, DEC-055 (gate G16) |
 | Exception owner | The project owner |
 | Package | `tar` 7.5.24, in `frontend/package-lock.json`, development only |

@@ -518,3 +518,134 @@ Rate limits at default values were **not** exercised in this round. Nothing here
 | Scalability | PARTIAL | One machine only; caches and rate limits per process; two-instance correctness verified in round 3 only |
 | GitHub publication | NOT DECIDED by this audit | Nothing pushed |
 | Public deployment | **NOT READY** | SE-001, mobile LCP/TBT, no real-host measurement, default-rate-limit and spike/recovery runs on the final revision outstanding, secrets and mail delivery |
+
+
+## 16. Round 5 (2026-12-20/21): final engineering closure
+
+Source revision of the code measured: `5c9b904` (Round 5 review fixes); later commits change tools, tests and documents only. Same laptop (i5-8250U, 4 cores / 8 threads, 7.9 GB), API, SQL Server and generator on one machine. Nothing was pushed, merged or deployed. `ECommerce_Dev` was touched exactly once, by the authorized migration in 16.4; no load was ever run against it. Historical measurements of earlier rounds stand unchanged.
+
+### 16.1 Independent review of Round 4 (separate read-only agent; it ran nothing)
+
+No Critical or High findings. Resolved:
+
+| Finding | Resolution |
+|---|---|
+| M1 the migration dropped and re-created four indexes (a window with no index, offline) | Rewritten as `CREATE INDEX ... WITH (DROP_EXISTING = ON)` per index, so the table is never without it; the rebuild still takes a schema lock, so a maintenance window is advised on a large table. Up **and Down** were run on an isolated database (`ECommerce_Test_MigCheck`): before, after Up, after Down, definitions as expected (Down restores exactly the previous four) |
+| M2 `guard.mjs` took the first listener on the port (IPv4 and IPv6 can differ); stale header comment | Collects every listening PID and refuses unless exactly one; comment corrected |
+| M3 the outbox send had no per-send timeout (a hung provider blocked the sweep and outlived the lease) | Each send is bounded by a linked token that cancels 30 s before the lease ends; a timeout counts as a failure (the existing filter treats it as such) |
+| L1 attempt count can reach six after a crash between the fifth take and its result | **Documented, not changed**: at most five tries per live run, at most six sends after a crash. Filtering on `AttemptCount` would leave such rows Pending forever (a silent loss), which is worse than one extra duplicate under at-least-once |
+| L2/L3/L4/L5/L6 | Accepted as the reviewer described them (shutdown mid-send is covered by at-least-once; `AttemptCount` also counts a successful send; the lease check is an exact timestamp match; `HasStarted` is harmless; EF index descending notation is equivalent) |
+
+Methodology notes from the reviewer, accepted: the 100/s pool-300 failure (273 dropped, p95 2.4 s) coincided with server tail latency, so "generator limit" is a partial explanation, not proven; the soak's customer order list runs on a few customers with about 1,600 orders each (a heavy list, not a typical customer); the mixed tool is a closed loop. Spot checks of the headline Round 4 numbers against the raw JSON matched. **This review covered the Round 4 code. The Round 5 fixes above were verified by tests and regression, not by that reviewer** (see 16.13 for the final review).
+
+### 16.2 Customer data isolation (new `CustomerIsolationTests`, 5 tests)
+
+Two customers with five interleaved orders each: every page of sizes 1, 2, 3, 5 and 100 holds exactly the caller's orders newest first, none of the other's, and a page past the end is empty; the other customer cannot read, invoice, cancel or start a payment for the first customer's order (all 404, order unchanged), anonymous callers get 401, the owner still can; guessed, lower-case, oversized and injection-shaped order numbers reveal nothing; 24 concurrent readers while the other customer places an order never see foreign orders; a customer cannot use any administrator order endpoint (403). The customer list has only paging (no filter or sort parameters), so those cases do not exist for it.
+
+### 16.3 Order-list COUNT on 171k+ orders (stopped by design)
+
+On PerfAudit (173,158 orders) the unfiltered `COUNT(*)` already uses the narrowest index (`IX_Orders_PlacedAt`, 611 pages, 603 logical reads); a status filter reads 881. An exact total needs those pages. The only cheaper exact answers are an indexed view or a maintained counter table, which are schema changes the owner excluded, and approximate or stale totals were not authorized. **Limitation documented, optimization of this query stopped:** administration orders list p95 about 190 ms at 10 users, 966 ms at 60 saturating users on 171k orders (target 500 ms).
+
+### 16.4 Migration `OrderListIndexes` applied to `ECommerce_Dev`
+
+Prerequisites checked and recorded: database identity `ECommerce_Dev` on the local default instance; no application or session was using it (0 user sessions, nothing listening on the API ports); history table held only `InitialSchema`, so the new migration was the **only** pending one; 2 orders in the database; 68 GB free; full backup taken with `COPY_ONLY, CHECKSUM` into the instance's default backup folder and verified with `RESTORE VERIFYONLY` (valid); the migration had been run up and down on an isolated database. Applied with `dotnet ef database update` against that connection only. Afterwards: history = `InitialSchema`, `OrderListIndexes`; 2 orders; the four indexes now end in `Id DESC`; `DBCC CHECKDB` clean. Nothing was seeded, reset or deleted. Roll back with `dotnet ef database update 20261211082340_InitialSchema` (tested on the isolated database) or restore the backup. The reviewer's M1 change (DROP_EXISTING) was made before this application; that mechanical change was tested up and down but, like the other Round 5 fixes, not reviewed by the earlier reviewer.
+
+### 16.5 Angular PF-002 / PF-003: prerender experiment (experiment only; branch `exp/ssr-prerender`, not merged; the owner decides)
+
+Method: separate git worktree, `@angular/ssr` 21.2.33 added with `ng add`, **static prerender of the home route only**, everything else `RenderMode.Client`; production builds of both variants served by the same static server; Lighthouse 12.8.2 mobile profile (slow 4G, 4x CPU) 5 runs and desktop 3 runs; raw `raw/r5-lh-csr-home-*.json`, `raw/r5-lh-prerender-home-*.json`.
+
+| Home page | LCP (median of runs) | FCP | TBT | CLS | Transfer |
+|---|---|---|---|---|---|
+| Mobile, client-rendered (current) | 4,538 ms | 3,721 ms | 397 ms | 0 | 529 kB |
+| Mobile, prerendered | **3,874 ms** | 3,628 ms | 450 ms | 0.003 | 547 kB |
+| Desktop, client-rendered | 1,299 ms | 987 ms | 15 ms | 0.041 | 529 kB |
+| Desktop, prerendered | **802 ms** | 625 ms | 34 ms | 0.042 | 547 kB |
+
+What it showed: prerendering lowers the LCP by about 0.7 s on mobile (15 %) and 0.5 s on desktop, but **mobile LCP stays at 3.9 s against the 2.5 s target and TBT is unchanged or slightly worse** (median 397 to 450 ms; the prerender runs ranged 417-542 ms, noisy; one prerender FCP run was 2.2 s against about 3.6 s for the others). **Inference, not proven:** a one-off probe that served an *empty* Bootstrap stylesheet (3 runs, not committed) still gave FCP 3.47 s, which suggests the render-blocking CSS is not the floor; the likely cause is that, under the simulated 1.6 Mbps link, the roughly 315 kB of JavaScript that is preloaded alongside the picture competes for bandwidth. No per-resource breakdown was recorded. A larger lever for mobile is therefore less JavaScript before the first paint, which SSR does not give.
+
+What it cost and what must be solved before any adoption: (1) the first build rendered "the page could not be loaded" into the HTML because the translation files are fetched over HTTP, which does not exist at build time; the experiment needed a server-only HTTP interceptor that reads `public/i18n` from disk; (2) the home page's categories and newest products come from the API and would be frozen at build time, so the experiment skips them on the server (the browser fetches them), which means price and stock freshness are preserved but the product grid is not in the first HTML; (3) the language is a browser preference (`localStorage`), so a prerendered page can only be English; Arabic and Hebrew visitors get the English HTML corrected before first paint by `boot.js` (direction and theme) and then translated by the application. A browser check with the saved language `en`, `ar` and `he` showed the right heading, direction and eight product links in both variants; **hydration mismatches would not be logged by a production build, so "no mismatch" is not proven**; (4) the prerendered page bakes in `lang`, `dir` and theme attributes that `boot.js` rewrites; (5) deployment moves from "static files" to "static files plus a build step that needs the translation files" (still no Node server because the output mode used was static). Server CPU/memory and throughput were not measured because a static prerender adds no server work; incremental hydration, hybrid SSR with a Node server, product and catalog routes, interaction latency and browser memory were **not** tried.
+
+**Recommendation (for the owner, not applied):** do not adopt SSR for the sake of the LCP target. If a portfolio-level improvement is wanted, prerendering the home page is a modest, low-risk gain (about 0.7 s) at the cost of the items above; reaching 2.5 s on this mobile profile needs a smaller initial JavaScript budget first. The measured Angular result is still **PARTIAL**.
+
+### 16.6 Security closure
+
+**npm audit: 19 findings (18 moderate, 1 high) before; 0 after.** All 19 were in build and test tooling: none of the packages is a runtime dependency (`npm audit --omit=dev` showed a single moderate, `semver`, which Angular's builder pulls in; the shipped bundle contains no npm package other than the ones listed in `dependencies`). Chains: `tar` (high, 20 advisories, all about extracting hostile archives) via `@angular/cli` -> `pacote` / `node-gyp`; `minimatch` and `glob` (denial of service on crafted patterns) via `npm-packlist`, `ignore-walk`, `@npmcli/package-json`; `css-what` (selector parser exhaustion) via `beasties` (Angular's critical-CSS inliner) -> `css-select`; `semver` (ReDoS on range parsing); `tuf-js`, `@tufjs/models`, `sigstore`, `pacote` (transitive of the same chain); `@angular-eslint/*`, `angular-eslint` (they depend on the vulnerable `@angular/cli`). Exploitability: each needs the developer or the CI to feed hostile archives, patterns or CSS to the tool; none is reachable from a visitor of the site. `npm audit fix` changed nothing (the fixes it names are major Angular jumps). Remediation applied: `overrides` in `frontend/package.json` pinning `semver` 7.8.6, `tar` 8.1.10, `css-what` 8.1.0, `minimatch` 11.0.19 and `glob` 15.0.9, without any Angular major upgrade. **Verified after the change:** production build, lint, 249 unit tests, and the complete Chromium end-to-end suite (16.10) pass. Remaining risk: the overrides run `node-gyp` on `tar` 8 and `glob` 15 and `minimatch` 11 under tools written for older majors, combinations their maintainers did not release together; they are used only when a native add-on is compiled or a package is packed, neither of which this project does. Raw: `raw/r5-npm-audit-before.json` (19) and `raw/r5-npm-audit-after.json` (0). SE-001 is therefore **resolved by a compatible override**, with that caveat, and `docs/security/SECURITY_EXCEPTIONS.md` is updated; a normal Angular update should replace the overrides when it lands.
+
+Also re-checked: no committed secret (signing key, gateway secret and connection string are required from the environment; startup tests prove it fails closed); the production bundle contains no development routes (`DEV_ROUTES` is empty outside the development configuration); the API description and permissive CORS are Development-only (tests); forged forwarded headers are ignored without a trusted proxy (16.7); payments use the simulator only; no new package was added to the backend and no backend package is flagged.
+
+### 16.7 Default (shipped) rate limits
+
+`tools/performance/ratelimit-normal.mjs`, raw `raw/r5-ratelimit-normal.json`. The generator acts as a trusted reverse proxy (API started with `ForwardedHeaders__KnownProxies=127.0.0.1,::1`) and sets a distinct `X-Forwarded-For` per simulated client. **Nothing was raised or disabled.** Distinct from every RAW figure in this report.
+
+| Test | Result |
+|---|---|
+| 150 independent clients, 240 requests/min each (below 300), 60 s, 600 req/s total | 36,000 requests, **all 200, 0 `429`**; p50/p95/p99 28 / 62 / 133 ms |
+| One client at 20 req/s for 20 s with a second client beside it | offender 300 x 200 then 100 x `429` (with `Retry-After`); **bystander 40/40 x 200** |
+| Offender after the window | 5/5 x 200 (recovered) |
+| Sign-in limit (5 per minute per address+email) | attempts 1-5 `401`, 6-8 `429`; other email from the same address 200; another address 200 |
+| 30 customers shopping at human pace (register, sign in, browse, address, cart, quote, order, orders) | 30/30 orders created, 150 x 200 and 90 x 201, **0 `429`** |
+| Forged distinct `X-Forwarded-For` against an API with no trusted proxy, 400 requests | 300 x 200 then 100 x `429`: the header cannot buy new partitions |
+
+Limits are per process: with N instances the effective limit is N times larger (16.8). Normal-configuration capacity is therefore a per-client allowance, not a site throughput figure; the site throughput is the RAW figure of 16.9.
+
+### 16.8 Multi-instance after the outbox change (two API processes, one database, one signing key; raw `raw/r5-multi-instance.json`)
+
+Access token from A used on B: 200. Refresh cookie from A refreshed on B: 200, the old cookie then on A: 409 (superseded, no revocation), the new cookie from B works on A. Oversell: stock 25, 60 buyers split across both: **exactly 25 orders**, 35 `out_of_stock`, stock 0. Coupon limited to 10, 40 buyers: **exactly 10 orders**, 30 `coupon_unavailable`, 10 redeemed in the database. Price changed on A: A shows it at once, B after **9.7 s** (the 10 s cache lifetime). Outbox with live delivery: both instances drained the same backlog of pending messages at once; for the 335 messages sent in the observation window (observed in the run; the mail folder is not committed, so this figure is not in `raw/`) the mail folder held **335 files, no message id twice, every attempt count 1**, and no (order, type) pair was sent twice. That is evidence of no duplicate in this run, **not** a proof of exactly-once delivery: the guarantee stays at-least-once (a crash after the send and before the record, or a send longer than the lease, can duplicate). Process-local state unchanged: catalog cache 10 s, dashboard cache 30 s, per-instance rate limits. Not tested: a worker crash mid-send on two live instances (covered in process by `OutboxLeaseTests` and `OutboxConcurrencyTests`).
+
+### 16.9 Stress, spike and overload recovery on the final revision (RAW limits, Release build, PerfAudit with 173k to 201k orders)
+
+| Scenario | Result |
+|---|---|
+| Cached catalog reads, 50 / 200 / 400 / 800 users, 20 s each | 4,637 / 5,310 / 5,064 / 4,713 req/s, 0 errors; p95 18 / 56 / 113 / **222 ms**, p99 30 / 69 / 139 / 1,087 ms. Read p95 target (200 ms) holds to about 400 users and is exceeded at 800 |
+| Uncached unique-key reads, 25 / 50 / 100 / 200 users | about 380 req/s at every level (the ceiling), 0 errors; p95 **162** / 342 / 671 / 994 ms. Target holds only to about 25 users |
+| Spike 10 -> 400 -> 10 -> 1000 -> 10 (uncached) | 0 errors; p95 62 ms, **1,978 ms** at 400, 62 ms, **4,390 ms** at 1000, 61 ms: back to baseline in the first window after each spike |
+| Checkout, open loop, distributed, 60 s per level (committed raw: `r5-openloop-overload-recovery.json`) | **160/s offered: 126.4 created per second**, 1,467 arrivals not served (all customers busy), checkout p95 7.5 s, place-order p95 3.1 s, **0 unexpected errors**. An earlier run of the same tool in the same session (console output only; its raw file was overwritten by the re-run, so **not committed**) showed 40/s and 120/s stable (120/s: 119.9 created, flow p95 613 ms) and 160/s at 129.6 created per second with 1,415 not served. Round 4 committed 100/s for 5 minutes |
+| Recovery after the 160/s overload | two consecutive 20/s levels: 1,201 of 1,201 created each, flow p95 43 ms, place-order p95 24 ms, no drops: **recovered within the first 60 s window** (finer timing not measured; the tool's `--continue` option, added to run past an unstable level, is not recorded in the output file) |
+| Reconciliation afterwards (33 rules) | **33/33 ok on 201,486 orders** (6,158 customers), `raw/r5-reconcile-after-stress.txt` |
+
+Classification: the uncached read ceiling (about 380/s) and the checkout ceiling (about 125-130 orders/s) are **hardware-limited** on a 4-core laptop shared with SQL Server and the generator; no scenario produced an error, a timeout or a data defect. The 4,000-5,000 req/s cached figure is generator-and-API-on-one-machine, not a site claim. A lower-rate open loop (100/s for 5 minutes, 60/s on three hot variants) was proven in Round 4 and is not repeated.
+
+### 16.10 120-minute soak: **INTERRUPTED, NOT A RESULT**
+
+Started on the final build with the Round 4 mix (60 users: 42 visitors, 15 customers, 3 administrators, relaxed limits, PerfAudit). The owner asked for a safe shutdown after **about 22 of 120 minutes** (1,320 s); every process was stopped by process id. Only `raw/soak120-mixed.json.partial` (a periodic snapshot, no final summary) and `raw/soak120-resources.csv` (44 samples; API working set 284 MB, private 181 MB, 1,348 handles, 35 threads at the last sample) exist. **The soak is not counted as passed or failed; it must be restarted from the beginning.** The successful 60-minute soak of Round 4 stands. A first launch of this soak used a wrong user mix (my mistake: the share options are percentages) and was discarded after about two minutes.
+
+
+### 16.11 Final regression (revision `5c9b904` plus tool-only changes)
+
+| Suite | Result |
+|---|---|
+| Backend `dotnet test ECommerce.sln` (45 unit + 450 integration, includes the 5 isolation tests, schema/index, outbox, cache, authorization, payment, reconciliation-adjacent and migration tests) | **495 passed, 0 failed, 0 skipped** |
+| Angular unit | **249 passed** (40 files); lint clean; production build OK; type check is part of the build |
+| Chromium, the complete suite including administration, responsive, RTL and accessibility specs | **400 passed, 0 failed, 15 skipped** (24.4 min). Skipped tests are not counted as passed |
+| Firefox, the 60-test smoke subset | **59 passed, 1 failed** (`checkout.spec.ts:67`, the intermittent test already in `KNOWN_ISSUES.md`); re-run alone: passed. Counted as 59/60 plus one flaky pass |
+| WebKit (Desktop Safari over the HTTPS development server), the same subset | **54 passed, 6 failed**: five failures are the console error "Importing a module script failed" (the self-signed development certificate, the known environment limit), one is a 30 s page timeout. No application fault was identified; **not counted as passed** |
+| Migration up/down | run on an isolated database (16.1) and covered by `OrderListIndexTests` |
+
+### 16.12 Not done in Round 5 (explicit)
+
+* **500,000-order dataset:** not attempted. The largest verified dataset is **201,486 orders** (reconciled 33/33); 500k would add little evidence for the targets in question and risks the laptop.
+* Lighthouse on administration routes, browser memory and interaction latency under backend load; incremental hydration and hybrid SSR with a Node server; any SSR/prerender of product and catalog routes.
+* Two live instances with a worker crash mid-send.
+* A regression test for the per-send outbox timeout: the lease is a private constant, so the 4.5-minute limit cannot be exercised without making it injectable (open; a sender that ignores its cancellation token still blocks the sweep). Further isolation cases suggested by the reviewer and not written: replay of another customer's idempotency key, cart isolation, identical-timestamp tie-break seeded directly, payment fields read from order detail.
+* Real-host measurement, real mail delivery, a distributed rate limiter and a shared cache (not built, by decision).
+
+### 16.13 Review status after Round 5
+
+A second separate read-only reviewer examined the Round 5 commits and this section. No Critical or High. Medium findings, all handled in this text: raw data missing for two overload levels (now stated as console-only and not committed), no regression test for the per-send outbox timeout (recorded as open in 16.12), the prerender explanation stated as fact (now labelled inference), "SE-001 closed" without audit evidence (raw before/after audit files and `SECURITY_EXCEPTIONS.md` added). Low findings recorded in 16.12 (extra isolation cases, `--continue` not recorded in output). The final state of the code was **not** re-reviewed after those text corrections.
+
+### 16.14 Verdicts after Round 5 (checkpoint; the soak and some experiments are unfinished)
+
+| Area | Verdict | Basis |
+|---|---|---|
+| Functional completeness | **PASS** | 495 backend tests, 249 unit, 400 Chromium end-to-end (15 skipped, not counted) |
+| Backend performance | **PARTIAL** | Checkout 125-130 orders/s sustained maximum, stable to 120/s; read p95 200 ms holds to about 400 cached users and 25 uncached users; admin orders list 966 ms at 60 saturating users on 171k orders |
+| Frontend performance | **PARTIAL** | Mobile LCP 4.5 s (3.9 s prerendered, experiment only), TBT about 400 ms; desktop meets the targets |
+| Database efficiency | **PASS with a documented limit** | Order-list indexes applied and measured; exact COUNT needs about 600 pages and was left alone by decision |
+| Data integrity | **PASS** | Reconciliation 33/33 on 201,486 orders; isolation tests |
+| Concurrency correctness | **PASS** | Oversell, coupon and outbox races across two instances; no duplicate in the observed run (at-least-once, not exactly-once) |
+| Reliability | **PARTIAL** | 60-minute soak clean (Round 4); the 120-minute soak was interrupted; spike and overload recover within a window |
+| Security | **PARTIAL** | npm audit 0 findings through overrides; defaults and forged-header behaviour verified; real-host and secrets management still owed |
+| Scalability | **PARTIAL** | Process-local caches and limiters; hardware-limited on one laptop |
+| Portfolio readiness | **READY with stated limits** | Evidence and limits are documented |
+| GitHub publication readiness | **Owner decision** | Nothing pushed |
+| Public deployment readiness | **NOT READY** | Mobile LCP/TBT, no real-host measurement, mail delivery, 120-minute soak, hydration/SSR decision |
