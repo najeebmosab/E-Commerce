@@ -4,8 +4,8 @@
 //
 // requireLocalTarget(url)     refuses anything but http(s)://localhost or 127.0.0.1.
 // verifyTestDatabase(base)    proves the API serves a throwaway database: the database named by --db / PERF_DB must
-//                             match ECommerce_Test_* and its product count must equal the count the API reports,
-//                             and must differ from ECommerce_Dev's. Refuses otherwise.
+//                             match ECommerce_Test_*, carry the PerfTestDatabase=1 mark, and be the only database the
+//                             single process listening on the API port is connected to. Fails closed (exit 2).
 // ResourceGuard               samples free RAM, committed memory %, paging file %, free disk and the API/SQL
 //                             process memory; calls onAbort() when a limit is crossed; keeps maxima for the report.
 import os from 'node:os';
@@ -28,13 +28,15 @@ function sql(db, query) {
 //  2. the API process that owns the target port must hold SQL connections, and EVERY database those
 //     connections use (read from sys.dm_exec_sessions by the API's own process id) must be that marked database.
 // No endpoint of the API is involved, so nothing about identity is exposed by the application.
-function listeningPid(port) {
+// Every process listening on the port (IPv4 and IPv6 can differ). The caller refuses unless exactly one.
+function listeningPids(port) {
   const out = execFileSync('netstat', ['-ano', '-p', 'tcp'], { encoding: 'utf8' });
+  const pids = new Set();
   for (const l of out.split(/\r?\n/)) {
     const m = l.trim().split(/\s+/);
-    if (m[3] === 'LISTENING' && /[:\]]\d+$/.test(m[1]) && m[1].endsWith(':' + port)) return Number(m[4]);
+    if (m[3] === 'LISTENING' && m[1] && m[1].endsWith(':' + port)) pids.add(Number(m[4]));
   }
-  return null;
+  return [...pids];
 }
 
 export async function verifyTestDatabase(base, db = process.env.PERF_DB) {
@@ -47,7 +49,9 @@ export async function verifyTestDatabase(base, db = process.env.PERF_DB) {
   const b = base.replace(/\/api\/v1\/?$/, '').replace(/\/$/, '');
   const r = await fetch(`${b}/api/v1/products?pageSize=1`, { headers: { 'Accept-Language': 'en' } });  // makes the API open a connection
   if (!r.ok) { console.error('refusing: API did not answer the identity probe'); process.exit(2); }
-  const pid = listeningPid(u.port || (u.protocol === 'https:' ? 443 : 80));
+  const pids = listeningPids(u.port || (u.protocol === 'https:' ? 443 : 80));
+  if (pids.length > 1) { console.error(`refusing: several processes (${pids.join(', ')}) listen on the target port, so the one serving requests is ambiguous`); process.exit(2); }
+  const pid = pids[0];
   if (!pid) { console.error('refusing: cannot find the process listening on the target port'); process.exit(2); }
   const dbs = sql('master', `SELECT DISTINCT DB_NAME(database_id) FROM sys.dm_exec_sessions WHERE host_process_id=${pid} AND is_user_process=1;`)
     .split(/\r?\n/).map((x) => x.trim()).filter(Boolean);

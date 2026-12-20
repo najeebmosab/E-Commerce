@@ -168,7 +168,10 @@ public sealed partial class OrderEmailService(
             {
                 var order = await db.Orders.AsNoTracking().Include(o => o.Items)
                     .SingleAsync(o => o.Id == message.OrderId, cancellationToken);
-                await sender.SendAsync(OrderEmailText.Compose(order, message.Type, baseUrl), cancellationToken);
+                // A hung provider must not hold the sweep, or the lease, past its end (review M3, Round 5).
+                using var sendLimit = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                sendLimit.CancelAfter(ClaimLease - TimeSpan.FromSeconds(30));
+                await sender.SendAsync(OrderEmailText.Compose(order, message.Type, baseUrl), sendLimit.Token);
             }
             catch (Exception exception) when (!cancellationToken.IsCancellationRequested)
             {
