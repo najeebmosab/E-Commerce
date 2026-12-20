@@ -1,0 +1,8 @@
+endpoint | sql_commands,cpu_ms,reads,elapsed_ms for 200 requests
+store | 241,19,630,19
+categories | 641,326,30833,327
+brands | 241,49,16631,50
+list p1 | 1400,2686,644791,2744
+list filtered | 1490,3555,646372,3561
+search | 1401,2339,600270,2340
+detail | 2001,224,24428,224

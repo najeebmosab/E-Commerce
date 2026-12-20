@@ -1,0 +1,67 @@
+{
+ "at": "2026-12-20T09:37:09.817Z",
+ "base": "http://localhost:5090/",
+ "mix": "read",
+ "cores": 8,
+ "results": [
+  {
+   "vus": 150,
+   "seconds": 20,
+   "requests": 52425,
+   "ok": 52425,
+   "rps": 2619,
+   "okRps": 2619,
+   "errorRate": 0,
+   "status": {
+    "200": 52425
+   },
+   "p50": 46.7,
+   "p95": 63.5,
+   "p99": 280.7,
+   "max": 2702.9,
+   "apiCpuPct": 31.2,
+   "apiRssMb": 197,
+   "genCpuPct": 11.8,
+   "genLagP99ms": 62.4,
+   "minFreeMb": 1447,
+   "mbps": 9.8,
+   "scenarios": {
+    "store": {
+     "n": 5206,
+     "p50": 46.5,
+     "p95": 60.5
+    },
+    "brands": {
+     "n": 2689,
+     "p50": 46.6,
+     "p95": 61
+    },
+    "product list": {
+     "n": 15570,
+     "p50": 46.7,
+     "p95": 61.7
+    },
+    "categories": {
+     "n": 5449,
+     "p50": 46.3,
+     "p95": 61.2
+    },
+    "search": {
+     "n": 5287,
+     "p50": 47.2,
+     "p95": 214.8
+    },
+    "product detail": {
+     "n": 10449,
+     "p50": 46.7,
+     "p95": 61.8
+    },
+    "product list filtered": {
+     "n": 7775,
+     "p50": 47.1,
+     "p95": 68.8
+    }
+   }
+  }
+ ]
+}

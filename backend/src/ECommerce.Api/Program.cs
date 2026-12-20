@@ -42,6 +42,7 @@ builder.Services.AddControllers().AddJsonOptions(json =>
 });
 builder.Services.AddOpenApi();
 builder.Services.AddApiRateLimiting(builder.Configuration);
+builder.Services.AddCatalogCache(builder.Configuration);
 builder.Services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("database", tags: [DatabaseHealthCheck.ReadyTag]);
 builder.Services.AddHsts(hsts => hsts.MaxAge = TimeSpan.FromDays(365));
 
@@ -184,6 +185,8 @@ if (app.Environment.IsDevelopment())
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseCatalogCacheEviction();
+app.UseOutputCache();
 
 app.MapControllers();
 app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false }).AllowAnonymous();

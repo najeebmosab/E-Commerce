@@ -13,7 +13,7 @@ public class QueryCountTests(TestDatabase database)
     [InlineData("products?pageSize=100&sort=name&inStock=true&minPrice=1")]
     [InlineData("categories")]
     [InlineData("brands")]
-    public async Task A_public_list_takes_at_most_five_commands(string address)
+    public async Task A_public_list_takes_at_most_six_commands(string address)
     {
         await using var app = new AuthHarness(database, new()
         {
@@ -31,8 +31,10 @@ public class QueryCountTests(TestDatabase database)
         Expect(HttpStatusCode.OK, await app.SendAsync(HttpMethod.Get, address));
         var commands = app.Api.Logs.Count(line => line.Contains(Executed, StringComparison.Ordinal)) - before;
 
-        // At least one, so that a silent log cannot pass the test.
-        Assert.InRange(commands, 1, 5);
+        // At least one, so that a silent log cannot pass the test. Six since the performance audit: the variants of the page are one
+        // plain split query instead of an aggregate that made SQL Server scan the variant table (PERFORMANCE_AUDIT.md, B1).
+        // The count is still independent of the page size.
+        Assert.InRange(commands, 1, 6);
     }
 
     [Fact]
@@ -51,7 +53,7 @@ public class QueryCountTests(TestDatabase database)
             await app.SendAsync(HttpMethod.Get, "admin/products?pageSize=100", bearer: admin.AccessToken));
         var commands = app.Api.Logs.Count(line => line.Contains(Executed, StringComparison.Ordinal)) - before;
 
-        Assert.InRange(commands, 1, 5);
+        Assert.InRange(commands, 1, 6);
     }
 
     [Theory]
@@ -79,6 +81,6 @@ public class QueryCountTests(TestDatabase database)
         var commands = app.Api.Logs.Count(line => line.Contains(Executed, StringComparison.Ordinal)) - before;
 
         Assert.True(page.Items().Count >= 3);
-        Assert.InRange(commands, 1, 5);
+        Assert.InRange(commands, 1, 6);
     }
 }

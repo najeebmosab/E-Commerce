@@ -1,0 +1,17 @@
+{
+ "at": "2026-12-20T08:46:54.070Z",
+ "variant": 2,
+ "customers": 300,
+ "qty": 1,
+ "dup": 0,
+ "wallSeconds": 2.48,
+ "ordersPerSecondAttempted": 120.8,
+ "outcomes": {
+  "201:": 300
+ },
+ "p50": 1482,
+ "p95": 1770,
+ "p99": 1909,
+ "setupFail": 0,
+ "emails": "perf-mxvlqa6d-%@example.test"
+}
