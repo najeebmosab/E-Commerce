@@ -205,7 +205,9 @@ public class CheckoutQuoteTests(TestDatabase database)
         var coupon = await app.NewCouponAsync(admin, usageLimit: 5);
         var (customer, item) = await app.ShopperAsync(admin, price: 100m, quantity: 2, stock: 10);
         await using var db = app.Db();
-        var orders = await db.Orders.CountAsync(Token);
+        // This customer's orders only: tests share one database and run in parallel, so a count of every order is not stable.
+        var customerId = await db.Users.Where(u => u.Email == customer.Email).Select(u => u.Id).SingleAsync(Token);
+        var orders = await db.Orders.CountAsync(o => o.CustomerId == customerId, Token);
 
         for (var i = 0; i < 3; i++)
         {
@@ -214,7 +216,7 @@ public class CheckoutQuoteTests(TestDatabase database)
 
         Assert.Equal(0, await db.Coupons.Where(c => c.Id == coupon.Id()).Select(c => c.RedeemedCount).SingleAsync(Token));
         Assert.Equal(10, await db.InventoryItems.Where(i => i.VariantId == item.VariantId).Select(i => i.Quantity).SingleAsync(Token));
-        Assert.Equal(orders, await db.Orders.CountAsync(Token));
+        Assert.Equal(orders, await db.Orders.CountAsync(o => o.CustomerId == customerId, Token));
         Assert.Equal(0, await db.CouponRedemptions.CountAsync(r => r.CouponId == coupon.Id(), Token));
     }
 
