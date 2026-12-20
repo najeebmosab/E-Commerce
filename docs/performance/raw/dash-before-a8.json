@@ -1,0 +1,16 @@
+{
+ "admins": 8,
+ "visitors": 0,
+ "seconds": 20,
+ "base": "http://localhost:5090/api/v1",
+ "dashboard": {
+  "requests": 437,
+  "rps": 21.9,
+  "p50": 267,
+  "p95": 964,
+  "p99": 2277,
+  "status": {
+   "200": 437
+  }
+ }
+}

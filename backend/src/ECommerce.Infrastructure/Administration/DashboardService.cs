@@ -17,7 +17,8 @@ namespace ECommerce.Infrastructure.Administration;
 /// placed, never the cancelled or the unpaid ones (DEC-014).
 /// </summary>
 internal sealed class DashboardService(
-    AppDbContext db, IAdminOrderService orders, IInventoryService inventory, ReportingDays days, TimeProvider time)
+    AppDbContext db, IAdminOrderService orders, IInventoryService inventory, ReportingDays days, TimeProvider time,
+    DashboardSummaryCache cache)
     : IDashboardService
 {
     public const int RecentOrderCount = 10;
@@ -35,7 +36,10 @@ internal sealed class DashboardService(
     private static IQueryable<Order> Counted(IQueryable<Order> source) =>
         source.Where(o => o.Status != OrderStatus.Cancelled && o.Status != OrderStatus.PendingPayment);
 
-    public async Task<DashboardSummary> GetSummaryAsync(string language, CancellationToken cancellationToken)
+    public Task<DashboardSummary> GetSummaryAsync(string language, CancellationToken cancellationToken) =>
+        cache.GetOrAddAsync(language, () => LoadSummaryAsync(language, cancellationToken), cancellationToken);
+
+    private async Task<DashboardSummary> LoadSummaryAsync(string language, CancellationToken cancellationToken)
     {
         // One command after another on the one connection: the context does not run two at once.
         var gross = await Collected().SumAsync(cancellationToken);

@@ -117,3 +117,29 @@ Free-memory abort at 250 MB (generator) was too low for Windows plus two SQL Ser
 ## Tools
 
 `tools/performance/`: `load.mjs` (closed-loop, `--mix read|diverse`, `--sources`), `mixed.mjs`, `orders.mjs`, `races.mjs`, `profile-endpoints.sh` and the SQL helpers, `sample-process.sh`, `make-charts.mjs`. `sqlcmd` needs `-I -C -E`. The API must be started from `backend/src/ECommerce.Api`.
+
+---
+
+## 11. Round 2 — administration dashboard (revision after `1f0c553`)
+
+**Environment:** same laptop, `ECommerce_Test_PerfVolume` (20,183 orders, 2,026 customers), relaxed rate limits (RAW), API, SQL Server and generator on one machine. Tool: `tools/performance/dash.mjs` (A administrators in a closed loop on `GET admin/dashboard`, V visitors reading the catalog with unique query strings). Raw: `raw/dash-*.json`.
+
+**Root cause (measured per statement, 10 sequential requests, plan cache cleared):** one dashboard request = 11 SQL commands, ≈112 ms CPU. The three dominant ones are best sellers (43 ms CPU, 16.7k reads: aggregate over 40k order lines joined to 20k orders), low stock (27 ms, 17k reads: a name sub-query is evaluated per variant for the tie-break sort) and the recent-orders page (27 ms). The earlier "10 s p95" was queueing: with the CPU saturated, each request costs 112 ms of CPU, so a handful of concurrent administrators starves everything else.
+
+| Configuration | Admins | Visitors | Dashboard p50 / p95 / p99 (ms) | Catalog rps / p95 (ms) |
+|---|---|---|---|---|
+| Before (no cache) | 1 | 0 | 106 / 143 / 172 | – |
+| Before | 8 | 0 | 267 / 964 / 2,277 | – |
+| Before | 4 | 40 | 1,671 / 2,232 / 2,304 | 397 / 155 |
+| Visitors only (reference) | 0 | 40 | – | 459 / 147 |
+| **After: 30 s private summary cache, single flight** | 8 | 0 | 7 / 11 / 16 | – |
+| After | 4 | 40 | 14 / 36 / 55 | 378 / 216 |
+
+(After-run catalog figures are slightly lower than "visitors only" because the closed-loop administrators now spin at ~210 req/s and take CPU; real administrators do not.)
+Cache disabled but with the tested query shape unchanged: 1 admin p95 183 ms (noise vs 143), 8 admins p95 578 ms.
+
+**Rejected experiment (kept as evidence):** rewriting best sellers as "cut-off query + second query" ran the 40k-line aggregate twice (39 ms each) and was *slower* overall (≈100 ms vs 43 ms); reverted. The aggregate itself reads only ~550 pages — it is CPU for the hash aggregate, so no index helps; the cost is paid once per cache lifetime instead.
+
+**Change kept:** `DashboardSummaryCache` (in-process, ≤3 entries — one per supported language, `Dashboard:CacheSeconds`, default 30, 0 = off; single flight per language; only the administration controller can reach it, so no cross-user leakage). **Permitted staleness: ≤ 30 s** for the summary figures (orders, revenue, low stock, best sellers); orders, payments and refunds always read the database. Not invalidated by writes (a write-driven eviction would defeat it under order traffic). Test factory defaults it to 0; `DashboardCacheTests` cover staleness within the lifetime, exactness when off, and 401/403 for non-administrators. Regression: Dashboard, Authorization, QueryCount suites 39/39.
+
+**Limit:** the target (P95 ≤ 500 ms) is met on a warm cache and for a single uncached administrator (≤183 ms); with 8 simultaneous *uncached* administrators it is 578 ms. A cold miss still costs ~112 ms CPU; reducing that further needs a pre-aggregated column/table (owner approval) — not done.

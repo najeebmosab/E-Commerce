@@ -62,6 +62,8 @@ internal sealed class ApiFactory(
         builder.UseSetting("Payments:GatewaySecret", GatewaySecret);
         builder.UseSetting("Payments:SimulatorEnabled", "true");
         builder.UseSetting("Payments:SimulatedDelaySeconds", "0");
+        // The dashboard summary cache is off unless a test turns it on (the figures tests change data and read it again).
+        builder.UseSetting("Dashboard:CacheSeconds", "0");
         foreach (var policy in LimitedPolicies)
         {
             builder.UseSetting($"RateLimiting:Policies:{policy}", "10000");
