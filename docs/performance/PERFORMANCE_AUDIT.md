@@ -143,3 +143,23 @@ Cache disabled but with the tested query shape unchanged: 1 admin p95 183 ms (no
 **Change kept:** `DashboardSummaryCache` (in-process, ≤3 entries — one per supported language, `Dashboard:CacheSeconds`, default 30, 0 = off; single flight per language; only the administration controller can reach it, so no cross-user leakage). **Permitted staleness: ≤ 30 s** for the summary figures (orders, revenue, low stock, best sellers); orders, payments and refunds always read the database. Not invalidated by writes (a write-driven eviction would defeat it under order traffic). Test factory defaults it to 0; `DashboardCacheTests` cover staleness within the lifetime, exactness when off, and 401/403 for non-administrators. Regression: Dashboard, Authorization, QueryCount suites 39/39.
 
 **Limit:** the target (P95 ≤ 500 ms) is met on a warm cache and for a single uncached administrator (≤183 ms); with 8 simultaneous *uncached* administrators it is 578 ms. A cold miss still costs ~112 ms CPU; reducing that further needs a pre-aggregated column/table (owner approval) — not done.
+
+---
+
+## 12. Round 2 — reverse proxy, rate-limit partition and authentication under load
+
+**Forwarded headers (new, `Middleware/ForwardedHeadersSetup.cs`).** Before: no forwarded-header handling at all, so behind a proxy every visitor shared one rate-limit partition (300/min for the whole site). Now `ForwardedHeaders:KnownProxies` / `KnownNetworks` (comma list or array); nothing trusted by default, loopback not implicitly trusted, `ForwardLimit = 1`, first middleware in the pipeline. Live evidence on real Kestrel (`raw/forwarded-headers-live-check.txt`, limit 5/min): trusted proxy → 8 distinct clients get 8 partitions (8×200); untrusted caller → header ignored (5×200 then 429); a forged first hop cannot choose the partition. This is header-handling evidence from one machine, **not** a distributed load test; real multi-address traffic stays ENVIRONMENT_LIMITED (Windows cannot bind 127.0.0.x here). Caveat found while testing: `localhost` resolves to `::1`, so `KnownProxies=127.0.0.1` does not match an IPv6 loopback caller — list both when proxying over loopback.
+
+**Authentication under load (`tools/performance/auth.mjs`, RAW limits, 8 concurrent workers, 15 s each, `raw/auth-raw-c8.json`):**
+
+| Measurement | Result |
+|---|---|
+| Valid sign-in | 18.4/s, p50 437 ms, p95 470 ms, p99 480 ms, 276×200 |
+| Invalid-password sign-in | 18.5/s, p50 434 ms, 278×401, no 5xx |
+| Account after an invalid storm | the targeted account is locked (401 even with the right password); an untouched account signs in (200) |
+| Refresh-rotation race (12 parallel refreshes, same cookie) | exactly 1 × 200, 11 × 409 |
+| Reuse of the rotated cookie | 409 (inside the 10 s superseded window by design, `SessionPolicy.SupersededWindow`); the newest cookie still works (200) |
+| After logout | refresh 401, old access token 401; tampered token 401 |
+| Refresh chain (8 workers rotating their own cookies) | 658/s, p50 11 ms, p95 19 ms, 9,869×200 |
+
+PF-001 conclusion: a sign-in costs ≈0.2 core-seconds (password hashing is deliberate; 4 shared cores give ~18 sign-ins/s). Not changed, and it must not be: the hashing strength is a security requirement. Sign-in is therefore the cheapest CPU-exhaustion target on the site; the 300/min and per-endpoint `Login` limiter is its protection (use normal limits in production). Informational: lockout means an attacker can lock a known account (standard trade-off). Not tested: permission change during an active session, concurrent token expiry in a browser.

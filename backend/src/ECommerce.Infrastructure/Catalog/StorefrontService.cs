@@ -60,7 +60,10 @@ public sealed class StorefrontService(AppDbContext db) : IStorefrontService
             .AsSplitQuery()
             .ToListAsync(cancellationToken);
 
-        var items = ids.Select(id => rows.Single(r => r.Id == id)).Select(row =>
+        // A product whose last active variant was switched off between the id query and this one is left out of the page
+        // (instead of failing on an empty list); the totals are those of the moment the page was counted.
+        var byId = rows.ToDictionary(r => r.Id);
+        var items = ids.Where(byId.ContainsKey).Select(id => byId[id]).Where(row => row.Variants.Count > 0).Select(row =>
         {
             var name = CatalogSupport.Pick(row.Names, language, t => t.LanguageCode, t => t.Name) ?? row.Slug;
             var image = row.Image is null

@@ -13,6 +13,10 @@ const VUS = Number(arg('vus', 100)); const SECONDS = Number(arg('seconds', 60));
 const SHARE = { visitor: Number(arg('visitors', 70)), customer: Number(arg('customers', 25)), admin: Number(arg('admins', 5)) };
 const PID = Number(arg('pid', 0)); const OUT = arg('out', ''); const MIN_FREE_MB = Number(arg('minfree', 300));
 const ADMIN = { email: process.env.PERF_ADMIN_EMAIL || 'perf-admin@example.test', password: process.env.PERF_ADMIN_PASSWORD };
+if (!/^(localhost|127\.0\.0\.1)$/.test(BASE.hostname)) { console.error('refusing non-local target'); process.exit(2); }
+// Deterministic workload: --seed N makes the random choices repeatable (mulberry32); default is a fixed seed too.
+let seed = Number(arg('seed', 12345)) >>> 0;
+Math.random = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const agent = new http.Agent({ keepAlive: true, maxSockets: 2000 });
 
 const call = (method, path, body, token, headers = {}) => new Promise((resolve) => {
@@ -20,18 +24,39 @@ const call = (method, path, body, token, headers = {}) => new Promise((resolve) 
   const req = http.request({ agent, host: BASE.hostname, port: BASE.port, path: '/api/v1/' + path, method, timeout: 15000,
     headers: { 'X-CSRF': '1', ...(data ? { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(data) } : {}), ...(token ? { Authorization: 'Bearer ' + token } : {}), ...headers } }, (res) => {
     let s = ''; res.on('data', (c) => s += c);
-    res.on('end', () => { let j = null; try { j = JSON.parse(s); } catch { } resolve({ status: res.statusCode, json: j, ms: performance.now() - t0 }); });
+    res.on('end', () => { let j = null; try { j = JSON.parse(s); } catch { } const ck = (res.headers['set-cookie'] || []).map((c) => c.split(';')[0]).find((c) => c.startsWith('__Secure-rt=')); resolve({ status: res.statusCode, json: j, ms: performance.now() - t0, cookie: ck }); });
   });
   req.on('timeout', () => { req.destroy(); resolve({ status: 'timeout', ms: performance.now() - t0 }); });
   req.on('error', () => resolve({ status: 'error', ms: performance.now() - t0 }));
   if (data) req.write(data); req.end();
 });
 
+// Session lifecycle: the access token is renewed through the refresh cookie shortly before it expires and once more after a
+// 401 (the request is retried once, never in a loop). One refresh at a time per session, so the rotating cookie is never raced.
+const life = { refreshes: 0, refreshFailures: 0, retriedAfter401: 0, stillUnauthorized: 0 };
+const expOf = (t) => { try { return JSON.parse(Buffer.from(t.split('.')[1], 'base64url').toString()).exp * 1000; } catch { return 0; } };
+class Session {
+  constructor(login) { this.token = login.json.accessToken; this.cookie = login.cookie; this.exp = expOf(this.token); this.inflight = null; }
+  refresh() {
+    return this.inflight ||= (async () => {
+      const r = await call('POST', 'auth/refresh', null, null, { Cookie: this.cookie });
+      if (r.status === 200 && r.json?.accessToken) { this.token = r.json.accessToken; this.exp = expOf(this.token); if (r.cookie) this.cookie = r.cookie; life.refreshes++; }
+      else life.refreshFailures++;
+      this.inflight = null;
+    })();
+  }
+  async call(method, path, body, headers) {
+    if (this.exp && Date.now() > this.exp - 60000) await this.refresh();
+    let r = await call(method, path, body, this.token, headers);
+    if (r.status === 401) { life.retriedAfter401++; await this.refresh(); r = await call(method, path, body, this.token, headers); if (r.status === 401) life.stillUnauthorized++; }
+    return r;
+  }
+}
 const nV = Math.round(VUS * SHARE.visitor / 100), nA = Math.max(1, Math.round(VUS * SHARE.admin / 100)), nC = Math.max(1, VUS - nV - nA);
 const pw = 'Perf-Audit-Pass-123!'; const run = Date.now().toString(36);
 const login = await call('POST', 'auth/login', ADMIN);
 if (!login.json?.accessToken) { console.log('admin sign-in failed', login.status); process.exit(1); }
-const adminToken = login.json.accessToken;
+const adminSession = new Session(login);
 const customers = []; let next = 0;
 await Promise.all(Array.from({ length: 8 }, async () => {
   while (next < nC) {
@@ -39,7 +64,7 @@ await Promise.all(Array.from({ length: 8 }, async () => {
     await call('POST', 'auth/register', { fullName: `Mix ${i}`, email, password: pw });
     const l = await call('POST', 'auth/login', { email, password: pw });
     const a = await call('POST', 'me/addresses', { label: 'Home', recipientName: 'Mix', phone: '+972 50 000 0000', city: 'Haifa', street: 'HaNamal 12', building: '3', postalCode: '3100001' }, l.json?.accessToken);
-    if (l.json?.accessToken && a.json?.id) customers.push({ token: l.json.accessToken, addressId: a.json.id });
+    if (l.json?.accessToken && a.json?.id) customers.push({ session: new Session(l), addressId: a.json.id });
   }
 }));
 console.log(`setup: ${customers.length}/${nC} customers; visitors ${nV}, customers ${nC}, admins ${nA}`);
@@ -57,19 +82,19 @@ const visitor = async () => { while (performance.now() < end) {
   const [n, p] = r < .1 ? ['store', 'store'] : r < .2 ? ['categories', 'categories'] : r < .55 ? ['list', `products?pageSize=24&page=${1 + Math.floor(Math.random() * 20)}`] : r < .7 ? ['search', `products?q=Product%20${1 + Math.floor(Math.random() * 500)}`] : ['detail', `products/${pick(slugs)}`];
   rec('visitor', n, await call('GET', p)); } };
 const customer = async (c) => { while (performance.now() < end) {
-  rec('customer', 'me', await call('GET', 'me', null, c.token));
-  rec('customer', 'add to cart', await call('POST', 'cart/items', { variantId: VARIANT, quantity: 1 }, c.token));
-  rec('customer', 'cart', await call('GET', 'cart', null, c.token));
-  const q = await call('POST', 'checkout/quote', {}, c.token); rec('customer', 'quote', q);
+  rec('customer', 'me', await c.session.call('GET', 'me', null));
+  rec('customer', 'add to cart', await c.session.call('POST', 'cart/items', { variantId: VARIANT, quantity: 1 }));
+  rec('customer', 'cart', await c.session.call('GET', 'cart', null));
+  const q = await c.session.call('POST', 'checkout/quote', {}); rec('customer', 'quote', q);
   if (q.status === 200 && Math.random() < 0.25) {
-    const o = await call('POST', 'orders', { addressId: c.addressId, paymentMethod: 'CashOnDelivery', expectedTotal: q.json.total }, c.token, { 'Idempotency-Key': crypto.randomUUID() });
+    const o = await c.session.call('POST', 'orders', { addressId: c.addressId, paymentMethod: 'CashOnDelivery', expectedTotal: q.json.total }, { 'Idempotency-Key': crypto.randomUUID() });
     rec('customer', 'place order', o); if (o.status === 201) placed++;
   }
-  rec('customer', 'my orders', await call('GET', 'orders', null, c.token)); } };
+  rec('customer', 'my orders', await c.session.call('GET', 'orders', null)); } };
 const admin = async () => { while (performance.now() < end) {
-  rec('admin', 'dashboard', await call('GET', 'admin/dashboard', null, adminToken));
-  rec('admin', 'product list', await call('GET', 'admin/products?pageSize=20', null, adminToken));
-  rec('admin', 'orders list', await call('GET', 'admin/orders?pageSize=20', null, adminToken)); } };
+  rec('admin', 'dashboard', await adminSession.call('GET', 'admin/dashboard', null));
+  rec('admin', 'product list', await adminSession.call('GET', 'admin/products?pageSize=20', null));
+  rec('admin', 'orders list', await adminSession.call('GET', 'admin/orders?pageSize=20', null)); } };
 await Promise.all([...Array.from({ length: nV }, visitor), ...customers.map(customer), ...Array.from({ length: nA }, admin)]);
 clearInterval(guard);
 const wall = (performance.now() - t0) / 1000; const c1 = PID ? cpu() : null;
@@ -82,5 +107,6 @@ for (const cls of Object.keys(st)) {
   out.classes[cls] = { requests: n, status: st[cls], endpoints: Object.fromEntries(Object.entries(stats[cls]).map(([k, v]) => [k, { n: v.length, p50: pc(v, .5), p95: pc(v, .95), p99: pc(v, .99) }])) };
 }
 out.rps = Math.round(total / wall);
+out.sessionLifecycle = life; out.seed = Number(arg('seed', 12345));
 console.log(JSON.stringify(out, null, 1));
 if (OUT) fs.writeFileSync(OUT, JSON.stringify(out, null, 1));

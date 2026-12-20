@@ -13,6 +13,18 @@ namespace ECommerce.Api.Middleware;
 /// </summary>
 public static class CatalogCache
 {
+    /// <summary>
+    /// Bumped by every successful write. It is part of the cache key and is read when a request <i>starts</i>, so a read that
+    /// began before a write can only store its (possibly old) answer under the old key, which no later request asks for:
+    /// the "slow read repopulates the cache after the eviction" race cannot serve stale data after the write returned.
+    /// </summary>
+    internal sealed class Version
+    {
+        private long value;
+        public long Current => Interlocked.Read(ref value);
+        public void Bump() => Interlocked.Increment(ref value);
+    }
+
     public const string Policy = "PublicCatalog";
     public const string Tag = "catalog";
     public const string SecondsKey = "Catalog:CacheSeconds";
@@ -21,6 +33,8 @@ public static class CatalogCache
     public static IServiceCollection AddCatalogCache(this IServiceCollection services, IConfiguration configuration)
     {
         var seconds = configuration.GetValue(SecondsKey, DefaultSeconds);
+        var version = new Version();
+        services.AddSingleton(version);
         services.AddOutputCache(options =>
         {
             options.SizeLimit = 32 * 1024 * 1024;
@@ -33,7 +47,8 @@ public static class CatalogCache
                     return;
                 }
 
-                builder.Expire(TimeSpan.FromSeconds(seconds)).SetVaryByQuery("*").SetVaryByHeader("Accept-Language").Tag(Tag);
+                builder.Expire(TimeSpan.FromSeconds(seconds)).SetVaryByQuery("*").SetVaryByHeader("Accept-Language")
+                    .VaryByValue(_ => new KeyValuePair<string, string>("catalog-version", version.Current.ToString())).Tag(Tag);
             });
         });
         return services;
@@ -55,6 +70,8 @@ public static class CatalogCache
             if (path.StartsWithSegments("/api/v1/admin") || path.StartsWithSegments("/api/v1/orders")
                 || path.StartsWithSegments("/api/v1/payments"))
             {
+                // First the key version (closes the in-flight race), then the memory is released.
+                context.RequestServices.GetRequiredService<Version>().Bump();
                 await context.RequestServices.GetRequiredService<IOutputCacheStore>()
                     .EvictByTagAsync(Tag, context.RequestAborted);
             }

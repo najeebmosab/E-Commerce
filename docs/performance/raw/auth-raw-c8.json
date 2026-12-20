@@ -1,0 +1,65 @@
+{
+ "run": "hxb39k",
+ "users": 20,
+ "conc": 8,
+ "seconds": 15,
+ "checks": {
+  "targeted_account_after_storm": 401,
+  "other_account_after_storm": 200,
+  "rotation_race": {
+   "parallel": 12,
+   "success": 1,
+   "other": [
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409
+   ]
+  },
+  "reuse_of_rotated_cookie": 409,
+  "new_cookie_after_reuse_detected": 200,
+  "logout": {
+   "me_before": 200,
+   "refresh_after_logout": 401,
+   "access_token_after_logout": 401,
+   "tampered_token": 401
+  }
+ },
+ "login_valid": {
+  "requests": 276,
+  "rps": 18.4,
+  "p50": 437,
+  "p95": 470,
+  "p99": 480,
+  "status": {
+   "200": 276
+  }
+ },
+ "login_invalid": {
+  "requests": 278,
+  "rps": 18.5,
+  "p50": 434,
+  "p95": 474,
+  "p99": 549,
+  "status": {
+   "401": 278
+  }
+ },
+ "refresh_chain": {
+  "requests": 9869,
+  "rps": 657.9,
+  "p50": 11,
+  "p95": 19,
+  "p99": 25,
+  "status": {
+   "200": 9869
+  }
+ }
+}
