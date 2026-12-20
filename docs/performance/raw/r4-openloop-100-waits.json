@@ -1,0 +1,166 @@
+{
+ "db": "ECommerce_Test_PerfAudit",
+ "seconds": 420,
+ "samplesWithWaits": 14,
+ "byWait": {
+  "-": 8
+ },
+ "samples": [
+  {
+   "t": 92,
+   "pendingGrants": 0,
+   "pendingMb": 0,
+   "waiting": [
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@language char(2),@variantIds1 int)SELECT [p].[Id], [p].[Price], [p].[IsActive], [p0].[St"
+    }
+   ]
+  },
+  {
+   "t": 124,
+   "pendingGrants": 1,
+   "pendingMb": 1,
+   "waiting": []
+  },
+  {
+   "t": 134,
+   "pendingGrants": 0,
+   "pendingMb": 0,
+   "waiting": [
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@customerId uniqueidentifier)SELECT [c].[VariantId], [c].[Quantity], [c].[UnitPriceSeen] "
+    }
+   ]
+  },
+  {
+   "t": 188,
+   "pendingGrants": 1,
+   "pendingMb": 1,
+   "waiting": []
+  },
+  {
+   "t": 236,
+   "pendingGrants": 1,
+   "pendingMb": 1,
+   "waiting": []
+  },
+  {
+   "t": 255,
+   "pendingGrants": 0,
+   "pendingMb": 0,
+   "waiting": [
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@customerId uniqueidentifier)SELECT [c].[VariantId], [c].[Quantity], [c].[UnitPriceSeen] "
+    }
+   ]
+  },
+  {
+   "t": 269,
+   "pendingGrants": 0,
+   "pendingMb": 0,
+   "waiting": [
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@language char(2),@variantIds1 int)SELECT [p].[Id], [p].[Price], [p].[IsActive], [p0].[St"
+    }
+   ]
+  },
+  {
+   "t": 275,
+   "pendingGrants": 0,
+   "pendingMb": 0,
+   "waiting": [
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@language char(2),@variantIds1 int)SELECT [p].[Id], [p].[Price], [p].[IsActive], [p0].[St"
+    }
+   ]
+  },
+  {
+   "t": 279,
+   "pendingGrants": 0,
+   "pendingMb": 0,
+   "waiting": [
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@orderNumber varchar(20),@ownerId uniqueidentifier)SELECT [o1].[Id], [o1].[CouponCode], ["
+    }
+   ]
+  },
+  {
+   "t": 305,
+   "pendingGrants": 1,
+   "pendingMb": 1,
+   "waiting": []
+  },
+  {
+   "t": 325,
+   "pendingGrants": 1,
+   "pendingMb": 1,
+   "waiting": []
+  },
+  {
+   "t": 332,
+   "pendingGrants": 1,
+   "pendingMb": 1,
+   "waiting": []
+  },
+  {
+   "t": 364,
+   "pendingGrants": 0,
+   "pendingMb": 0,
+   "waiting": [
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@orderNumber varchar(20),@ownerId uniqueidentifier)SELECT [o1].[Id], [o1].[CouponCode], ["
+    }
+   ]
+  },
+  {
+   "t": 390,
+   "pendingGrants": 0,
+   "pendingMb": 0,
+   "waiting": [
+    {
+     "wait": "-",
+     "ms": 0,
+     "blocker": 0,
+     "reqMb": 1,
+     "grantMb": 0,
+     "sql": "(@customerId uniqueidentifier)SELECT [c].[VariantId], [c].[Quantity], [c].[UnitPriceSeen] "
+    }
+   ]
+  }
+ ]
+}

@@ -371,3 +371,150 @@ Resource trends (5-minute averages, `raw/soak30c-resources.csv`): API working se
 | Dependency audits | .NET: none vulnerable; e2e: 0; frontend: SE-001 and one moderate `semver` (section 14.8) |
 
 Charts: the Round 2 and Round 3 charts were **not regenerated** in this round (`tools/performance/make-charts.mjs` was not re-run); the raw data they need are in `raw/`.
+
+## 15. Round 4 (2026-12-20): order-list SQL, outbox review, 60-minute soak, longer open loop, 171k-order database
+
+Base: `dec9cbe` (round 3). Round 4 commits: `23d6296`, `a548094` and the closing commit (see `git log`). Nothing was pushed, merged or deployed. All runs: this laptop (i5-8250U 4C/8T, 7.9 GB), API, SQL Server and load generator on the same machine, **relaxed rate limits (RAW capacity, not production capacity)**, throwaway database `ECommerce_Test_PerfAudit`, synthetic data. The historical Stage 09 and Round 1 to 3 figures above are kept unchanged.
+
+### 15.1 Test-database identity proof (replaces the product-count heuristic)
+
+`guard.mjs` now proves the target from the database side, with no endpoint added to the application: (1) the database name must match `ECommerce_Test_*` and carry the extended property `PerfTestDatabase=1` (set by `tools/performance/mark-test-db.sql`, which itself refuses non-test names); (2) the process listening on the target port must hold SQL sessions (read from `sys.dm_exec_sessions` by its process id), and **every** database those sessions use must be the named one. Anything unverifiable exits with code 2. Checked: `ECommerce_Dev` (refused by name, and the marking script refuses it), `ECommerce_Test_E2E` (refused, not marked), PerfVolume named while the API serves PerfAudit (refused: "uses database(s) ECommerce_Test_PerfAudit"), closed port (fails), empty name (refused), PerfAudit (accepted). Limits (independent review): the mark is a convention, anyone can set it on another database; the check is a point-in-time check.
+
+### 15.2 Order-list bottleneck (R4-01, R4-02): execution-plan evidence
+
+| Step | Evidence |
+|---|---|
+| Ids query `ORDER BY PlacedAtUtc DESC, Id DESC` | The existing index `(PlacedAtUtc DESC)` carried `Id` ascending, so the tie-breaker forced a full index scan and sort: **259 logical reads, 23 ms** on 58,607 orders. |
+| Candidate indexes `(PlacedAtUtc DESC, Id DESC)` and the status/customer variants | Same query: **2 logical reads, 1 ms** (page 500: 24 reads). On 171,240 orders the ids query costs 3 reads; the unfiltered `COUNT(*)` costs 601 reads, 36 ms. |
+| Kept change | Migration `OrderListIndexes`: the four existing indexes (`PlacedAt`, `Status_PlacedAt`, `PaymentStatus_PlacedAt`, `CustomerId_PlacedAt`) are **replaced** (same names, `Id DESC` appended). No new index, so no extra write amplification; `Id` was already in each index as the clustered key. Applied only to `ECommerce_Test_PerfAudit`, never to `ECommerce_Dev`. `OrderListIndexTests` (4) pin the definitions. |
+| Customer list and `RESOURCE_SEMAPHORE` | The sampler `sql-waits.mjs` (1 s) showed up to 49 pending grants (386 MB) and 12 s waits for 1 MB requests queued behind the customer order-list query (30 MB grant, 13 MB used). Cause: "first line of each order" was a `ROW_NUMBER() OVER (PARTITION BY OrderId)` over **all** order items. Fix: the first line is read in its own query restricted to the page's order ids. |
+
+Same workload (mixed, 60 VUs, seed 12345), same dataset (about 59k orders), one change at a time (`raw/r4-orderlist-*.json`, `raw/r4-waits-*.json`):
+
+| Run | admin orders p95 / p99 | customer "my orders" p95 / p99 | uncached probe max |
+|---|---|---|---|
+| Before (round 3 build), 180 s | 2,837 / 8,490 ms | 1,098 / 8,977 ms | 12,112 ms (2 stalls over 5 s) |
+| Indexes only, 180 s | 555 / 811 ms | 1,172 / 11,267 ms | 13,103 ms (2 stalls over 5 s) |
+| Indexes + customer query fix, 120 s | **417 / 703 ms** | **195 / 312 ms** | **564 ms (none over 1 s)** |
+
+The indexes fixed the admin list; the stalls and the customer list needed the second change. In the 60-minute soak no request waited more than 130 ms for a memory grant (largest wait of any kind 3.3 s, `LCK_M_U`).
+
+### 15.3 Independent review of Round 3 (separate read-only agent)
+
+No critical findings. Verified defects fixed in this round, each with a discriminating test:
+
+| ID | Finding | Fix | Test |
+|---|---|---|---|
+| H1 | The outbox lease used the sweep's start time, so later messages in a batch had almost no lease; a stale worker's unconditional save could overwrite a newer result | Lease starts at the claim (5 min); the result is written only if the row still holds that lease (conditional update) | `A_send_that_outlives_its_lease_cannot_overwrite_the_later_result` |
+| H2 | A provider timeout (`TaskCanceledException`) aborted the sweep and never counted as a try, so it retried forever | A take counts as an attempt; cancellations while the application is not stopping are ordinary failures; five tries end in `Failed` | `A_provider_that_always_times_out_ends_in_Failed_after_five_tries` |
+| M2 | The 499 handler hid any exception that followed a disconnect | 499 only for `OperationCanceledException` before the response started; anything else is a logged 500 | `A_real_fault_that_follows_a_disconnect_is_still_a_logged_500` |
+| M1 | Class comment claimed single-instance harmlessness | Comment rewritten | n/a |
+
+**Delivery guarantee of the outbox: at least once, not exactly once.** A duplicate is possible if the process stops after sending and before recording, if a send outlives the 5-minute lease, or if recording fails. Exactly-once would need a provider idempotency key (the message id) and a deduplicating recipient; it is **not** claimed.
+
+Accepted or open, not changed: `mixed.mjs` is a closed loop (coordinated omission; percentiles cover successful responses only, status counts are reported apart), so capacity claims use the open-loop tool; `OrderExpiryService` does not bump the catalog cache version (staleness up to the 10 s cache time); the identity mark is a convention. Customer isolation of the rewritten order-list queries: the reviewer found no defect, but there is **no dedicated two-customer test yet** (open item). The reviewer did not review the Round 4 fixes above; those are verified by their own tests and the full regression only (**not an independent review**).
+
+### 15.4 Clean 60-minute mixed soak on the corrected build (PASS for stability; some read targets unmet under saturation)
+
+`raw/soak60-mixed.json`, `soak60-resources.csv`, `soak60-waits.json`. Closed loop, 60 VUs (42 visitors, 15 customers, 3 admins), 635 requests/s, relaxed limits, tokens refreshed 96 times (0 failures, 0 retries after 401), restock task keeping stock valid, 60.0 minutes.
+
+| Item | Result |
+|---|---|
+| Requests | 2,285,434 (visitor 1,699,926; customer 509,395; admin 76,113) |
+| Non-2xx, timeouts, HTTP 499, 500, 429 | **0, 0, 0, 0, 0** (all 200/201) |
+| Orders placed | 24,095 |
+| Uncached probe (500 ms) | 5,968 probes, **max 938 ms**, none over 1 s (round 3: stalls to 14.6 s) |
+| Visitor list / search / detail p95 | 274 / 306 / 243 ms (**read target 200 ms not met under this saturating load**) |
+| Customer me / cart / quote / my orders p95 | 87 / 124 / 146 / 150 ms (met) |
+| Add to cart p95; place order p95 (checkout) | 323 ms (target 500, met); 975 ms (target 1,000, met) |
+| Admin dashboard / product list / orders list p95 | 38 / 393 / 421 ms (target 500, met); dashboard p99 812 ms |
+| API working set / private bytes | 308 MB at 13 min, 291 MB at 60 min (flat after warm-up); private 183 MB flat |
+| Handles / threads | 1,325 at 13 min, 1,376 at 54 min (about +50 in 40 min); threads 34 to 37 |
+| Database size | 400 MB to 464 MB (the growth is the 24,095 orders) |
+| Machine | max committed memory 55.5 %, max paging 1 %, minimum free RAM 801 MB, 74 GB disk free, guard never aborted; generator loop delay p99 32 ms, max 195 ms |
+| Reconciliation afterwards | **33/33 on 84,608 orders** (`raw/reconcile-perfaudit-after-soak60.txt`) |
+
+The intermittent multi-second stalls of round 3 did **not** recur in 60 minutes. The 14 residual 500s and the timeouts of round 3 were not reproduced either (0 in 2.28 million requests); attributing them to the stalls is an inference. The 120-minute soak was **not run**.
+
+### 15.5 Open-loop order throughput, 5 minutes per level (`orders-openloop.mjs`)
+
+| Workload | Offered / created | Dropped | Checkout flow p50 / p95 / p99 | Place order p95 | Errors | Verdict |
+|---|---|---|---|---|---|---|
+| 80/s distributed (round 3, kept) | 24,001 / 24,001 | 0 | 34 / 64 / 149 ms | n/a | 0 | PASS |
+| 100/s distributed, pool 500 | 30,002 / 30,002 | 0 | 46 / 183 / 2,115 ms | 106 ms | 0 | **PASS** (p99 over 2 s noted) |
+| 60/s on 3 hot variants, pool 500 | 18,001 / 18,001 | 0 | 28 / 45 / 59 ms | 25 ms | 0 | **PASS** |
+| 100/s distributed, pool 300 (first attempt) | 30,001 / 29,628 | **273** | 42 / 2,401 / 4,142 ms | 965 ms | 100 x 401 | **NOT STABLE as run**: all 300 simulated customers were in flight (generator limit), and the tool's access tokens expired after 10 minutes (it has no refresh; the 401s are a tool limit, not an application defect). Repeated with a larger pool; kept as evidence. |
+
+Reconciliation after these runs: **33/33 on 171,240 orders** (`raw/reconcile-perfaudit-after-r4-openloop.txt`). Single-machine result: it says nothing about a distributed deployment. 5-minute levels are not a 15-minute capacity proof.
+
+### 15.6 Larger database: largest verified dataset **171,240 orders** (4,409 customers)
+
+Reached by the Round 4 workloads on top of the Round 2 volume data, so these orders are real checkout output, reconciled 33/33 (not scaled SQL inserts). The scaled 100k script was not needed. **500,000 orders were not attempted.**
+
+| Load on the 171,240-order database | Result |
+|---|---|
+| 60 VUs closed loop, 180 s (`r4-mixed-171k-orders.json`, 701 rps) | my orders p95 117 ms; place order p95 881 ms; dashboard p95 39 ms; admin product list p95 323 ms; **admin orders list p95 966 ms (500 ms target not met under saturation)**; probe max 507 ms; 0 errors |
+| 10 VUs, 90 s (`r4-mixed-171k-light10.json`, 662 rps) | all targets met: visitor list p95 43, detail 30, search 47 ms; my orders 22; place order 104; dashboard 7; admin product list 59; **admin orders list p95 192 ms**; probe max 146 ms; 0 errors |
+
+The unfiltered `COUNT(*)` (601 reads) is the largest cost left in the admin list. Not optimized further: a cached or approximate total would change behaviour, which is an owner decision.
+
+### 15.7 Angular mobile (PF-002, PF-003): investigated, still PARTIAL
+
+* The earlier "302 kB" and "417 kB" are different quantities: 302 kB is the raw size of the 12 initial JavaScript files; **417 kB is the Angular build's "initial total", which adds the 103 kB `styles.css`** (the Bootstrap file under `vendor/` is outside it). The current build's initial JavaScript is about 315 kB raw.
+* The mobile LCP element is the 32 kB home hero image (`auth-hero.webp`); first contentful paint comes at about 3.0 s only because the framework bundle must download and execute at 4x CPU slowdown first.
+* One low-risk change tried: `boot.js` now also preloads that image on the home page (`/`), as it already did for the account pages. Median of 3 (mobile profile): LCP 4.70 s to 4.41 s, TBT 340 ms to 312 ms, FCP 3.05 s to 3.70 s. The differences are inside run-to-run spread (LCP runs 4.33 to 4.49 s): **no measurable gain; the 2.5 s target is not met**. Kept because it is harmless; it is not claimed as an improvement.
+* **SSR, prerendering, hybrid rendering and hydration were not experimented with in this round.** The evidence points to JavaScript execution as the cost, so server-rendered HTML is the only change that could move LCP substantially; it changes deployment (a Node server or build-time prerender of data-driven pages, cache and personalization boundaries). It stays an owner decision.
+* Not done: Lighthouse on the administration routes, browser memory and interaction latency under backend load.
+
+### 15.8 Security re-check
+
+.NET: no vulnerable packages (all six projects). Frontend `npm audit`: 19 findings (18 moderate, 1 high). The high one is `tar` 7.5.24, reached only through `@angular/cli` to `pacote` to `node-gyp` (build tooling, never in the browser bundle); new advisories were published since round 3. `npm audit fix` applied nothing (no change to `package.json` or the lock file); the remaining fixes need `--force` and a major Angular CLI/build change, so **SE-001 stays open under the DEC-055 exception** and was not suppressed. Unchanged: password hashing strength, trusted-proxy restrictions (the reviewer confirmed the CIDR validation), cache authorization (personalised or cookie-setting responses are not cached publicly), no identity endpoint exposed. Production-configuration, development-endpoint exclusion and sandbox isolation were last verified in Stage 09 and Round 2; **not re-verified in Round 4**.
+
+### 15.9 Final regression (Round 4 working tree)
+
+| Suite | Result |
+|---|---|
+| Backend unit | 45 passed |
+| Backend integration (including the new OutboxLeaseTests and OrderListIndexTests) | 445 passed (backend total 490, 0 failed) |
+| Frontend unit | 249 passed (40 files) |
+| Frontend lint / production build | clean / succeeds |
+| Browser, full Chromium suite (all spec files including administration) | **400 passed, 0 failed, 15 skipped** (23.7 min, 415 tests; the skipped tests are not counted as passed) |
+| Firefox, WebKit | **not run** |
+| Reconciliation | 33/33 after the soak and after the open-loop runs |
+
+### 15.10 Consolidated capacity table (this laptop, RAW, relaxed rate limits, synthetic data)
+
+Revision: `a548094` built in Release (the frontend preload edit is not part of the backend runs); rows 6 and 7 ran on `23d6296` plus the uncommitted customer-query fix of the same day. Hardware: i5-8250U 4C/8T, 7.9 GB, SQL Server and load generator on the same machine. Rate limits in every row: relaxed to 100,000,000 per minute (RAW).
+
+| # | Workload | Orders in DB | Users / arrival | Offered rps | Successful rps | Orders/s | Dropped | p50 / p95 / p99 (ms) | Unexpected errors | Duration | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Mixed, closed loop (soak) | 60k to 85k | 60 VUs | 635 | 635 | 6.7 | n/a (closed loop) | list 90/275/449; place order 445/975/1,427; admin orders 167/421/641 | 0 of 2,285,434 | 60 min | stability PASS; catalog read p95 200 ms not met at saturation |
+| 2 | Open loop, distributed orders | about 94k to 124k | 500 customers, 100 arrivals/s | 100 orders/s | 100 | 99.98 | 0 | checkout flow 46/183/2,115 | 0 of 30,002 | 5 min | PASS |
+| 3 | Open loop, 3 hot variants | about 124k to 142k | 500 customers, 60 arrivals/s | 60 orders/s | 60 | 59.99 | 0 | checkout flow 28/45/59 | 0 of 18,001 | 5 min | PASS |
+| 4 | Mixed, closed loop, large DB | 171k | 60 VUs | 701 | 701 | 7.0 | n/a | my orders 62/117/169; admin orders 427/966/1,232 | 0 | 3 min | admin orders list target not met under saturation |
+| 5 | Mixed, closed loop, large DB, moderate | 171k | 10 VUs | 662 | 662 | 5.5 | n/a | admin orders 133/192/239; list 2/43/54; place order 48/104/135 | 0 | 1.5 min | all targets met |
+| 6 | Order-list A/B, before | 59k | 60 VUs | 482 | 482 | 2.4 | n/a | admin orders 711/2,837/8,490 | 0 (probe max 12.1 s) | 3 min | historical, defect |
+| 7 | Order-list A/B, after | 59k | 60 VUs | 529 | 529 | 5.6 | n/a | admin orders 131/417/703 | 0 (probe max 0.56 s) | 2 min | improvement |
+
+Rate limits at default values were **not** exercised in this round. Nothing here is a production capacity claim.
+
+### 15.11 Not done in Round 4 (explicit; no result is implied)
+
+* 120-minute soak; 500,000-order dataset; 15-minute open-loop levels.
+* Final stress, spike and overload-recovery set on the last revision; a run with default rate limits; a multi-instance re-run after the outbox change (the outbox is covered in-process only).
+* SSR / prerender experiment; administration-route Lighthouse; browser memory and interaction latency.
+* Firefox and WebKit suites.
+* A dedicated two-customer order-list isolation test (reviewer M3); an independent review of the Round 4 fixes (outbox lease, indexes, query rewrite).
+* Charts for round 4 are in `charts/r4-*.svg` (order-list p95 and p99, probe maximum, soak memory); the earlier charts were not regenerated.
+
+### 15.12 Readiness verdicts after Round 4
+
+| Area | Verdict | Basis |
+|---|---|---|
+| Functional completeness | PASS | 490 backend and 249 frontend tests, lint, build; Chromium result in 15.9 |
+| Performance | PARTIAL | Stable 60 min with no errors and no stalls; checkout, writes and admin pages meet targets; catalog read p95 and admin orders list miss 200/500 ms only at saturating closed-loop load (they meet them at 10 VUs); mobile LCP 4.4 s and TBT 312 ms unmet |
+| Security | PARTIAL | No vulnerable .NET packages; SE-001 (`tar` in dev tooling) open by owner exception, no compatible fix; no external penetration test |
+| Data integrity | PASS | 33/33 after the soak and the open loops (171k orders); race and concurrency tests pass; outbox is at least once (documented, duplicates possible) |
+| Scalability | PARTIAL | One machine only; caches and rate limits per process; two-instance correctness verified in round 3 only |
+| GitHub publication | NOT DECIDED by this audit | Nothing pushed |
+| Public deployment | **NOT READY** | SE-001, mobile LCP/TBT, no real-host measurement, default-rate-limit and spike/recovery runs on the final revision outstanding, secrets and mail delivery |

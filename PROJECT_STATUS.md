@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-20 (Stage 09 closed; performance audit round 4 in progress; local checkpoint dec9cbe, round-3 evidence in docs/performance/PERFORMANCE_AUDIT.md section 14; Stage 09 figures are historical)
+Last updated: 2026-12-20 (Stage 09 closed; performance audit round 4 done locally (commits 23d6296, a548094 and the closing one), evidence in docs/performance/PERFORMANCE_AUDIT.md sections 14 and 15; Stage 09 figures are historical)
 
 **Current state:** **All nine implementation stages are closed (Stage 09 on 2026-12-19, DEC-103; [closure](docs/reports/STAGE_09_CLOSURE_REPORT.md)). Verdicts, kept separate: implementation complete; portfolio ready; public GitHub ready; NOT public-deployment ready.** Stages 01 to 07 were closed earlier (DEC-059, DEC-063, DEC-072, DEC-074, DEC-076). Stage 05, inventory management, was closed at revision `8045459` ([closure](docs/reports/STAGE_05_CLOSURE_REPORT.md)). Stage 06, accounts and shopping cart, was closed at revision `a0d0216` ([closure](docs/reports/STAGE_06_CLOSURE_REPORT.md)). The owner then reviewed the running application by hand and created a customer account (DEC-077). Stage 07 (checkout, orders, coupons and payments) is **closed** (DEC-084, after an independent code review, [closure](docs/reports/STAGE_07_CLOSURE_REPORT.md)) ([implementation](docs/reports/STAGE_07_IMPLEMENTATION_REPORT.md), [tests](docs/reports/STAGE_07_TEST_REPORT.md), [security](docs/reports/STAGE_07_SECURITY_REVIEW_REPORT.md), [defects](docs/reports/STAGE_07_DEFECTS.md)). Nothing has been pushed or deployed.
 

@@ -1,0 +1,68 @@
+{
+ "at": "2026-12-20T18:55:53.300Z",
+ "resources": {
+  "minFreeMb": 1570,
+  "maxCommittedPct": 50.7,
+  "maxPagingPct": 0.9,
+  "minDiskGb": 73.9,
+  "aborted": null,
+  "samples": 132
+ },
+ "database": {
+  "db": "ECommerce_Test_PerfAudit",
+  "pid": 20368,
+  "products": 500
+ },
+ "mode": "distributed",
+ "seconds": 300,
+ "pool": 300,
+ "levels": [
+  {
+   "offeredPerSec": 30,
+   "createdPerSec": 30,
+   "offered": 9001,
+   "created": 9001,
+   "generatorDropped": 0,
+   "business": {},
+   "unexpected": {},
+   "maxInflight": 56,
+   "checkoutFlowMs": {
+    "p50": 27,
+    "p95": 47,
+    "p99": 219
+   },
+   "placeOrderMs": {
+    "p50": 15,
+    "p95": 24,
+    "p99": 91
+   },
+   "freeMb": 2121,
+   "stable": true
+  },
+  {
+   "offeredPerSec": 100,
+   "createdPerSec": 98.74,
+   "offered": 30001,
+   "created": 29628,
+   "generatorDropped": 273,
+   "business": {},
+   "unexpected": {
+    "quote_401": 60,
+    "order_401": 40
+   },
+   "maxInflight": 300,
+   "checkoutFlowMs": {
+    "p50": 42,
+    "p95": 2401,
+    "p99": 4142
+   },
+   "placeOrderMs": {
+    "p50": 23,
+    "p95": 965,
+    "p99": 1777
+   },
+   "freeMb": 2150,
+   "stable": false
+  }
+ ]
+}

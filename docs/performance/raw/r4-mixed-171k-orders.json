@@ -1,0 +1,205 @@
+{
+ "at": "2026-12-20T19:14:57.535Z",
+ "vus": 60,
+ "seconds": 193,
+ "customersReady": 15,
+ "ordersPlaced": 1354,
+ "minFreeMb": 1825,
+ "resources": {
+  "minFreeMb": 1832,
+  "maxCommittedPct": 49.6,
+  "maxPagingPct": 1,
+  "minDiskGb": 73.7,
+  "aborted": null,
+  "samples": 39
+ },
+ "operations": {
+  "visitor": {
+   "store": {
+    "200": 10532
+   },
+   "list": {
+    "200": 36034
+   },
+   "search": {
+    "200": 15731
+   },
+   "detail": {
+    "200": 31381
+   },
+   "categories": {
+    "200": 10501
+   }
+  },
+  "customer": {
+   "me": {
+    "200": 5510
+   },
+   "add to cart": {
+    "200": 5510
+   },
+   "cart": {
+    "200": 5510
+   },
+   "quote": {
+    "200": 5510
+   },
+   "my orders": {
+    "200": 5510
+   },
+   "place order": {
+    "201": 1354
+   }
+  },
+  "admin": {
+   "dashboard": {
+    "200": 733
+   },
+   "product list": {
+    "200": 733
+   },
+   "orders list": {
+    "200": 733
+   }
+  }
+ },
+ "database": {
+  "db": "ECommerce_Test_PerfAudit",
+  "pid": 20368,
+  "products": 500
+ },
+ "restocks": 12,
+ "incidents": [],
+ "generatorLoopDelayMs": {
+  "p50": 20.8,
+  "p99": 32.7,
+  "max": 51.9
+ },
+ "probe": {
+  "n": 335,
+  "over1s": 0,
+  "over5s": 0,
+  "max": 507,
+  "slow": []
+ },
+ "apiCpuPct": 30.1,
+ "classes": {
+  "visitor": {
+   "requests": 104179,
+   "status": {
+    "200": 104179
+   },
+   "endpoints": {
+    "store": {
+     "n": 10532,
+     "p50": 2.2,
+     "p95": 16.1,
+     "p99": 29.1
+    },
+    "list": {
+     "n": 36034,
+     "p50": 71.7,
+     "p95": 206,
+     "p99": 302.1
+    },
+    "search": {
+     "n": 15731,
+     "p50": 116.2,
+     "p95": 231.1,
+     "p99": 332.8
+    },
+    "detail": {
+     "n": 31381,
+     "p50": 78.6,
+     "p95": 208.4,
+     "p99": 304.6
+    },
+    "categories": {
+     "n": 10501,
+     "p50": 2.9,
+     "p95": 53.5,
+     "p99": 86.8
+    }
+   }
+  },
+  "customer": {
+   "requests": 28904,
+   "status": {
+    "200": 27550,
+    "201": 1354
+   },
+   "endpoints": {
+    "me": {
+     "n": 5510,
+     "p50": 36.5,
+     "p95": 75.4,
+     "p99": 114.1
+    },
+    "add to cart": {
+     "n": 5510,
+     "p50": 131.2,
+     "p95": 266.7,
+     "p99": 372
+    },
+    "cart": {
+     "n": 5510,
+     "p50": 50.4,
+     "p95": 94.4,
+     "p99": 138
+    },
+    "quote": {
+     "n": 5510,
+     "p50": 62.2,
+     "p95": 113.8,
+     "p99": 161
+    },
+    "my orders": {
+     "n": 5510,
+     "p50": 62.4,
+     "p95": 116.8,
+     "p99": 169.2
+    },
+    "place order": {
+     "n": 1354,
+     "p50": 414.2,
+     "p95": 881.2,
+     "p99": 1419.5
+    }
+   }
+  },
+  "admin": {
+   "requests": 2199,
+   "status": {
+    "200": 2199
+   },
+   "endpoints": {
+    "dashboard": {
+     "n": 733,
+     "p50": 13,
+     "p95": 38.8,
+     "p99": 1691.4
+    },
+    "product list": {
+     "n": 733,
+     "p50": 137.4,
+     "p95": 322.6,
+     "p99": 485.1
+    },
+    "orders list": {
+     "n": 733,
+     "p50": 427.1,
+     "p95": 966.1,
+     "p99": 1232.1
+    }
+   }
+  }
+ },
+ "rps": 701,
+ "sessionLifecycle": {
+  "refreshes": 0,
+  "refreshFailures": 0,
+  "retriedAfter401": 0,
+  "stillUnauthorized": 0
+ },
+ "seed": 12345
+}

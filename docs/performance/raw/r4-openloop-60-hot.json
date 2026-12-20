@@ -1,0 +1,43 @@
+{
+ "at": "2026-12-20T19:10:30.161Z",
+ "resources": {
+  "minFreeMb": 2110,
+  "maxCommittedPct": 47.4,
+  "maxPagingPct": 0.9,
+  "minDiskGb": 73.7,
+  "aborted": null,
+  "samples": 73
+ },
+ "database": {
+  "db": "ECommerce_Test_PerfAudit",
+  "pid": 20368,
+  "products": 500
+ },
+ "mode": "hot",
+ "seconds": 300,
+ "pool": 500,
+ "levels": [
+  {
+   "offeredPerSec": 60,
+   "createdPerSec": 59.99,
+   "offered": 18001,
+   "created": 18001,
+   "generatorDropped": 0,
+   "business": {},
+   "unexpected": {},
+   "maxInflight": 17,
+   "checkoutFlowMs": {
+    "p50": 28,
+    "p95": 45,
+    "p99": 59
+   },
+   "placeOrderMs": {
+    "p50": 16,
+    "p95": 25,
+    "p99": 33
+   },
+   "freeMb": 2268,
+   "stable": true
+  }
+ ]
+}
