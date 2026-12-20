@@ -1,0 +1,421 @@
+{
+ "at": "2026-12-20T08:39:45.752Z",
+ "base": "http://localhost:5090/",
+ "mix": "read",
+ "cores": 8,
+ "results": [
+  {
+   "vus": 10,
+   "seconds": 20,
+   "requests": 5215,
+   "ok": 5215,
+   "rps": 260,
+   "okRps": 260,
+   "errorRate": 0,
+   "status": {
+    "200": 5215
+   },
+   "p50": 36.5,
+   "p95": 85.9,
+   "p99": 107.7,
+   "max": 188.7,
+   "apiCpuPct": 20.7,
+   "apiRssMb": 168,
+   "genCpuPct": 2.4,
+   "genLagP99ms": 21.2,
+   "minFreeMb": 1166,
+   "mbps": 1,
+   "scenarios": {
+    "categories": {
+     "n": 515,
+     "p50": 11.8,
+     "p95": 20.5
+    },
+    "product list": {
+     "n": 1574,
+     "p50": 53.7,
+     "p95": 79.7
+    },
+    "store": {
+     "n": 518,
+     "p50": 3.1,
+     "p95": 7.3
+    },
+    "brands": {
+     "n": 278,
+     "p50": 3.7,
+     "p95": 7.7
+    },
+    "search": {
+     "n": 513,
+     "p50": 33.7,
+     "p95": 63.5
+    },
+    "product detail": {
+     "n": 1055,
+     "p50": 19.9,
+     "p95": 41.8
+    },
+    "product list filtered": {
+     "n": 762,
+     "p50": 76.3,
+     "p95": 112
+    }
+   }
+  },
+  {
+   "vus": 25,
+   "seconds": 20,
+   "requests": 4901,
+   "ok": 4901,
+   "rps": 244,
+   "okRps": 244,
+   "errorRate": 0,
+   "status": {
+    "200": 4901
+   },
+   "p50": 90.1,
+   "p95": 193.4,
+   "p99": 250.4,
+   "max": 3064.7,
+   "apiCpuPct": 17.8,
+   "apiRssMb": 212,
+   "genCpuPct": 2.5,
+   "genLagP99ms": 21.3,
+   "minFreeMb": 1192,
+   "mbps": 0.9,
+   "scenarios": {
+    "store": {
+     "n": 463,
+     "p50": 8.2,
+     "p95": 15.1
+    },
+    "brands": {
+     "n": 227,
+     "p50": 8.3,
+     "p95": 16.1
+    },
+    "categories": {
+     "n": 513,
+     "p50": 26.5,
+     "p95": 42
+    },
+    "product detail": {
+     "n": 980,
+     "p50": 71.5,
+     "p95": 112.6
+    },
+    "product list filtered": {
+     "n": 821,
+     "p50": 169.5,
+     "p95": 235.4
+    },
+    "product list": {
+     "n": 1424,
+     "p50": 119.7,
+     "p95": 171.3
+    },
+    "search": {
+     "n": 473,
+     "p50": 83.2,
+     "p95": 131.9
+    }
+   }
+  },
+  {
+   "vus": 50,
+   "seconds": 20,
+   "requests": 6186,
+   "ok": 6186,
+   "rps": 307,
+   "okRps": 307,
+   "errorRate": 0,
+   "status": {
+    "200": 6186
+   },
+   "p50": 158.6,
+   "p95": 346.6,
+   "p99": 451.8,
+   "max": 763.1,
+   "apiCpuPct": 21,
+   "apiRssMb": 226,
+   "genCpuPct": 2.4,
+   "genLagP99ms": 21.3,
+   "minFreeMb": 1364,
+   "mbps": 1.1,
+   "scenarios": {
+    "store": {
+     "n": 644,
+     "p50": 15,
+     "p95": 28.7
+    },
+    "brands": {
+     "n": 315,
+     "p50": 15.3,
+     "p95": 29.4
+    },
+    "categories": {
+     "n": 608,
+     "p50": 48.3,
+     "p95": 80
+    },
+    "product detail": {
+     "n": 1262,
+     "p50": 136.4,
+     "p95": 227.9
+    },
+    "product list": {
+     "n": 1829,
+     "p50": 203.8,
+     "p95": 323.5
+    },
+    "search": {
+     "n": 621,
+     "p50": 152.6,
+     "p95": 245.4
+    },
+    "product list filtered": {
+     "n": 907,
+     "p50": 291,
+     "p95": 452.5
+    }
+   }
+  },
+  {
+   "vus": 100,
+   "seconds": 20,
+   "requests": 5432,
+   "ok": 5432,
+   "rps": 268,
+   "okRps": 268,
+   "errorRate": 0,
+   "status": {
+    "200": 5432
+   },
+   "p50": 350.5,
+   "p95": 837.1,
+   "p99": 1113,
+   "max": 1873.1,
+   "apiCpuPct": 20.4,
+   "apiRssMb": 245,
+   "genCpuPct": 2,
+   "genLagP99ms": 22.8,
+   "minFreeMb": 1490,
+   "mbps": 1,
+   "scenarios": {
+    "store": {
+     "n": 586,
+     "p50": 31.8,
+     "p95": 55.4
+    },
+    "brands": {
+     "n": 276,
+     "p50": 32.8,
+     "p95": 52.8
+    },
+    "categories": {
+     "n": 499,
+     "p50": 107,
+     "p95": 740.1
+    },
+    "product list": {
+     "n": 1672,
+     "p50": 452.6,
+     "p95": 838.7
+    },
+    "product detail": {
+     "n": 1077,
+     "p50": 306.8,
+     "p95": 456.7
+    },
+    "search": {
+     "n": 505,
+     "p50": 340.3,
+     "p95": 625
+    },
+    "product list filtered": {
+     "n": 817,
+     "p50": 636.8,
+     "p95": 1111.4
+    }
+   }
+  },
+  {
+   "vus": 200,
+   "seconds": 21,
+   "requests": 5868,
+   "ok": 5868,
+   "rps": 286,
+   "okRps": 286,
+   "errorRate": 0,
+   "status": {
+    "200": 5868
+   },
+   "p50": 759.3,
+   "p95": 1106,
+   "p99": 1183.1,
+   "max": 1356.6,
+   "apiCpuPct": 24.1,
+   "apiRssMb": 273,
+   "genCpuPct": 2.3,
+   "genLagP99ms": 22.4,
+   "minFreeMb": 1600,
+   "mbps": 1.1,
+   "scenarios": {
+    "store": {
+     "n": 573,
+     "p50": 123.4,
+     "p95": 151.6
+    },
+    "brands": {
+     "n": 296,
+     "p50": 123.7,
+     "p95": 149.2
+    },
+    "categories": {
+     "n": 602,
+     "p50": 371.9,
+     "p95": 415.9
+    },
+    "product list": {
+     "n": 1705,
+     "p50": 897,
+     "p95": 1000.9
+    },
+    "search": {
+     "n": 611,
+     "p50": 781.5,
+     "p95": 936.1
+    },
+    "product detail": {
+     "n": 1154,
+     "p50": 694.6,
+     "p95": 781.8
+    },
+    "product list filtered": {
+     "n": 927,
+     "p50": 1070,
+     "p95": 1189.6
+    }
+   }
+  },
+  {
+   "vus": 400,
+   "seconds": 21,
+   "requests": 5999,
+   "ok": 5999,
+   "rps": 286,
+   "okRps": 286,
+   "errorRate": 0,
+   "status": {
+    "200": 5999
+   },
+   "p50": 1501,
+   "p95": 2009.6,
+   "p99": 2090.5,
+   "max": 2313.2,
+   "apiCpuPct": 24.6,
+   "apiRssMb": 347,
+   "genCpuPct": 2.3,
+   "genLagP99ms": 23.2,
+   "minFreeMb": 1623,
+   "mbps": 1.1,
+   "scenarios": {
+    "store": {
+     "n": 609,
+     "p50": 304.3,
+     "p95": 351.2
+    },
+    "brands": {
+     "n": 327,
+     "p50": 301.5,
+     "p95": 361
+    },
+    "categories": {
+     "n": 586,
+     "p50": 908.5,
+     "p95": 987.4
+    },
+    "product detail": {
+     "n": 1206,
+     "p50": 1417.4,
+     "p95": 1515.4
+    },
+    "product list": {
+     "n": 1740,
+     "p50": 1792.1,
+     "p95": 1914.7
+    },
+    "search": {
+     "n": 578,
+     "p50": 1679.8,
+     "p95": 1834.8
+    },
+    "product list filtered": {
+     "n": 953,
+     "p50": 1965,
+     "p95": 2100.3
+    }
+   }
+  },
+  {
+   "vus": 800,
+   "seconds": 22,
+   "requests": 5346,
+   "ok": 5346,
+   "rps": 241,
+   "okRps": 241,
+   "errorRate": 0,
+   "status": {
+    "200": 5346
+   },
+   "p50": 3427.6,
+   "p95": 5749,
+   "p99": 6071.7,
+   "max": 6623.2,
+   "apiCpuPct": 21.9,
+   "apiRssMb": 391,
+   "genCpuPct": 2.6,
+   "genLagP99ms": 24.1,
+   "minFreeMb": 1488,
+   "mbps": 0.9,
+   "scenarios": {
+    "store": {
+     "n": 509,
+     "p50": 744.1,
+     "p95": 1130.1
+    },
+    "brands": {
+     "n": 268,
+     "p50": 721.3,
+     "p95": 1049.1
+    },
+    "categories": {
+     "n": 515,
+     "p50": 2105.7,
+     "p95": 3638.5
+    },
+    "product detail": {
+     "n": 1087,
+     "p50": 2988,
+     "p95": 4383.8
+    },
+    "product list": {
+     "n": 1607,
+     "p50": 3771.1,
+     "p95": 5832.8
+    },
+    "search": {
+     "n": 556,
+     "p50": 3663.3,
+     "p95": 5700.1
+    },
+    "product list filtered": {
+     "n": 804,
+     "p50": 3943.9,
+     "p95": 6060.4
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "at": "2026-12-20T08:45:35.023Z",
+ "variant": 1,
+ "customers": 150,
+ "qty": 1,
+ "dup": 1,
+ "wallSeconds": 2.93,
+ "ordersPerSecondAttempted": 51.2,
+ "outcomes": {
+  "409:out_of_stock": 110,
+  "dup_409:out_of_stock": 110,
+  "201:": 30,
+  "dup_200:": 30,
+  "200:": 10,
+  "dup_201:": 10
+ },
+ "p50": 1957,
+ "p95": 2509,
+ "p99": 2659,
+ "setupFail": 0,
+ "emails": "perf-mxvlouke-%@example.test"
+}
