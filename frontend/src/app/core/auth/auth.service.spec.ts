@@ -37,6 +37,26 @@ describe('AuthService', () => {
     expect(auth.accessToken()).toBeNull();
   });
 
+  it('does not ask the server to restore a session in a browser that never signed in', async () => {
+    await expect(firstValueFrom(auth.restore())).resolves.toBe('ended');
+
+    http.expectNone(REFRESH);
+  });
+
+  it('restores through the cookie once this browser has signed in, and forgets the hint when the session ends', async () => {
+    signIn();
+    expect(localStorage.getItem('session-hint')).toBe('1');
+    expect(localStorage.getItem('session-hint')).not.toContain('access-1');
+
+    const restored = firstValueFrom(auth.restore());
+    (await expectRequest(REFRESH)).flush(authResult('Customer'));
+    await expect(restored).resolves.toBe('ok');
+
+    vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    auth.sessionExpired();
+    expect(localStorage.getItem('session-hint')).toBeNull();
+  });
+
   it('holds the user and token after sign-in, sending the CSRF header', () => {
     auth.login('maya@example.com', 'secret-password').subscribe();
     const request = http.expectOne('/api/v1/auth/login');

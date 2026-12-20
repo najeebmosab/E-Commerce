@@ -1,0 +1,59 @@
+{
+ "url": "http://localhost:4300/sign-in",
+ "formFactor": "mobile",
+ "runs": 3,
+ "tag": "after2-sign-in",
+ "at": "2026-12-20T13:29:18.851Z",
+ "median": {
+  "lcp": 4176.917,
+  "fcp": 3564.786,
+  "tbt": 87.434,
+  "cls": 0,
+  "ttfb": 2.379,
+  "si": 3564.786,
+  "score": 0.78,
+  "bytes": 486134,
+  "requests": 42
+ },
+ "rows": [
+  {
+   "lcp": 4258.26,
+   "fcp": 3568.6150000000002,
+   "tbt": 62.5,
+   "cls": 0.0001751722897508599,
+   "ttfb": 2.634,
+   "si": 3568.6150000000002,
+   "score": 0.78,
+   "bytes": 486134,
+   "requests": 42,
+   "lcpElement": "<img src=\"images/auth-hero.webp\" width=\"900\" height=\"660\" fetchpriority=\"high\" alt=\"A dome lamp, a vase and a bowl on a ",
+   "bench": 1520.5
+  },
+  {
+   "lcp": 4176.917,
+   "fcp": 3564.7860000000005,
+   "tbt": 87.43449999999962,
+   "cls": 0.0001751722897508599,
+   "ttfb": 2.234000000000001,
+   "si": 3564.7860000000005,
+   "score": 0.78,
+   "bytes": 486124,
+   "requests": 42,
+   "lcpElement": "<img src=\"images/auth-hero.webp\" width=\"900\" height=\"660\" fetchpriority=\"high\" alt=\"A dome lamp, a vase and a bowl on a ",
+   "bench": 1526.5
+  },
+  {
+   "lcp": 4171.674,
+   "fcp": 3556.7920000000004,
+   "tbt": 121.30899999999974,
+   "cls": 0.0001751722897508599,
+   "ttfb": 2.379,
+   "si": 3556.7920000000004,
+   "score": 0.77,
+   "bytes": 486134,
+   "requests": 42,
+   "lcpElement": "<img src=\"images/auth-hero.webp\" width=\"900\" height=\"660\" fetchpriority=\"high\" alt=\"A dome lamp, a vase and a bowl on a ",
+   "bench": 1527
+  }
+ ]
+}

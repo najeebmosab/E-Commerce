@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Observable, finalize, firstValueFrom, from, shareReplay, tap, timeout } from 'rxjs';
+import { Observable, finalize, firstValueFrom, from, of, shareReplay, tap, timeout } from 'rxjs';
 import { API_BASE_URL } from '../api/api-base-url';
 import { ApiError } from '../api/api-error';
 import { AuthResult, RefreshOutcome, Registration, User } from './auth.models';
@@ -13,6 +13,28 @@ const SIGNED_OUT = 'signed-out';
 /** Followed by the user's id. */
 const SIGNED_IN = 'signed-in:';
 const SUPERSEDED_RETRY_MS = 500;
+/** Says only that this browser signed in here before; blocked storage means "unknown", which is treated as "yes". */
+const SESSION_HINT = 'session-hint';
+
+function hasSessionHint(): boolean {
+  try {
+    return localStorage.getItem(SESSION_HINT) !== null;
+  } catch {
+    return true;
+  }
+}
+
+function setSessionHint(on: boolean): void {
+  try {
+    if (on) {
+      localStorage.setItem(SESSION_HINT, '1');
+    } else {
+      localStorage.removeItem(SESSION_HINT);
+    }
+  } catch {
+    // Storage can be blocked: the next start then asks the server.
+  }
+}
 
 /**
  * Who is signed in. The access token is held in this object and nowhere else: never in
@@ -95,6 +117,15 @@ export class AuthService {
       .pipe(tap((user) => this.signedIn() && this.currentUser.set(user)));
   }
 
+  /**
+   * Restores the session when the application starts. A browser that has never held a session here (no hint from an earlier
+   * sign-in) is a guest, so the server is not asked: the question would only delay the first render by a round trip.
+   * The hint is not a credential; the session itself is still the HttpOnly cookie.
+   */
+  restore(): Observable<RefreshOutcome> {
+    return hasSessionHint() ? this.refresh() : of<RefreshOutcome>('ended');
+  }
+
   /** Gets a new access token. Callers that arrive while one is on the way share it. */
   refresh(): Observable<RefreshOutcome> {
     this.refreshing ??= from(this.exclusively(() => this.rotate())).pipe(
@@ -142,6 +173,7 @@ export class AuthService {
       }
       if (error instanceof ApiError && error.status === 401) {
         this.noAnswer.set(false);
+        setSessionHint(false);
         return 'ended';
       }
       this.noAnswer.set(true);
@@ -172,10 +204,12 @@ export class AuthService {
     this.noAnswer.set(false);
     this.token = result.accessToken;
     this.currentUser.set(result.user);
+    setSessionHint(true);
   }
 
   private forget(): void {
     this.generation++;
+    setSessionHint(false);
     this.token = null;
     this.currentUser.set(null);
   }

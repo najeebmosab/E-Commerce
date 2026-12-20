@@ -1,11 +1,15 @@
 // The production frontend build with gzip, and the API behind the same address, for measuring.
 import { createServer, request as forward } from 'node:http';
 import { request as forwardSecure } from 'node:https';
+import { request as forwardPlain } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
+// API_PORT (default 7080, https) or API_PORT with API_HTTP=1 (plain http, e.g. the perf API on 5090). Local only.
+const API_PORT = Number(process.env.API_PORT ?? 7080);
+const API_FORWARD = process.env.API_HTTP === '1' ? forwardPlain : forwardSecure;
 const root = fileURLToPath(new URL('../../frontend/dist/e-ecommerc-web/browser/', import.meta.url));
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
@@ -15,8 +19,8 @@ const TYPES = {
 createServer((incoming, response) => {
   const url = new URL(incoming.url, 'http://localhost');
   if (url.pathname.startsWith('/api/')) {
-    const api = forwardSecure(
-      { host: 'localhost', port: 7080, path: incoming.url, method: incoming.method,
+    const api = API_FORWARD(
+      { host: 'localhost', port: API_PORT, path: incoming.url, method: incoming.method,
         headers: incoming.headers, rejectUnauthorized: false },
       (reply) => {
         response.writeHead(reply.statusCode, reply.headers);

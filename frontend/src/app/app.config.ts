@@ -46,6 +46,6 @@ export const appConfig: ApplicationConfig = {
       ),
     ),
     // Restore the session before the guards run. Without one the visitor is simply a guest.
-    provideAppInitializer(() => firstValueFrom(inject(AuthService).refresh())),
+    provideAppInitializer(() => firstValueFrom(inject(AuthService).restore())),
   ],
 };

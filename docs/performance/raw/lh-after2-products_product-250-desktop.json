@@ -1,0 +1,59 @@
+{
+ "url": "http://localhost:4300/products/product-250",
+ "formFactor": "desktop",
+ "runs": 3,
+ "tag": "after2-products_product-250",
+ "at": "2026-12-20T13:31:11.337Z",
+ "median": {
+  "lcp": 1099.79,
+  "fcp": 855.842,
+  "tbt": 0,
+  "cls": 0.057,
+  "ttfb": 3.117,
+  "si": 855.842,
+  "score": 0.97,
+  "bytes": 518183,
+  "requests": 50
+ },
+ "rows": [
+  {
+   "lcp": 1355,
+   "fcp": 1022,
+   "tbt": 24,
+   "cls": 0.05693352201691466,
+   "ttfb": 3.117000000000001,
+   "si": 1022,
+   "score": 0.94,
+   "bytes": 518193,
+   "requests": 50,
+   "lcpElement": "<p _ngcontent-ng-c3496648853=\"\" class=\"description\">",
+   "bench": 1322
+  },
+  {
+   "lcp": 1039.22,
+   "fcp": 808.415,
+   "tbt": 0,
+   "cls": 0.013487403171701764,
+   "ttfb": 4.129999999999999,
+   "si": 808.415,
+   "score": 0.98,
+   "bytes": 518182,
+   "requests": 50,
+   "lcpElement": "<p _ngcontent-ng-c3496648853=\"\" class=\"description\">",
+   "bench": 1504.5
+  },
+  {
+   "lcp": 1099.79,
+   "fcp": 855.8425,
+   "tbt": 0,
+   "cls": 0.05688842721550249,
+   "ttfb": 2.593,
+   "si": 855.8425,
+   "score": 0.97,
+   "bytes": 518183,
+   "requests": 50,
+   "lcpElement": "<p _ngcontent-ng-c3496648853=\"\" class=\"description\">",
+   "bench": 1503
+  }
+ ]
+}

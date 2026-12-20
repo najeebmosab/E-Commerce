@@ -63,4 +63,8 @@ p {
     grid-template-columns: 16rem minmax(0, 1fr);
     align-items: start;
   }
+  // The filter column is reserved before the filters have loaded, so the results do not jump sideways when they appear.
+  .results {
+    grid-column: 2;
+  }
 }

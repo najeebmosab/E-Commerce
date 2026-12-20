@@ -1,0 +1,59 @@
+{
+ "url": "http://localhost:4300/products",
+ "formFactor": "mobile",
+ "runs": 3,
+ "tag": "after2-products",
+ "at": "2026-12-20T13:28:12.689Z",
+ "median": {
+  "lcp": 4280.784,
+  "fcp": 3233.24,
+  "tbt": 287.5,
+  "cls": 0,
+  "ttfb": 3.016,
+  "si": 3233.24,
+  "score": 0.73,
+  "bytes": 529680,
+  "requests": 77
+ },
+ "rows": [
+  {
+   "lcp": 4305.828,
+   "fcp": 3259.6425,
+   "tbt": 274.31899999999996,
+   "cls": 0,
+   "ttfb": 2.564,
+   "si": 3259.6425,
+   "score": 0.73,
+   "bytes": 529680,
+   "requests": 77,
+   "lcpElement": "<h1 _ngcontent-ng-c258059399=\"\">",
+   "bench": 1523.5
+  },
+  {
+   "lcp": 4280.784,
+   "fcp": 3233.24,
+   "tbt": 287.5,
+   "cls": 0,
+   "ttfb": 3.0160000000000005,
+   "si": 3233.24,
+   "score": 0.73,
+   "bytes": 529680,
+   "requests": 77,
+   "lcpElement": "<h1 _ngcontent-ng-c258059399=\"\">",
+   "bench": 1509
+  },
+  {
+   "lcp": 3810.0819999999985,
+   "fcp": 2840.964499999999,
+   "tbt": 339.00000000000045,
+   "cls": 0,
+   "ttfb": 4.2459999999999996,
+   "si": 2840.964499999999,
+   "score": 0.76,
+   "bytes": 529680,
+   "requests": 77,
+   "lcpElement": "<h1 _ngcontent-ng-c258059399=\"\">",
+   "bench": 1516.5
+  }
+ ]
+}
