@@ -42,11 +42,11 @@
     "angular-eslint": "21.4.0",
     "eslint": "9.39.5",
     "jsdom": "29.1.1",
-    "prettier": "3.10.2",
+    "prettier": "3.10.3",
     "rtlcss": "4.4.0",
     "sass": "1.109.0",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.75.0",
+    "typescript-eslint": "8.76.0",
     "vitest": "4.1.12"
   },
   "overrides": {
