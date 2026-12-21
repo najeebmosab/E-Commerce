@@ -16,11 +16,25 @@ async function open(page: Page, path: string, direction: 'ltr' | 'rtl'): Promise
 const sidewaysScroll = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
+/** For a failure message: the elements that reach past the right edge, with their text and font. */
+const widest = (page: Page) =>
+  page.evaluate(() =>
+    [...document.body.querySelectorAll('*')]
+      .map((e) => ({ e, r: e.getBoundingClientRect() }))
+      .filter(({ r }) => r.width > 0 && Math.max(r.right, document.documentElement.clientWidth - r.left) > document.documentElement.clientWidth + 1)
+      .slice(0, 12)
+      .map(({ e, r }) => `${e.tagName.toLowerCase()}.${String(e.className).slice(0, 40)} ${Math.round(r.left)}..${Math.round(r.right)} ${getComputedStyle(e).fontFamily.slice(0, 40)} "${(e.textContent ?? '').trim().slice(0, 30)}"`),
+  );
+
 async function expectNoSidewaysScroll(page: Page, path: string): Promise<void> {
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 844 });
     await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
-    await expect.poll(() => sidewaysScroll(page), `${path} at ${width}px, text 200%`).toBeLessThanOrEqual(1);
+    try {
+      await expect.poll(() => sidewaysScroll(page), `${path} at ${width}px, text 200%`).toBeLessThanOrEqual(1);
+    } catch (error) {
+      throw new Error(`${(error as Error).message}\nWider than the screen: ${JSON.stringify(await widest(page))}`);
+    }
     await page.evaluate(() => (document.documentElement.style.fontSize = ''));
   }
 }
