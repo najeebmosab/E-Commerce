@@ -57,7 +57,8 @@ jobs:
 
       - name: Install the browser
         working-directory: e2e
-        run: npx playwright install --with-deps ${{ inputs.browser }}
+        # Chromium too: the guest-cart persistence test opens its own persistent Chromium context in every project.
+        run: npx playwright install --with-deps chromium ${{ inputs.browser }}
 
       - name: Run the smoke subset
         working-directory: e2e

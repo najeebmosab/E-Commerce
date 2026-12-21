@@ -43,6 +43,16 @@ export async function post<T = { id: number }>(
 
 /** Serious and critical problems, and everything else axe finds at levels A and AA. */
 export async function violations(page: Page): Promise<string[]> {
+  // Let finite transitions end first (a modal fades in): axe reads the colours blended with the opacity at that instant,
+  // so on a slow runner it can report contrast of a half-faded dialog. The rules and the page are unchanged.
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+        .map((a) => a.finished.catch(() => undefined)),
+    ),
+  );
   const result = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze();
