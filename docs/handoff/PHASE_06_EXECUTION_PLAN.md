@@ -1,6 +1,6 @@
 # Phase 06: GitHub and Deployment, execution plan (prepared, NOT executed)
 
-Status 2026-12-21. Prepared after the engineering audit closure (DEC-109). The owner approved **preparation** of a public GitHub publication (D5) and of a Live Demo with synthetic data, simulated payments and no real e-mail (D6). **Nothing here has been done: no remote, no push, no merge, no deploy.** Each numbered gate ends with a stop for the owner's explicit go-ahead. Facts about the repository below were checked on 2026-12-21 at `main`; "to check" marks what was not.
+Status 2026-12-21. Prepared after the engineering audit closure (DEC-109). The owner approved **preparation** of a public GitHub publication (D5) and of a Live Demo with synthetic data, simulated payments and no real e-mail (D6). **Update: Gates 1-4 are done (Gate 4 on 2026-12-21, see [PHASE_06_GATE_4_REPORT.md](PHASE_06_GATE_4_REPORT.md)); Gate 5 is not started and nothing is deployed. The text below is the original plan.** Each numbered gate ends with a stop for the owner's explicit go-ahead. Facts about the repository below were checked on 2026-12-21 at `main`; "to check" marks what was not.
 
 Related: [readiness plan](GITHUB_AND_LIVE_DEMO_READINESS_PLAN.md) (inventory), [audit section 18](../performance/PERFORMANCE_AUDIT.md), [SECURITY_EXCEPTIONS](../security/SECURITY_EXCEPTIONS.md), [DEPENDENCY_OVERRIDES](../security/DEPENDENCY_OVERRIDES.md).
 
