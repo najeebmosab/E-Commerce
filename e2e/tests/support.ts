@@ -25,6 +25,11 @@ export const test = base.extend<{ problems: string[]; allow: Allow; allowed: [nu
         if (expected(message.text(), message.location().url)) {
           return;
         }
+        // NG0913 is a development-server hint about which image happened to paint last (here a lazy table thumbnail, on purpose);
+        // it depends on timing, and does not exist in a production build. Every other warning and error still fails the test.
+        if (message.text().includes('NG0913')) {
+          return;
+        }
         if (message.type() === 'error' || message.type() === 'warning') {
           problems.push(`console ${message.type()}: ${message.text()}`);
         }
