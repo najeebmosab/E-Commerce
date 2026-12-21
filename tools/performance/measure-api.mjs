@@ -2,6 +2,9 @@
 // ADMIN_EMAIL and ADMIN_PASSWORD are read from the environment, for the administration lists.
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'; // The local development certificate.
 const API = 'https://localhost:7080/api/v1';
+// Safety (Round 6 review): these tools sign in and load the API they point at. They never run against a target the caller did not name:
+// set PERF_CONFIRM_TARGET to exactly the API address, and only for a throwaway test API, never ECommerce_Dev.
+if (process.env.PERF_CONFIRM_TARGET !== API || !/^https?:\/\/(localhost|127\.0\.0\.1)[:/]/.test(API)) { console.error('refusing: set PERF_CONFIRM_TARGET to ' + API + ' (local throwaway API only)'); process.exit(2); }
 
 const login = await fetch(`${API}/auth/login`, {
   method: 'POST',

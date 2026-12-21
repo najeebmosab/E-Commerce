@@ -2,6 +2,9 @@
 // API_URL (default https://localhost:7080/api/v1), ADMIN_EMAIL and ADMIN_PASSWORD come from the environment.
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'; // The local development certificate.
 const API = process.env.API_URL ?? 'https://localhost:7080/api/v1';
+// Safety (Round 6 review): these tools sign in and load the API they point at. They never run against a target the caller did not name:
+// set PERF_CONFIRM_TARGET to exactly the API address, and only for a throwaway test API, never ECommerce_Dev.
+if (process.env.PERF_CONFIRM_TARGET !== API || !/^https?:\/\/(localhost|127\.0\.0\.1)[:/]/.test(API)) { console.error('refusing: set PERF_CONFIRM_TARGET to ' + API + ' (local throwaway API only)'); process.exit(2); }
 const body = JSON.stringify({ email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD });
 const call = async () => {
   const start = performance.now();

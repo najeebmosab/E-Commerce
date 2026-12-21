@@ -101,7 +101,7 @@ internal static class OrderEmailText
 /// a recipient that deduplicates; the development sender writes a file, where a duplicate is a second file.
 /// </summary>
 public sealed partial class OrderEmailService(
-    IServiceScopeFactory scopes, TimeProvider clock, IConfiguration configuration, ILogger<OrderEmailService> logger)
+    IServiceScopeFactory scopes, TimeProvider clock, IConfiguration configuration, IHostEnvironment environment, ILogger<OrderEmailService> logger)
     : BackgroundService
 {
     public const string IntervalKey = "Email:OutboxSweepSeconds";
@@ -139,7 +139,8 @@ public sealed partial class OrderEmailService(
         var now = clock.GetUtcNow().UtcDateTime;
         // The lease is configurable only so that the timeout can be tested in seconds; the default is five minutes. A send is
         // cancelled 30 s before the lease ends (or at half of a short lease).
-        var leaseSeconds = Math.Max(2, configuration.GetValue(LeaseKey, DefaultLeaseSeconds));
+        // Clamped: at least 30 s in Production (a shorter lease would cancel real sends), at least 2 s elsewhere (tests), at most one hour.
+        var leaseSeconds = Math.Clamp(configuration.GetValue(LeaseKey, DefaultLeaseSeconds), environment.IsProduction() ? 30 : 2, 3600);
         var claimLease = TimeSpan.FromSeconds(leaseSeconds);
         var sendBudget = leaseSeconds > 60 ? claimLease - TimeSpan.FromSeconds(30) : claimLease / 2;
 

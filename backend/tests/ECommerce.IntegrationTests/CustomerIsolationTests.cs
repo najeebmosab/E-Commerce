@@ -171,16 +171,9 @@ public class CustomerIsolationTests(TestDatabase database)
 
         var bobs = await app.OrderAsync(s.Bob, bobAddress, key: key);   // the same key, a different customer
 
-        // Whatever the answer, it must not be Alice's order, and Alice's order must be untouched.
-        if (bobs.Status == HttpStatusCode.Created)
-        {
-            Assert.NotEqual(alices, bobs.Json.Text("orderNumber"));
-        }
-        else
-        {
-            Assert.True((int)bobs.Status is >= 400 and < 500, $"unexpected status {bobs.Status}");
-            Assert.DoesNotContain(alices, bobs.Body);
-        }
+        // The key is scoped to the customer: Bob gets his own, new order.
+        Assert.Equal(HttpStatusCode.Created, bobs.Status);
+        Assert.NotEqual(alices, bobs.Json.Text("orderNumber"));
 
         var mine = Expect(HttpStatusCode.OK, await app.GetOrderAsync(s.Alice, alices));
         Assert.Equal(1, mine.GetProperty("lines").EnumerateArray().Sum(i => i.GetProperty("quantity").GetInt32()));
@@ -188,7 +181,8 @@ public class CustomerIsolationTests(TestDatabase database)
         // Alice's own replay still returns her own order.
         var replay = await app.PlaceAsync(s.Alice, aliceAddress, alicesTotal, key: key);
         Assert.DoesNotContain(s.Bob.Email, replay.Body);
-        if (replay.Status is HttpStatusCode.OK or HttpStatusCode.Created) { Assert.Equal(alices, replay.Json.Text("orderNumber")); }
+        Assert.True(replay.Status is HttpStatusCode.OK or HttpStatusCode.Created, $"replay answered {replay.Status}");
+        Assert.Equal(alices, replay.Json.Text("orderNumber"));
     }
 
     [Fact]
@@ -205,7 +199,7 @@ public class CustomerIsolationTests(TestDatabase database)
         Assert.Equal([(item.VariantId, 3)], (await app.CartAsync(alice)).Held());
         Assert.Equal([(item.VariantId, 1)], (await app.CartAsync(bob)).Held());
 
-        // Bob adds more and then merges a guest cart: Alice's cart is the same afterwards.
+        // Bob adds more: Alice's cart is the same afterwards.
         Expect(HttpStatusCode.OK, await app.AddAsync(bob, item.VariantId, 4));
         Assert.Equal([(item.VariantId, 3)], (await app.CartAsync(alice)).Held());
         Assert.Equal([(item.VariantId, 5)], (await app.CartAsync(bob)).Held());
