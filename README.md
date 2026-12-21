@@ -96,6 +96,7 @@ Before the first `database update`, check that no other project already uses a d
 | `ForwardedHeaders:KnownProxies`, `ForwardedHeaders:KnownNetworks` | Behind a reverse proxy | Comma separated proxy addresses / CIDR ranges whose `X-Forwarded-For` and `X-Forwarded-Proto` are trusted (one hop). Unset = headers ignored and every visitor of the proxy shares one rate-limit partition. |
 | `Payments:SimulatorEnabled` | Development only | On in `appsettings.Development.json`; **the API refuses to start with it on in Production** |
 | `Email:Folder`, `Storage:Folder` | Optional | Where `.eml` files and uploaded pictures go (defaults under `App_Data/`) |
+| `Email:OutboxLeaseSeconds`, `Email:OutboxSweepSeconds` | Optional | Outbox lease (default 300 s, clamped to 30-3600 s in Production) and sweep interval (default 15 s). Delivery is at least once, not exactly once |
 | `Cors:AllowedOrigins`, `Auth:PublicBaseUrl`, `Payments:PublicBaseUrl` | Per environment | Set for development in `appsettings.Development.json` |
 
 In a host, the same keys are environment variables with `__` instead of `:` (for example `Payments__GatewaySecret`).

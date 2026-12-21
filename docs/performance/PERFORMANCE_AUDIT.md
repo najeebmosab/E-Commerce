@@ -730,3 +730,65 @@ Unchanged from 16.3, re-checked against the Round 6 data: the unfiltered `COUNT(
 | Reconciliation before the soak (33 rules, PerfAudit, 210,080 orders) | **33/33 ok** (`raw/r6-reconcile-before-soak.txt`) |
 | Firefox / WebKit | not re-run; see 17.5 |
 | Migration up/down | unchanged since 16.1 (no schema change in Round 6) |
+
+### 17.9 120-minute endurance test (restarted from zero; the interrupted 22-minute partial of Round 5 is NOT included)
+
+Setup: revision `57b09ed`, Release build, API on `http://localhost:5090` with **relaxed rate limits** (measurement only; the shipped defaults are tested in 16.7), database `ECommerce_Test_PerfAudit` (throwaway, `PerfTestDatabase=1`, identity proved by `guard.mjs` at start; `ECommerce_Dev` untouched), 60 closed-loop users (42 visitors, 15 customers, 3 administrators, default mix), wall time **7,208 s**. Nothing else heavy ran during the load (the machine was idle apart from the monitors). Launched by `tools/performance/run-soak120.sh`. Raw: `raw/r6-soak120-mixed.json`, `-resources.csv` (224 samples in the load window), `-db.json` (122 samples), `-sqlwaits.json`, `-reconcile.txt`, `-api.log`; chart `charts/r6-soak120-p95.svg`, `r6-soak120-resources.svg`.
+
+| Measure | Result |
+|---|---|
+| Requests | **7,257,597** (7,001,070 x 200, 32,342 x 201, 224,185 x 409); **1,007 req/s** average |
+| 5xx, 401, 429, timeouts, connection errors, dropped requests | **0** of each (the tool counts timeouts and errors under their own status keys; none appeared) |
+| 409 responses (224,185) | `add to cart` 112,035, `quote` 110,883, `place order` 1,267, all on the customers' one hot variant. **Classified by endpoint and status as business-rule conflicts (cart quantity or stock limits) of the closed-loop design, not by error code: the tool does not record the code.** The tool's loop adds one unit per iteration to a cart that is ordered only 25 % of the time, and restocks that variant 444 times. Integrity is shown by the reconciliation below, not by the code |
+| Orders created | **32,342**, and the database grew by exactly that many (210,140 to 242,482) |
+| Token refresh | 208 refreshes, **0 refresh failures, 0 retries after 401, 0 still unauthorized** (the tool refreshes before expiry; every session stayed valid for 2 hours) |
+| Latency p50 / p95 / p99 (ms) | visitor list 20 / 185 / 309; search 102 / 267 / 420; detail 21 / 183 / 284; store 7 / 26 / 32; categories 10 / 45 / 82; customer me 40 / 83 / 139; cart 53 / 107 / 172; add to cart 154 / 298 / 425; quote 71 / 131 / 202; my orders 68 / 137 / 217; **place order 457 / 913 / 1,319**; admin dashboard 19 / 44 / **2,119**; admin product list 152 / 365 / 582; **admin orders list 610 / 1,357 / 1,878** |
+| Uncached probe (twice a second) | 11,969 probes, max 1,429 ms, **9 above 1 s, 0 above 5 s** |
+| Generator | event-loop delay p50 21 ms, p99 39 ms, max 90 ms: the generator itself did not stall |
+| API process (224 samples) | working set 138-297 MB (average 282 MB in the first quarter, 273 MB in the last); private 57-190 MB (170 to 173 MB); threads 29-49; **handles 685 (start-up) to 1,411, slowly rising from about 1,285 at 1 minute to 1,400-1,411 at the end (about +120 over two hours, decelerating)**: harmless in size but **INCONCLUSIVE as to whether it is a leak**; free RAM never below 1,404 MB; committed memory at most 50.6 %; paging at most 1 %; no hardware guard aborted |
+| Database growth | data files 456 to 520 MB (+64 MB for 32,342 orders and their rows), log 392 MB constant; 7 growing tables counted (`raw/r6-soak120-db.json`) |
+| SQL Server memory | 172-478 MB in use |
+| **Memory grants and waits** | **Queueing is real.** `RESOURCE_SEMAPHORE` (waiting for a query memory grant) was observed 2,775 times (waiting requests counted across the one-second samples; 966 of about 7,260 sampled seconds showed any wait); at most **46 queries waited at once for up to 56 MB, the longest wait 2.3 s**; 511 of the 966 seconds with a wait had at least one pending grant. Other waits (observations): `LCK_M_U` 325, `WAIT_ON_SYNC_STATISTICS_REFRESH` 102, `RESOURCE_SEMAPHORE_QUERY_COMPILE` 19. This is the cost behind the admin orders list p95 of 1.36 s. It caused no error and no timeout |
+| Connection pool (maximum 100) | **NOT MEASURED.** The database monitor looked for `SqlClient` sessions, but the application's sessions are named `EFCore/10.0.16 ...`; the monitor is fixed for the next run. Indirect evidence only: 0 errors or timeouts at 60 users, the API log at Warning level (`raw/r6-soak120-api.log`) holds one harmless warning for the whole run (the HTTPS-redirect port notice on the readiness probe): no exception, no error, no pool timeout |
+| Reconciliation afterwards | **33/33 rules, 0 violations** on 242,422 orders (`raw/r6-soak120-reconcile.txt`; the script's own reconciliation step failed on a path-handling error, not on data, and was run by hand with the same command; the script is fixed) |
+
+**Verdict: PASS for stability and integrity at 60 closed-loop users for two hours on this machine** (no unexpected error, no drift in the API's memory, valid authentication throughout, reconciliation clean). **Targets not met inside the run:** admin orders list p95 1,357 ms against 500 ms and admin dashboard p99 2.1 s (3 administrators looping without think time is far above a human use of the page; the same exact-count and grant queueing as 16.3 and 17.7). **Not proven:** capacity of a different machine, that the handle trend is flat, pool occupancy. The data set is synthetic and the generator shares the laptop with the API and SQL Server.
+
+### 17.10 Verdicts after Round 6
+
+PASS, FAIL, PARTIAL, NOT_TESTED, NOT_APPLICABLE, HARDWARE_LIMITED, ENVIRONMENT_LIMITED, INCONCLUSIVE. "Measured" means observed on this one 4-core, 8 GB laptop; it is not production capacity.
+
+| Area | Verdict | Basis |
+|---|---|---|
+| Functional completeness | **PASS** | 502 backend, 249 Angular unit, 400 Chromium (15 opt-in skipped, not counted) on `57b09ed` |
+| Backend performance | **PARTIAL / HARDWARE_LIMITED** | Measured: checkout about 125-130 orders/s sustained, 100/s distributed and 60/s hot for 5 min (Round 4), 1,007 req/s mixed for 2 h, uncached catalog ceiling about 380 req/s, cached 4,600-5,300 req/s. Targets missed: admin orders list p95 0.8-1.4 s at load, dashboard p99 2.1 s. Estimates (not measured): nothing is claimed beyond the tested range |
+| Frontend performance | **PARTIAL** | Desktop meets targets on storefront and administration; mobile LCP 3.7-4.4 s (admin) and 4.5 s (home) against 2.5 s, TBT 200-550 ms |
+| Database efficiency | **PASS with a documented limit** | Order-list indexes applied; page read 2 logical reads; exact COUNT needs about 600 pages; grant queueing under load (17.9) |
+| Data integrity | **PASS** | 33/33 reconciliation at 242k orders after 2 h; isolation tests |
+| Authentication and authorization | **PASS** | refresh across 2 h with 0 failures; 401/403/404 matrix and customer isolation tests (8); rate-limit defaults verified in Round 5 |
+| Concurrency correctness | **PASS** | oversell, coupon, cancellation, outbox races; two instances (16.8); outbox lease/timeout/cancellation tests. Delivery is **at least once** |
+| Reliability | **PASS (2 h, 60 users) / PARTIAL** | no unexpected error in 2 h and 1 h; spike and overload recover; handle trend INCONCLUSIVE; pool occupancy NOT_MEASURED |
+| Security | **PARTIAL** | no Critical/High review finding; audit 0 through overrides with accepted compatibility risk (SE-001 mitigated, not closed upstream); real-host, secrets management, dependency scanning in CI still owed |
+| Scalability | **PARTIAL / HARDWARE_LIMITED** | process-local caches and rate limiter: one instance only unless shared stores are added (by decision) |
+| Browser compatibility | **PARTIAL** | Chromium 400/400 run; Firefox 59/60 plus one known flaky pass (not re-run); WebKit **ENVIRONMENT_LIMITED** (self-signed certificate; control experiment over HTTP clean) |
+| Portfolio readiness | **PASS with stated limits** | evidence and limits documented |
+| GitHub publication readiness | **Owner decision** | plan in `docs/handoff/GITHUB_AND_LIVE_DEMO_READINESS_PLAN.md`; no CI exists yet |
+| Public deployment readiness | **NOT READY** | mail provider, real payment, secrets, real-host measurement, mobile LCP/TBT, shared limiter/cache, trusted-HTTPS WebKit run |
+| 500,000-order experiment | **NOT_TESTED (by decision)** | optional; 242k orders reconciled; the 2-hour run already showed grant queueing, and a larger table would only repeat the exact-count finding |
+
+### 17.11 Remaining limitations and their practical impact
+
+1. Mobile LCP 3.7-4.5 s and TBT 200-550 ms on every route (shared framework chunk): visible on a slow phone, not on desktop. 2. Admin orders list about 0.8-1.4 s at saturating load on 200k+ orders (exact count and memory-grant queueing): fine for a few administrators, not for dozens at once. 3. Outbox delivery is at least once: a message can be sent twice after a crash or a hung provider; a real provider needs idempotency keys. 4. Handle count rose by about 120 in two hours: not a problem for a demo, unproven as flat. 5. Connection pool occupancy not measured. 6. Overrides carry an accepted compatibility risk for tools nobody runs in this project (`npm pack`, `ng update`). 7. WebKit needs a trusted certificate to be tested properly; real devices, native Arabic/Hebrew review and a screen reader remain deferred. 8. One instance only (process-local cache and limiter). 9. Everything measured on one laptop shared with the generator and SQL Server; no real-host measurement. 10. The 409 breakdown by error code was not recorded in the soak.
+
+### 17.12 Commits of this round
+
+`bb80243` outbox lease key and tests; the review-fix commit (lease clamp, strict idempotency assertions, guarded `measure-*` tools); `57b09ed` frontend tools, override review, readiness plan; the later commits are documentation, raw evidence and charts only. Final tested application revision: **`57b09ed`**.
+
+### 17.13 Decisions required from the owner
+
+* **D1.** Keep the npm `overrides` for now (recommended, with the CI checks in `DEPENDENCY_OVERRIDES.md`) or revert to the 19 audit findings.
+* **D2.** Prerender: do not adopt (recommended) / adopt the home-page prerender (+0.7 s LCP, target still missed). The branch stays unmerged until you say.
+* **D3.** Exact order count: keep (recommended) or approve an indexed view, a counter table or an estimated total.
+* **D4.** Accept mobile LCP/TBT as a documented limitation for the portfolio (PF-002, PF-003) or open a bundle-size project.
+* **D5.** GitHub: approve the plan, the repository name and visibility, which documents stay at the root, and whether raw performance data is published.
+* **D6.** Whether the live demo is wanted (and the e-mail and payment decisions it needs).

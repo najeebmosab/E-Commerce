@@ -52,7 +52,7 @@ The legacy repository's privacy and exposed-credential cleanup remains a separat
 
 Done in round 4: database identity proof, order-list indexes (migration `OrderListIndexes`) and query rewrite, outbox lease hardening, 60-minute soak, 5-minute open loops at 100/s and 60/s hot, 171k-order database, full Chromium suite (400 passed, 15 skipped). Not done: 120-minute soak; 500k orders; stress/spike/recovery and default-rate-limit runs on the final revision; multi-instance re-run after the outbox change; SSR/prerender experiment (owner decision to adopt); admin-route Lighthouse and browser memory; Firefox/WebKit; two-customer order-list isolation test; independent review of the round-4 fixes; SE-001 (no compatible fix). Owner decisions: apply migration `OrderListIndexes` to `ECommerce_Dev` when ready; accept or change the admin orders list target at saturating load; whether to approve SSR work.
 
-## Round 5 resume (checkpoint 2026-12-21; owner-requested shutdown; do not continue until the owner says "resume")
+## Round 5 resume (HISTORICAL; superseded by "Round 6" below)
 
 **State.** Branch `main`, nothing pushed. Report: `docs/performance/PERFORMANCE_AUDIT.md` section 16 (16.1 to 16.14). Experiment branch `exp/ssr-prerender` (worktree `C:\Dev\e-ecommerc-ssr-exp`, has its own `node_modules`; not merged). Databases kept: `ECommerce_Dev` (migrated to `OrderListIndexes`, 2 orders, backup `ECommerce_Dev_pre_OrderListIndexes.bak` in the SQL Server default backup folder), `ECommerce_Test_PerfAudit` (201,486+ orders, mark `PerfTestDatabase=1`), `ECommerce_Test_PerfVolume`, `ECommerce_Test_E2E`, `ECommerce_Test_MigCheck` (scratch for the migration up/down check, may be dropped).
 
@@ -63,5 +63,15 @@ Done in round 4: database identity proof, order-list indexes (migration `OrderLi
 **Remaining, priority order:** (1) restart the 120-minute soak; (2) a regression test for the per-send outbox timeout (make `ClaimLease` injectable); (3) extra isolation tests (idempotency-key replay across customers, cart isolation, identical-timestamp tie-break); (4) record `--continue` in the open-loop output; (5) Lighthouse on administration routes, browser memory and interaction latency; (6) decide on prerender/SSR (owner); (7) WebKit full run on a non-self-signed host; (8) final re-review after (1)-(4); (9) optional 500k orders (not required).
 
 **Owner decisions needed:** accept prerender of the home page (about 0.7 s LCP gain, target still unmet) or drop it; accept admin orders list p95 966 ms at saturating load or approve a structural change to the total count; whether to keep the npm `overrides` long term; GitHub publication.
+
+**Rules unchanged:** local synthetic perf databases only, never load `ECommerce_Dev`, no push/merge/deploy, stop only own processes by PID, commit messages end with the two attribution lines.
+
+## Round 6 (2026-12-21): done, and what is left
+
+**Done:** outbox timeout, lease, cancellation and retry tests (4 new); three more customer-isolation tests; override review (`docs/security/DEPENDENCY_OVERRIDES.md`); clean install, build, lint, 249 unit; authenticated admin Lighthouse, memory and interaction measurements, with and without backend load; WebKit control experiment; prerender assessment; order-count assessment; the 120-minute soak restarted and completed; backend 502 and Chromium 400 on `57b09ed`; third independent review and its fixes; charts `r6-*.svg`; GitHub and live-demo readiness plan (`docs/handoff/GITHUB_AND_LIVE_DEMO_READINESS_PLAN.md`, not executed).
+
+**Not done:** 500k-order experiment (optional, skipped); Firefox/WebKit re-run on a trusted certificate; connection-pool occupancy (monitor fixed, not re-run); soak 409 breakdown by error code; a CI workflow; real-host measurement.
+
+**Owner decisions (report 17.13):** D1 keep overrides, D2 prerender, D3 exact count, D4 mobile LCP limitation, D5 GitHub plan, D6 live demo.
 
 **Rules unchanged:** local synthetic perf databases only, never load `ECommerce_Dev`, no push/merge/deploy, stop only own processes by PID, commit messages end with the two attribution lines.

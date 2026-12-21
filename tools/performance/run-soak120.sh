@@ -14,7 +14,7 @@ node "$HERE/sql-waits.mjs" --db "$PERF_DB" --seconds $((SECS+60)) --out "$RAW/$T
 node "$HERE/mixed.mjs" --vus "$VUS" --seconds "$SECS" --pid "$PID" --out "$RAW/$TAG-mixed.json" > "$SCRATCH/$TAG-mixed.log" 2>&1
 echo "mixed finished: $?"
 wait %2 %3 %4 2>/dev/null
-sqlcmd -S . -E -C -I -d "$PERF_DB" -h -1 -W -i "$HERE/../reconciliation/reconcile-orders.sql" > "$RAW/$TAG-reconcile.txt" 2>&1
+sqlcmd -S . -E -C -I -d "$PERF_DB" -h -1 -W -i "$(cd "$HERE/../reconciliation" && pwd -W)/reconcile-orders.sql" > "$RAW/$TAG-reconcile.txt" 2>&1
 powershell -NoProfile -Command "Stop-Process -Id $PID -Force"
 cp "$SCRATCH/$TAG-api.log" "$RAW/$TAG-api.log"
 echo "$TAG complete" > "$SCRATCH/$TAG.done"
