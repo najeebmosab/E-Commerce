@@ -34,6 +34,8 @@ Related: [readiness plan](GITHUB_AND_LIVE_DEMO_READINESS_PLAN.md) (inventory), [
 
 ## Gate 2: Documentation and presentation
 
+**Status: COMPLETE locally (2026-12-21, DEC-111).** New README, 16 implemented-application screenshots, verified architecture diagrams ([DIAGRAMS.md](../architecture/DIAGRAMS.md)), SECURITY.md, CONTRIBUTING.md, a documentation map and a re-verified third-party notices file. Gate 3 (CI) awaits the owner's go-ahead.
+
 1. **README** (218 lines today): add a one-paragraph summary, a screenshot row (desktop and mobile storefront, product page, cart and checkout, admin order list, Arabic RTL page), a link to a hosted demo only if D6 is executed, the architecture diagram, the quality table (below), and an honest limitations list.
 2. **Screenshots:** generated from the seeded demo catalog (never from a database with other data), light and dark if both exist; optimized images; alt text.
 3. **Architecture documentation:** one diagram of the request flow and one of the order, stock, coupon, payment and outbox transaction order (DEC-080); at-least-once e-mail delivery (DEC-106) stated plainly; the process-local cache and limiter and the one-instance rule.

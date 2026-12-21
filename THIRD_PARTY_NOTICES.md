@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Components written by others that this project uses, and what their licences require. Compiled from the lock files and installed packages on 2026-12-11 and updated on 2026-12-12 for Stage 04. Update it when dependencies change. This is an engineering record, not legal advice.
+Components written by others that this project uses, and what their licences require. Compiled from the lock files and installed packages on 2026-12-11 and updated on 2026-12-12 for Stage 04, and re-verified against the lock files on 2026-12-21 (Phase 06 Gate 2: the 14 runtime dependencies of `frontend/package.json` match this file's versions, the browser bundle's `3rdpartylicenses.txt` lists 12 packages, all in the table below (Bootstrap's own notice is the banner inside its CSS), and every `ECommerce.Api` server package is listed here or in the next section). Update it when dependencies change. This is an engineering record, not legal advice.
 
 The project's own code is under the MIT licence ([LICENSE](LICENSE)).
 
@@ -117,6 +117,12 @@ The standard list is MIT, Apache-2.0, BSD, ISC, MPL-2.0 and OFL ([quality gates]
 | CC0-1.0 | `mdn-data@2.27.1`, `spdx-license-ids@3.0.24` | Development tool data | None |
 | MIT-0 | `@csstools/color-helpers@6.1.3`, `@csstools/css-syntax-patches-for-csstree@1.1.17` | Test tools | None |
 | Python-2.0 | `argparse@2.0.1` | Development tool | Keep the licence and copyright notice if redistributed |
+
+## Build-time packages (not in the publish output)
+
+Present in `backend/src/ECommerce.Api/packages.lock.json` because `Microsoft.EntityFrameworkCore.Design` is referenced with `PrivateAssets=all`, for the `dotnet ef` migration tooling only. They are not redistributed: `Microsoft.EntityFrameworkCore.Design`, `Microsoft.EntityFrameworkCore.Analyzers`, `Microsoft.Extensions.DependencyModel`, `Microsoft.Build.Framework`, `Microsoft.CodeAnalysis.*`, `Microsoft.VisualStudio.SolutionPersistence`, `Humanizer.Core`, `Mono.TextTemplating`, `Newtonsoft.Json`, `System.CodeDom` and `System.Composition.*`. All are published under permissive licences (MIT or BSD) by their authors; those licences were not individually re-read in this pass. Check their licences again before ever distributing a build that includes them.
+
+`@angular/compiler` 21.2.27 (MIT) is a declared dependency of the frontend but is not part of the browser bundle (the application is compiled ahead of time, and the bundle's `3rdpartylicenses.txt` does not contain it).
 
 ## Test tools
 

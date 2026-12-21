@@ -2,6 +2,8 @@
 
 Pragmatic Clean Architecture (ARCH-002, DEC-029): one Angular application, one ASP.NET Core backend, one SQL Server database, one repository. Status: design.
 
+> **Accuracy note (2026-12-21):** this is the design-stage document and is kept as written. Where it differs from the code (for example, the API does not serve the built SPA as static files, there are four background services, and a catalog output cache was added later), [DIAGRAMS.md](DIAGRAMS.md) describes the implementation and lists the differences.
+
 Related: [backend](BACKEND_ARCHITECTURE.md) · [frontend](FRONTEND_ARCHITECTURE.md) · [project structure](PROJECT_STRUCTURE.md) · [localization](LOCALIZATION_ARCHITECTURE.md) · [database](../database/DATABASE_ARCHITECTURE.md) · [API](../api/API_ARCHITECTURE.md) · [security](../security/SECURITY_ARCHITECTURE.md)
 
 ## Context

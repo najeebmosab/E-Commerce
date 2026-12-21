@@ -1,9 +1,10 @@
 # Architecture Index
 
-The technical design from Phase 03. **Design only: no application code or database exists.** Each topic has one authoritative document; the others link to it.
+The technical design from Phase 03, written before implementation. The application has since been built: for diagrams **verified against the implemented code**, start with [DIAGRAMS.md](DIAGRAMS.md). Each topic has one authoritative document; the others link to it.
 
 ## Start here
 
+0. [Architecture diagrams (verified against the implementation)](DIAGRAMS.md)
 1. [System architecture](SYSTEM_ARCHITECTURE.md) — the whole picture, with diagrams
 2. [State machines](STATE_MACHINES.md) — orders and payments
 3. [Transaction strategy](../database/TRANSACTION_STRATEGY.md) — how data stays correct
