@@ -6,7 +6,7 @@
 
 ## Business showcase review (2026-12-21)
 
-The owner reviews the pull request `docs/realistic-business-showcase` (screenshots, user guide, business workflows, README) and approves or requests changes. **Merge only after explicit approval.** Open decisions: whether the December 2026 catalogue and initial-stock dates should stay as they are; whether the local demo-customer credentials file and the throw-away verification databases may be deleted. Gate 5 remains not started.
+The business simulation and visual showcase (PR #10) is **merged**; the owner approved the presentation and its limitations (catalogue and initial-stock dates stay as they are). Next: the owner decides when Gate 5 (deployment preparation) may start; it is **not started**. The local demo-customer credentials file, the database backups in `C:\Dev-backups` and `ECommerce_Dev` are kept.
 
 ## Performance audit (round 3 in progress, see [docs/performance/PERFORMANCE_AUDIT.md](docs/performance/PERFORMANCE_AUDIT.md))
 
