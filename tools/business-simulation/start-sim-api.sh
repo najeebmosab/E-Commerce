@@ -12,7 +12,7 @@ export ConnectionStrings__Default="Server=localhost;Database=$SIM_DB;Integrated 
 export ASPNETCORE_URLS=http://localhost:7081
 export Payments__PublicBaseUrl=http://localhost:7081 Payments__SimulatedDelaySeconds=0
 mkdir -p "$SCRATCH/mail" "$SCRATCH/media"
-export Email__Folder="$SCRATCH/mail" Storage__Folder="$SCRATCH/media"
+export Email__Folder="$SCRATCH/mail" Storage__Folder="${STORAGE_DIR:-$SCRATCH/media}"   # STORAGE_DIR: reuse the development picture folder (read only here) so product photos show
 export RateLimiting__PermitsPerMinute=100000000 RateLimiting__MediaPermitsPerMinute=100000000
 export Email__OutboxSweepSeconds=1   # drain the order e-mails (written to files, never sent anywhere) quickly
 export Logging__LogLevel__Default=Warning

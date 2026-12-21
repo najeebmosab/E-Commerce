@@ -39,6 +39,9 @@ Status at the end of Stage 09 (2026-12-19). This is the honest list of what this
 - **Payment notification endpoint is open to the internet** by design, protected by signature, time window and rate limit. A real provider would add an address allow-list.
 - **Dashboard chart:** the chart returns to its chart view (from the table view) when the period changes. Cosmetic.
 - **Single store, single warehouse, ILS only.** No shipping carriers, taxes by region, returns workflow, reviews or wish lists (see [out of scope](docs/product/OUT_OF_SCOPE.md)).
+- **Administration on the narrowest phones (320 px).** Found while photographing the showcase: some administration pages (inventory, orders, coupons, order detail) are a little wider than a 320 px screen, so the right edge is clipped and a horizontal scrollbar can appear; search placeholders and filter chip rows are cut off. The storefront and account pages fit. Not changed (no design change was in scope); the 320 px pictures show it as it is.
+- **Arabic checkout address on a phone.** An address mixing Latin and Arabic text can show its punctuation in an odd order (bidirectional text). Seen at 320 px; cosmetic.
+- **Simulated history starts before the catalogue's own dates.** The local demo database holds synthetic orders from 2025-12-23 to 2026-12-20, but the original catalogue and its "Initial" stock entries were created in December 2026 and were deliberately not rewritten, so a product's opening stock can be dated after its first simulated sale. Quantities reconcile; only those creation dates look odd. See [business simulation](docs/business-workflows/BUSINESS_SIMULATION.md).
 - **No demonstration administrator.** There is no default account and no password in the repository; create one as described in the README.
 
 ## Before any public deployment

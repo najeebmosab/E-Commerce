@@ -10,7 +10,7 @@ How to use the Tessel demonstration shop. All screenshots show the **synthetic**
 
 **Language and theme.** The globe in the header switches between English, Arabic and Hebrew (Arabic and Hebrew mirror the whole layout, right to left); the moon or sun switches between light and dark. Both choices are remembered in the browser.
 
-**Phones.** Every page works down to 320 pixels wide; menus become compact, filters open as a sheet and tables turn into lists.
+**Phones.** The storefront and the account pages are built for phones down to 320 pixels wide; menus become compact, filters open as a sheet and tables turn into lists. The administration area is designed mainly for larger screens: at 320 pixels some of its pages (inventory, orders, coupons) are slightly wider than the screen and clip content at the right edge. See the [known issues](../../KNOWN_ISSUES.md).
 
 **Demo accounts.** Customers are listed in the administration area under *Customers*; their credentials are kept in a local, git-ignored file and are never published. The administrator account is created from the command line (see the installation section of the [README](../../README.md)).
 
