@@ -163,7 +163,7 @@ public class PaymentConcurrencyTests(TestDatabase database)
         }
 
         var replies = await Task.WhenAll(buyers.Select((x, i) =>
-            app.OrderAsync(x.Customer, x.Address, i % 2 == 0 ? "CashOnDelivery" : "Electronic", coupon.Text("code"))));
+            app.OrderContestingCouponAsync(x.Customer, x.Address, i % 2 == 0 ? "CashOnDelivery" : "Electronic", coupon.Text("code"))));
 
         Assert.All(replies, r => Assert.True((int)r.Status < 500, r.Body));
         var created = replies.Where(r => r.Status == HttpStatusCode.Created).Select(r => r.Json.Text("orderNumber")).ToList();

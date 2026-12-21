@@ -31,6 +31,23 @@ internal static class OrderHarness
         return await app.PlaceAsync(customer, addressId, quote.Money("total"), method, coupon, key, language);
     }
 
+    /// <summary>
+    /// Like <see cref="OrderAsync"/> for a contested coupon: a customer who quotes after the last use was taken gets the
+    /// quote's own <c>coupon_invalid</c> refusal, which is returned as the reply instead of failing the helper. Any other
+    /// quote outcome is still asserted to be OK.
+    /// </summary>
+    public static async Task<Reply> OrderContestingCouponAsync(
+        this AuthHarness app, Account customer, int addressId, string method, string coupon)
+    {
+        var quote = await app.QuoteAsync(customer, coupon);
+        if (quote.Status == HttpStatusCode.UnprocessableEntity && quote.Code == "coupon_invalid")
+        {
+            return quote;
+        }
+
+        return await app.PlaceAsync(customer, addressId, Expect(HttpStatusCode.OK, quote).Money("total"), method, coupon);
+    }
+
     public static async Task<JsonElement> OrderedAsync(
         this AuthHarness app, Account customer, int addressId, string method = "CashOnDelivery", string? coupon = null) =>
         Expect(HttpStatusCode.Created, await app.OrderAsync(customer, addressId, method, coupon));
