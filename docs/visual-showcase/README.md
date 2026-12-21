@@ -6,16 +6,16 @@ A tour of the implemented Tessel application, organised by area. Each page shows
 
 | Area | What it covers | Pictures |
 |---|---|---|
-| [Storefront](storefront.md) | The public shop: home, catalog with search, sorting and category filters, product pages, cart and checkout. | 36 |
-| [Authentication](auth.md) | Sign-in, registration, password recovery and the not-found page. | 9 |
-| [Customer account](account.md) | Profile and addresses, order history, order details at every stage, and the demonstration invoice. | 19 |
-| [Administration](admin.md) | Dashboard, products, categories, inventory, orders, coupons, customers and store settings. | 51 |
+| [Storefront](storefront.md) | The public shop: home, catalog with search, sorting and category filters, product pages, cart and checkout. | 61 |
+| [Authentication](auth.md) | Sign-in, registration, password recovery and the not-found page. | 12 |
+| [Customer account](account.md) | Profile and addresses, order history, order details at every stage, and the demonstration invoice. | 28 |
+| [Administration](admin.md) | Dashboard, products, categories, inventory, orders, coupons, customers and store settings. | 68 |
 
 ## Coverage at a glance
 
-- **115 pictures**, 5.2 MB in total (WebP, re-encoded by Chromium from the PNG capture).
-- Languages: English 75, Arabic 25, Hebrew 15. Themes: light 82, dark 33.
-- Widths: 320px × 1, 390px × 24, 768px × 10, 1024px × 2, 1440px × 76, 1920px × 2.
+- **169 pictures**, 8.2 MB in total (WebP, re-encoded by Chromium from the PNG capture).
+- Languages: English 111, Arabic 36, Hebrew 22. Themes: light 126, dark 43.
+- Widths: 320px × 26, 390px × 27, 768px × 11, 1024px × 23, 1440px × 80, 1920px × 2.
 - A complete file list is in [docs/screenshots/INVENTORY.md](../screenshots/INVENTORY.md).
 
 ## Related

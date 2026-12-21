@@ -36,7 +36,7 @@ A complete online store for **one shop with one warehouse**: a customer **storef
 |---|---|
 | ![Admin on a phone](docs/screenshots/admin/dashboard-en-light-390.webp) | ![Admin orders in Arabic](docs/screenshots/admin/orders-ar-dark-1440.webp) |
 
-**Every page, in every language and theme:** [Visual showcase](docs/visual-showcase/README.md) (115 screenshots, English, Arabic and Hebrew, light and dark, desktop to phone). **How to use it:** [User guide](docs/user-guide/README.md). **How the shop works:** [Business workflows](docs/business-workflows/README.md). Capture method and masking: [docs/screenshots](docs/screenshots/README.md).
+**Every page, in every language and theme:** [Visual showcase](docs/visual-showcase/README.md) (169 screenshots, English, Arabic and Hebrew, light and dark, desktop to phone). **How to use it:** [User guide](docs/user-guide/README.md). **How the shop works:** [Business workflows](docs/business-workflows/README.md). Capture method and masking: [docs/screenshots](docs/screenshots/README.md).
 
 > The pictures under [`docs/design/`](docs/design/) are **design prototypes** (static mock-ups made before the application existed), not screenshots of the implemented application.
 

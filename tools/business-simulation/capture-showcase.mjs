@@ -101,6 +101,25 @@ A('customer-detail-en-light-1440', `/admin/customers/${customerId}`, 'en', 'ligh
 A('activity-log-en-light-1440', '/admin/settings', 'en', 'light', 1440, { clicks: [/^Activity log/] }); A('activity-log-ar-light-1440', '/admin/settings', 'ar', 'light', 1440, { clicks: [/(سجل|النشاط)/] });
 A('settings-en-light-1440', '/admin/settings', 'en', 'light', 1440, { full: true }); A('settings-ar-dark-1440', '/admin/settings', 'ar', 'dark', 1440, { full: true });
 
+// extra coverage on the narrowest phone (320) and on tablets in landscape (1024)
+M.push(S('storefront/catalog-en-light-320', '/products', 'en', 'light', 320), S('storefront/product-en-light-320', `/products/${slug.main}`, 'en', 'light', 320), S('storefront/product-ar-dark-320', `/products/${slug.main}`, 'ar', 'dark', 320), S('storefront/catalog-he-light-320', '/products', 'he', 'light', 320));
+M.push(S('storefront/cart-en-light-320', '/cart', 'en', 'light', 320, 'cart', { cart: true }), S('storefront/checkout-en-light-320', '/checkout', 'en', 'light', 320, 'user:' + custWithOrders, { cart: true }), S('storefront/checkout-ar-dark-320', '/checkout', 'ar', 'dark', 320, 'user:' + custWithOrders, { cart: true }));
+M.push(S('auth/sign-in-en-light-320', '/sign-in', 'en', 'light', 320), S('auth/register-ar-light-320', '/register', 'ar', 'light', 320));
+M.push(S('storefront/catalog-en-light-1024', '/products', 'en', 'light', 1024), S('storefront/catalog-ar-dark-1024', '/products', 'ar', 'dark', 1024), S('storefront/product-en-light-1024', `/products/${slug.main}`, 'en', 'light', 1024), S('storefront/product-he-light-1024', `/products/${slug.second}`, 'he', 'light', 1024));
+M.push(S('storefront/cart-en-light-1024', '/cart', 'en', 'light', 1024, 'cart', { cart: true }), S('storefront/checkout-en-light-1024', '/checkout', 'en', 'light', 1024, 'user:' + custWithOrders, { cart: true }));
+M.push(S('auth/sign-in-ar-light-1024', '/sign-in', 'ar', 'light', 1024));
+M.push(S('account/orders-en-light-320', '/orders', 'en', 'light', 320, 'user:' + custWithOrders), S('account/orders-en-light-1024', '/orders', 'en', 'light', 1024, 'user:' + custWithOrders), S('account/profile-en-light-320', '/profile', 'en', 'light', 320, 'user:' + custWithOrders));
+if (O.delivered) { U('order-delivered-en-light-320', `/orders/${O.delivered}`, 'en', 'light', 320); U('order-delivered-ar-dark-320', `/orders/${O.delivered}`, 'ar', 'dark', 320); U('order-delivered-en-light-1024', `/orders/${O.delivered}`, 'en', 'light', 1024); U('invoice-en-light-320', `/orders/${O.delivered}/invoice`, 'en', 'light', 320, { full: true }); U('invoice-he-light-1024', `/orders/${O.delivered}/invoice`, 'he', 'light', 1024, { full: true }); }
+if (O.cancelledRefunded) U('order-cancelled-refunded-en-light-320', `/orders/${O.cancelledRefunded}`, 'en', 'light', 320);
+A('dashboard-en-light-320', '/admin', 'en', 'light', 320); A('dashboard-ar-dark-1024', '/admin', 'ar', 'dark', 1024); A('dashboard-he-light-1024', '/admin', 'he', 'light', 1024);
+A('orders-en-light-320', '/admin/orders', 'en', 'light', 320); A('orders-en-light-1024', '/admin/orders', 'en', 'light', 1024); A('orders-ar-dark-320', '/admin/orders', 'ar', 'dark', 320);
+if (O.delivered) { A('order-delivered-en-light-320', `/admin/orders/${O.delivered}`, 'en', 'light', 320, { full: true }); A('order-delivered-en-light-1024', `/admin/orders/${O.delivered}`, 'en', 'light', 1024, { full: true }); }
+A('inventory-en-light-320', '/admin/inventory', 'en', 'light', 320); A('inventory-en-light-1024', '/admin/inventory', 'en', 'light', 1024);
+A('customers-en-light-320', '/admin/customers', 'en', 'light', 320); A('customers-en-light-1024', '/admin/customers', 'en', 'light', 1024);
+A('coupons-he-light-320', '/admin/coupons', 'he', 'light', 320); A('coupons-en-light-1024', '/admin/coupons', 'en', 'light', 1024);
+A('products-en-light-320', '/admin/products', 'en', 'light', 320); A('products-en-light-1024', '/admin/products', 'en', 'light', 1024);
+A('settings-en-light-1024', '/admin/settings', 'en', 'light', 1024, { full: true });
+
 if (LIST) { for (const s of M) console.log(s.name, s.route, s.lang, s.theme, s.vp, s.role); console.log(M.length, 'shots'); process.exit(0); }
 if (!OUT) { console.error('--out is required'); process.exit(2); }
 
@@ -166,14 +185,17 @@ async function capture(page, helper, s) {
   }
   await page.evaluate(maskScript(MASK)); await pause(250);
   const state = await page.evaluate(() => `${document.documentElement.lang}|${document.documentElement.dir}|${document.documentElement.dataset.theme ?? ''}`);
-  const png = await page.screenshot({ fullPage: !!s.full, type: 'png' });
+  const fullPage = !!s.full || w === 320;   // the narrowest phone is photographed in full, not only its first screen
+  if (fullPage) await page.evaluate(() => { for (const el of document.querySelectorAll('body *')) { const cs = getComputedStyle(el); if (cs.position === 'fixed' && el.getBoundingClientRect().top > innerHeight / 2) el.style.visibility = 'hidden'; } });   // a fixed bottom bar would float in the middle of a full-page picture
+  const png = await page.screenshot({ fullPage, type: 'png' });
   const webp = await toWebp(helper, png);
   const file = path.join(OUT, s.name + '.webp'); fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, webp);
   await pause(600);
   return { state, kb: Math.round(webp.length / 1024) };
 }
 
-const todo = M.filter((s) => !ONLY || s.name.includes(ONLY));
+const MISSING = process.argv.includes('--missing');   // only the pictures whose file does not exist yet
+const todo = M.filter((s) => (!ONLY || new RegExp(ONLY).test(s.name)) && (!MISSING || !fs.existsSync(path.join(OUT, s.name + '.webp'))));
 const guest = await chromium.launch();
 const adminBrowser = await chromium.connectOverCDP(CDP);
 const log = []; const ctxs = {}; const pages = {};
@@ -206,7 +228,8 @@ async function addToCart(page, s) {
 }
 async function emptyCart(page) {
   await page.goto(APP + '/cart', { waitUntil: 'domcontentloaded' }); await ready(page);
-  for (let i = 0; i < 8; i++) { const rm = page.getByRole('button', { name: /remove|delete/i }).first(); if (!(await rm.count())) break; await rm.click().catch(() => {}); await pause(900); }
+  for (let i = 0; i < 12; i++) { const rm = page.getByTestId('remove-line').first(); if (!(await rm.count())) break; await rm.click().catch(() => {}); await pause(1100); }
+  if (await page.getByTestId('cart-line').count()) throw new Error('the cart could not be emptied');
 }
 let cartRole = null;
 for (const s of todo) {
