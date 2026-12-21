@@ -2,7 +2,7 @@
 
 ## Next
 
-**Phase 06, GitHub and Deployment (Gates 1-3 complete locally (CI written and validated, not yet run on GitHub), Gates 4-5 NOT started, nothing pushed).** Gate 1 report: [docs/handoff/PHASE_06_GATE_1_REPORT.md](docs/handoff/PHASE_06_GATE_1_REPORT.md). The engineering performance audit is closed (DEC-109). Follow [docs/handoff/PHASE_06_EXECUTION_PLAN.md](docs/handoff/PHASE_06_EXECUTION_PLAN.md): Gate 1 repository safety (history secret scan with gitleaks, author name and e-mail decision, branches, root layout), Gate 2 README, screenshots, architecture and a public performance summary that states the limits first, Gate 3 CI (including the overrides checks), Gate 4 publication, Gate 5 live demo (synthetic data, simulated payments, no real e-mail, demo administrator policy). Every gate stops for the owner's explicit approval; nothing is pushed or deployed until then. Superseded text below that mentions the Stage 09 "final review" is historical.
+**Phase 06, GitHub and Deployment (Gates 1-4 complete: the repository is public and CI is green on GitHub; Gate 5, the live demo, NOT started).** Next: the owner decides on Gate 5 (host, demo-administrator policy, demo-mode code change), on the eight open Dependabot pull requests (none merged; review one by one), and on whether the six commits with a `Claude-Session` trailer stay as they are (a rewrite needs a force push, not done). Gate 4 report: [docs/handoff/PHASE_06_GATE_4_REPORT.md](docs/handoff/PHASE_06_GATE_4_REPORT.md). Gate 1 report: [docs/handoff/PHASE_06_GATE_1_REPORT.md](docs/handoff/PHASE_06_GATE_1_REPORT.md). The engineering performance audit is closed (DEC-109). Follow [docs/handoff/PHASE_06_EXECUTION_PLAN.md](docs/handoff/PHASE_06_EXECUTION_PLAN.md): Gate 1 repository safety (history secret scan with gitleaks, author name and e-mail decision, branches, root layout), Gate 2 README, screenshots, architecture and a public performance summary that states the limits first, Gate 3 CI (including the overrides checks), Gate 4 publication, Gate 5 live demo (synthetic data, simulated payments, no real e-mail, demo administrator policy). Every gate stops for the owner's explicit approval; Gates 1-4 are done, nothing is deployed. Superseded text below that mentions the Stage 09 "final review" is historical.
 
 ## Performance audit (round 3 in progress, see [docs/performance/PERFORMANCE_AUDIT.md](docs/performance/PERFORMANCE_AUDIT.md))
 
@@ -10,7 +10,7 @@ Done and committed locally (f8a45e8 to dec9cbe; round 3 results are in report se
 
 ## Owner
 
-1. Final GitHub repository review before the first push (name and description, then the settings of DEC-101 after the push). Stage 09 is closed; no closure decision remains.
+1. Done in Gate 4: the repository was published and its settings applied. Open: the Dependabot pull requests and the Gate 5 decisions above.
 2. PF-002 (blocking time on the home page and product list): investigated in the closure round and documented as an accepted portfolio limitation with PF-003 (the Stage 04 baseline does not reproduce; about +110 ms is real; no safe small fix). PF-003 was decided on 2026-12-19 (documented limitation, target kept). Both are re-measured on the real host before any public deployment.
 3. Before publishing the repository: the author name and e-mail in the 104 commits, repository settings, and the demo-administrator policy.
 4. Whether a public deployment is wanted; if so, the "Before Deployment" list below applies.
