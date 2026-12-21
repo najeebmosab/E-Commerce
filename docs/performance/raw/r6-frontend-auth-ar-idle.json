@@ -1,0 +1,232 @@
+{
+ "at": "2026-12-21T09:33:37.473Z",
+ "web": "http://localhost:4300",
+ "lang": "ar",
+ "runs": 2,
+ "lighthouse": {
+  "mobile /admin": {
+   "valid": 2,
+   "of": 2,
+   "notSignedIn": 0,
+   "errors": 0,
+   "median": {
+    "lcp": 4992.338,
+    "fcp": 4046.97,
+    "tbt": 555,
+    "cls": 0.011,
+    "si": 4046.97,
+    "score": 0.71,
+    "bytes": 688294,
+    "ttfb": 3.031
+   },
+   "rows": [
+    {
+     "finalUrl": "http://localhost:4300/admin",
+     "signedIn": true,
+     "lcp": 4992.338,
+     "fcp": 4046.9703999999997,
+     "tbt": 461,
+     "cls": 0.011311100391017619,
+     "si": 4046.9703999999997,
+     "score": 0.61,
+     "bytes": 688294,
+     "ttfb": 2.408
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin",
+     "signedIn": true,
+     "lcp": 3698.9155,
+     "fcp": 2744.995075,
+     "tbt": 555,
+     "cls": 0.011311100391017619,
+     "si": 2744.995075,
+     "score": 0.71,
+     "bytes": 688294,
+     "ttfb": 3.0310000000000006
+    }
+   ]
+  },
+  "mobile /admin/orders": {
+   "valid": 2,
+   "of": 2,
+   "notSignedIn": 0,
+   "errors": 0,
+   "median": {
+    "lcp": 5620.622,
+    "fcp": 4634.301,
+    "tbt": 454,
+    "cls": 0.01,
+    "si": 4634.301,
+    "score": 0.68,
+    "bytes": 669260,
+    "ttfb": 2.931
+   },
+   "rows": [
+    {
+     "finalUrl": "http://localhost:4300/admin/orders",
+     "signedIn": true,
+     "lcp": 5620.6221000000005,
+     "fcp": 4634.3015,
+     "tbt": 293.5,
+     "cls": 0.009720534629404616,
+     "si": 4634.3015,
+     "score": 0.61,
+     "bytes": 669259,
+     "ttfb": 2.3770000000000002
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/orders",
+     "signedIn": true,
+     "lcp": 4083.9421999999995,
+     "fcp": 3441.7947999999997,
+     "tbt": 454.00000000000045,
+     "cls": 0.009720534629404616,
+     "si": 3441.7947999999997,
+     "score": 0.68,
+     "bytes": 669260,
+     "ttfb": 2.931
+    }
+   ]
+  },
+  "desktop /admin": {
+   "valid": 2,
+   "of": 2,
+   "notSignedIn": 0,
+   "errors": 0,
+   "median": {
+    "lcp": 1229.052,
+    "fcp": 1002.658,
+    "tbt": 43.5,
+    "cls": 0.007,
+    "si": 1002.658,
+    "score": 0.96,
+    "bytes": 653532,
+    "ttfb": 2.171
+   },
+   "rows": [
+    {
+     "finalUrl": "http://localhost:4300/admin",
+     "signedIn": true,
+     "lcp": 1229.052475,
+     "fcp": 1002.6577749999999,
+     "tbt": 26.97367500000007,
+     "cls": 0.006400782294311648,
+     "si": 1002.6577749999999,
+     "score": 0.96,
+     "bytes": 653531,
+     "ttfb": 2.171
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin",
+     "signedIn": true,
+     "lcp": 1227.448,
+     "fcp": 990.3952500000003,
+     "tbt": 43.5,
+     "cls": 0.006507918271896798,
+     "si": 990.3952500000003,
+     "score": 0.96,
+     "bytes": 653532,
+     "ttfb": 1.7510000000000001
+    }
+   ]
+  },
+  "desktop /admin/orders": {
+   "valid": 2,
+   "of": 2,
+   "notSignedIn": 0,
+   "errors": 0,
+   "median": {
+    "lcp": 1194.713,
+    "fcp": 1034.981,
+    "tbt": 64.501,
+    "cls": 0.006,
+    "si": 1034.981,
+    "score": 0.96,
+    "bytes": 645812,
+    "ttfb": 4.903
+   },
+   "rows": [
+    {
+     "finalUrl": "http://localhost:4300/admin/orders",
+     "signedIn": true,
+     "lcp": 1193.97345,
+     "fcp": 1034.9808249999999,
+     "tbt": 64.50147500000003,
+     "cls": 0.006311676152117444,
+     "si": 1034.9808249999999,
+     "score": 0.95,
+     "bytes": 645812,
+     "ttfb": 4.9030000000000005
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/orders",
+     "signedIn": true,
+     "lcp": 1194.7125,
+     "fcp": 1021.5631250000001,
+     "tbt": 30.264374999999973,
+     "cls": 0.006311676152117444,
+     "si": 1021.5631250000001,
+     "score": 0.96,
+     "bytes": 645812,
+     "ttfb": 2.061
+    }
+   ]
+  }
+ },
+ "memory": {
+  "start": {
+   "jsHeapMb": 4.7,
+   "domNodes": 858,
+   "listeners": 65,
+   "documents": 1
+  },
+  "afterRounds": [
+   {
+    "jsHeapMb": 5.9,
+    "domNodes": 858,
+    "listeners": 65,
+    "documents": 1
+   },
+   {
+    "jsHeapMb": 6.3,
+    "domNodes": 858,
+    "listeners": 65,
+    "documents": 1
+   },
+   {
+    "jsHeapMb": 6.5,
+    "domNodes": 858,
+    "listeners": 65,
+    "documents": 1
+   },
+   {
+    "jsHeapMb": 6.6,
+    "domNodes": 858,
+    "listeners": 65,
+    "documents": 1
+   },
+   {
+    "jsHeapMb": 6.7,
+    "domNodes": 858,
+    "listeners": 65,
+    "documents": 1
+   }
+  ],
+  "growthMb": 2,
+  "domNodesEnd": 858
+ },
+ "interaction": {
+  "eventTimingCount": 0,
+  "worstMs": 0,
+  "p98Ms": 0,
+  "routeChangeMedianMs": {
+   "/admin/orders": 84,
+   "/admin/products": 128,
+   "/admin/inventory": 131,
+   "/admin/customers": 50,
+   "/admin/coupons": 39,
+   "/admin": 241
+  },
+  "routeChangeMissingLinks": 0
+ }
+}

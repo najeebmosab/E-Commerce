@@ -1,0 +1,712 @@
+{
+ "at": "2026-12-21T09:28:09.346Z",
+ "web": "http://localhost:4300",
+ "lang": "en",
+ "runs": 3,
+ "lighthouse": {
+  "mobile /admin": {
+   "valid": 3,
+   "of": 3,
+   "notSignedIn": 0,
+   "errors": 0,
+   "median": {
+    "lcp": 4330.015,
+    "fcp": 3650.731,
+    "tbt": 389,
+    "cls": 0,
+    "si": 3650.731,
+    "score": 0.68,
+    "bytes": 521222,
+    "ttfb": 2.571
+   },
+   "rows": [
+    {
+     "finalUrl": "http://localhost:4300/admin",
+     "signedIn": true,
+     "lcp": 4347.1492499999995,
+     "fcp": 3691.7238749999997,
+     "tbt": 302.74029999999993,
+     "cls": 0.00023763784414572328,
+     "si": 3691.7238749999997,
+     "score": 0.7,
+     "bytes": 521221,
+     "ttfb": 2.5709999999999997
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin",
+     "signedIn": true,
+     "lcp": 4330.015200000002,
+     "fcp": 3650.7311000000004,
+     "tbt": 389,
+     "cls": 0,
+     "si": 3650.7311000000004,
+     "score": 0.68,
+     "bytes": 521222,
+     "ttfb": 2.303
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin",
+     "signedIn": true,
+     "lcp": 3753.086800000001,
+     "fcp": 2745.9767750000005,
+     "tbt": 924.8166249999979,
+     "cls": 0.0004895793670353111,
+     "si": 2745.9767750000005,
+     "score": 0.63,
+     "bytes": 521222,
+     "ttfb": 3.5000000000000004
+    }
+   ]
+  },
+  "mobile /admin/orders": {
+   "valid": 3,
+   "of": 3,
+   "notSignedIn": 0,
+   "errors": 0,
+   "median": {
+    "lcp": 3653.864,
+    "fcp": 3101.898,
+    "tbt": 327.815,
+    "cls": 0,
+    "si": 3101.898,
+    "score": 0.73,
+    "bytes": 502297,
+    "ttfb": 3.09
+   },
+   "rows": [
+    {
+     "finalUrl": "http://localhost:4300/admin/orders",
+     "signedIn": true,
+     "lcp": 4346.847499999999,
+     "fcp": 3768.0864999999994,
+     "tbt": 327.8152500000001,
+     "cls": 0.0001589714464813797,
+     "si": 3768.0864999999994,
+     "score": 0.69,
+     "bytes": 502298,
+     "ttfb": 3.2390000000000003
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/orders",
+     "signedIn": true,
+     "lcp": 3653.8644999999997,
+     "fcp": 3101.8983749999998,
+     "tbt": 415,
+     "cls": 0.0006508762580486944,
+     "si": 3101.8983749999998,
+     "score": 0.73,
+     "bytes": 502297,
+     "ttfb": 3.0900000000000007
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/orders",
+     "signedIn": true,
+     "lcp": 3622.1810000000014,
+     "fcp": 3076.385750000001,
+     "tbt": 299.0180999999998,
+     "cls": 0.00022251831130680398,
+     "si": 3076.385750000001,
+     "score": 0.78,
+     "bytes": 502297,
+     "ttfb": 2.5940000000000003
+    }
+   ]
+  },
+  "mobile /admin/products": {
+   "valid": 3,
+   "of": 3,
+   "notSignedIn": 0,
+   "errors": 0,
+   "median": {
+    "lcp": 4423.75,
+    "fcp": 3800.875,
+    "tbt": 353.5,
+    "cls": 0,
+    "si": 3800.875,
+    "score": 0.68,
+    "bytes": 521200,
+    "ttfb": 2.367
+   },
+   "rows": [
+    {
+     "finalUrl": "http://localhost:4300/admin/products",
+     "signedIn": true,
+     "lcp": 4423.75,
+     "fcp": 3800.875,
+     "tbt": 366,
+     "cls": 0.0001712000192876396,
+     "si": 3800.875,
+     "score": 0.67,
+     "bytes": 521199,
+     "ttfb": 2.3040000000000003
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/products",
+     "signedIn": true,
+     "lcp": 4399.657100000002,
+     "fcp": 3827.252350000001,
+     "tbt": 353.50000000000045,
+     "cls": 0.0001712000192876396,
+     "si": 3827.252350000001,
+     "score": 0.68,
+     "bytes": 521200,
+     "ttfb": 2.809
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/products",
+     "signedIn": true,
+     "lcp": 4510.233999999998,
+     "fcp": 3734.4255,
+     "tbt": 256,
+     "cls": 0.0001712000192876396,
+     "si": 3734.4255,
+     "score": 0.71,
+     "bytes": 521200,
+     "ttfb": 2.367
+    }
+   ]
+  },
+  "mobile /admin/inventory": {
+   "valid": 3,
+   "of": 3,
+   "notSignedIn": 0,
+   "errors": 0,
+   "median": {
+    "lcp": 3929.161,
+    "fcp": 3220.061,
+    "tbt": 203.5,
+    "cls": 0,
+    "si": 3220.061,
+    "score": 0.74,
+    "bytes": 479472,
+    "ttfb": 2.655
+   },
+   "rows": [
+    {
+     "finalUrl": "http://localhost:4300/admin/inventory",
+     "signedIn": true,
+     "lcp": 4371.2029999999995,
+     "fcp": 3825.1522499999996,
+     "tbt": 151.5,
+     "cls": 0,
+     "si": 3825.1522499999996,
+     "score": 0.74,
+     "bytes": 479472,
+     "ttfb": 2.492
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/inventory",
+     "signedIn": true,
+     "lcp": 3898.728,
+     "fcp": 3203.748,
+     "tbt": 203.5,
+     "cls": 0.00006354686482542429,
+     "si": 3203.748,
+     "score": 0.78,
+     "bytes": 479472,
+     "ttfb": 2.6550000000000002
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/inventory",
+     "signedIn": true,
+     "lcp": 3929.1613500000008,
+     "fcp": 3220.0609750000003,
+     "tbt": 319.4999999999991,
+     "cls": 0,
+     "si": 3220.0609750000003,
+     "score": 0.74,
+     "bytes": 479472,
+     "ttfb": 4.164
+    }
+   ]
+  },
+  "mobile /admin/customers": {
+   "valid": 3,
+   "of": 3,
+   "notSignedIn": 0,
+   "errors": 0,
+   "median": {
+    "lcp": 3774.418,
+    "fcp": 3048.825,
+    "tbt": 434.5,
+    "cls": 0,
+    "si": 3048.825,
+    "score": 0.74,
+    "bytes": 457715,
+    "ttfb": 2.96
+   },
+   "rows": [
+    {
+     "finalUrl": "http://localhost:4300/admin/customers",
+     "signedIn": true,
+     "lcp": 3774.4180499999993,
+     "fcp": 3048.8251499999997,
+     "tbt": 434.5,
+     "cls": 0,
+     "si": 3048.8251499999997,
+     "score": 0.72,
+     "bytes": 457715,
+     "ttfb": 2.96
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/customers",
+     "signedIn": true,
+     "lcp": 3219.4286500000003,
+     "fcp": 2645.754025,
+     "tbt": 503.00000000000045,
+     "cls": 0,
+     "si": 2645.754025,
+     "score": 0.76,
+     "bytes": 457715,
+     "ttfb": 2.8839999999999995
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/customers",
+     "signedIn": true,
+     "lcp": 4165.19975,
+     "fcp": 3656.0796499999997,
+     "tbt": 226.21997499999998,
+     "cls": 0,
+     "si": 3656.0796499999997,
+     "score": 0.74,
+     "bytes": 457715,
+     "ttfb": 3.2779999999999996
+    }
+   ]
+  },
+  "mobile /admin/coupons": {
+   "valid": 3,
+   "of": 3,
+   "notSignedIn": 0,
+   "errors": 0,
+   "median": {
+    "lcp": 4402.818,
+    "fcp": 3213.152,
+    "tbt": 275.5,
+    "cls": 0,
+    "si": 3213.152,
+    "score": 0.72,
+    "bytes": 470907,
+    "ttfb": 2.536
+   },
+   "rows": [
+    {
+     "finalUrl": "http://localhost:4300/admin/coupons",
+     "signedIn": true,
+     "lcp": 4356.506425,
+     "fcp": 3213.15235,
+     "tbt": 344.5,
+     "cls": 0,
+     "si": 3213.15235,
+     "score": 0.71,
+     "bytes": 470907,
+     "ttfb": 3.212
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/coupons",
+     "signedIn": true,
+     "lcp": 4402.8176,
+     "fcp": 3176.5903999999996,
+     "tbt": 192.49999999999977,
+     "cls": 0,
+     "si": 3176.5903999999996,
+     "score": 0.75,
+     "bytes": 470907,
+     "ttfb": 2.1959999999999997
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/coupons",
+     "signedIn": true,
+     "lcp": 4469.776249999999,
+     "fcp": 3215.1037499999998,
+     "tbt": 275.4999999999998,
+     "cls": 0,
+     "si": 3215.1037499999998,
+     "score": 0.72,
+     "bytes": 470907,
+     "ttfb": 2.536
+    }
+   ]
+  },
+  "desktop /admin": {
+   "valid": 3,
+   "of": 3,
+   "notSignedIn": 0,
+   "errors": 0,
+   "median": {
+    "lcp": 1025.896,
+    "fcp": 861.264,
+    "tbt": 15,
+    "cls": 0,
+    "si": 861.264,
+    "score": 0.98,
+    "bytes": 486460,
+    "ttfb": 2.146
+   },
+   "rows": [
+    {
+     "finalUrl": "http://localhost:4300/admin",
+     "signedIn": true,
+     "lcp": 1025.8962999999997,
+     "fcp": 867.4748999999999,
+     "tbt": 14.99999999999983,
+     "cls": 0.0001395838076058722,
+     "si": 867.4748999999999,
+     "score": 0.98,
+     "bytes": 486460,
+     "ttfb": 2.043
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin",
+     "signedIn": true,
+     "lcp": 1029.8016,
+     "fcp": 861.2638999999999,
+     "tbt": 14,
+     "cls": 0.0001395838076058722,
+     "si": 861.2638999999999,
+     "score": 0.98,
+     "bytes": 486460,
+     "ttfb": 2.371
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin",
+     "signedIn": true,
+     "lcp": 1020.7448000000003,
+     "fcp": 849.8392000000001,
+     "tbt": 26,
+     "cls": 0.0001395838076058722,
+     "si": 849.8392000000001,
+     "score": 0.98,
+     "bytes": 486460,
+     "ttfb": 2.146
+    }
+   ]
+  },
+  "desktop /admin/orders": {
+   "valid": 3,
+   "of": 3,
+   "notSignedIn": 0,
+   "errors": 0,
+   "median": {
+    "lcp": 1004.867,
+    "fcp": 881.952,
+    "tbt": 13,
+    "cls": 0,
+    "si": 881.952,
+    "score": 0.98,
+    "bytes": 478850,
+    "ttfb": 2.502
+   },
+   "rows": [
+    {
+     "finalUrl": "http://localhost:4300/admin/orders",
+     "signedIn": true,
+     "lcp": 1004.86705,
+     "fcp": 881.95215,
+     "tbt": 2,
+     "cls": 0.0001859753232349765,
+     "si": 881.95215,
+     "score": 0.98,
+     "bytes": 478850,
+     "ttfb": 2.784
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/orders",
+     "signedIn": true,
+     "lcp": 1007.2801499999999,
+     "fcp": 884.2734499999999,
+     "tbt": 15,
+     "cls": 0.0001859753232349765,
+     "si": 884.2734499999999,
+     "score": 0.98,
+     "bytes": 478850,
+     "ttfb": 2.5020000000000007
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/orders",
+     "signedIn": true,
+     "lcp": 932.0423500000002,
+     "fcp": 768.1440500000001,
+     "tbt": 12.999999999999886,
+     "cls": 0.0001859753232349765,
+     "si": 768.1440500000001,
+     "score": 0.99,
+     "bytes": 478849,
+     "ttfb": 2.13
+    }
+   ]
+  },
+  "desktop /admin/products": {
+   "valid": 3,
+   "of": 3,
+   "notSignedIn": 0,
+   "errors": 0,
+   "median": {
+    "lcp": 1044.085,
+    "fcp": 901.31,
+    "tbt": 5.5,
+    "cls": 0.004,
+    "si": 901.31,
+    "score": 0.97,
+    "bytes": 497752,
+    "ttfb": 2.58
+   },
+   "rows": [
+    {
+     "finalUrl": "http://localhost:4300/admin/products",
+     "signedIn": true,
+     "lcp": 1044.085,
+     "fcp": 904.56375,
+     "tbt": 5.5,
+     "cls": 0.003949068054461081,
+     "si": 904.56375,
+     "score": 0.97,
+     "bytes": 497752,
+     "ttfb": 2.58
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/products",
+     "signedIn": true,
+     "lcp": 977.9324999999997,
+     "fcp": 858.1993749999998,
+     "tbt": 0,
+     "cls": 0.003949068054461081,
+     "si": 858.1993749999998,
+     "score": 0.98,
+     "bytes": 497752,
+     "ttfb": 1.8639999999999999
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/products",
+     "signedIn": true,
+     "lcp": 1065.77245,
+     "fcp": 901.310375,
+     "tbt": 12.5,
+     "cls": 0.003949068054461081,
+     "si": 901.310375,
+     "score": 0.97,
+     "bytes": 497751,
+     "ttfb": 9.065
+    }
+   ]
+  },
+  "desktop /admin/inventory": {
+   "valid": 3,
+   "of": 3,
+   "notSignedIn": 0,
+   "errors": 0,
+   "median": {
+    "lcp": 1022.912,
+    "fcp": 891.434,
+    "tbt": 0,
+    "cls": 0.001,
+    "si": 891.434,
+    "score": 0.97,
+    "bytes": 479472,
+    "ttfb": 2.127
+   },
+   "rows": [
+    {
+     "finalUrl": "http://localhost:4300/admin/inventory",
+     "signedIn": true,
+     "lcp": 1022.9119999999996,
+     "fcp": 891.4339999999997,
+     "tbt": 0,
+     "cls": 0.0006878027682923271,
+     "si": 891.4339999999997,
+     "score": 0.97,
+     "bytes": 479472,
+     "ttfb": 2.11
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/inventory",
+     "signedIn": true,
+     "lcp": 909.67,
+     "fcp": 808.2525,
+     "tbt": 0,
+     "cls": 0.0006878027682923271,
+     "si": 808.2525,
+     "score": 0.98,
+     "bytes": 479471,
+     "ttfb": 2.521000000000001
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/inventory",
+     "signedIn": true,
+     "lcp": 1064.2984999999996,
+     "fcp": 922.4738749999998,
+     "tbt": 0,
+     "cls": 0.0006878027682923271,
+     "si": 922.4738749999998,
+     "score": 0.97,
+     "bytes": 479472,
+     "ttfb": 2.1270000000000002
+    }
+   ]
+  },
+  "desktop /admin/customers": {
+   "valid": 3,
+   "of": 3,
+   "notSignedIn": 0,
+   "errors": 0,
+   "median": {
+    "lcp": 960.95,
+    "fcp": 858.628,
+    "tbt": 5.831,
+    "cls": 0,
+    "si": 858.628,
+    "score": 0.98,
+    "bytes": 457715,
+    "ttfb": 2.104
+   },
+   "rows": [
+    {
+     "finalUrl": "http://localhost:4300/admin/customers",
+     "signedIn": true,
+     "lcp": 950.6818000000001,
+     "fcp": 852.1414000000001,
+     "tbt": 2.5,
+     "cls": 0.0001859753232349765,
+     "si": 852.1414000000001,
+     "score": 0.98,
+     "bytes": 457715,
+     "ttfb": 2.104
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/customers",
+     "signedIn": true,
+     "lcp": 971.4444,
+     "fcp": 865.4012,
+     "tbt": 6.864199999999926,
+     "cls": 0.0001859753232349765,
+     "si": 865.4012,
+     "score": 0.98,
+     "bytes": 457715,
+     "ttfb": 1.911
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/customers",
+     "signedIn": true,
+     "lcp": 960.9503500000001,
+     "fcp": 858.62805,
+     "tbt": 5.83057500000001,
+     "cls": 0.0001859753232349765,
+     "si": 858.62805,
+     "score": 0.98,
+     "bytes": 457715,
+     "ttfb": 2.181
+    }
+   ]
+  },
+  "desktop /admin/coupons": {
+   "valid": 3,
+   "of": 3,
+   "notSignedIn": 0,
+   "errors": 0,
+   "median": {
+    "lcp": 1043.061,
+    "fcp": 897.556,
+    "tbt": 0,
+    "cls": 0,
+    "si": 897.556,
+    "score": 0.97,
+    "bytes": 470907,
+    "ttfb": 1.984
+   },
+   "rows": [
+    {
+     "finalUrl": "http://localhost:4300/admin/coupons",
+     "signedIn": true,
+     "lcp": 1054.2414999999999,
+     "fcp": 897.5561249999998,
+     "tbt": 0,
+     "cls": 0.000061751743863643,
+     "si": 897.5561249999998,
+     "score": 0.97,
+     "bytes": 470907,
+     "ttfb": 2.061
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/coupons",
+     "signedIn": true,
+     "lcp": 1026.5135,
+     "fcp": 880.885125,
+     "tbt": 0,
+     "cls": 0.000061751743863643,
+     "si": 880.885125,
+     "score": 0.98,
+     "bytes": 470907,
+     "ttfb": 1.9840000000000002
+    },
+    {
+     "finalUrl": "http://localhost:4300/admin/coupons",
+     "signedIn": true,
+     "lcp": 1043.0610000000001,
+     "fcp": 897.6707500000001,
+     "tbt": 0,
+     "cls": 0.000061751743863643,
+     "si": 897.6707500000001,
+     "score": 0.97,
+     "bytes": 470907,
+     "ttfb": 1.8609999999999998
+    }
+   ]
+  }
+ },
+ "memory": {
+  "start": {
+   "jsHeapMb": 4.5,
+   "domNodes": 858,
+   "listeners": 65,
+   "documents": 1
+  },
+  "afterRounds": [
+   {
+    "jsHeapMb": 5.9,
+    "domNodes": 858,
+    "listeners": 65,
+    "documents": 1
+   },
+   {
+    "jsHeapMb": 6.3,
+    "domNodes": 858,
+    "listeners": 65,
+    "documents": 1
+   },
+   {
+    "jsHeapMb": 6.4,
+    "domNodes": 858,
+    "listeners": 65,
+    "documents": 1
+   },
+   {
+    "jsHeapMb": 6.5,
+    "domNodes": 858,
+    "listeners": 65,
+    "documents": 1
+   },
+   {
+    "jsHeapMb": 6.6,
+    "domNodes": 858,
+    "listeners": 65,
+    "documents": 1
+   }
+  ],
+  "growthMb": 2.1,
+  "domNodesEnd": 858
+ },
+ "interaction": {
+  "eventTimingCount": 0,
+  "worstMs": 0,
+  "p98Ms": 0,
+  "routeChangeMedianMs": {
+   "/admin/orders": 93,
+   "/admin/products": 153,
+   "/admin/inventory": 149,
+   "/admin/customers": 154,
+   "/admin/coupons": 40,
+   "/admin": 297
+  },
+  "routeChangeMissingLinks": 0
+ }
+}

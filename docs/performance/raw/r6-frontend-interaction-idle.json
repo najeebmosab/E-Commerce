@@ -1,0 +1,63 @@
+{
+ "at": "2026-12-21T09:37:39.345Z",
+ "web": "http://localhost:4300",
+ "lang": "en",
+ "runs": 3,
+ "lighthouse": {},
+ "memory": {
+  "start": {
+   "jsHeapMb": 4.5,
+   "domNodes": 858,
+   "listeners": 65,
+   "documents": 1
+  },
+  "afterRounds": [
+   {
+    "jsHeapMb": 5.9,
+    "domNodes": 858,
+    "listeners": 65,
+    "documents": 1
+   },
+   {
+    "jsHeapMb": 6.3,
+    "domNodes": 858,
+    "listeners": 65,
+    "documents": 1
+   },
+   {
+    "jsHeapMb": 6.5,
+    "domNodes": 858,
+    "listeners": 65,
+    "documents": 1
+   },
+   {
+    "jsHeapMb": 6.6,
+    "domNodes": 858,
+    "listeners": 65,
+    "documents": 1
+   },
+   {
+    "jsHeapMb": 6.7,
+    "domNodes": 858,
+    "listeners": 65,
+    "documents": 1
+   }
+  ],
+  "growthMb": 2.2,
+  "domNodesEnd": 858
+ },
+ "interaction": {
+  "eventTimingCount": 317,
+  "worstMs": 56,
+  "p98Ms": 56,
+  "routeChangeMedianMs": {
+   "/admin/orders": 103,
+   "/admin/products": 183,
+   "/admin/inventory": 147,
+   "/admin/customers": 146,
+   "/admin/coupons": 54,
+   "/admin": 330
+  },
+  "routeChangeMissingLinks": 0
+ }
+}
