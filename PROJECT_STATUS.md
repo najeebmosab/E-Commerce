@@ -28,7 +28,7 @@ Local, unpushed. On a 4-core laptop shared with SQL Server and the load generato
 
 ## Round 6 summary (2026-12-21)
 
-Backend 502 passed; Angular 249 passed; Chromium 400 passed, 15 skipped; 120-minute soak completed (60 users, 7,208 s, no unexpected error, 33/33 reconciliation on 242k orders); no Critical or High finding from the third independent review. Verdicts and limits: [audit section 17.10 and 17.11](docs/performance/PERFORMANCE_AUDIT.md). Public deployment: **NOT READY**. Owner decisions D1-D6 are listed in section 17.13. Nothing pushed, merged or deployed.
+Backend 502 passed; Angular 249 passed; Chromium 400 passed, 15 skipped; 120-minute soak completed (60 users, 7,208 s, 0 5xx/401/429/timeouts, 224,185 conflict 409s not verified by code, 33/33 reconciliation on 242k orders); no Critical or High finding from the third independent review. Verdicts and limits: [audit section 17.10 and 17.11](docs/performance/PERFORMANCE_AUDIT.md). Public deployment: **NOT READY**. Owner decisions D1-D6 are listed in section 17.13. Nothing pushed, merged or deployed.
 
 ## What Exists
 
