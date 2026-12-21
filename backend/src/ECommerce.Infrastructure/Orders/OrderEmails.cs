@@ -105,7 +105,8 @@ public sealed partial class OrderEmailService(
     : BackgroundService
 {
     public const string IntervalKey = "Email:OutboxSweepSeconds";
-    private static readonly TimeSpan ClaimLease = TimeSpan.FromMinutes(5);
+    public const string LeaseKey = "Email:OutboxLeaseSeconds";
+    private const int DefaultLeaseSeconds = 300;
     private const int BatchSize = 20;
     private const int MaxAttempts = 5;
 
@@ -136,6 +137,11 @@ public sealed partial class OrderEmailService(
         var sender = scope.ServiceProvider.GetRequiredService<IEmailSender>();
         var baseUrl = scope.ServiceProvider.GetRequiredService<IOptions<AccountOptions>>().Value.PublicBaseUrl;
         var now = clock.GetUtcNow().UtcDateTime;
+        // The lease is configurable only so that the timeout can be tested in seconds; the default is five minutes. A send is
+        // cancelled 30 s before the lease ends (or at half of a short lease).
+        var leaseSeconds = Math.Max(2, configuration.GetValue(LeaseKey, DefaultLeaseSeconds));
+        var claimLease = TimeSpan.FromSeconds(leaseSeconds);
+        var sendBudget = leaseSeconds > 60 ? claimLease - TimeSpan.FromSeconds(30) : claimLease / 2;
 
         var query = db.EmailOutbox.Where(m => m.Status == EmailStatus.Pending && m.NextAttemptAtUtc <= now);
         if (onlyRecipients is not null)
@@ -152,7 +158,7 @@ public sealed partial class OrderEmailService(
             // an attempt, so a message that crashes the process or never returns still reaches Failed. The instance whose
             // update changes a row writes the message; the others skip it.
             var dueAt = message.NextAttemptAtUtc;
-            var leaseEnds = clock.GetUtcNow().UtcDateTime + ClaimLease;
+            var leaseEnds = clock.GetUtcNow().UtcDateTime + claimLease;
             var taken = await db.EmailOutbox
                 .Where(m => m.Id == message.Id && m.Status == EmailStatus.Pending && m.NextAttemptAtUtc == dueAt)
                 .ExecuteUpdateAsync(set => set.SetProperty(m => m.NextAttemptAtUtc, leaseEnds)
@@ -170,7 +176,7 @@ public sealed partial class OrderEmailService(
                     .SingleAsync(o => o.Id == message.OrderId, cancellationToken);
                 // A hung provider must not hold the sweep, or the lease, past its end (review M3, Round 5).
                 using var sendLimit = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-                sendLimit.CancelAfter(ClaimLease - TimeSpan.FromSeconds(30));
+                sendLimit.CancelAfter(sendBudget);
                 await sender.SendAsync(OrderEmailText.Compose(order, message.Type, baseUrl), sendLimit.Token);
             }
             catch (Exception exception) when (!cancellationToken.IsCancellationRequested)

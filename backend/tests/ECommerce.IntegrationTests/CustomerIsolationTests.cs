@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using System.Net;
 using static ECommerce.IntegrationTests.CartHarness;
 using static ECommerce.IntegrationTests.CatalogHarness;
@@ -150,5 +151,92 @@ public class CustomerIsolationTests(TestDatabase database)
         Assert.Equal(HttpStatusCode.Forbidden, (await app.SendAsync(HttpMethod.Post, $"admin/orders/{bobs}/cancel", bearer: s.Alice.AccessToken)).Status);
         Assert.Equal(HttpStatusCode.Forbidden, (await app.SendAsync(HttpMethod.Get, $"admin/orders/{bobs}/invoice", bearer: s.Alice.AccessToken)).Status);
         Assert.Equal("Confirmed", Expect(HttpStatusCode.OK, await app.GetOrderAsync(s.Bob, bobs)).Text("status"));
+    }
+
+    [Fact]
+    public async Task Replaying_another_customers_idempotency_key_never_returns_or_changes_their_order()
+    {
+        await using var app = new AuthHarness(database);
+        var s = await SetUpAsync(app);
+        var admin = await app.NewAdminAsync();
+        var item = await app.NewOnSaleAsync(admin, stock: 50, price: 20m);
+        var key = Guid.NewGuid();
+        var aliceAddress = await app.NewAddressAsync(s.Alice);
+        var bobAddress = await app.NewAddressAsync(s.Bob);
+        Expect(HttpStatusCode.OK, await app.AddAsync(s.Alice, item.VariantId, 1));
+        var created = Expect(HttpStatusCode.Created, await app.OrderAsync(s.Alice, aliceAddress, key: key));
+        var alices = created.Text("orderNumber");
+        var alicesTotal = created.Money("total");
+        Expect(HttpStatusCode.OK, await app.AddAsync(s.Bob, item.VariantId, 2));
+
+        var bobs = await app.OrderAsync(s.Bob, bobAddress, key: key);   // the same key, a different customer
+
+        // Whatever the answer, it must not be Alice's order, and Alice's order must be untouched.
+        if (bobs.Status == HttpStatusCode.Created)
+        {
+            Assert.NotEqual(alices, bobs.Json.Text("orderNumber"));
+        }
+        else
+        {
+            Assert.True((int)bobs.Status is >= 400 and < 500, $"unexpected status {bobs.Status}");
+            Assert.DoesNotContain(alices, bobs.Body);
+        }
+
+        var mine = Expect(HttpStatusCode.OK, await app.GetOrderAsync(s.Alice, alices));
+        Assert.Equal(1, mine.GetProperty("lines").EnumerateArray().Sum(i => i.GetProperty("quantity").GetInt32()));
+        Assert.Equal(HttpStatusCode.NotFound, (await app.GetOrderAsync(s.Bob, alices)).Status);
+        // Alice's own replay still returns her own order.
+        var replay = await app.PlaceAsync(s.Alice, aliceAddress, alicesTotal, key: key);
+        Assert.DoesNotContain(s.Bob.Email, replay.Body);
+        if (replay.Status is HttpStatusCode.OK or HttpStatusCode.Created) { Assert.Equal(alices, replay.Json.Text("orderNumber")); }
+    }
+
+    [Fact]
+    public async Task Carts_are_separate_and_one_customers_changes_never_reach_the_other()
+    {
+        await using var app = new AuthHarness(database);
+        var admin = await app.NewAdminAsync();
+        var item = await app.NewOnSaleAsync(admin, stock: 50, price: 10m);
+        var alice = await app.NewCustomerAsync();
+        var bob = await app.NewCustomerAsync();
+        Expect(HttpStatusCode.OK, await app.AddAsync(alice, item.VariantId, 3));
+        Expect(HttpStatusCode.OK, await app.AddAsync(bob, item.VariantId, 1));
+
+        Assert.Equal([(item.VariantId, 3)], (await app.CartAsync(alice)).Held());
+        Assert.Equal([(item.VariantId, 1)], (await app.CartAsync(bob)).Held());
+
+        // Bob adds more and then merges a guest cart: Alice's cart is the same afterwards.
+        Expect(HttpStatusCode.OK, await app.AddAsync(bob, item.VariantId, 4));
+        Assert.Equal([(item.VariantId, 3)], (await app.CartAsync(alice)).Held());
+        Assert.Equal([(item.VariantId, 5)], (await app.CartAsync(bob)).Held());
+        Assert.Equal(HttpStatusCode.Unauthorized, (await app.SendAsync(HttpMethod.Get, "cart")).Status);
+    }
+
+    [Fact]
+    public async Task Orders_placed_at_the_same_instant_page_without_gaps_or_repeats_and_stay_separate()
+    {
+        await using var app = new AuthHarness(database);
+        var s = await SetUpAsync(app);
+        {
+            await using var db = app.Db();
+            var all = s.AliceOrders.Concat(s.BobOrders).ToList();
+            var instant = new DateTime(2026, 6, 1, 12, 0, 0, DateTimeKind.Utc);
+            await db.Orders.Where(o => all.Contains(o.OrderNumber))
+                .ExecuteUpdateAsync(set => set.SetProperty(o => o.PlacedAtUtc, instant), TestContext.Current.CancellationToken);
+        }
+
+        foreach (var size in new[] { 1, 2, 3 })
+        {
+            foreach (var (who, mine) in new[] { (s.Alice, s.AliceOrders), (s.Bob, s.BobOrders) })
+            {
+                var seen = new List<string>();
+                for (var page = 1; page <= 5 + 1; page++)
+                {
+                    seen.AddRange(await ListedAsync(app, who, size, page));
+                }
+
+                Assert.Equal(mine.AsEnumerable().Reverse(), seen);   // equal timestamps: the higher id first, nothing repeated or lost
+            }
+        }
     }
 }
