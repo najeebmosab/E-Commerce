@@ -17,7 +17,8 @@ If you are new, read in this order: [README](../README.md) → [architecture dia
 | Testing and quality | [testing/](testing/): strategy, quality gates, requirements traceability, [CI pipeline](testing/CI_PIPELINE.md) |
 | Performance | [performance/PERFORMANCE_AUDIT.md](performance/PERFORMANCE_AUDIT.md) (with the method and its limits), [reports/PERFORMANCE_FINDINGS.md](reports/PERFORMANCE_FINDINGS.md) |
 | Limitations | [KNOWN_ISSUES.md](../KNOWN_ISSUES.md), [reports/STAGE_09_PORTFOLIO_READINESS.md](reports/STAGE_09_PORTFOLIO_READINESS.md) |
-| Pictures | [screenshots/](screenshots/README.md) (implemented application); [design/](design/) (**prototypes**, not the application) |
+| Pictures | [screenshots/](screenshots/README.md) (implemented application, synthetic data); [visual-showcase/](visual-showcase/README.md) (every page by language and theme); [design/](design/) (**prototypes**, not the application) |
+| Using and understanding the shop | [user-guide/](user-guide/README.md); [business-workflows/](business-workflows/README.md) (purchasing, fulfilment, inventory, coupons, customers, refunds, and [how the synthetic year was generated](business-workflows/BUSINESS_SIMULATION.md)) |
 
 ## Internal engineering records (kept as evidence)
 
