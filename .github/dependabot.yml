@@ -1,0 +1,52 @@
+# Version and security updates, grouped per ecosystem so that one review covers one kind of change.
+# Every npm update goes through ci.yml, which fails if the approved overrides (docs/security/DEPENDENCY_OVERRIDES.md)
+# stop resolving, if npm audit finds a high advisory, or if lint, tests or the build break.
+# NuGet restores in --locked-mode in CI: a NuGet update pull request that does not also update the packages.lock.json
+# files will fail the restore, which is the intended signal to regenerate them (dotnet restore --force-evaluate).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      angular:
+        patterns: ["@angular/*", "@angular-devkit/*", "angular-eslint", "typescript"]
+      frontend-minor-and-patch:
+        update-types: [minor, patch]
+        exclude-patterns: ["@angular/*", "@angular-devkit/*", "angular-eslint", "typescript"]
+
+  - package-ecosystem: npm
+    directory: /e2e
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    groups:
+      e2e:
+        patterns: ["*"]
+
+  - package-ecosystem: nuget
+    directory: /backend
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      microsoft-aspnetcore-ef:
+        patterns: ["Microsoft.*", "System.*"]
+      backend-other:
+        patterns: ["*"]
+        exclude-patterns: ["Microsoft.*", "System.*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]

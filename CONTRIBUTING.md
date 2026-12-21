@@ -41,6 +41,10 @@ npm --prefix frontend test
 - Update the documentation the change touches (API reference, [DIAGRAMS.md](docs/architecture/DIAGRAMS.md), the README) and add a line to [DECISIONS.md](DECISIONS.md) if you make a design decision.
 - Keep claims honest: write what was measured, on what, and what was not tested. Do not claim production readiness.
 
+## Continuous integration
+
+Pull requests run the checks in [docs/testing/CI_PIPELINE.md](docs/testing/CI_PIPELINE.md): backend build and tests, frontend lint, tests and build, `npm audit`, the dependency-override policy and a secret scan. Changing a pinned npm override also means editing the approved list in `.github/scripts/check-overrides.mjs`, in the same pull request, with the reason.
+
 ## Commits and pull requests
 
 - Small, focused commits with a message that says *why*. Use the imperative mood ("Fix stock check on cancelled orders").

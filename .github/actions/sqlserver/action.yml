@@ -1,0 +1,39 @@
+name: Throw-away SQL Server
+description: >
+  Starts a SQL Server 2022 container for the duration of the job with a random sa password that exists only in this run,
+  waits until it accepts connections, and exports E2E_* and ECOMMERCE_TEST_SQLSERVER for the test tools.
+  It is an empty server: the tests create and drop their own ECommerce_Test_* databases on it.
+runs:
+  using: composite
+  steps:
+    - name: Start SQL Server
+      shell: bash
+      run: |
+        set -euo pipefail
+        password="Aa1!$(openssl rand -base64 24 | tr -d '/+=\n')"
+        echo "::add-mask::$password"
+        docker run -d --name mssql \
+          -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD="$password" -e MSSQL_MEMORY_LIMIT_MB=2048 \
+          -p 127.0.0.1:1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+        {
+          echo "SA_PASSWORD=$password"
+          echo "ECOMMERCE_TEST_SQLSERVER=Server=localhost,1433;User Id=sa;Password=$password;Encrypt=True;TrustServerCertificate=True"
+          echo "E2E_SQL_SERVER=localhost"
+          echo "E2E_SQL_USER=sa"
+          echo "E2E_SQL_PASSWORD=$password"
+          echo "E2E_SQLCMD=${GITHUB_WORKSPACE}/.github/scripts/sqlcmd-docker.sh"
+        } >> "$GITHUB_ENV"
+    - name: Wait until SQL Server accepts connections
+      shell: bash
+      run: |
+        set -euo pipefail
+        for attempt in $(seq 1 60); do
+          if docker exec mssql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$SA_PASSWORD" -C -b -Q "SELECT 1" >/dev/null 2>&1; then
+            echo "SQL Server is ready after $attempt attempt(s)."
+            exit 0
+          fi
+          sleep 2
+        done
+        echo "SQL Server did not become ready." >&2
+        docker logs mssql | tail -50 >&2
+        exit 1

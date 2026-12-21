@@ -14,8 +14,11 @@ const backend = fileURLToPath(new URL('../backend', import.meta.url));
 const run = (command, args) => execFileSync(command, args, { cwd: backend, stdio: 'inherit' });
 
 rmSync(process.env.Email__Folder, { recursive: true, force: true });
-run('sqlcmd', [
-  '-S', 'localhost', '-E', '-C', '-b', '-d', 'master', '-Q',
+// The same server and authentication as database.ts (Windows authentication unless E2E_SQL_USER is set).
+const sqlServer = process.env.E2E_SQL_SERVER ?? 'localhost';
+const auth = process.env.E2E_SQL_USER ? ['-U', process.env.E2E_SQL_USER, '-P', process.env.E2E_SQL_PASSWORD ?? ''] : ['-E'];
+run(process.env.E2E_SQLCMD ?? 'sqlcmd', [
+  '-S', sqlServer, ...auth, '-C', '-b', '-d', 'master', '-Q',
   `IF DB_ID('${database}') IS NOT NULL BEGIN ALTER DATABASE [${database}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [${database}]; END`,
 ]);
 const configuration = process.env.E2E_CONFIGURATION ?? 'Debug';

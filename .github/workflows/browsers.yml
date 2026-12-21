@@ -1,0 +1,75 @@
+# Optional, manual: the Firefox or WebKit smoke subset (see e2e/playwright.browsers.config.ts and KNOWN_ISSUES.md).
+# Informational only. WebKit is documented as environment-limited (it needs HTTPS for the refresh cookie and a longer
+# time budget); a WebKit failure here is a reason to look, not proof of an application defect.
+name: Optional browsers (Firefox or WebKit smoke)
+
+on:
+  workflow_dispatch:
+    inputs:
+      browser:
+        description: Browser project to run
+        type: choice
+        options: [firefox, webkit]
+        default: firefox
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  NG_CLI_ANALYTICS: "false"
+  E2E_CONFIGURATION: Release
+  CI: "true"
+
+jobs:
+  smoke:
+    name: ${{ inputs.browser }} smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: backend/global.json
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            e2e/package-lock.json
+
+      - uses: ./.github/actions/sqlserver
+
+      - name: Restore
+        run: |
+          set -euo pipefail
+          dotnet restore backend/ECommerce.sln --locked-mode
+          (cd backend && dotnet tool restore)
+          dotnet dev-certs https
+          npm ci --prefix frontend
+          npm ci --prefix e2e
+
+      - name: Install the browser
+        working-directory: e2e
+        run: npx playwright install --with-deps ${{ inputs.browser }}
+
+      - name: Run the smoke subset
+        working-directory: e2e
+        env:
+          E2E_WEB_HTTPS: ${{ inputs.browser == 'webkit' && '1' || '0' }}
+        run: npx playwright test --config playwright.browsers.config.ts --project=${{ inputs.browser }}
+
+      - name: Upload diagnostics (failed tests only)
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browsers-diagnostics
+          path: e2e/test-results/
+          retention-days: 7
+          if-no-files-found: ignore

@@ -14,7 +14,7 @@ If you are new, read in this order: [README](../README.md) → [architecture dia
 | Database | [database/](database/): architecture, ERD, data dictionary, constraints, indexing, transactions, migrations, `schema.sql` |
 | API | [api/](api/): endpoints, error contract, `openapi.yaml` (the design contract; the running API describes itself at `/openapi/v1.json` in development) |
 | Security | [security/](security/): architecture, authentication flows, authorization matrix, threat model, test plan, exceptions and dependency overrides |
-| Testing and quality | [testing/](testing/): strategy, quality gates, requirements traceability |
+| Testing and quality | [testing/](testing/): strategy, quality gates, requirements traceability, [CI pipeline](testing/CI_PIPELINE.md) |
 | Performance | [performance/PERFORMANCE_AUDIT.md](performance/PERFORMANCE_AUDIT.md) (with the method and its limits), [reports/PERFORMANCE_FINDINGS.md](reports/PERFORMANCE_FINDINGS.md) |
 | Limitations | [KNOWN_ISSUES.md](../KNOWN_ISSUES.md), [reports/STAGE_09_PORTFOLIO_READINESS.md](reports/STAGE_09_PORTFOLIO_READINESS.md) |
 | Pictures | [screenshots/](screenshots/README.md) (implemented application); [design/](design/) (**prototypes**, not the application) |

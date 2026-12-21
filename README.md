@@ -141,6 +141,10 @@ Everything below was measured on one development laptop (4 cores, about 8 GB of 
 
 **Accepted limitations (not hidden):** mobile Largest Contentful Paint 3.7-4.5 s against a 2.5 s target and Total Blocking Time 200-550 ms (the app is client-rendered); the admin order list under saturated load p95 0.8-1.4 s against a 500 ms target on 200k+ orders; one instance only; at-least-once e-mail; a long-run handle-count trend that is **INCONCLUSIVE**; shipped rate limits were exercised from a single address only. See [DEC-109](DECISIONS.md) and [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
 
+### Continuous integration
+
+GitHub Actions workflows are included (backend build and tests on a throw-away SQL Server container, frontend lint, tests, build and the approved dependency-override checks, a Gitleaks secret scan, and a separate scheduled Playwright Chromium suite). They are written and validated locally; **their first run on GitHub has not happened yet**, so no CI status is claimed. See [docs/testing/CI_PIPELINE.md](docs/testing/CI_PIPELINE.md).
+
 ## Local installation
 
 ### Requirements

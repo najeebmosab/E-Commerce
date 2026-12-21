@@ -47,6 +47,8 @@ Related: [readiness plan](GITHUB_AND_LIVE_DEMO_READINESS_PLAN.md) (inventory), [
 
 ## Gate 3: CI (the owner approved CI verification of the overrides, D1)
 
+**Status: COMPLETE locally (2026-12-21, DEC-112). Workflows written and validated locally; they have NOT run on GitHub. Report: [PHASE_06_GATE_3_REPORT.md](PHASE_06_GATE_3_REPORT.md); design: [CI_PIPELINE.md](../testing/CI_PIPELINE.md). Gate 4 awaits explicit publication approval.**
+
 `.github/workflows/ci.yml`, Node 24 and .NET 10 pinned, least-privilege `permissions: contents: read`, actions pinned by commit SHA, no secrets needed for tests:
 
 1. **backend:** `dotnet restore`, `dotnet build -c Release`, `dotnet test` (needs SQL Server: the Linux `mssql/server:2022` service container with a generated `sa` password; the test project's database creation must be checked on Linux, not yet verified there).

@@ -38,7 +38,11 @@ async function shoot(page: Page, name: string): Promise<void> {
   await page.screenshot({ path: `${ROOT}/${name}.png` });
 }
 
-async function stock(request: APIRequestContext): Promise<Published[]> {
+// The catalog is made once per run, so that every picture shows the same six products and none appears twice.
+let catalog: Promise<Published[]> | undefined;
+const stock = (request: APIRequestContext): Promise<Published[]> => (catalog ??= makeCatalog(request));
+
+async function makeCatalog(request: APIRequestContext): Promise<Published[]> {
   const token = await adminToken(request);
   const category = await post(request, token, 'admin/categories', {
     name: { en: unique('Home'), ar: unique('المنزل'), he: unique('בית') },

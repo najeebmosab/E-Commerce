@@ -1,0 +1,144 @@
+# Continuous integration: backend, frontend, dependency-override policy.
+# Runs on pushes to main and on pull requests. No secrets are used or needed; the token is read-only.
+# The end-to-end suite is in e2e.yml and the secret scan in security.yml.
+# Third-party actions are pinned to a commit SHA (the tag is in the comment); Dependabot keeps them current.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege for every job. pull_request (not pull_request_target) is used, so a fork's code never runs with
+# write access or secrets.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  NG_CLI_ANALYTICS: "false"
+
+jobs:
+  backend:
+    name: Backend (build, unit and integration tests, migrations)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: backend/global.json
+
+      - name: Restore (locked, from the committed lock files)
+        working-directory: backend
+        run: |
+          dotnet restore ECommerce.sln --locked-mode
+          dotnet tool restore
+
+      - name: Build (Release)
+        working-directory: backend
+        run: dotnet build ECommerce.sln -c Release --no-restore
+
+      - name: Unit tests
+        working-directory: backend
+        run: >
+          dotnet test --project tests/ECommerce.UnitTests -c Release --no-build
+          --report-xunit-trx --report-xunit-trx-filename unit.trx --results-directory TestResults
+
+      - uses: ./.github/actions/sqlserver
+
+      - name: Integration tests (real SQL Server, own ECommerce_Test_* databases, synthetic data)
+        working-directory: backend
+        run: >
+          dotnet test --project tests/ECommerce.IntegrationTests -c Release --no-build
+          --report-xunit-trx --report-xunit-trx-filename integration.trx --results-directory TestResults
+
+      - name: Migrations apply to an empty database and match the model
+        working-directory: backend
+        run: |
+          set -euo pipefail
+          # Throw-away database on the throw-away server, and keys that exist only in this step.
+          export ConnectionStrings__Default="Server=localhost,1433;Database=ECommerce_Test_Migrations;User Id=sa;Password=${SA_PASSWORD};Encrypt=True;TrustServerCertificate=True"
+          export Auth__SigningKey="$(openssl rand -base64 48)"
+          export Payments__GatewaySecret="$(openssl rand -base64 48)"
+          dotnet ef migrations has-pending-model-changes --no-build --configuration Release \
+            --project src/ECommerce.Infrastructure --startup-project src/ECommerce.Api
+          dotnet ef database update --no-build --configuration Release \
+            --project src/ECommerce.Infrastructure --startup-project src/ECommerce.Api
+          mkdir -p TestResults
+          dotnet ef migrations script --idempotent --no-build --configuration Release \
+            --project src/ECommerce.Infrastructure --startup-project src/ECommerce.Api \
+            --output TestResults/migrations-idempotent.sql
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: backend-test-results
+          path: backend/TestResults/
+          retention-days: 14
+          if-no-files-found: warn
+
+  frontend:
+    name: Frontend (install, overrides, audit, lint, unit tests, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Clean install from the lock file
+        run: npm ci
+
+      - name: Lock file is unchanged by the install
+        working-directory: .
+        run: git diff --exit-code -- frontend/package-lock.json
+
+      - name: Dependency tree is valid (npm ls, no invalid or missing entries)
+        run: npm ls --all > /dev/null
+
+      - name: Approved overrides are in place (semver, tar, css-what, minimatch, glob)
+        working-directory: .
+        run: |
+          node .github/scripts/check-overrides.mjs
+          cd frontend && npm ls semver tar css-what minimatch glob
+
+      - name: npm audit (fails on high or critical advisories)
+        run: npm audit --audit-level=high
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+      - name: Upload build output
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: frontend-dist
+          path: frontend/dist/
+          retention-days: 7
+          if-no-files-found: error
