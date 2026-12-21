@@ -1,12 +1,12 @@
 # Tessel — a full-stack e-commerce portfolio project
 
-![Status](https://img.shields.io/badge/status-portfolio%20demonstration-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![.NET](https://img.shields.io/badge/.NET-10-512BD4) ![Angular](https://img.shields.io/badge/Angular-21-DD0031) ![SQL Server](https://img.shields.io/badge/SQL%20Server-2022-CC2927)
+[![CI](https://github.com/najeebmosab/E-Commerce/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/najeebmosab/E-Commerce/actions/workflows/ci.yml) [![Security](https://github.com/najeebmosab/E-Commerce/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/najeebmosab/E-Commerce/actions/workflows/security.yml) ![Status](https://img.shields.io/badge/status-portfolio%20demonstration-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![.NET](https://img.shields.io/badge/.NET-10-512BD4) ![Angular](https://img.shields.io/badge/Angular-21-DD0031) ![SQL Server](https://img.shields.io/badge/SQL%20Server-2022-CC2927)
 
 A complete online store for **one shop with one warehouse**: a customer **storefront** and an **administration area**, on one REST API and one SQL Server database. It was built stage by stage as an engineering exercise: requirements, design, architecture, security review, automated tests and measured performance are all kept in this repository.
 
 > **This is a portfolio demonstration, not a production-ready commercial platform.** Payments are a clearly labelled **sandbox** (no real money, no real provider), e-mail is written to files, it has never been deployed, and its measured limits are listed honestly [below](#known-limitations-and-honest-scope) and in [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
 
-**Name note:** the repository is called `e-ecommerc`; the storefront brand shown in the application and screenshots is "Tessel", a made-up name.
+**Name note:** the repository is called `E-Commerce`; the storefront brand shown in the application and screenshots is "Tessel", a made-up name.
 
 ## Screenshots
 
