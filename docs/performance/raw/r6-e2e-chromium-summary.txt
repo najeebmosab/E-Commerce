@@ -1,0 +1,3 @@
+  ok 409 tests\translations.spec.ts:268:3 › when translation files fail › a failed language change stays in the current language (2.4s)
+  15 skipped
+  400 passed (24.3m)

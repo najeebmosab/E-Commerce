@@ -1,0 +1,2868 @@
+{
+ "at": "2026-12-21T10:27:47.673Z",
+ "elapsedS": 120,
+ "operations": {
+  "visitor": {
+   "list": {
+    "200": 20262
+   },
+   "store": {
+    "200": 5741
+   },
+   "search": {
+    "200": 8922
+   },
+   "detail": {
+    "200": 17497
+   },
+   "categories": {
+    "200": 5821
+   }
+  },
+  "customer": {
+   "me": {
+    "200": 2611
+   },
+   "add to cart": {
+    "200": 2403,
+    "409": 205
+   },
+   "cart": {
+    "200": 2603
+   },
+   "quote": {
+    "200": 2396,
+    "409": 206
+   },
+   "my orders": {
+    "200": 2599
+   },
+   "place order": {
+    "201": 570,
+    "409": 3
+   }
+  },
+  "admin": {
+   "dashboard": {
+    "200": 313
+   },
+   "product list": {
+    "200": 313
+   },
+   "orders list": {
+    "200": 310
+   }
+  }
+ },
+ "incidents": [
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 144
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 100
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "place order",
+   "status": 409,
+   "ms": 591
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 88
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 93
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 109
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 125
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 95
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 77
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 80
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "place order",
+   "status": 409,
+   "ms": 661
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 102
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 109
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 89
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 62
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 74
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 95
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 92
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 87
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 54
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 55
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 81
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 60
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 61
+  },
+  {
+   "s": 116,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 78
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 95
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 60
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 137
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 50
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 62
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 60
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 60
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 74
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "place order",
+   "status": 409,
+   "ms": 364
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 48
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 68
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 53
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 66
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 64
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 91
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 76
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 108
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 56
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 65
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 61
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 45
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 130
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 138
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 39
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 28
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 51
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 48
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 78
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 78
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 77
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 68
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 61
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 78
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 34
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 51
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 70
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 44
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 55
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 86
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 72
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 104
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 62
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 83
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 81
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 130
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 119
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 97
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 90
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 168
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 75
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 81
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 103
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 25
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 24
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 202
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 43
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 66
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 28
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 276
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 37
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 53
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 57
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 29
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 46
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 34
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 42
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 50
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 259
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 73
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 47
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 80
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 229
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 57
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 43
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 142
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 93
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 43
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 152
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 74
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 120
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 58
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 230
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 39
+  },
+  {
+   "s": 117,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 80
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 166
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 74
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 111
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 154
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 85
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 155
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 84
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 104
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 94
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 74
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 70
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 47
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 117
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 154
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 57
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 67
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 67
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 19
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 40
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 66
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 64
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 60
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 113
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 66
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 29
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 71
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 50
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 49
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 39
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 29
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 60
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 34
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 33
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 31
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 34
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 38
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 35
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 54
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 47
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 39
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 54
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 32
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 35
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 37
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 59
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 54
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 126
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 41
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 59
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 86
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 128
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 76
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 50
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 106
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 57
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 148
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 43
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 114
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 60
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 90
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 125
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 53
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 87
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 65
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 35
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 40
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 88
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 42
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 51
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 85
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 93
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 80
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 76
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 112
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 43
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 26
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 67
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 63
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 44
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 67
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 61
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 75
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 44
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 36
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 120
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 38
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 21
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 63
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 64
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 20
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 75
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 44
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 37
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 64
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 60
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 42
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 34
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 53
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 57
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 33
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 51
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 29
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 28
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 129
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 30
+  },
+  {
+   "s": 118,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 32
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 41
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 52
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 87
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 47
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 42
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 38
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 38
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 47
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 53
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 52
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 39
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 47
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 74
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 67
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 76
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 82
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 38
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 81
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 37
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 43
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 41
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 46
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 53
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 26
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 40
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 97
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 57
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 47
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 48
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 30
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 69
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 51
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 47
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 29
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 49
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 57
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 42
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 52
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 39
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 48
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 32
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 61
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 31
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 34
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 27
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 64
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 48
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 26
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 91
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 41
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 30
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 48
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 44
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 47
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 35
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 33
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 39
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 50
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 40
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 51
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 55
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 45
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 42
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 42
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 47
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 44
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 47
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 51
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 50
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 74
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 65
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 54
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 84
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 45
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 43
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 39
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 55
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 55
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 52
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 71
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 53
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 95
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 61
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 44
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 32
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 32
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 59
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 50
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 37
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 32
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 36
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 35
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 34
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 30
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 50
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 40
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 33
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 56
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 35
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 41
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 44
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 57
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 57
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 54
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 54
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 58
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 50
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 45
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 50
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 43
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 44
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 40
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 36
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 34
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 35
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 35
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 34
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 30
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 29
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 62
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 43
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 35
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 41
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 33
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 49
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 41
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 68
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 71
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 42
+  },
+  {
+   "s": 119,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 54
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 50
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 38
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 37
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 52
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 42
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 41
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 35
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 65
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 40
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 32
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 43
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 32
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 59
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 79
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 42
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 36
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 46
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 59
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 50
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 59
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 43
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 42
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 46
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 37
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 57
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 44
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 37
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 44
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 37
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 35
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 38
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 35
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 38
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 39
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 41
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 41
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 41
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 50
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 43
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 48
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 58
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 70
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 41
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 34
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 35
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 33
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 66
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 41
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 39
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 39
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 38
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 32
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "quote",
+   "status": 409,
+   "ms": 39
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 41
+  },
+  {
+   "s": 120,
+   "cls": "customer",
+   "name": "add to cart",
+   "status": 409,
+   "ms": 52
+  }
+ ],
+ "restocks": 6,
+ "probeOver1s": 1,
+ "probeN": 188,
+ "life": {
+  "refreshes": 0,
+  "refreshFailures": 0,
+  "retriedAfter401": 0,
+  "stillUnauthorized": 0
+ }
+}

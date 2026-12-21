@@ -649,3 +649,84 @@ A second separate read-only reviewer examined the Round 5 commits and this secti
 | Portfolio readiness | **READY with stated limits** | Evidence and limits are documented |
 | GitHub publication readiness | **Owner decision** | Nothing pushed |
 | Public deployment readiness | **NOT READY** | Mobile LCP/TBT, no real-host measurement, mail delivery, 120-minute soak, hydration/SSR decision |
+
+---
+
+## 17. Round 6 (2026-12-21): correctness gates, frontend measurements, dependency review, 120-minute soak
+
+**Revision.** Application code under test: `57b09ed` (Round 5 `5c9b904` plus `OrderEmails.cs` lease key and clamp, nothing else in `backend/src` or `frontend/src`). Later commits are documentation only and are named in section 17.12. Nothing was pushed, merged or deployed. `ECommerce_Dev` was not touched in this round.
+
+### 17.1 Correctness tests added (all deterministic except one bounded real-time wait)
+
+| Area | Tests | What they pin |
+|---|---|---|
+| Outbox timeout | `A_hung_provider_is_cancelled_by_the_per_send_timeout_and_counts_as_a_failed_try` | The lease is now configurable (`Email:OutboxLeaseSeconds`, default 300, clamped to 30-3600 s in Production and 2-3600 s elsewhere). With a 2 s lease a provider that waits on its cancellation token is cancelled after 1 s of **real** time (the one real-time dependence; asserted between 0.5 s and 30 s), the sweep returns, the message stays `Pending` with attempt 1 and `LastError = TaskCanceledException` |
+| Lease ownership | `A_message_under_a_live_lease_is_not_taken_by_a_second_sweep`; existing `A_send_that_outlives_its_lease_cannot_overwrite_the_later_result` | A second sweep inside the lease sends nothing (1 call in total); a stale worker's result is refused |
+| Cancellation | `Stopping_the_application_mid_send_leaves_the_message_pending_and_it_is_sent_after_the_lease` | A shutdown while sending propagates, leaves the message `Pending` with the attempt counted, it is not taken again inside the lease and is sent after it (a possible duplicate, documented) |
+| Retry | `A_failed_try_is_not_repeated_before_its_backoff_and_is_repeated_after_it`; existing five-tries test | Backoff 3^n minutes honoured; five failed tries end `Failed` |
+| Isolation (3 new, 8 in the class) | idempotency-key replay across customers; cart isolation; same-instant order paging | The same `Idempotency-Key` used by a second customer creates **that customer's own** order (exactly 201, different number) and never returns or changes the first customer's; the first customer's replay returns their own order; carts are separate; orders with identical `PlacedAtUtc` page without gaps or repeats, higher id first |
+
+**Not claimed:** exactly-once e-mail delivery. The guarantee stays **at least once** (DEC-106). A send that ignores its cancellation token is still not bounded by the timeout, and the order read before the send is bounded only by the host token (reviewer L1); neither can leave a message stuck, because the lease expires.
+
+Backend suite on `57b09ed`: **502 passed, 0 failed, 0 skipped** (45 unit + 457 integration; was 495).
+
+### 17.2 Independent review of the Round 5 and Round 6 changes (third review, separate read-only agent, ran nothing)
+
+No Critical, no High. Findings and what was done:
+
+| # | Finding | Resolution |
+|---|---|---|
+| M1 | Documents stale for Round 6 | This section, status files and DEC-108 updated |
+| M2 | Overrides are a global forced-major change; "0 vulnerabilities" cannot validate it; SE-001 "Resolved" overstated | New `docs/security/DEPENDENCY_OVERRIDES.md`; SE-001 now **Mitigated, compatibility risk accepted**; removal trigger and CI checks listed |
+| M3 | "bundle holds no npm package other than the declared dependencies" too strong; semver is in the production graph | Statement **withdrawn** (see DEPENDENCY_OVERRIDES.md). No bundle analysis was done |
+| M4 | Idempotency isolation test accepted any 4xx (partly vacuous) | Tightened: Bob exactly 201 with a different order number, Alice's replay returns her own order. Passes: the production contract is per-customer |
+| M5 | `measure-api/dashboard/signin.mjs` could load whatever API they default to (7080/7081) | They now refuse unless `PERF_CONFIRM_TARGET` equals the API address and it is local. `sql-waits.mjs` checks only the database name and reads DMVs only; the identity proof in `guard.mjs` runs once at start (time-of-check, time-of-use) |
+| L1 | New lease key unbounded and undocumented | Clamped (above); documented here. It is not in `appsettings` or the README yet |
+| L2/L3 | Outbox claims verified sound; one test depends on real time; a poll loop has no own timeout | Accepted; real-time dependence stated in 17.1 |
+| L4 | Migration and list rewrite look semantically unchanged; first-line choice rewritten before the reviewed range, Designer/snapshot not checked | Accepted as stated; `OrderListIndexTests` and the 502-test run cover the semantics, the snapshot was not diffed by hand |
+
+### 17.3 Dependency overrides (full record: `docs/security/DEPENDENCY_OVERRIDES.md`)
+
+Clean copy, `npm ci` (581 packages, 41 s, lockfile unchanged): `npm audit` **0**; production build 31 s; lint clean; **249 Angular unit tests pass**. With the overrides removed from the same files: **19 findings (18 moderate, 1 high)** (`raw/r6-npm-audit-without-overrides.json`), so every override is still needed. Parents asking for older majors (`@babel/core` semver 6, `eslint` minimatch 3, `node-gyp` tar 7, `@npmcli/package-json` glob 13) are the compatibility risk; code paths that only `npm pack`, `ng add`, `ng update` or `node-gyp` use were **not exercised**. Node must stay at 22 or newer (`tar` 8). Zero reported advisories is not proof of security.
+
+### 17.4 Frontend on authenticated administration routes (production build behind `serve.mjs`, perf API, PerfAudit with 210,000 orders; `tools/performance/frontend-auth.mjs`; Lighthouse 12 with a signed-in browser, simulated throttling; median of 3; raw `raw/r6-frontend-auth-en-idle.json`)
+
+| Route | Mobile LCP | Mobile TBT | Mobile score | Desktop LCP | Desktop TBT | Desktop score |
+|---|---|---|---|---|---|---|
+| /admin (dashboard) | 4,330 ms | 389 ms | 0.68 | 1,026 ms | 15 ms | 0.98 |
+| /admin/orders | 3,654 | 328 | 0.73 | 1,005 | 13 | 0.98 |
+| /admin/products | 4,424 | 354 | 0.68 | 1,044 | 6 | 0.97 |
+| /admin/inventory | 3,929 | 204 | 0.74 | 1,023 | 0 | 0.97 |
+| /admin/customers | 3,774 | 435 | 0.74 | 961 | 6 | 0.98 |
+| /admin/coupons | 4,403 | 276 | 0.72 | 1,043 | 0 | 0.97 |
+
+All 36 runs were signed in (the final URL was never the sign-in page); CLS 0 to 0.004. Desktop meets the targets; **mobile does not meet LCP 2.5 s** (the same shared-bundle cause as PF-003). Administration is a desktop-first area, so this is a lower-priority limit than on the storefront.
+
+* **Arabic (RTL)**, /admin and /admin/orders, 2 runs (`raw/r6-frontend-auth-ar-idle.json`): mobile LCP 4,992 ms / TBT 555 ms (dashboard); desktop LCP 1,229 ms / 1,195 ms, TBT 44-65 ms, CLS up to 0.011. The Arabic bundle transfers about 130 kB more (688 kB against 521 kB on mobile, translation file). Layout correctness in RTL is covered by the responsive and RTL specs in the Chromium suite (17.8), not by Lighthouse.
+* **Browser memory** (desktop profile, 30 client-side route changes in 5 rounds, forced GC before each sample; `raw/r6-frontend-interaction-idle.json`): JS heap 4.5 MB at start, 5.9, 6.3, 6.5, 6.6 and 6.7 MB after each round, growth per round falling from 1.4 MB to 0.1 MB, DOM nodes 858 constant, listeners 65 constant. **No leak signal**; this is a short test, not a leak proof.
+* **Interaction latency**, real mouse clicks (Event Timing): 317 events over 16 ms, **worst 56 ms** (INP target 200 ms). Client-side route change (click to network idle, minus 300 ms idle window), median: orders 103 ms, products 183, inventory 147, customers 146, coupons 54, dashboard 330 ms.
+* **Under controlled backend load** (30 mixed users, 433 s, 936 req/s, API CPU 28 %, all statuses 200/201 except 10,342 409 business conflicts on add-to-cart as stock ran out; `raw/r6-frontend-under-load-mixed.json`, `raw/r6-frontend-auth-en-under-load.json`): desktop LCP 1,059 / 1,032 ms, desktop TBT 62 / 85 ms (idle 15 / 13), mobile TBT **1,005 / 1,121 ms** (idle 389 / 328), route changes 107 ms (coupons) to **1,242 ms (dashboard)**, worst Event Timing 48 ms, heap growth the same. **Confound:** the browser, the API, SQL Server and the load generator share one 4-core laptop, so the mobile TBT and route-change increases mostly measure CPU contention in the measuring browser; they are not a statement about a user's device. Backend latencies in that run: orders list p50 335 ms / p95 814 ms, product list p95 216 ms, place order p95 441 ms.
+
+### 17.5 Firefox and WebKit
+
+* **Firefox smoke (60 tests):** Round 5 result 59 passed, 1 failed (`checkout.spec.ts:67`, the intermittent payment-polling test T9-01 in `KNOWN_ISSUES.md`; passes alone). Classified **test flakiness at the browser-to-development-proxy hop** (DEC-102). Not re-run in Round 6 (the front-end code is unchanged since); counted as 59/60 plus one flaky pass, never as 60.
+* **WebKit (54 of 60 passed in Round 5):** five failures were the console error "Importing a module script failed", one a 30 s timeout. **Control experiment, Round 6:** the same production build over plain `http://localhost` in Playwright WebKit, navigating five lazy routes by URL and three by client-side link: **0 module-import errors** (the only console errors were 404s for product pictures that do not exist in the scratch media folder, a test-data artefact; Firefox logged none, probably because it does not report failed images as console errors; not verified). Firefox: 0 errors. Conclusion: **ENVIRONMENT_LIMITED**; the failures are consistent with WebKit refusing dynamic module imports under the self-signed development certificate, and no application defect was found. This is an inference from the control, not a proof; the definitive test needs a trusted certificate (for example a locally trusted CA, which changes the machine's trust store and was not done). Failed or skipped tests are not counted as passed.
+
+### 17.6 Prerender experiment (branch `exp/ssr-prerender`, commit `22de5e3`, not merged)
+
+Reviewed again, not re-measured. Evidence: section 16.5. Cost: 12 files, +338/-92 lines, `@angular/ssr` added, a server-only HTTP interceptor to read translations from disk at build time, a home-page change to skip API calls on the server, a build step that needs the translation files, and a language caveat (a prerendered page is English; Arabic and Hebrew visitors get a corrected page only after JavaScript runs). Benefit: mobile LCP 4.5 to 3.9 s (target 2.5 s still missed), TBT unchanged or slightly worse, desktop LCP 1.3 to 0.8 s; **SEO benefit is real only for the home page's static text** (product and category routes stay client-rendered, and the product grid is not in the first HTML). Hydration mismatches were not logged by a production build, so correctness of hydration is not proven. **Assessment: the measured gain does not justify permanent adoption for a portfolio project** whose home page is not the SEO surface; reaching 2.5 s needs a smaller initial JavaScript budget, which SSR does not give. If search visibility ever matters, prerender product pages from a build-time catalog or use server rendering as a separate, owner-approved project. **Decision belongs to the owner (D2 in 17.13); the branch stays isolated.**
+
+### 17.7 Administration order list: final assessment of the exact count
+
+Unchanged from 16.3, re-checked against the Round 6 data: the unfiltered `COUNT(*)` reads about 611 pages from the narrowest index; the page itself costs 2 logical reads after `OrderListIndexes`. At 210,000 orders the orders list measured p50 335 ms and p95 814 ms at 30 mixed users on a shared laptop, and p95 966 ms at 60 saturating users (16.3). Every cheaper exact answer needs a schema addition (indexed view, counter table) and every other answer is an approximate or stale total; those were excluded, so **the optimization stops here**. Trade-off for the owner (D3 in 17.13): keep exact counts and accept about 0.8-1 s at saturating load on 200k orders, or approve an indexed view / counter table (exact, extra write cost on every order and a migration) or an estimated total (cheap, not exact, changes the page semantics).
+
+### 17.8 Final regression on `57b09ed`
+
+| Suite | Result |
+|---|---|
+| Backend `dotnet test ECommerce.sln` | **502 passed, 0 failed, 0 skipped** |
+| Angular unit (clean install) | **249 passed** (40 files); lint clean; production build OK |
+| Chromium, complete suite (administration, responsive, RTL, accessibility, payment, inventory, checkout, XSS) | **400 passed, 0 failed, 15 skipped** (24.3 min, `raw/r6-e2e-chromium-summary.txt`). Skipped are opt-in and not counted as passed |
+| Reconciliation before the soak (33 rules, PerfAudit, 210,080 orders) | **33/33 ok** (`raw/r6-reconcile-before-soak.txt`) |
+| Firefox / WebKit | not re-run; see 17.5 |
+| Migration up/down | unchanged since 16.1 (no schema change in Round 6) |
