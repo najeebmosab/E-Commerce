@@ -40,7 +40,7 @@
     "@eslint/js": "9.39.5",
     "@vitest/coverage-v8": "4.1.12",
     "angular-eslint": "21.4.0",
-    "eslint": "9.39.5",
+    "eslint": "10.17.0",
     "jsdom": "29.1.1",
     "prettier": "3.10.2",
     "rtlcss": "4.4.0",
