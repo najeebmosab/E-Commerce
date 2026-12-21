@@ -752,7 +752,7 @@ Setup: revision `57b09ed`, Release build in the Development environment, API on 
 | Connection pool (maximum 100) | **NOT MEASURED.** The database monitor looked for `SqlClient` sessions, but the application's sessions are named `EFCore/10.0.16 ...` (seen once, on the idle API after the run); the monitor is fixed for the next run but that fix is untested. Indirect evidence only: 0 errors or timeouts at 60 users, the API log at Warning level (`raw/r6-soak120-api.log`) holds one harmless warning for the whole run (the HTTPS-redirect port notice on the readiness probe): no exception, no error, no pool timeout |
 | Reconciliation afterwards | **33/33 rules, 0 violations** on 242,422 orders (`raw/r6-soak120-reconcile.txt`; the script's own reconciliation step failed on a path-handling error, not on data, and was run by hand with the same command; the script is fixed) |
 
-**Verdict: PASS for stability and integrity at 60 closed-loop users for two hours on this machine**: 0 responses of 5xx, 401, 429, timeout or connection error; 224,185 responses were 409, which the load design explains but which were **not verified by error code**; no drift in the API's working set; valid authentication throughout (with the refresh limit relaxed in this run; the default limit was verified in Round 5 on unchanged code; only 16 authenticated sessions took part); reconciliation clean. **Targets not met inside the run:** admin orders list p95 1,357 ms against 500 ms and admin dashboard p99 2.1 s (3 administrators looping without think time is far above a human use of the page; the exact count of 16.3 and 17.7). **Not proven:** capacity of a different machine, that the handle trend is flat, pool occupancy. The data set is synthetic and the generator shares the laptop with the API and SQL Server.
+**Verdict: PASS for stability and integrity at 60 closed-loop users for two hours on this machine**: 0 responses of 5xx, 401, 429, timeout or connection error; 224,185 responses were 409, which the load design explains; **classified by error code in a short reproduction in section 18.1 (all stock or cart-state business conflicts)**; no drift in the API's working set; valid authentication throughout (with the refresh limit relaxed in this run; the default limit was verified in Round 5 on unchanged code; only 16 authenticated sessions took part); reconciliation clean. **Targets not met inside the run:** admin orders list p95 1,357 ms against 500 ms and admin dashboard p99 2.1 s (3 administrators looping without think time is far above a human use of the page; the exact count of 16.3 and 17.7). **Not proven:** capacity of a different machine, that the handle trend is flat, pool occupancy. The data set is synthetic and the generator shares the laptop with the API and SQL Server.
 
 ### 17.10 Verdicts after Round 6
 
@@ -767,12 +767,12 @@ PASS, FAIL, PARTIAL, NOT_TESTED, NOT_APPLICABLE, HARDWARE_LIMITED, ENVIRONMENT_L
 | Data integrity | **PASS** | 33/33 reconciliation at 242k orders after 2 h; isolation tests |
 | Authentication and authorization | **PASS** | refresh across 2 h with 0 failures; 401/403/404 matrix and customer isolation tests (8); rate-limit defaults verified in Round 5 |
 | Concurrency correctness | **PASS** | oversell, coupon, cancellation, outbox races; two instances (16.8); outbox lease/timeout/cancellation tests. Delivery is **at least once** |
-| Reliability | **PASS (2 h, 60 users) / PARTIAL** | no unexpected error in 2 h and 1 h; spike and overload recover; handle trend INCONCLUSIVE; pool occupancy NOT_MEASURED |
+| Reliability | **PASS (2 h, 60 users) / PARTIAL** | no unexpected error in 2 h and 1 h; spike and overload recover; handle trend INCONCLUSIVE; pool occupancy NOT_MEASURED here; **measured in 18.2** (59-61 of 100, 3 min); 409 classified in 18.1; final verdicts in 18.4 |
 | Security | **PARTIAL** | no Critical/High review finding; audit 0 through overrides with accepted compatibility risk (SE-001 mitigated, not closed upstream); real-host, secrets management, dependency scanning in CI still owed |
 | Scalability | **PARTIAL / HARDWARE_LIMITED** | process-local caches and rate limiter: one instance only unless shared stores are added (by decision) |
 | Browser compatibility | **PARTIAL** | Chromium 400/400 run; Firefox 59/60 plus one known flaky pass (not re-run); WebKit **ENVIRONMENT_LIMITED** (self-signed certificate; control experiment over HTTP clean) |
 | Portfolio readiness | **PASS with stated limits** | evidence and limits documented |
-| GitHub publication readiness | **Owner decision** | plan in `docs/handoff/GITHUB_AND_LIVE_DEMO_READINESS_PLAN.md`; no CI exists yet |
+| GitHub publication readiness | **Owner decision (D5: preparation approved, section 18.4)** | plan in `docs/handoff/GITHUB_AND_LIVE_DEMO_READINESS_PLAN.md`; no CI exists yet |
 | Public deployment readiness | **NOT READY** | mail provider, real payment, secrets, real-host measurement, mobile LCP/TBT, shared limiter/cache, trusted-HTTPS WebKit run |
 | 500,000-order experiment | **NOT_TESTED (by decision)** | optional; 242k orders reconciled; the 2-hour run already showed grant queueing, and a larger table would only repeat the exact-count finding |
 
@@ -784,7 +784,7 @@ PASS, FAIL, PARTIAL, NOT_TESTED, NOT_APPLICABLE, HARDWARE_LIMITED, ENVIRONMENT_L
 
 `bb80243` outbox lease key and tests; the review-fix commit (lease clamp, strict idempotency assertions, guarded `measure-*` tools); `57b09ed` frontend tools, override review, readiness plan; the later commits are documentation, raw evidence and charts only. Final tested application revision: **`57b09ed`**.
 
-### 17.13 Decisions required from the owner
+### 17.13 Decisions required from the owner (**all six approved on 2026-12-21, see DEC-109 and section 18; the text below is the question as it was asked**)
 
 * **D1.** Keep the npm `overrides` for now (recommended, with the CI checks in `DEPENDENCY_OVERRIDES.md`) or revert to the 19 audit findings.
 * **D2.** Prerender: do not adopt (recommended) / adopt the home-page prerender (+0.7 s LCP, target still missed). The branch stays unmerged until you say.
@@ -792,3 +792,66 @@ PASS, FAIL, PARTIAL, NOT_TESTED, NOT_APPLICABLE, HARDWARE_LIMITED, ENVIRONMENT_L
 * **D4.** Accept mobile LCP/TBT as a documented limitation for the portfolio (PF-002, PF-003) or open a bundle-size project.
 * **D5.** GitHub: approve the plan, the repository name and visibility, which documents stay at the root, and whether raw performance data is published.
 * **D6.** Whether the live demo is wanted (and the e-mail and payment decisions it needs).
+
+
+## 18. Closure round (2026-12-21): evidence gaps resolved, official closure of the engineering performance audit
+
+Not a new performance round. Owner decisions D1-D6 were approved (DEC-109). Application code is unchanged since `57b09ed`; the only tool change is that `tools/performance/mixed.mjs` now records the `code` field of every 409 (`conflictCodes` in its output). Raw evidence: `raw/r7-closure-*`.
+
+### 18.1 The 224,185 HTTP 409 responses (resolves the open item of 17.9)
+
+The soak's own per-endpoint counts (`r6-soak120-mixed.json`, `operations.customer`) already located them: `add to cart` 112,035; `quote` 110,883; `place order` 1,267 (the rest of the 224,185 is the sum of these three). The soak did not record the error code, so two short reproductions (same tool, same seed, same database `ECommerce_Test_PerfAudit`, same 60 users, a fresh API process) were run with the code recorded:
+
+| Run | Endpoint | 409 count | Error code |
+|---|---|---|---|
+| 120 s | add to cart | 1,103 | `quantity_exceeds_stock` 1,103 |
+| 120 s | quote | 1,075 | `cart_item_unavailable` 906; `cart_empty` 169 |
+| 120 s | place order | 14 | `out_of_stock` 14 |
+| 150 s | add to cart | 2,722 | `quantity_exceeds_stock` 2,722 |
+| 150 s | quote | 2,708 | `cart_item_unavailable` 2,376; `cart_empty` 332 |
+| 150 s | place order | 27 | `out_of_stock` 27 |
+
+No 409 without a code, and no code that is not a stock or cart-state conflict, in 6,929 conflicts.
+
+**Cause.** Every customer buys the same variant (id 2). The generator restocks 300 units every 15 s while 15 customer sessions (25% of 60 users) add one unit per loop and 25% of their loops order. The stock reaches zero within seconds of each restock; from then on the API correctly refuses (`quantity_exceeds_stock` on add, `cart_item_unavailable` on the quote of a cart whose line has no stock left, `cart_empty` after an order emptied the cart, `out_of_stock` when a competing order took the last unit between quote and placement). These are **expected business conflicts** produced by the workload design (a single hot variant), not application defects. In both reproductions 100% of the 409s fall in these four codes.
+
+**Limits of this evidence.** The 224,185 of the original soak are classified by inference from the reproductions (same code, same workload, same generator, per-endpoint distribution of the same shape: add and quote about equal, place order a few percent (3.8% in the soak, 2.4-3.6% in the reproductions)), not by their own codes. The reproductions are 270 s in total, not 2 h. Reconciliation after the repro: 33 of 33 rules at 0 violations (`r7-closure-reconcile.txt`), and the soak's 33 of 33 stands. Verdict: **PASS (expected business conflict; classification by reproduction)**. No oversell: the stock rules of the reconciliation hold.
+
+### 18.2 Pool occupancy (was NOT_MEASURED)
+
+The monitor was corrected in Round 6 but never run. It was run now for 200 s under 60 users (`r7-closure-pool.json`, 20 samples every 10 s, SQL Server sessions of the API per database): **59-61 sessions throughout**, `running` 0 at every sample, `Max Pool Size=100` (so about 61% of the pool, never saturated, no pool wait observed at this load). The number tracks the number of simultaneously active users, as expected. Verdict: **PASS for a 3-minute window at 60 users; PARTIAL for the claim over 2 hours** (not repeated; the 2-hour run was not redone by decision).
+
+### 18.3 Handle count (stays INCONCLUSIVE for a long-run leak)
+
+The API (a fresh process) was sampled every 10 s across a 150 s load run and 70 s of idle (`r7-closure-handles.csv`; HandleCount, threads): idle before the run about 1,187-1,190; **plateau 1,266-1,283 during load (about +80-95; +10 over the last 120 s)**; **fell to 1,216-1,226 within 10 s of the load stopping** (threads 35 to 29-30). The shape (rises with the connections and sockets in use, plateaus, is released) is what a pool and keep-alive sockets do. A residual of about +30 over the starting value remained after two runs (JIT, caches, pool minimum), which this test cannot tell from a slow leak. **Not claimed: that no leak exists.** What is established: handles are bounded and released in the short term, and the 2-hour +120 was not accompanied by any memory growth (working set 222-297 MB, flat) or error. Remaining diagnostic if wanted, in the Phase 06 CI plan: a 30-minute soak on the final build with handle and `dotnet-counters` sampling.
+
+### 18.4 Final verdicts (supersede 17.10 where they differ)
+
+| Area | Verdict | Note |
+|---|---|---|
+| Functional completeness | PASS | |
+| Data integrity / concurrency / authN and authZ | PASS | reconciliation 33/33 on 242k orders and again after the closure reproductions |
+| Backend performance | PARTIAL / HARDWARE_LIMITED | targets measured on one shared laptop |
+| Frontend performance | PARTIAL | desktop within target; **mobile LCP 3.7-4.5 s (target 2.5 s) and TBT 200-550 ms are not met**; accepted as a portfolio limitation by D4, **not marked as passed** |
+| Admin order list under saturation | PARTIAL (accepted, D3) | p95 0.8-1.4 s against 500 ms at saturating load on 200k+ orders; exact count kept |
+| Reliability | PASS (2 h, 60 users, 0 5xx/401/429/timeouts) with INCONCLUSIVE handle trend | 409s classified (18.1); pool measured over 3 min (18.2) |
+| Security | PARTIAL | no Critical or High finding open; SE-001 **mitigated by compatible overrides, compatibility risk accepted (D1), not an upstream fix**; real-host controls, secrets management and CI scanning still owed |
+| Browser compatibility | PARTIAL | Chromium 400 passed (15 opt-in skipped); Firefox 59/60 plus one known flaky pass (not re-run); WebKit ENVIRONMENT_LIMITED |
+| Scalability | PARTIAL / HARDWARE_LIMITED | one instance only |
+| Portfolio readiness | PASS with stated limits | |
+| GitHub publication | **Preparation approved (D5); not published**; safety checks are in the Phase 06 plan | |
+| Live demo | **Preparation approved (D6): synthetic data, simulated payment, no real e-mail; not deployed** | |
+| Full production readiness | **NOT CLAIMED** | public deployment of real commerce stays NOT READY |
+| 500,000-order experiment | NOT_TESTED (by decision) | |
+
+### 18.5 Official closure
+
+**The engineering performance audit is CLOSED as of 2026-12-21** (DEC-109), at final tested application revision `57b09ed` (unchanged application code), with the following conditions stated plainly:
+
+* No unresolved material correctness or security defect: no Critical or High finding in three independent reviews; every Medium found was fixed; the 409s are expected conflicts; reconciliation clean.
+* Unmet performance targets are **accepted limitations, not passes**: mobile LCP/TBT (D4), admin order list under saturation (D3).
+* Nothing is waived: correctness and security requirements all hold; the accepted items are performance targets and a dev-tool dependency mitigation.
+* Items deliberately left open and carried to Phase 06 (none blocks closure): Firefox re-run and WebKit over trusted HTTPS; a CI pipeline (dependency audit, tests, override checks); handle trend over a long run on the final build; real-host measurements; native Arabic/Hebrew review, real devices and a screen reader.
+* This closure is **not** a production-readiness claim.
+
+D1-D6 as approved are in 17.13 (all six; the recommended option in D1-D3, accept in D4, preparation in D5-D6).

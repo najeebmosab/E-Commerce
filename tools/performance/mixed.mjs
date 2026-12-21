@@ -75,8 +75,8 @@ const first = await call('GET', 'products?pageSize=24');
 const slugs = first.json.items.map((x) => x.slug);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const stats = { visitor: {}, customer: {}, admin: {} }; const st = { visitor: {}, customer: {}, admin: {} };
-const ops = {}; const incidents = [];
-const rec = (cls, name, r) => { if (r.status !== 200 && r.status !== 201 && incidents.length < 400) incidents.push({ s: Math.round((performance.now() - t0) / 1000), cls, name, status: r.status, ms: Math.round(r.ms ?? 0) }); const o = ((ops[cls] ||= {})[name] ||= {}); o[r.status] = (o[r.status] || 0) + 1; st[cls][r.status] = (st[cls][r.status] || 0) + 1; if (r.status === 200 || r.status === 201) (stats[cls][name] ||= []).push(r.ms); };
+const ops = {}; const codes = {}; const incidents = [];
+const rec = (cls, name, r) => { if (r.status !== 200 && r.status !== 201 && incidents.length < 400) incidents.push({ s: Math.round((performance.now() - t0) / 1000), cls, name, status: r.status, ms: Math.round(r.ms ?? 0) }); const o = ((ops[cls] ||= {})[name] ||= {}); o[r.status] = (o[r.status] || 0) + 1; if (r.status === 409) { const c = r.json?.code ?? 'no-code'; ((codes[cls] ||= {})[name] ||= {})[c] = (codes[cls][name][c] || 0) + 1; } st[cls][r.status] = (st[cls][r.status] || 0) + 1; if (r.status === 200 || r.status === 201) (stats[cls][name] ||= []).push(r.ms); };
 let placed = 0; let end = performance.now() + SECONDS * 1000;
 let minFree = Infinity; const mf = setInterval(() => { minFree = Math.min(minFree, os.freemem() / 1048576); }, 500);
 const guard = new ResourceGuard({ minFreeMb: MIN_FREE_MB, onAbort: () => { end = 0; } }).start();
@@ -113,7 +113,7 @@ await Promise.all([restock(), ...Array.from({ length: nV }, visitor), ...custome
 probing = false; lag.disable(); clearInterval(mf); guard.stop();
 const wall = (performance.now() - t0) / 1000; const c1 = PID ? cpu() : null;
 const pc = (a, p) => { a.sort((x, y) => x - y); return Math.round(a[Math.min(a.length - 1, Math.floor(a.length * p))] * 10) / 10; };
-const out = { at: new Date().toISOString(), vus: VUS, seconds: Math.round(wall), customersReady: customers.length, ordersPlaced: placed, minFreeMb: Math.round(minFree), resources: guard.summary(), operations: ops, database: DBCHK, restocks, incidents,
+const out = { at: new Date().toISOString(), vus: VUS, seconds: Math.round(wall), customersReady: customers.length, ordersPlaced: placed, minFreeMb: Math.round(minFree), resources: guard.summary(), operations: ops, conflictCodes: codes, database: DBCHK, restocks, incidents,
   generatorLoopDelayMs: { p50: +(lag.percentile(50) / 1e6).toFixed(1), p99: +(lag.percentile(99) / 1e6).toFixed(1), max: +(lag.max / 1e6).toFixed(1) },
   probe: { n: probe.length, over1s: probe.filter((x) => x.ms > 1000).length, over5s: probe.filter((x) => x.ms > 5000).length, max: Math.max(...probe.map((x) => x.ms)), slow: probe.filter((x) => x.ms > 1000).slice(0, 40) },
   apiCpuPct: c0 != null && c1 != null ? Math.round((c1 - c0) / wall / os.cpus().length * 1000) / 10 : null, classes: {} };

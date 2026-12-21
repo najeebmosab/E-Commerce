@@ -1,6 +1,6 @@
 # GitHub publication and Live Demo readiness plan (prepared, NOT executed)
 
-Status 2026-12-21 (Round 6). Nothing here was done: no remote exists, nothing was pushed, published or deployed. Each step below needs the owner's go-ahead. Facts are from the repository on `main`; "to check" means not verified in this round.
+Status 2026-12-21 (Round 6; D5 and D6 preparation approved on the same day, DEC-109; the executable plan is [PHASE_06_EXECUTION_PLAN.md](PHASE_06_EXECUTION_PLAN.md) and supersedes this inventory where they differ). Nothing here was done: no remote exists, nothing was pushed, published or deployed. Each step below needs the owner's go-ahead. Facts are from the repository on `main`; "to check" means not verified in this round.
 
 ## 1. Repository structure and cleanliness
 * Tracked top level: `backend/`, `frontend/`, `e2e/`, `docs/`, `tools/`, `README.md`, `LICENSE` (MIT, DEC-094), `THIRD_PARTY_NOTICES.md`, `KNOWN_ISSUES.md`, `PROJECT_STATUS.md`, `NEXT_TASKS.md`, `DECISIONS.md`, `test.ps1`.
@@ -49,7 +49,7 @@ SQL Server 2019 or newer (to check the minimum), a login with least privilege (n
 4. Measurements on the real host: TBT and LCP (mobile LCP 4.5 s against 2.5 s, PF-002, PF-003), sign-in p95 (PF-001), dashboard under concurrency (PF-005).
 5. A distributed rate limiter and cache if more than one instance is wanted.
 6. WebKit run over trusted HTTPS; real device, native Arabic and Hebrew review, and screen-reader checks (deferred, DEC-097).
-7. The 120-minute endurance result on the final revision (see the audit, section 17).
+7. The 120-minute endurance result is available on the final application revision (audit section 17; closure in section 18); a long-run handle trend is still INCONCLUSIVE.
 8. SE-001 reassessment before deployment (`docs/security/DEPENDENCY_OVERRIDES.md`).
 
 ## 14. Owner decisions needed before the first push

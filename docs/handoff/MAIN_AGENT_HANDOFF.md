@@ -4,7 +4,7 @@ Last updated: 2026-12-19
 
 ## State
 
-Phases 01 to 03 are **closed**. Phase 04: **Stages 01 to 06 are closed** (DEC-054 to DEC-076). Stage 05 was closed at `8045459` ([closure](../reports/STAGE_05_CLOSURE_REPORT.md)). Stage 06 was closed at `a0d0216` ([closure](../reports/STAGE_06_CLOSURE_REPORT.md)). `ECommerce_Dev` holds 150 products, 32 categories, 15 brands, 480 variants, 579 pictures (corrected 2026-12-14), one administrator and one customer (created by the owner in manual review) with a cart of 4 lines. Keep that data. One migration, `InitialSchema`. Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, not fixed), [performance findings](../reports/PERFORMANCE_FINDINGS.md) (LCP not met), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification).
+Phases 01 to 03 are **closed**. Phase 04: **Stages 01 to 06 are closed** (DEC-054 to DEC-076). Stage 05 was closed at `8045459` ([closure](../reports/STAGE_05_CLOSURE_REPORT.md)). Stage 06 was closed at `a0d0216` ([closure](../reports/STAGE_06_CLOSURE_REPORT.md)). `ECommerce_Dev` holds 150 products, 32 categories, 15 brands, 480 variants, 579 pictures (corrected 2026-12-14), one administrator and one customer (created by the owner in manual review) with a cart of 4 lines. Keep that data. One migration, `InitialSchema`. Open and recorded: [SE-001](../security/SECURITY_EXCEPTIONS.md) (`tar`, mitigated by overrides; see the end of this file for the current state), [performance findings](../reports/PERFORMANCE_FINDINGS.md) (LCP not met), [deferred verification](../testing/QUALITY_GATES.md#deferred-verification).
 
 The owner reviewed the running application by hand and created a customer account (DEC-077). All project servers were stopped at the end of 2026-12-14.
 
@@ -20,7 +20,7 @@ The owner reviewed the running application by hand and created a customer accoun
 
 - PF-005: dashboard summary p95 666 ms (Debug) / 600 ms (Release) with ten requests at once, 120 ms one at a time; target 500 ms. Needs an owner decision ([test report](../reports/STAGE_08_TEST_REPORT.md#performance)).
 
-- [SE-001](../security/SECURITY_EXCEPTIONS.md): `tar` in development tooling, not fixed.
+- [SE-001](../security/SECURITY_EXCEPTIONS.md): `tar` in development tooling, **mitigated by compatible overrides, compatibility risk accepted (D1, DEC-109), not an upstream fix**.
 - [PF-001 to PF-003](../reports/PERFORMANCE_FINDINGS.md): sign-in p95, blocking time, largest paint.
 - [Deferred](../testing/QUALITY_GATES.md#deferred-verification): real devices, screen reader, browsers other than Chromium, native review of Arabic and Hebrew.
 - One merge key is remembered per cart ([limit](../reports/STAGE_06_IMPLEMENTATION_REPORT.md#limits-to-know)).
@@ -130,3 +130,7 @@ ROUND 5 CHECKPOINT (2026-12-21, owner-requested shutdown; report section 16, res
 ## Performance Audit Round 6 (2026-12-21)
 
 Final tested application revision `57b09ed` (later commits are documentation, raw evidence and charts only). Report: `docs/performance/PERFORMANCE_AUDIT.md` section 17 (verdicts 17.10, limits 17.11, owner decisions 17.13). Git in this environment needs `git -c safe.directory=C:/Dev/e-ecommerc ...` (dubious-ownership check; the global config was not changed). New tools: `tools/performance/frontend-auth.mjs` (authenticated Lighthouse, memory, interaction), `make-perf-admin.mjs` (administrator with a known password on a marked throwaway database), `soak-db-monitor.mjs`, `startapi-perf.sh`, `run-soak120.sh`, `make-charts-r6.mjs`. New config key `Email:OutboxLeaseSeconds`. Experiment branch `exp/ssr-prerender` is unmerged. Databases: `ECommerce_Test_PerfAudit` now holds about 242k orders (marked throwaway); `ECommerce_Dev` untouched since Round 5. Use Windows-style paths for tool arguments from Git Bash (`MSYS_NO_PATHCONV=1`).
+
+## Audit Closure and Phase 06 preparation (2026-12-21, DEC-109)
+
+The engineering performance audit is **closed** (audit section 18). Application code is unchanged since `57b09ed`; the only tool change is that `tools/performance/mixed.mjs` records the 409 `code`. Owner decisions D1-D6 are approved and recorded in DEC-109. Resolved: the 224,185 409s are expected stock and cart-state conflicts; pool use 59-61 of 100 (3 min); handle growth bounded and released short term, long-run leak **not ruled out**. Accepted limitations, **not passes**: mobile LCP/TBT, admin order list under saturated load. Not claimed: production readiness. Git in this environment still needs `git -c safe.directory=C:/Dev/e-ecommerc`. No remote exists. **Next:** [PHASE_06_EXECUTION_PLAN.md](PHASE_06_EXECUTION_PLAN.md); wait for the owner's explicit approval of each gate; never push, merge or deploy without it; never force-push `main`.

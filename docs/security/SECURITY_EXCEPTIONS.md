@@ -1,10 +1,10 @@
 # Security Exception Register
 
-A known vulnerability that the owner has decided to live with for a limited time. An entry here means **not fixed**.
+A known vulnerability that the owner has decided to live with for a limited time. An entry here means **not fixed upstream**; SE-001 is mitigated locally (see its row), which is not the same as a permanent remediation.
 
 | ID | Subject | Severity | State | Expires |
 |---|---|---|---|---|
-| SE-001 | `tar` advisories in development tooling | High | **Mitigated 2026-12-21** by compatible `overrides` (Round 5, section 16.6); compatibility risk accepted, not eliminated ([DEPENDENCY_OVERRIDES.md](DEPENDENCY_OVERRIDES.md)); keep until the Angular tooling ships fixed versions | Before any public deployment: re-run `npm audit` |
+| SE-001 | `tar` advisories in development tooling | High | **Mitigated 2026-12-21** by compatible `overrides` (Round 5, section 16.6); compatibility risk accepted by the owner on 2026-12-21 (D1, DEC-109), not eliminated, **not a permanent remediation** ([DEPENDENCY_OVERRIDES.md](DEPENDENCY_OVERRIDES.md)); the overrides stay, with CI verification (`npm audit --audit-level=high`, `npm ls` without `invalid`), until a normal Angular tooling update resolves to fixed versions | Before any public deployment: re-run `npm audit` |
 
 ## SE-001 `tar` in the Angular CLI
 

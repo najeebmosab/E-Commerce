@@ -2,7 +2,7 @@
 
 ## Next
 
-**Final GitHub repository review before the first push.** All nine implementation stages are closed (Stage 09: [closure](docs/reports/STAGE_09_CLOSURE_REPORT.md), DEC-103). Review the repository as a stranger would (name, description, README, history, settings, [readiness](docs/reports/STAGE_09_PORTFOLIO_READINESS.md) publication-day checklist), then decide the first push. Nothing is pushed or deployed; do not push, deploy, start Phase 05 or 06, or rewrite history unasked.
+**Phase 06, GitHub and Deployment (preparation approved, execution NOT started).** The engineering performance audit is closed (DEC-109). Follow [docs/handoff/PHASE_06_EXECUTION_PLAN.md](docs/handoff/PHASE_06_EXECUTION_PLAN.md): Gate 1 repository safety (history secret scan with gitleaks, author name and e-mail decision, branches, root layout), Gate 2 README, screenshots, architecture and a public performance summary that states the limits first, Gate 3 CI (including the overrides checks), Gate 4 publication, Gate 5 live demo (synthetic data, simulated payments, no real e-mail, demo administrator policy). Every gate stops for the owner's explicit approval; nothing is pushed or deployed until then. Superseded text below that mentions the Stage 09 "final review" is historical.
 
 ## Performance audit (round 3 in progress, see [docs/performance/PERFORMANCE_AUDIT.md](docs/performance/PERFORMANCE_AUDIT.md))
 

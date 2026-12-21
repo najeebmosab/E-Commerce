@@ -1,0 +1,1206 @@
+{
+ "db": "ECommerce_Test_PerfAudit",
+ "every": 10,
+ "samples": [
+  {
+   "t": 0,
+   "at": "2026-12-21T13:02:15.220Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243048,
+    "OrderItems": 243139,
+    "EmailOutbox": 243108,
+    "AuthSessions": 13252,
+    "RefreshTokens": 23670,
+    "AuditLogEntries": 3324,
+    "OrderStatusHistory": 243108
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 59,
+     "running": 0
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959437215,
+     "tasks": 72365322
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 227464348,
+     "tasks": 16664518
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110140071,
+     "tasks": 752395
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65035283,
+     "tasks": 998042
+    },
+    "CXSYNC_PORT": {
+     "ms": 19148472,
+     "tasks": 249840
+    },
+    "LCK_M_U": {
+     "ms": 12241369,
+     "tasks": 69591
+    },
+    "CXCONSUMER": {
+     "ms": 7556721,
+     "tasks": 1065046
+    },
+    "WRITELOG": {
+     "ms": 4836310,
+     "tasks": 1491246
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 314,
+   "sqlMemUtilPct": 51
+  },
+  {
+   "t": 10,
+   "at": "2026-12-21T13:02:25.233Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243094,
+    "OrderItems": 243185,
+    "EmailOutbox": 243152,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3324,
+    "OrderStatusHistory": 243152
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 59,
+     "running": 13
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959437215,
+     "tasks": 72365322
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 227518406,
+     "tasks": 16668234
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110140071,
+     "tasks": 752395
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65035504,
+     "tasks": 998148
+    },
+    "CXSYNC_PORT": {
+     "ms": 19148472,
+     "tasks": 249840
+    },
+    "LCK_M_U": {
+     "ms": 12242611,
+     "tasks": 69611
+    },
+    "CXCONSUMER": {
+     "ms": 7556721,
+     "tasks": 1065046
+    },
+    "WRITELOG": {
+     "ms": 4837945,
+     "tasks": 1491575
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 435,
+   "sqlMemUtilPct": 59
+  },
+  {
+   "t": 20,
+   "at": "2026-12-21T13:02:35.246Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243165,
+    "OrderItems": 243256,
+    "EmailOutbox": 243225,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3325,
+    "OrderStatusHistory": 243225
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 61,
+     "running": 17
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959437215,
+     "tasks": 72365322
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 227601558,
+     "tasks": 16673213
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110140071,
+     "tasks": 752395
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65035504,
+     "tasks": 998148
+    },
+    "CXSYNC_PORT": {
+     "ms": 19148472,
+     "tasks": 249840
+    },
+    "LCK_M_U": {
+     "ms": 12252180,
+     "tasks": 69655
+    },
+    "CXCONSUMER": {
+     "ms": 7556721,
+     "tasks": 1065046
+    },
+    "WRITELOG": {
+     "ms": 4840146,
+     "tasks": 1491990
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 437,
+   "sqlMemUtilPct": 59
+  },
+  {
+   "t": 30,
+   "at": "2026-12-21T13:02:45.256Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243238,
+    "OrderItems": 243328,
+    "EmailOutbox": 243297,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3325,
+    "OrderStatusHistory": 243297
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 61,
+     "running": 12
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959437215,
+     "tasks": 72365322
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 227673943,
+     "tasks": 16678382
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110140071,
+     "tasks": 752395
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65035506,
+     "tasks": 998150
+    },
+    "CXSYNC_PORT": {
+     "ms": 19148472,
+     "tasks": 249840
+    },
+    "LCK_M_U": {
+     "ms": 12264274,
+     "tasks": 69710
+    },
+    "CXCONSUMER": {
+     "ms": 7556721,
+     "tasks": 1065046
+    },
+    "WRITELOG": {
+     "ms": 4842697,
+     "tasks": 1492390
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 437,
+   "sqlMemUtilPct": 59
+  },
+  {
+   "t": 40,
+   "at": "2026-12-21T13:02:55.267Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243271,
+    "OrderItems": 243362,
+    "EmailOutbox": 243330,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3326,
+    "OrderStatusHistory": 243331
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 61,
+     "running": 10
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959505688,
+     "tasks": 72366650
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 227803642,
+     "tasks": 16686998
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110170729,
+     "tasks": 752528
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65040780,
+     "tasks": 1002292
+    },
+    "CXSYNC_PORT": {
+     "ms": 19148670,
+     "tasks": 249850
+    },
+    "LCK_M_U": {
+     "ms": 12271558,
+     "tasks": 69738
+    },
+    "CXCONSUMER": {
+     "ms": 7564057,
+     "tasks": 1065156
+    },
+    "WRITELOG": {
+     "ms": 4843825,
+     "tasks": 1492583
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 290,
+   "sqlMemUtilPct": 49
+  },
+  {
+   "t": 50,
+   "at": "2026-12-21T13:03:05.269Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243306,
+    "OrderItems": 243397,
+    "EmailOutbox": 243366,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3326,
+    "OrderStatusHistory": 243366
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 61,
+     "running": 12
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959505688,
+     "tasks": 72366650
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 227858649,
+     "tasks": 16690688
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110170729,
+     "tasks": 752528
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65040796,
+     "tasks": 1002304
+    },
+    "CXSYNC_PORT": {
+     "ms": 19152267,
+     "tasks": 249876
+    },
+    "LCK_M_U": {
+     "ms": 12274229,
+     "tasks": 69759
+    },
+    "CXCONSUMER": {
+     "ms": 7568374,
+     "tasks": 1065374
+    },
+    "WRITELOG": {
+     "ms": 4846338,
+     "tasks": 1492863
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 311,
+   "sqlMemUtilPct": 50
+  },
+  {
+   "t": 60,
+   "at": "2026-12-21T13:03:15.279Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243337,
+    "OrderItems": 243428,
+    "EmailOutbox": 243397,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3327,
+    "OrderStatusHistory": 243398
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 61,
+     "running": 15
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959505688,
+     "tasks": 72366650
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 227912803,
+     "tasks": 16696014
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110170729,
+     "tasks": 752528
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65040837,
+     "tasks": 1002317
+    },
+    "CXSYNC_PORT": {
+     "ms": 19152267,
+     "tasks": 249876
+    },
+    "LCK_M_U": {
+     "ms": 12275010,
+     "tasks": 69769
+    },
+    "CXCONSUMER": {
+     "ms": 7568374,
+     "tasks": 1065374
+    },
+    "WRITELOG": {
+     "ms": 4848003,
+     "tasks": 1493112
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 334,
+   "sqlMemUtilPct": 52
+  },
+  {
+   "t": 70,
+   "at": "2026-12-21T13:03:25.291Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243372,
+    "OrderItems": 243463,
+    "EmailOutbox": 243432,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3327,
+    "OrderStatusHistory": 243432
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 61,
+     "running": 3
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959505688,
+     "tasks": 72366650
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 227967635,
+     "tasks": 16700989
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110170729,
+     "tasks": 752528
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65040851,
+     "tasks": 1002332
+    },
+    "CXSYNC_PORT": {
+     "ms": 19152267,
+     "tasks": 249876
+    },
+    "LCK_M_U": {
+     "ms": 12278582,
+     "tasks": 69796
+    },
+    "CXCONSUMER": {
+     "ms": 7568374,
+     "tasks": 1065374
+    },
+    "WRITELOG": {
+     "ms": 4849382,
+     "tasks": 1493296
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 343,
+   "sqlMemUtilPct": 53
+  },
+  {
+   "t": 80,
+   "at": "2026-12-21T13:03:35.300Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243449,
+    "OrderItems": 243540,
+    "EmailOutbox": 243508,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3328,
+    "OrderStatusHistory": 243508
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 61,
+     "running": 14
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959505688,
+     "tasks": 72366650
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 228033476,
+     "tasks": 16706218
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110170729,
+     "tasks": 752528
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65040870,
+     "tasks": 1002346
+    },
+    "CXSYNC_PORT": {
+     "ms": 19152267,
+     "tasks": 249876
+    },
+    "LCK_M_U": {
+     "ms": 12285168,
+     "tasks": 69846
+    },
+    "CXCONSUMER": {
+     "ms": 7568374,
+     "tasks": 1065374
+    },
+    "WRITELOG": {
+     "ms": 4852710,
+     "tasks": 1493748
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 348,
+   "sqlMemUtilPct": 53
+  },
+  {
+   "t": 90,
+   "at": "2026-12-21T13:03:45.310Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243483,
+    "OrderItems": 243574,
+    "EmailOutbox": 243541,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3329,
+    "OrderStatusHistory": 243541
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 61,
+     "running": 10
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959505688,
+     "tasks": 72366650
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 228105363,
+     "tasks": 16711464
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110170729,
+     "tasks": 752528
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65040872,
+     "tasks": 1002347
+    },
+    "CXSYNC_PORT": {
+     "ms": 19152267,
+     "tasks": 249876
+    },
+    "LCK_M_U": {
+     "ms": 12286189,
+     "tasks": 69861
+    },
+    "CXCONSUMER": {
+     "ms": 7568374,
+     "tasks": 1065374
+    },
+    "WRITELOG": {
+     "ms": 4854777,
+     "tasks": 1494007
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 425,
+   "sqlMemUtilPct": 58
+  },
+  {
+   "t": 100,
+   "at": "2026-12-21T13:03:55.316Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243531,
+    "OrderItems": 243622,
+    "EmailOutbox": 243591,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3329,
+    "OrderStatusHistory": 243591
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 61,
+     "running": 1
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959505688,
+     "tasks": 72366650
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 228178216,
+     "tasks": 16716544
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110170729,
+     "tasks": 752528
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65040899,
+     "tasks": 1002357
+    },
+    "CXSYNC_PORT": {
+     "ms": 19152267,
+     "tasks": 249876
+    },
+    "LCK_M_U": {
+     "ms": 12290449,
+     "tasks": 69891
+    },
+    "CXCONSUMER": {
+     "ms": 7568374,
+     "tasks": 1065374
+    },
+    "WRITELOG": {
+     "ms": 4856538,
+     "tasks": 1494275
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 428,
+   "sqlMemUtilPct": 58
+  },
+  {
+   "t": 110,
+   "at": "2026-12-21T13:04:05.317Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243577,
+    "OrderItems": 243668,
+    "EmailOutbox": 243635,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3330,
+    "OrderStatusHistory": 243635
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 61,
+     "running": 11
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959573385,
+     "tasks": 72367846
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 228277136,
+     "tasks": 16723451
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110201154,
+     "tasks": 754187
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65041633,
+     "tasks": 1002555
+    },
+    "CXSYNC_PORT": {
+     "ms": 19152267,
+     "tasks": 249876
+    },
+    "LCK_M_U": {
+     "ms": 12292351,
+     "tasks": 69910
+    },
+    "CXCONSUMER": {
+     "ms": 7568374,
+     "tasks": 1065374
+    },
+    "WRITELOG": {
+     "ms": 4858610,
+     "tasks": 1494607
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 222,
+   "sqlMemUtilPct": 40
+  },
+  {
+   "t": 120,
+   "at": "2026-12-21T13:04:15.317Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243625,
+    "OrderItems": 243716,
+    "EmailOutbox": 243685,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3331,
+    "OrderStatusHistory": 243685
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 61,
+     "running": 14
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959573385,
+     "tasks": 72367846
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 228353311,
+     "tasks": 16728381
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110201154,
+     "tasks": 754187
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65042010,
+     "tasks": 1002600
+    },
+    "CXSYNC_PORT": {
+     "ms": 19152267,
+     "tasks": 249876
+    },
+    "LCK_M_U": {
+     "ms": 12297525,
+     "tasks": 69936
+    },
+    "CXCONSUMER": {
+     "ms": 7568374,
+     "tasks": 1065374
+    },
+    "WRITELOG": {
+     "ms": 4859700,
+     "tasks": 1494895
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 276,
+   "sqlMemUtilPct": 45
+  },
+  {
+   "t": 130,
+   "at": "2026-12-21T13:04:25.332Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243688,
+    "OrderItems": 243779,
+    "EmailOutbox": 243748,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3331,
+    "OrderStatusHistory": 243748
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 61,
+     "running": 9
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959573385,
+     "tasks": 72367846
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 228428705,
+     "tasks": 16733596
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110201154,
+     "tasks": 754187
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65042019,
+     "tasks": 1002602
+    },
+    "CXSYNC_PORT": {
+     "ms": 19152267,
+     "tasks": 249876
+    },
+    "LCK_M_U": {
+     "ms": 12301168,
+     "tasks": 69973
+    },
+    "CXCONSUMER": {
+     "ms": 7568374,
+     "tasks": 1065374
+    },
+    "WRITELOG": {
+     "ms": 4860768,
+     "tasks": 1495189
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 280,
+   "sqlMemUtilPct": 46
+  },
+  {
+   "t": 140,
+   "at": "2026-12-21T13:04:35.337Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243734,
+    "OrderItems": 243825,
+    "EmailOutbox": 243791,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3332,
+    "OrderStatusHistory": 243791
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 61,
+     "running": 12
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959573385,
+     "tasks": 72367846
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 228478503,
+     "tasks": 16738743
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110201154,
+     "tasks": 754187
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65042066,
+     "tasks": 1002629
+    },
+    "CXSYNC_PORT": {
+     "ms": 19152267,
+     "tasks": 249876
+    },
+    "LCK_M_U": {
+     "ms": 12306368,
+     "tasks": 70001
+    },
+    "CXCONSUMER": {
+     "ms": 7568374,
+     "tasks": 1065374
+    },
+    "WRITELOG": {
+     "ms": 4862207,
+     "tasks": 1495473
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 377,
+   "sqlMemUtilPct": 54
+  },
+  {
+   "t": 150,
+   "at": "2026-12-21T13:04:45.345Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243763,
+    "OrderItems": 243853,
+    "EmailOutbox": 243822,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3333,
+    "OrderStatusHistory": 243822
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 61,
+     "running": 14
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959573385,
+     "tasks": 72367846
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 228529448,
+     "tasks": 16743980
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110201154,
+     "tasks": 754187
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65042066,
+     "tasks": 1002629
+    },
+    "CXSYNC_PORT": {
+     "ms": 19152267,
+     "tasks": 249876
+    },
+    "LCK_M_U": {
+     "ms": 12311828,
+     "tasks": 70026
+    },
+    "CXCONSUMER": {
+     "ms": 7568374,
+     "tasks": 1065374
+    },
+    "WRITELOG": {
+     "ms": 4863145,
+     "tasks": 1495667
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 378,
+   "sqlMemUtilPct": 54
+  },
+  {
+   "t": 160,
+   "at": "2026-12-21T13:04:55.348Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243776,
+    "OrderItems": 243867,
+    "EmailOutbox": 243836,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3333,
+    "OrderStatusHistory": 243836
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 61,
+     "running": 0
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959573385,
+     "tasks": 72367846
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 228544500,
+     "tasks": 16745137
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110201154,
+     "tasks": 754187
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65042086,
+     "tasks": 1002636
+    },
+    "CXSYNC_PORT": {
+     "ms": 19152267,
+     "tasks": 249876
+    },
+    "LCK_M_U": {
+     "ms": 12312274,
+     "tasks": 70036
+    },
+    "CXCONSUMER": {
+     "ms": 7568374,
+     "tasks": 1065374
+    },
+    "WRITELOG": {
+     "ms": 4863528,
+     "tasks": 1495743
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 378,
+   "sqlMemUtilPct": 54
+  },
+  {
+   "t": 170,
+   "at": "2026-12-21T13:05:05.360Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243776,
+    "OrderItems": 243867,
+    "EmailOutbox": 243836,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3334,
+    "OrderStatusHistory": 243836
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 61,
+     "running": 0
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959635981,
+     "tasks": 72369288
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 228544501,
+     "tasks": 16745218
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110201154,
+     "tasks": 754187
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65042133,
+     "tasks": 1002770
+    },
+    "CXSYNC_PORT": {
+     "ms": 19152267,
+     "tasks": 249876
+    },
+    "LCK_M_U": {
+     "ms": 12312274,
+     "tasks": 70036
+    },
+    "CXCONSUMER": {
+     "ms": 7568374,
+     "tasks": 1065374
+    },
+    "WRITELOG": {
+     "ms": 4863540,
+     "tasks": 1495788
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 193,
+   "sqlMemUtilPct": 37
+  },
+  {
+   "t": 180,
+   "at": "2026-12-21T13:05:15.368Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243776,
+    "OrderItems": 243867,
+    "EmailOutbox": 243836,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3334,
+    "OrderStatusHistory": 243836
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 61,
+     "running": 0
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959639972,
+     "tasks": 72377573
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 228544502,
+     "tasks": 16745238
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110201154,
+     "tasks": 754187
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65042175,
+     "tasks": 1002813
+    },
+    "CXSYNC_PORT": {
+     "ms": 19152267,
+     "tasks": 249876
+    },
+    "LCK_M_U": {
+     "ms": 12312274,
+     "tasks": 70036
+    },
+    "CXCONSUMER": {
+     "ms": 7568374,
+     "tasks": 1065374
+    },
+    "WRITELOG": {
+     "ms": 4863549,
+     "tasks": 1495828
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 217,
+   "sqlMemUtilPct": 40
+  },
+  {
+   "t": 190,
+   "at": "2026-12-21T13:05:25.368Z",
+   "files": {
+    "LOG": 392,
+    "ROWS": 520
+   },
+   "rows": {
+    "Orders": 243776,
+    "OrderItems": 243867,
+    "EmailOutbox": 243836,
+    "AuthSessions": 13283,
+    "RefreshTokens": 23701,
+    "AuditLogEntries": 3334,
+    "OrderStatusHistory": 243836
+   },
+   "conns": {
+    "ECommerce_Test_PerfAudit": {
+     "total": 61,
+     "running": 0
+    }
+   },
+   "waits": {
+    "ONDEMAND_TASK_QUEUE": {
+     "ms": 959639972,
+     "tasks": 72377573
+    },
+    "SOS_SCHEDULER_YIELD": {
+     "ms": 228544502,
+     "tasks": 16745240
+    },
+    "RESOURCE_SEMAPHORE": {
+     "ms": 110201154,
+     "tasks": 754187
+    },
+    "PAGEIOLATCH_SH": {
+     "ms": 65042175,
+     "tasks": 1002813
+    },
+    "CXSYNC_PORT": {
+     "ms": 19152267,
+     "tasks": 249876
+    },
+    "LCK_M_U": {
+     "ms": 12312274,
+     "tasks": 70036
+    },
+    "CXCONSUMER": {
+     "ms": 7568374,
+     "tasks": 1065374
+    },
+    "WRITELOG": {
+     "ms": 4863549,
+     "tasks": 1495828
+    }
+   },
+   "pendingGrants": 0,
+   "sqlMemMb": 217,
+   "sqlMemUtilPct": 40
+  }
+ ]
+}

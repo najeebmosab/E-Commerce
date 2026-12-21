@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-21 (ROUND 6: engineering audit complete locally; final tested application revision `57b09ed`; see docs/performance/PERFORMANCE_AUDIT.md section 17 and DEC-108; Stage 09 closed; Stage 09 figures are historical), evidence in docs/performance/PERFORMANCE_AUDIT.md sections 14 and 15; Stage 09 figures are historical)
+Last updated: 2026-12-21 (**ENGINEERING PERFORMANCE AUDIT CLOSED, DEC-109**; final tested application revision `57b09ed`; evidence: docs/performance/PERFORMANCE_AUDIT.md sections 17 and 18; Stage 09 closed; Stage 09 figures below are historical and are superseded where they differ by the audit)
 
 **Current state:** **All nine implementation stages are closed (Stage 09 on 2026-12-19, DEC-103; [closure](docs/reports/STAGE_09_CLOSURE_REPORT.md)). Verdicts, kept separate: implementation complete; portfolio ready; public GitHub ready; NOT public-deployment ready.** Stages 01 to 07 were closed earlier (DEC-059, DEC-063, DEC-072, DEC-074, DEC-076). Stage 05, inventory management, was closed at revision `8045459` ([closure](docs/reports/STAGE_05_CLOSURE_REPORT.md)). Stage 06, accounts and shopping cart, was closed at revision `a0d0216` ([closure](docs/reports/STAGE_06_CLOSURE_REPORT.md)). The owner then reviewed the running application by hand and created a customer account (DEC-077). Stage 07 (checkout, orders, coupons and payments) is **closed** (DEC-084, after an independent code review, [closure](docs/reports/STAGE_07_CLOSURE_REPORT.md)) ([implementation](docs/reports/STAGE_07_IMPLEMENTATION_REPORT.md), [tests](docs/reports/STAGE_07_TEST_REPORT.md), [security](docs/reports/STAGE_07_SECURITY_REVIEW_REPORT.md), [defects](docs/reports/STAGE_07_DEFECTS.md)). Nothing has been pushed or deployed.
 
@@ -20,15 +20,19 @@ Last updated: 2026-12-21 (ROUND 6: engineering audit complete locally; final tes
 | 04 / Stage 08 | Administration: dashboard, customers, settings, activity log | **CLOSED 2026-12-19 (DEC-090)** after an independent code review ([closure](docs/reports/STAGE_08_CLOSURE_REPORT.md)) ([implementation](docs/reports/STAGE_08_IMPLEMENTATION_REPORT.md), [tests](docs/reports/STAGE_08_TEST_REPORT.md), [security](docs/reports/STAGE_08_SECURITY_REVIEW_REPORT.md), [defects](docs/reports/STAGE_08_DEFECTS.md)) |
 | 04 / Stage 09 | Integration, hardening, cleanup, documentation and portfolio readiness | **CLOSED 2026-12-19 (DEC-103)** at final application revision `e4de718` ([closure](docs/reports/STAGE_09_CLOSURE_REPORT.md)) ([plan](docs/implementation/STAGE_09_PLAN.md), [implementation](docs/reports/STAGE_09_IMPLEMENTATION_REPORT.md), [tests](docs/reports/STAGE_09_TEST_REPORT.md), [security](docs/reports/STAGE_09_SECURITY_REVIEW_REPORT.md), [performance](docs/reports/STAGE_09_PERFORMANCE_REPORT.md), [defects](docs/reports/STAGE_09_DEFECTS.md), [readiness](docs/reports/STAGE_09_PORTFOLIO_READINESS.md)) |
 | 05 | Testing & Review | Not started |
-| 06 | GitHub & Deployment | Not started |
+| 06 | GitHub & Deployment | **Preparation approved (D5, D6); plan written, nothing executed** ([plan](docs/handoff/PHASE_06_EXECUTION_PLAN.md)) |
 
 ## Performance Audit (2026-12-20)
 
 Local, unpushed. On a 4-core laptop shared with SQL Server and the load generator: public catalog about 300-400 req/s uncached (was 260-310), thousands per second from the new 10 s cache; no overselling, exactly-once coupon use and cancellation under races; reconciliation 33/33. Backend tests 427 integration + 42 unit pass. Partial: see the not-done list in [PERFORMANCE_AUDIT.md](docs/performance/PERFORMANCE_AUDIT.md). Not a production figure.
 
+## Audit closure (2026-12-21, DEC-109)
+
+The engineering performance audit is **closed** at final tested revision `57b09ed`. Owner decisions D1-D6 approved: overrides kept with CI checks (SE-001 mitigated, risk accepted, not remediated upstream); prerender rejected (branch preserved, unmerged); exact order counts kept; mobile LCP/TBT and the saturated admin order-list limit accepted as **documented limitations, not passes**; preparation of public GitHub publication and of a synthetic-data live demo approved. The 224,185 HTTP 409s are expected stock and cart conflicts (classified by code in a reproduction); pool use 59-61 of 100; handle growth is bounded in the short term and a long-run leak is **not ruled out**. Not a production-readiness claim. Next: [Phase 06 plan](docs/handoff/PHASE_06_EXECUTION_PLAN.md); nothing pushed, merged or deployed.
+
 ## Round 6 summary (2026-12-21)
 
-Backend 502 passed; Angular 249 passed; Chromium 400 passed, 15 skipped; 120-minute soak completed (60 users, 7,208 s, 0 5xx/401/429/timeouts, 224,185 conflict 409s not verified by code, 33/33 reconciliation on 242k orders); no Critical or High finding from the third independent review. Verdicts and limits: [audit section 17.10 and 17.11](docs/performance/PERFORMANCE_AUDIT.md). Public deployment: **NOT READY**. Owner decisions D1-D6 are listed in section 17.13. Nothing pushed, merged or deployed.
+Backend 502 passed; Angular 249 passed; Chromium 400 passed, 15 skipped; 120-minute soak completed (60 users, 7,208 s, 0 5xx/401/429/timeouts, 224,185 conflict 409s (classified in the closure round: expected business conflicts, audit section 18.1), 33/33 reconciliation on 242k orders); no Critical or High finding from the third independent review. Verdicts and limits: [audit section 17.10 and 17.11](docs/performance/PERFORMANCE_AUDIT.md). Public deployment: **NOT READY**. Owner decisions D1-D6 are listed in section 17.13. Nothing pushed, merged or deployed.
 
 ## What Exists
 
@@ -46,7 +50,7 @@ Closed stages do **not** mean ready to publish.
 
 | Item | Record |
 |---|---|
-| High vulnerability in a development tool, **not fixed**; temporary exception | [SE-001](docs/security/SECURITY_EXCEPTIONS.md) |
+| SE-001 `tar` in development tooling: **mitigated** by compatible overrides (`npm audit` 0), compatibility risk accepted by the owner (D1), not an upstream fix; checked in CI before deployment | [SE-001](docs/security/SECURITY_EXCEPTIONS.md), [overrides](docs/security/DEPENDENCY_OVERRIDES.md) |
 | Sign-in p95 not consistently within 800 ms | [PF-001](docs/reports/PERFORMANCE_FINDINGS.md) |
 | Blocking time to be measured on the deployment environment (within target on the laptop) | [PF-002](docs/reports/PERFORMANCE_FINDINGS.md) |
 | Largest paint about 4.0 to 4.5 s on product list and detail; target 2.5 s not met | [PF-003](docs/reports/PERFORMANCE_FINDINGS.md) |

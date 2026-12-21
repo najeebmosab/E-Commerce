@@ -41,3 +41,7 @@ Remove them, one at a time, when a normal update of `@angular/cli`, `@angular/bu
 ## Status
 
 SE-001 is **mitigated by compatible overrides; the compatibility risk is accepted, not eliminated.** It is not "closed" in the sense of an upstream fix.
+
+## Owner decision (D1, 2026-12-21, DEC-109)
+
+The owner approved keeping the overrides **with** compatibility checks, CI verification and the maintenance requirements above. Required in CI (Phase 06 plan, gate 3): `npm ci`, `npm run build`, `npm run lint`, `npm test`, `npm audit --audit-level=high` (0 findings expected), and `npm ls semver tar css-what minimatch glob` with no `invalid` entry, on every pull request and on every dependency update. The overrides are reviewed again before any public deployment and at every Angular update. This is a mitigation with an accepted compatibility risk, not a permanent fix.
