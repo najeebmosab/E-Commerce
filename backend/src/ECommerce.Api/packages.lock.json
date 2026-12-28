@@ -22,9 +22,9 @@
       },
       "Microsoft.Bcl.Cryptography": {
         "type": "Direct",
-        "requested": "[10.0.16, )",
-        "resolved": "10.0.16",
-        "contentHash": "RwBTKBhOWE9vu8iX9RQPoEooRSaBwGdQMK+fRRjzan21cmjstnitC5d31xmxzdtXnpxXSFVhw1GZFOIo7NTHkA=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "FC0dFwWQH1P+oaCaHLT0pBYqzkHxEK0O7Ad1faVKx480/BFVw1t3a7q5pmWPVH/DqOsV8F+G+/BViy4oisbTAg=="
       },
       "Microsoft.EntityFrameworkCore.Design": {
         "type": "Direct",
@@ -45,9 +45,9 @@
       },
       "Microsoft.Identity.Client.NativeInterop": {
         "type": "Direct",
-        "requested": "[0.20.6, )",
-        "resolved": "0.20.6",
-        "contentHash": "noyfdMfVxyWpM6xUDmlW6gUvZ5ci24z7Qoy15JvynTQfZV5vTD2NEdsnT5Gy4ngViwgdIp5iRjRy10jAKXFAgw=="
+        "requested": "[0.20.8, )",
+        "resolved": "0.20.8",
+        "contentHash": "/V7Go1k3+2vcFgTnBIEiUqVPHiJivWPkDIIzpJbZ6ZbNN8iLFeDXCYwoN7fkyczNpqtyL8NKIyrmYEEdq2rO+g=="
       },
       "Azure.Core": {
         "type": "Transitive",
@@ -406,7 +406,8 @@
       "ecommerce.application": {
         "type": "Project",
         "dependencies": {
-          "ECommerce.Domain": "[1.0.0, )"
+          "ECommerce.Domain": "[1.0.0, )",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "[11.0.1, )"
         }
       },
       "ecommerce.domain": {
@@ -419,6 +420,7 @@
           "ECommerce.Domain": "[1.0.0, )",
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "[10.0.16, )",
           "Microsoft.EntityFrameworkCore.SqlServer": "[10.0.16, )",
+          "Microsoft.Identity.Client.NativeInterop": "[0.20.8, )",
           "SkiaSharp": "[4.159.0, )",
           "SkiaSharp.NativeAssets.Linux.NoDependencies": "[4.159.0, )"
         }
@@ -442,6 +444,12 @@
           "Microsoft.EntityFrameworkCore.Relational": "10.0.16",
           "System.Security.Cryptography.Pkcs": "10.0.13"
         }
+      },
+      "Microsoft.Extensions.DependencyInjection.Abstractions": {
+        "type": "CentralTransitive",
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "mvuQFlzKlwR+g6igrL1So6G1IpOCDwbAHe46fMoynN1nE9G9QS8v6AZYiefkUYS0wq91kr69AgMufn0MuvvDig=="
       },
       "SkiaSharp": {
         "type": "CentralTransitive",
